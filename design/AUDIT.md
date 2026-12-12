@@ -1375,6 +1375,32 @@ It now writes the stack with double quotes when the attribute is single-quoted. 
 The scaled screens now keep what followed the font: `display: flex` and the backgrounds, so the LinkAja phones fill their frames (the CTA sits at the foot), the Fiorella menu
 tablet and the Dash tablet are full height and the Dash and Lumio laptops show their content where the main pane was blank.
 
+## Design review, three fixes kept (2026-12-12)
+
+A design-only assessment of the built page (screenshots at 1440, 1024, 768 and 390 wide, page measurements, a motion
+inventory), then a build of a larger set of changes in PR #49. The owner reviewed them and kept three fixes, with no layout
+or other styling changes.
+
+**Kept**
+- Direct links. Opening a case by link (`/#komunal`) could leave its hero drawing blank: an IntersectionObserver batch can
+  hold two entries (off-screen, then scrolled into place) and `stack.js` read the stale first one. Both observers in `mount()`
+  read the newest entry now.
+- Client logos. The source marks carry their ink at partial alpha (DANA .47, SOGO .53, Netflix .57), so they read grey beside
+  the solid ones. `LOGO_INK` in `build_hifi.py` holds each mark's ink alpha and `level_alpha()` levels the image to it. A new
+  logo that looks faint needs an entry there.
+- Hover and focus. A case index cell answers as a whole: its number turns lime on hover and on keyboard focus. The wordmark
+  has a hover state. The availability link and the contact links ease at the nav's .2s.
+
+**Built, reviewed and not taken.** These stay as they were: the heroes (headline, one line, the stack; a strip of real screens
+under the text was tried), the lime accent (narrowing it to outcomes and one action was tried), the profile card (unboxed on
+the grid, with the case index before it on phones, was tried), where the page lands when a case closes, motion tokens, the
+Earlier work caption size, and a set of access changes (tap targets, contrast on the Komunal rejected rails, seal shimmer and
+rabbit under reduced motion). The tried versions are in PR #49's history (742c7bd, b9f9292, 7be1d5f).
+
+**Checked** in headless Chromium only (not Safari, Firefox or a device): 24 of 24 direct-link loads draw the hero, with normal
+and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
+sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
+
 ## Section mockups (2026-10-13)
 
 One section at a time can be polished in isolation:

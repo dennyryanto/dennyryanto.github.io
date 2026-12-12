@@ -420,7 +420,7 @@
         R.render(0); state('waiting');
         // "arrived" = most of the stack is on screen (or it fills most of a short screen), not its first edge
         var seen = new IntersectionObserver(function (es) {
-          var e = es[0], view = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+          var e = es[es.length - 1], view = e.rootBounds ? e.rootBounds.height : window.innerHeight;
           inView = e.isIntersecting && (e.intersectionRatio >= 0.75 || e.intersectionRect.height >= 0.6 * view);
           if (inView && !played && !queued) { queued = true; enqueue(turn); }
           if (played) seen.disconnect();
@@ -465,7 +465,8 @@
       canvas.addEventListener('blur', settle);
     }
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px 0px' });
+      // a batch can hold several entries (a deep link: off-screen, then scrolled into place, in one callback): read the newest, not es[0]
+      var io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px 0px' });
       io.observe(canvas);
     } else start();
     return { replay: function () { if (R && !reduce) play(); }, redraw: function () { if (R) R.render(Math.min(t, R.END)); } };
