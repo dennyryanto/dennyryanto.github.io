@@ -382,27 +382,26 @@ img = hero.new_tag('img', src='data:image/webp;base64,' + head, alt='Denny Ryant
 slot.parent.replace_with(img)
 
 # ---------- easter egg: ten quick taps on the profile card flip it over to a fun fact, with a burst of lime sparks ----------
-# the card's frame (padding, border, radius, background) moves onto its two faces so the whole card can turn in 3D;
-# the outer <aside> keeps its size and place, so nothing on the page moves
+# the card is unboxed (no border, fill, radius or padding: it hangs on columns 9 to 12 like the rest of the page); its two faces turn
+# in 3D inside the outer <aside>, which keeps its size and place, so nothing on the page moves
 card = hero.find(attrs={'data-r': 'profile-card'})
 FRAME = ('padding', 'border', 'border-radius', 'background')
 decls = [d.strip() for d in card['style'].split(';') if d.strip()]
-frame = '; '.join(d for d in decls if d.split(':')[0].strip() in FRAME)
 card['style'] = '; '.join(d for d in decls if d.split(':')[0].strip() not in FRAME) + ';'
 card['tabindex'] = '0'
 flip = soup('<div class="ee-in"><div class="ee-front"></div></div>').div
 front = flip.div
 for ch in list(card.contents):
     front.append(ch.extract())
-front['style'] = frame
-flip.append(soup("""<div class="ee-back" aria-hidden="true" style="%s">
+front['style'] = ''   # unboxed: the front sits on the page ground, on the grid
+flip.append(soup("""<div class="ee-back" aria-hidden="true">
 <div class="ee-eyebrow">Easter egg, 1 of 3</div>
 <div class="ee-title">You found it.</div>
 <p>Ten taps? Okay, you&rsquo;re officially curious. Here&rsquo;s something that&rsquo;s not on my CV: I&rsquo;m a huge sci-fi movie nerd.</p>
 <p>Long before I knew UI/UX was a job, I&rsquo;d pause films just to stare at the screens in the background: ship consoles, HUDs, interfaces that didn&rsquo;t exist yet. Wondering who designs those is how I ended up designing real ones.</p>
 <p>Thanks for poking around. You&rsquo;re my kind of person.</p>
 <button type="button" class="ee-close">Flip back <span aria-hidden="true">&#8634;</span></button>
-</div>""" % frame).div)
+</div>""").div)
 card.append(flip)
 card.insert_before(Comment("""
   Hey there, code explorer.
@@ -417,20 +416,24 @@ card.insert_before(Comment("""
   Denny
 """))
 card.insert_after(soup("""<style>
-[data-r="profile-card"] { perspective: 1400px; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
-/* the site's card padding and header spacing now belong to the faces, so the card keeps its live size */
+[data-r="profile-card"] { perspective: 1400px; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+/* no box: the card's old padding and phone padding go, and so do the header's bottom margin and the capture's own radius */
 [data-r="profile-card"] { padding: 0 !important; }
 [data-r="profile-card"] > div.ee-in:first-child { margin-bottom: 0 !important; }
-@media (min-width: 1181px) {
-  .ee-front, .ee-back { padding: 22px 24px !important; }
-  .ee-front > div:first-child { margin-bottom: 14px !important; }
-}
-@media (max-width: 480px) { .ee-front, .ee-back { padding: 22px 18px !important; } }
+[data-r="profile-card"] .pc-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+[data-r="profile-card"] .pc-photo { position: relative; flex: 0 0 auto; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: rgba(242, 239, 232, .07); }
+[data-r="profile-card"] .pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-r="profile-card"] .pc-role { margin-top: 6px; font: 400 13px/1.3 var(--display); color: var(--fg-2); }
+[data-r="profile-card"] .pc-years { font-weight: 500; color: var(--fg); }
+[data-r="profile-card"] [data-r="pc-row"] { border-top: 1px solid var(--rule) !important; }
+/* the sectors: a plain line in the lab's spec-line style under a last hairline */
+[data-r="profile-card"] [data-r="pc-tags"] { border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (max-width: 1180px) { [data-r="profile-card"] .pc-photo { width: 64px; height: 64px; } }
 [data-r="profile-card"]:focus-visible { outline: 2px solid oklch(0.9 0.2 122); outline-offset: 3px; }
-.ee-in { position: relative; transform-style: preserve-3d; transition: transform .75s var(--ease-out); }
-.ee-front, .ee-back { box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.ee-back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px;
-  background: linear-gradient(rgba(242, 239, 232, .06), rgba(242, 239, 232, .02)), #161511 !important; overflow: hidden; }
+/* both faces share one grid cell, so the block is as tall as the taller of the two and nothing below it moves when it turns */
+.ee-in { display: grid; position: relative; transform-style: preserve-3d; transition: transform .75s var(--ease-out); }
+.ee-front, .ee-back { grid-area: 1 / 1; box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.ee-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px; background: var(--bg); overflow: hidden; }
 .ee-eyebrow { font: 400 13px/1.3 'Switzer', 'Mk Arrows', sans-serif; color: oklch(0.9 0.2 122); }
 /* the only way back: a button, so an extra eleventh tap can't flip the card before the message is read */
 .ee-close { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
@@ -511,11 +514,36 @@ del hero_h1['data-r']
 swiss_inline(card, toned=False)   # the profile card's internals are restyled elsewhere
 in_head(card.find(string=lambda t: t.strip() == 'Denny Ryanto').parent)   # the card's name
 card['style'] = re.sub(r'(flex|width|margin-top):[^;]*;?\s*', '', card['style'])
+# header on the grid: a 72px (64px on small screens) round photo, the name, the role in the quiet tone; the lime goes (outcomes and the one action only)
+head_row = card.find('img', alt='Denny Ryanto').find_parent('div').find_parent('div').find_parent('div')
+head_row['class'] = ['pc-head']
+del head_row['style']
+img_el = card.find('img', alt='Denny Ryanto')
+photo_wrap = img_el.find_parent('div').find_parent('div')
+img_el.parent['class'] = ['pc-photo']
+del img_el.parent['style']
+img_el['style'] = ''
+del img_el['style']
+photo_wrap.replace_with(img_el.parent.extract())
+role_el = card.find(string=re.compile(r'head / avp', re.I))
+role_el.parent['class'] = ['pc-role']
+del role_el.parent['style']
+yrs = card.find(string=lambda t: t.strip() == '15+ years').parent
+yrs['class'] = ['pc-years']
+del yrs['style']
+tags_el = card.find(attrs={'data-r': 'pc-tags'})
+tags_el['class'] = ['mk-spec']
+del tags_el['style']
+for sp in tags_el.find_all('span'):
+    del sp['class']
+    del sp['style']
+
 for el in card.find_all(string=lambda t: t.strip() == 'HEAD / AVP,'):   # the card's title line, two lines in capitals
     title_line = el.parent
     title_line.clear()
     title_line.append('Head / AVP, Product Design')
-hero_new = soup('<div data-r="wrap" class="mk-open mk-hang">' + label_col('', ['Portfolio 2026', 'Head / AVP, Product Design'])
+    title_line['class'] = ['pc-role']
+hero_new = soup('<div data-r="wrap" class="mk-open mk-hang">' + label_col('', ['Portfolio 2026'])
                 + '<div class="mk-open-h"></div><div class="mk-open-text"></div></div>').div
 slot_h, slot_t = hero_new.find(class_='mk-open-h'), hero_new.find(class_='mk-open-text')
 for n in list(hero_left.contents):
@@ -1166,6 +1194,8 @@ for row in career[1].find_all(recursive=False):
     sp = row.find_all('span')
     key = (sp[0].get_text(strip=True), sp[1].get_text(strip=True))
     row.append(BeautifulSoup('<span class="mk-co-about">' + ABOUT[key] + '</span>', 'html.parser'))
+for row in career[1].find_all(recursive=False):   # the same 2px cream rule on every entry: lime is for outcomes and the one action
+    row['style'] = re.sub(r'border-top:\s*2px solid [^;]+', 'border-top: 2px solid rgba(242, 239, 232, .25)', row['style'])
 swiss_inline(career[1])
 swiss_inline(earlier[1])
 swiss_inline(caps[0])
