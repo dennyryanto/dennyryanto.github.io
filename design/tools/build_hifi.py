@@ -116,7 +116,17 @@ def in_head(el, weight=800):
 UNSAID = []
 
 
-def swiss_inline(root, strict=False):
+def tone(m):
+    # cream text alphas within .04 of a token take the token (--fg-2 .78, --fg-3 .64): .75 and .6, .65, .68. The others (.88, .7, .58, .55) stay.
+    a = float('0.' + m.group(1))
+    near = lambda t: abs(a - t) < .0401   # (floating point: .6 and .68 are exactly .04 from .64)
+    return m.group(0) if not (near(.78) or near(.64)) else 'color: var(--fg-%d)' % (2 if near(.78) else 3)
+
+
+TONE = re.compile(r'(?<![-\w])color:\s*rgba\(242, 239, 232, 0?\.(\d+)\)')
+
+
+def swiss_inline(root, strict=False, toned=True):
     # a captured piece outside a product screen (top bar, opening, background, contact, the captions on a board): its inline
     # mono labels become the site's label style in sentence case, and its type the site's one family. A product screen
     # (drawn at full size and scaled: data-fit, or an image-role drawing) is left as the product draws it.
@@ -139,6 +149,8 @@ def swiss_inline(root, strict=False):
         st = re.sub(r'font-weight:\s*[78]00', 'font-weight: 500', st)
         st = re.sub(r'(font:\s*)[78]00\b', r'\g<1>500', st)
         st = st.replace('Archivo', "'Switzer', 'Mk Arrows', sans-serif")
+        if toned:
+            st = TONE.sub(tone, st)
         el['style'] = st.strip()
     return root
 
@@ -415,7 +427,7 @@ card.insert_after(soup("""<style>
 }
 @media (max-width: 480px) { .ee-front, .ee-back { padding: 22px 18px !important; } }
 [data-r="profile-card"]:focus-visible { outline: 2px solid oklch(0.9 0.2 122); outline-offset: 3px; }
-.ee-in { position: relative; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.3, .7, .2, 1); }
+.ee-in { position: relative; transform-style: preserve-3d; transition: transform .75s var(--ease-out); }
 .ee-front, .ee-back { box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .ee-back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px;
   background: linear-gradient(rgba(242, 239, 232, .06), rgba(242, 239, 232, .02)), #161511 !important; overflow: hidden; }
@@ -423,7 +435,7 @@ card.insert_after(soup("""<style>
 /* the only way back: a button, so an extra eleventh tap can't flip the card before the message is read */
 .ee-close { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
   border: 1px solid oklch(0.9 0.2 122 / .55); background: oklch(0.9 0.2 122 / .08); color: oklch(0.9 0.2 122); cursor: pointer;
-  font: 500 13px/1 'Switzer', 'Mk Arrows', sans-serif; transition: background-color .2s, border-color .2s; }
+  font: 500 13px/1 'Switzer', 'Mk Arrows', sans-serif; transition: background-color var(--t-fast), border-color var(--t-fast); }
 .ee-close span { font-size: 14px; letter-spacing: 0; }
 .ee-close:hover { background: oklch(0.9 0.2 122 / .16); border-color: oklch(0.9 0.2 122); }
 .ee-close:focus-visible { outline: 2px solid oklch(0.9 0.2 122); outline-offset: 2px; }
@@ -432,13 +444,13 @@ card.insert_after(soup("""<style>
 [data-r="profile-card"].ee-flipped .ee-in { transform: rotateY(180deg); }
 /* the hint: one small wobble on the seventh tap */
 @keyframes ee-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-2.2deg); } 45% { transform: rotate(1.8deg); } 70% { transform: rotate(-.9deg); } }
-[data-r="profile-card"].ee-wobble .ee-in { animation: ee-wobble .5s ease-in-out; }
+[data-r="profile-card"].ee-wobble .ee-in { animation: ee-wobble var(--t-mid) ease-in-out; }
 .ee-spark { position: fixed; z-index: 60; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; pointer-events: none;
   background: oklch(0.93 0.2 122); box-shadow: 0 0 10px 2px oklch(0.9 0.2 122 / .75); }
 .ee-spark.s { width: 3px; height: 14px; margin: -7px 0 0 -1.5px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .ee-in { transition: none; transform-style: flat; }
-  .ee-back { transform: none; opacity: 0; transition: opacity .3s; }
+  .ee-back { transform: none; opacity: 0; transition: opacity var(--t-fast); }
   [data-r="profile-card"].ee-flipped .ee-in { transform: none; }
   [data-r="profile-card"].ee-flipped .ee-back { opacity: 1; }
 }
@@ -496,7 +508,7 @@ del p['style']
 hero_h1['class'] = ['mk-h1']
 del hero_h1['style']
 del hero_h1['data-r']
-swiss_inline(card)
+swiss_inline(card, toned=False)   # the profile card's internals are restyled elsewhere
 in_head(card.find(string=lambda t: t.strip() == 'Denny Ryanto').parent)   # the card's name
 card['style'] = re.sub(r'(flex|width|margin-top):[^;]*;?\s*', '', card['style'])
 for el in card.find_all(string=lambda t: t.strip() == 'HEAD / AVP,'):   # the card's title line, two lines in capitals
@@ -553,6 +565,28 @@ clients = soup(read('clients'))
 RAINBOW_SVG = open(os.path.join(HERE, '..', 'sections', 'logo-rainbow.svg'), encoding='utf-8').read()
 clients.find('img', alt='Rainbow logo')['src'] = 'data:image/svg+xml;base64,' + base64.b64encode(RAINBOW_SVG.encode('utf-8')).decode('ascii')
 LOGO_SCALE = {'MAP logo': 1.15, 'Jasamarga logo': 1.6, 'Summarecon logo': 1.35, 'Galeries Lafayette logo': 1.2, 'Genki Sushi logo': 1.5}
+# The logo files carry their ink at very different alpha: SOGO, DANA, Philips, Netflix, Tokopedia and the rest were exported at 40-75% opacity,
+# Lafayette, Genki and Ismaya at 95-100%. The white filter keeps that alpha, so the faint ones read grey next to the solid ones. LOGO_INK is the alpha
+# of each mark's ink (the measured plateau of its alpha histogram); the alpha is divided by it, so every mark's ink comes out solid and the
+# strip's one opacity (.8) is the only thing that sets its tone. Antialiased edges keep their proportion.
+LOGO_INK = {'Ismaya Group logo': .95, 'SOGO logo': .53, 'MAP logo': .55, 'Philips logo': .65, 'DANA logo': .47, 'Tokopedia logo': .4,
+            'Netflix logo': .57, 'Jasamarga logo': .75, 'Summarecon logo': .5}
+
+
+def level_alpha(src, ink):
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(base64.b64decode(src.split(',', 1)[1]))).convert('RGBA')
+    r, g, b, al = im.split()
+    im = Image.merge('RGBA', (r, g, b, al.point(lambda v: min(255, round(v / ink)))))
+    buf = io.BytesIO()
+    im.save(buf, 'PNG', optimize=True)
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+
+for im in clients.find_all('img'):
+    if im.get('alt') in LOGO_INK:
+        im['src'] = level_alpha(im['src'], LOGO_INK[im['alt']])
 client_logos = ''.join('<div class="mk-client"><img src="%s" alt="%s" style="--s:%s"></div>' % (im['src'], im.get('alt', ''), LOGO_SCALE.get(im.get('alt', ''), 1)) for im in clients.find_all('img'))
 # the white rabbit that roams the page (design/sections/egg-matrix.html places it at <!--RABBIT--> and moves it); 2px pixels
 RABBIT_ROWS = ['..X.X.....', '..X.X.....', '..XXX.....', '.XXXXX....', '.XEXXX....', '..XXXXXX..', '.XXXXXXXX.', '.XXXXXXXXX', '..XX..XX..']
@@ -1234,7 +1268,7 @@ for node in list(soup('<div class="cc-track"><div class="cc" hidden><div class="
 .cc-bubble { position: absolute; right: -6px; bottom: calc(100% + 12px); width: max-content; max-width: min(280px, calc(100vw - 40px)); padding: 10px 12px;
   border-radius: 10px; background: #232429; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 32px -16px rgba(0, 0, 0, .9);
   font: 500 12px/1.5 'IBM Plex Mono', monospace; letter-spacing: .02em; color: #f2f2f4; text-align: left;
-  opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+  opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast), transform var(--t-fast); pointer-events: none; }
 .cc-bubble::after { content: ''; position: absolute; right: 20px; top: 100%; border: 6px solid transparent; border-top-color: #232429; }
 .cc-bubble.on { opacity: 1; transform: none; pointer-events: auto; }
 .cc-bubble a { color: oklch(0.9 0.2 122); text-decoration: none; white-space: nowrap; }
@@ -1351,6 +1385,9 @@ more_html, lifted = floor_type(portable(more_html), True)
 case_html, lifted2 = floor_type(portable(case_html))
 top_html, lifted3 = floor_type(str(top), True)
 hero_html, lifted4 = floor_type(str(hero), True)
+# no half-pixel type on the page's own text: the earlier-work captions (12.5px) take the 13px label size of their siblings. (The 13.5px
+# certification names are inside the profile card, whose internals another task restyles; product screens, diagrams and demos keep their sizes.)
+more_html = more_html.replace('font: 400 0.78125rem', 'font: 400 0.8125rem')
 print('type: floored to 11px and/or converted to rem on', lifted + lifted2 + lifted3 + lifted4, 'elements')
 
 # the mock-ups' own font families (and the Archivo the captures were set in) become the site's family, in the stylesheet and in inline styles alike
