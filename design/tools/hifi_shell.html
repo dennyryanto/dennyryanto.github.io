@@ -178,6 +178,26 @@ a.mk-idx:focus-visible .mk-dest-co { text-decoration-color: var(--lime); }
   .mk-sv-pair .mk-sv canvas { aspect-ratio: 4 / 3; }
 }
 
+/* peek: a strip of real product screens under the hero text (columns 4 to 8), its bottom edge on the drawing's; the drawing spans both rows.
+   Not a control: the toggle below it is the way in (the strip only gives pointer users a bigger target for the same click, see the script) */
+.mk-hero:has(> .mk-peek) > .mk-sv { grid-row: 1 / span 2; }
+.mk-hero > .mk-peek { grid-column: 4 / 9; grid-row: 2; align-self: end; margin: 0; min-width: 0; container-type: inline-size; display: flex; justify-content: flex-start; align-items: flex-end; gap: 16px; }
+/* the Independent hero has its drawings under the text: the strip sits beside the text instead, on columns 9 to 12 */
+.mk-hero:has(> .mk-sv-pair) > .mk-peek { grid-column: 9 / -1; grid-row: 1; }
+/* every screen the same height: the tallest the build chose (--peek-h), or what makes them all fit the column when it is narrower */
+.mk-peek img { flex: none; display: block; width: auto; max-width: none; height: min(var(--peek-h), calc((100cqw - 16px * (var(--peek-n) - 1)) / var(--peek-k)));
+  border-radius: 10px; outline: 1px solid rgba(242, 239, 232, .14); outline-offset: -1px; transition: outline-color var(--t-fast); }
+.mk-peek img.l { border-radius: 6px; }
+.mk-case:has(.mk-toggle[aria-expanded="false"]) .mk-peek { cursor: pointer; }
+.mk-case:has(.mk-toggle[aria-expanded="false"]) .mk-peek:hover img { outline-color: rgba(242, 239, 232, .3); }
+@media (max-width: 900px) {
+  .mk-hero:has(> .mk-peek) > .mk-sv { grid-row: auto; }
+  .mk-hang > .mk-peek { grid-row: auto !important; }
+  .mk-peek img { height: min(150px, calc((100cqw - 16px * (var(--peek-n) - 1)) / var(--peek-k))); }
+}
+/* tablets: the drawing is capped, not stretched to the full width (phones keep the full-bleed 4:3) */
+@media (min-width: 601px) and (max-width: 900px) { .mk-hero > .mk-sv { max-width: 480px; } }
+
 /* ---- toggle: a text control hanging from the fourth column; the chevron bobs, and flips when the case study is open ---- */
 .mk-tog { margin-top: 24px; }
 .mk-toggle { --flip: var(--t-mid); --half: calc(var(--flip) / 2); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 10px; width: 100%; max-width: 62ch; min-height: 44px; padding: 10px 0; background: none; border: 0; color: var(--fg); cursor: pointer; font: inherit; text-align: left; }
@@ -344,7 +364,7 @@ div:has(> [style*="width: 104%"]) { padding-inline: 2%; }
 @media (max-width: 900px) { .mk-contact-wrap { padding-block: 56px 40px; } .mk-contact-wrap > .mk-hl { padding-top: 0; } }
 
 /* held back until the motion script takes over (see the script before the page) */
-.mk-pending .mk-split-text, .mk-pending .mk-index [data-m~="count"], .mk-pending .mk-client { opacity: 0; }
+.mk-pending .mk-split-text, .mk-pending .mk-peek, .mk-pending .mk-index [data-m~="count"], .mk-pending .mk-client { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .mk-drawer, .mk-toggle, .mk-t-icon, .mk-t-meta, a.mk-idx, .mk-t-label > span { transition: none !important; }
@@ -416,6 +436,10 @@ div:has(> [style*="width: 104%"]) { padding-inline: 2%; }
       // scroll-linked motion measures the final layout, so it waits for the drawer to settle
       if (drawer.classList.contains('open') && G && !moved) { moved = true; liveMotion(drawer, false); }
     }
+    // the strip of screens under the hero text is a convenience hit area for the same click as the toggle (not focusable: keyboard and
+    // screen-reader users have the toggle); once the case is open it does nothing
+    var peek = $('.mk-peek', cs);
+    if (peek) peek.addEventListener('click', function () { if (btn.getAttribute('aria-expanded') !== 'true') btn.click(); });
     drawer.addEventListener('transitionend', function (e) { if (e.target === drawer) settle(); });
     // where the page lands when a case study closes: the collapsed section as fully in view as it can be, toggle included.
     // Its top goes just under the top bar when the whole collapsed section fits the screen; when it does not (a phone),
@@ -708,7 +732,7 @@ div:has(> [style*="width: 104%"]) { padding-inline: 2%; }
   if (G) {
     // hero copy and case header rise in once
     $$('.mk-case').forEach(function (cs) {
-      gsap.from($$('.mk-case-hero > div, .mk-split-text', cs), { y: 24, opacity: 0, duration: .7, ease: 'power2.out', stagger: .12, clearProps: 'transform,opacity',
+      gsap.from($$('.mk-case-hero > div, .mk-split-text, .mk-peek', cs), { y: 24, opacity: 0, duration: .7, ease: 'power2.out', stagger: .12, clearProps: 'transform,opacity',
         scrollTrigger: { trigger: cs, start: 'top 75%', once: true } });
     });
   }

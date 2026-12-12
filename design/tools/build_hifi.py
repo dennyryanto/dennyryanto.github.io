@@ -952,13 +952,47 @@ LAB_BAND = ('<div class="mk-lab-band"><div class="mk-lab-wrap mk-hang"><div clas
             '<p>Personal builds, made with Claude Code: real software on my own hardware, and a concept for an app I use every day.</p></div></div></div>')
 
 
+# a short strip of real screens under each case hero's text, so a visitor who never opens a case study still sees shipped work.
+# The images are captured from the built page by design/tools/hero_shots.js into design/images/hero/ (400px tall, 2x the tallest they
+# show at). No captions and no numbers: the key numbers stay inside the case studies.
+PEEK = {
+    'linkaja': [('linkaja-1', 'LinkAja home screen'), ('linkaja-2', 'LinkAja support chat sending a transaction complaint to an agent'), ('linkaja-3', 'MyPaylater activation screen')],
+    'komunal': [('komunal-1', 'DepositoBPR bank detail page with its deposit products'), ('komunal-2', 'DepositoBPR amount step with the recommended transfer rail'), ('komunal-3', 'DepositoBPR deposit success screen')],
+    'board': [('board-1', 'Dash table-ordering menu on a tablet'), ('board-2', 'Dash captain app showing the restaurant tables on a tablet')],
+    'ai': [('ai-1', 'Decision desk, an AI workflow that ends in an approval'), ('ai-2', 'Chrona, an AI-first social-planning app, drafting a plan')],
+    'lab': [('lab-1', 'Garmin Daily Brief e-ink panel on a nightstand, face 1'), ('lab-2', 'Garmin Daily Brief e-ink panel on a nightstand, face 2')],
+    'lab-ui': [('lab-ui-1', 'Garmin Connect cockpit concept: home, at a glance'), ('lab-ui-2', 'Garmin Connect cockpit concept: the same screen, dense'),
+               ('lab-ui-3', 'Garmin Connect cockpit concept: on a hard day'), ('lab-ui-4', 'Garmin Connect cockpit concept: training, plan first')],
+}
+# the strip's width at 1440 (the text column, columns 4 to 8; for the Independent hero, columns 9 to 12) and the tallest it stands
+PEEK_COL = {'ai': 389}
+PEEK_COL_DEFAULT, PEEK_MAX, PEEK_GAP = 493, 200, 16
+
+
+def peek_html(cid):
+    if cid not in PEEK:
+        return ''
+    from PIL import Image
+    imgs, k = '', 0.0
+    for f, alt in PEEK[cid]:
+        path = os.path.join(HERE, '..', 'images', 'hero', f + '.webp')
+        w, h = Image.open(path).size
+        k += w / h
+        imgs += ('<img%s alt="%s" width="%d" height="%d" loading="lazy" decoding="async" src="data:image/webp;base64,%s">'
+                 % (' class="l"' if w > h else '', _html.escape(alt, quote=True), w, h, base64.b64encode(open(path, 'rb').read()).decode()))
+    col = PEEK_COL.get(cid, PEEK_COL_DEFAULT)
+    ph = min(PEEK_MAX, int((col - PEEK_GAP * (len(PEEK[cid]) - 1)) / k))   # the tallest at which every screen and the gaps fit the column
+    return ('<figure class="mk-peek" data-peek aria-label="Screens from the case study" style="--peek-h: %dpx; --peek-k: %.4f; --peek-n: %d">%s</figure>'
+            % (ph, k, len(PEEK[cid]), imgs))
+
+
 def split_hero(h2_html, sub_html, fig_html, toggle_html, flip, cid=''):
     # the case hero on the grid: label column, then title and description (columns 4 to 8) beside the drawing (9 to 12);
     # the toggle hangs from the fourth column under it
     return ('<div class="mk-hang mk-hero">' + meta_html(cid) +
             '<div class="mk-split-text">' + h2_html + '<p class="mk-sub">' + sub_html + '</p>' + spec_html(cid)
             + (('<div class="mk-abouts">' + about_html(cid) + '</div>') if cid in ABOUT_CO else '') + '</div>'
-            + fig_html + '</div><div class="mk-hang mk-tog"><div class="mk-hb">' + toggle_html + '</div></div>')
+            + fig_html + peek_html(cid) + '</div><div class="mk-hang mk-tog"><div class="mk-hb">' + toggle_html + '</div></div>')
 
 
 H2 = '<h2 class="mk-h2">%s</h2>'
