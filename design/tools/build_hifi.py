@@ -553,6 +553,28 @@ clients = soup(read('clients'))
 RAINBOW_SVG = open(os.path.join(HERE, '..', 'sections', 'logo-rainbow.svg'), encoding='utf-8').read()
 clients.find('img', alt='Rainbow logo')['src'] = 'data:image/svg+xml;base64,' + base64.b64encode(RAINBOW_SVG.encode('utf-8')).decode('ascii')
 LOGO_SCALE = {'MAP logo': 1.15, 'Jasamarga logo': 1.6, 'Summarecon logo': 1.35, 'Galeries Lafayette logo': 1.2, 'Genki Sushi logo': 1.5}
+# The logo files carry their ink at very different alpha: SOGO, DANA, Philips, Netflix, Tokopedia and the rest were exported at 40-75% opacity,
+# Lafayette, Genki and Ismaya at 95-100%. The white filter keeps that alpha, so the faint ones read grey next to the solid ones. LOGO_INK is the alpha
+# of each mark's ink (the measured plateau of its alpha histogram); the alpha is divided by it, so every mark's ink comes out solid and the
+# strip's one opacity (.8) is the only thing that sets its tone. Antialiased edges keep their proportion.
+LOGO_INK = {'Ismaya Group logo': .95, 'SOGO logo': .53, 'MAP logo': .55, 'Philips logo': .65, 'DANA logo': .47, 'Tokopedia logo': .4,
+            'Netflix logo': .57, 'Jasamarga logo': .75, 'Summarecon logo': .5}
+
+
+def level_alpha(src, ink):
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(base64.b64decode(src.split(',', 1)[1]))).convert('RGBA')
+    r, g, b, al = im.split()
+    im = Image.merge('RGBA', (r, g, b, al.point(lambda v: min(255, round(v / ink)))))
+    buf = io.BytesIO()
+    im.save(buf, 'PNG', optimize=True)
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+
+for im in clients.find_all('img'):
+    if im.get('alt') in LOGO_INK:
+        im['src'] = level_alpha(im['src'], LOGO_INK[im['alt']])
 client_logos = ''.join('<div class="mk-client"><img src="%s" alt="%s" style="--s:%s"></div>' % (im['src'], im.get('alt', ''), LOGO_SCALE.get(im.get('alt', ''), 1)) for im in clients.find_all('img'))
 # the white rabbit that roams the page (design/sections/egg-matrix.html places it at <!--RABBIT--> and moves it); 2px pixels
 RABBIT_ROWS = ['..X.X.....', '..X.X.....', '..XXX.....', '.XXXXX....', '.XEXXX....', '..XXXXXX..', '.XXXXXXXX.', '.XXXXXXXXX', '..XX..XX..']
