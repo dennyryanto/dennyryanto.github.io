@@ -36,10 +36,6 @@ expanded by default), open questions, and how the real site was built.
 Mockups live in `design/mockups/`; tooling to unpack the old bundle, grab its
 sections and rebuild the hi-fi and the site lives in `design/tools/`.
 
-Each case hero carries a strip of real screens, captured from the built page by `design/tools/hero_shots.js` into
-`design/images/hero/` and placed by the `PEEK` table in `build_hifi.py`. Re-capture a screen when its demo or mock-up
-changes; see "Design review, December 2026" in `design/AUDIT.md`.
-
 ## Stageshow demos
 
 Five mock-ups on the site are looping React demos from `design/stageshow/` (LinkAja routing chat and home screen, Komunal shipped

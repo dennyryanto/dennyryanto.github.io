@@ -392,19 +392,8 @@
   // ---------- mounting: lazy; builds once when well in view; reduced motion shows the finished stack ----------
   // one build at a time across the page: a stack that arrives while another is building waits its turn
   var queue = [], busy = false;
-  // stacks that arrive together (a jump to a pair) build in document order: left before right. The pick waits a beat
-  // so everything arriving in the same moment is in the queue before the first one is chosen.
-  var pickTimer = 0;
-  function enqueue(job, el) { job.el = el; queue.push(job); next(); }
-  function next() {
-    if (busy || !queue.length || pickTimer) return;
-    pickTimer = setTimeout(function () {
-      pickTimer = 0;
-      if (busy || !queue.length) return;
-      queue.sort(function (a, b) { return a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1; });
-      busy = true; queue.shift()();
-    }, 80);
-  }
+  function enqueue(job) { queue.push(job); next(); }
+  function next() { if (busy || !queue.length) return; busy = true; queue.shift()(); }
   function release() { busy = false; setTimeout(next, 200); }
 
   function mount(canvas, opts) {
@@ -412,9 +401,6 @@
     var scene = canvas.getAttribute('data-stack'), R = null, t = 0, raf = 0, last = 0, played = false, queued = false, inView = false, onDone = null;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function state(v) { canvas.setAttribute('data-stack-state', v); }
-    var started = false;
-    // focusable (and so in the tab order) from page load, not only once it has mounted
-    if (opts.interactive !== false) canvas.tabIndex = 0;
     function tick(now) {
       raf = 0; t += Math.min(0.05, (now - last) / 1000) || 0; last = now;
       R.render(Math.min(t, R.END));
@@ -428,16 +414,15 @@
       play(release);
     }
     function start() {
-      if (started) return; started = true;
       R = new Renderer(canvas, scene, opts);
       if (reduce || !('IntersectionObserver' in window)) { t = R.END; R.render(t); state('done'); }
       else {
         R.render(0); state('waiting');
         // "arrived" = most of the stack is on screen (or it fills most of a short screen), not its first edge
         var seen = new IntersectionObserver(function (es) {
-          var e = es[es.length - 1], view = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+          var e = es[0], view = e.rootBounds ? e.rootBounds.height : window.innerHeight;
           inView = e.isIntersecting && (e.intersectionRatio >= 0.75 || e.intersectionRect.height >= 0.6 * view);
-          if (inView && !played && !queued) { queued = true; enqueue(turn, canvas); }
+          if (inView && !played && !queued) { queued = true; enqueue(turn); }
           if (played) seen.disconnect();
         }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 0.9, 1] });
         seen.observe(canvas);
@@ -480,11 +465,8 @@
       canvas.addEventListener('blur', settle);
     }
     if ('IntersectionObserver' in window) {
-      // a batch can hold several entries (a deep link: off-screen, then scrolled into place, in one callback): read the newest, not es[0]
-      var io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px 0px' });
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px 0px' });
       io.observe(canvas);
-      // tabbing to it before it has mounted mounts it, so the arrow keys work straight away
-      if (opts.interactive !== false) canvas.addEventListener('focus', function () { io.disconnect(); start(); });
     } else start();
     return { replay: function () { if (R && !reduce) play(); }, redraw: function () { if (R) R.render(Math.min(t, R.END)); } };
   }

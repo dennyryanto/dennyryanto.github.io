@@ -4,7 +4,7 @@
      ("what is the matrix?") plays the journey: "Knock, knock.", green code rain over the whole page, the rain settling
      into the headline in ASCII, Denny's note on what the film did for him, then a choice of pills. Blue goes back; red
      keeps the site in Matrix mode (green monospace on black, photos rendered as ASCII, a faint rain behind) until the
-     visitor types exit, presses Esc or reloads. Matrix mode deliberately ignores reduced motion. With reduced motion the cursor is steady and the rabbit appears once and stays. Needs JS; without it,
+     visitor types exit, presses Esc or reloads. Matrix mode deliberately ignores reduced motion. Needs JS; without it,
      the cursor and rabbit stay hidden. -->
 <!--RABBIT-->
 <div class="mxt" id="mxt" hidden role="dialog" aria-label="Terminal">
@@ -52,7 +52,7 @@
 .mxt.closing + .mxt-dim { animation: mxt-undim .2s ease forwards; pointer-events: none; }
 @keyframes mxt-out { to { transform: translate(-50%, -100%); } }
 @keyframes mxt-undim { to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mxt.open, .mxt:not([hidden]) + .mxt-dim { animation: none; } .mx-cursor, .mx-cursor.hint { animation: none; } .mx-rabbit { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mxt.open, .mxt:not([hidden]) + .mxt-dim { animation: none; } }
 @keyframes mxt-in { from { transform: translate(-50%, -100%); } }
 .mxt-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px solid rgba(242, 239, 232, .1); font: 500 11px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; color: rgba(242, 239, 232, .55); }
 .mxt-x { border: 0; background: none; color: rgba(242, 239, 232, .6); font: 500 11px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; cursor: pointer; padding: 4px; }
@@ -182,8 +182,6 @@ html.mx-on .mx-pill, html.mx-on .mx-pill * { color: inherit !important; }
       rabbit.style.top = Math.round(80 + Math.random() * (H - 160)) + 'px';
       rabbit.classList.add('on');
       if (!calm) setTimeout(function () { rabbit.classList.add('hop'); setTimeout(function () { rabbit.classList.remove('hop'); }, 520); }, 900 + Math.random() * 900);
-      // calm: it appears once, in one place, and stays (still a link to the terminal); otherwise it vanishes and turns up elsewhere
-      if (calm) return;
       setTimeout(function () { rabbit.classList.remove('on'); later(3500 + Math.random() * 6500); }, 2600 + Math.random() * 1800);
     };
     later(2000 + Math.random() * 4000);

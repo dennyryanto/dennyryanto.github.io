@@ -70,9 +70,7 @@
 .kpr-rail b { font: 600 12px/1.2 'Switzer', 'Mk Arrows', sans-serif; color: var(--kpr-ink); }
 .kpr-rail span { grid-column: 1; font: 400 12px/1.3 'Switzer', 'Mk Arrows', sans-serif; color: var(--kpr-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpr-rail i { grid-column: 2; grid-row: 1 / 3; align-self: center; font: 500 12px/1 'Switzer', 'Mk Arrows', sans-serif; font-style: normal; text-align: center; color: var(--kpr-ink-3); }
-.kpr-rail[data-v="no"] { opacity: .7; }
-/* a rejected rail reads quieter (fainter row, struck-through name) but its small text stays at 4.5:1 or better: ink-2 at .7 over the tile is 4.7:1 */
-.kpr-rail[data-v="no"] span, .kpr-rail[data-v="no"] i { color: var(--kpr-ink-2); }
+.kpr-rail[data-v="no"] { opacity: .6; }
 .kpr-rail[data-v="no"] b { text-decoration: line-through; text-decoration-color: var(--kpr-ink-3); }
 .kpr-rail[data-v="ok"] { background: oklch(0.9 0.2 122 / .1); box-shadow: 0 0 0 1px oklch(0.9 0.2 122 / .4); }
 .kpr-rail[data-v="ok"] b, .kpr-rail[data-v="ok"] i { color: var(--kpr-lime); }

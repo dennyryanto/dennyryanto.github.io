@@ -116,17 +116,7 @@ def in_head(el, weight=800):
 UNSAID = []
 
 
-def tone(m):
-    # cream text alphas within .04 of a token take the token (--fg-2 .78, --fg-3 .64): .75 and .6, .65, .68. The others (.88, .7, .58, .55) stay.
-    a = float('0.' + m.group(1))
-    near = lambda t: abs(a - t) < .0401   # (floating point: .6 and .68 are exactly .04 from .64)
-    return m.group(0) if not (near(.78) or near(.64)) else 'color: var(--fg-%d)' % (2 if near(.78) else 3)
-
-
-TONE = re.compile(r'(?<![-\w])color:\s*rgba\(242, 239, 232, 0?\.(\d+)\)')
-
-
-def swiss_inline(root, strict=False, toned=True):
+def swiss_inline(root, strict=False):
     # a captured piece outside a product screen (top bar, opening, background, contact, the captions on a board): its inline
     # mono labels become the site's label style in sentence case, and its type the site's one family. A product screen
     # (drawn at full size and scaled: data-fit, or an image-role drawing) is left as the product draws it.
@@ -149,8 +139,6 @@ def swiss_inline(root, strict=False, toned=True):
         st = re.sub(r'font-weight:\s*[78]00', 'font-weight: 500', st)
         st = re.sub(r'(font:\s*)[78]00\b', r'\g<1>500', st)
         st = st.replace('Archivo', "'Switzer', 'Mk Arrows', sans-serif")
-        if toned:
-            st = TONE.sub(tone, st)
         el['style'] = st.strip()
     return root
 
@@ -382,26 +370,27 @@ img = hero.new_tag('img', src='data:image/webp;base64,' + head, alt='Denny Ryant
 slot.parent.replace_with(img)
 
 # ---------- easter egg: ten quick taps on the profile card flip it over to a fun fact, with a burst of lime sparks ----------
-# the card is unboxed (no border, fill, radius or padding: it hangs on columns 9 to 12 like the rest of the page); its two faces turn
-# in 3D inside the outer <aside>, which keeps its size and place, so nothing on the page moves
+# the card's frame (padding, border, radius, background) moves onto its two faces so the whole card can turn in 3D;
+# the outer <aside> keeps its size and place, so nothing on the page moves
 card = hero.find(attrs={'data-r': 'profile-card'})
 FRAME = ('padding', 'border', 'border-radius', 'background')
 decls = [d.strip() for d in card['style'].split(';') if d.strip()]
+frame = '; '.join(d for d in decls if d.split(':')[0].strip() in FRAME)
 card['style'] = '; '.join(d for d in decls if d.split(':')[0].strip() not in FRAME) + ';'
 card['tabindex'] = '0'
 flip = soup('<div class="ee-in"><div class="ee-front"></div></div>').div
 front = flip.div
 for ch in list(card.contents):
     front.append(ch.extract())
-front['style'] = ''   # unboxed: the front sits on the page ground, on the grid
-flip.append(soup("""<div class="ee-back" aria-hidden="true">
+front['style'] = frame
+flip.append(soup("""<div class="ee-back" aria-hidden="true" style="%s">
 <div class="ee-eyebrow">Easter egg, 1 of 3</div>
 <div class="ee-title">You found it.</div>
 <p>Ten taps? Okay, you&rsquo;re officially curious. Here&rsquo;s something that&rsquo;s not on my CV: I&rsquo;m a huge sci-fi movie nerd.</p>
 <p>Long before I knew UI/UX was a job, I&rsquo;d pause films just to stare at the screens in the background: ship consoles, HUDs, interfaces that didn&rsquo;t exist yet. Wondering who designs those is how I ended up designing real ones.</p>
 <p>Thanks for poking around. You&rsquo;re my kind of person.</p>
 <button type="button" class="ee-close">Flip back <span aria-hidden="true">&#8634;</span></button>
-</div>""").div)
+</div>""" % frame).div)
 card.append(flip)
 card.insert_before(Comment("""
   Hey there, code explorer.
@@ -416,29 +405,25 @@ card.insert_before(Comment("""
   Denny
 """))
 card.insert_after(soup("""<style>
-[data-r="profile-card"] { perspective: 1400px; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
-/* no box: the card's old padding and phone padding go, and so do the header's bottom margin and the capture's own radius */
+[data-r="profile-card"] { perspective: 1400px; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+/* the site's card padding and header spacing now belong to the faces, so the card keeps its live size */
 [data-r="profile-card"] { padding: 0 !important; }
 [data-r="profile-card"] > div.ee-in:first-child { margin-bottom: 0 !important; }
-[data-r="profile-card"] .pc-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-[data-r="profile-card"] .pc-photo { position: relative; flex: 0 0 auto; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: rgba(242, 239, 232, .07); }
-[data-r="profile-card"] .pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-[data-r="profile-card"] .pc-role { margin-top: 6px; font: 400 13px/1.3 var(--display); color: var(--fg-2); }
-[data-r="profile-card"] .pc-years { font-weight: 500; color: var(--fg); }
-[data-r="profile-card"] [data-r="pc-row"] { border-top: 1px solid var(--rule) !important; }
-/* the sectors: a plain line in the lab's spec-line style under a last hairline */
-[data-r="profile-card"] [data-r="pc-tags"] { border-top: 1px solid var(--rule); padding-top: 14px; }
-@media (max-width: 1180px) { [data-r="profile-card"] .pc-photo { width: 64px; height: 64px; } }
+@media (min-width: 1181px) {
+  .ee-front, .ee-back { padding: 22px 24px !important; }
+  .ee-front > div:first-child { margin-bottom: 14px !important; }
+}
+@media (max-width: 480px) { .ee-front, .ee-back { padding: 22px 18px !important; } }
 [data-r="profile-card"]:focus-visible { outline: 2px solid oklch(0.9 0.2 122); outline-offset: 3px; }
-/* both faces share one grid cell, so the block is as tall as the taller of the two and nothing below it moves when it turns */
-.ee-in { display: grid; position: relative; transform-style: preserve-3d; transition: transform .75s var(--ease-out); }
-.ee-front, .ee-back { grid-area: 1 / 1; box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.ee-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px; background: var(--bg); overflow: hidden; }
+.ee-in { position: relative; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.3, .7, .2, 1); }
+.ee-front, .ee-back { box-sizing: border-box; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.ee-back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; gap: 10px;
+  background: linear-gradient(rgba(242, 239, 232, .06), rgba(242, 239, 232, .02)), #161511 !important; overflow: hidden; }
 .ee-eyebrow { font: 400 13px/1.3 'Switzer', 'Mk Arrows', sans-serif; color: oklch(0.9 0.2 122); }
 /* the only way back: a button, so an extra eleventh tap can't flip the card before the message is read */
 .ee-close { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
   border: 1px solid oklch(0.9 0.2 122 / .55); background: oklch(0.9 0.2 122 / .08); color: oklch(0.9 0.2 122); cursor: pointer;
-  font: 500 13px/1 'Switzer', 'Mk Arrows', sans-serif; transition: background-color var(--t-fast), border-color var(--t-fast); }
+  font: 500 13px/1 'Switzer', 'Mk Arrows', sans-serif; transition: background-color .2s, border-color .2s; }
 .ee-close span { font-size: 14px; letter-spacing: 0; }
 .ee-close:hover { background: oklch(0.9 0.2 122 / .16); border-color: oklch(0.9 0.2 122); }
 .ee-close:focus-visible { outline: 2px solid oklch(0.9 0.2 122); outline-offset: 2px; }
@@ -447,13 +432,13 @@ card.insert_after(soup("""<style>
 [data-r="profile-card"].ee-flipped .ee-in { transform: rotateY(180deg); }
 /* the hint: one small wobble on the seventh tap */
 @keyframes ee-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-2.2deg); } 45% { transform: rotate(1.8deg); } 70% { transform: rotate(-.9deg); } }
-[data-r="profile-card"].ee-wobble .ee-in { animation: ee-wobble var(--t-mid) ease-in-out; }
+[data-r="profile-card"].ee-wobble .ee-in { animation: ee-wobble .5s ease-in-out; }
 .ee-spark { position: fixed; z-index: 60; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; pointer-events: none;
   background: oklch(0.93 0.2 122); box-shadow: 0 0 10px 2px oklch(0.9 0.2 122 / .75); }
 .ee-spark.s { width: 3px; height: 14px; margin: -7px 0 0 -1.5px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .ee-in { transition: none; transform-style: flat; }
-  .ee-back { transform: none; opacity: 0; transition: opacity var(--t-fast); }
+  .ee-back { transform: none; opacity: 0; transition: opacity .3s; }
   [data-r="profile-card"].ee-flipped .ee-in { transform: none; }
   [data-r="profile-card"].ee-flipped .ee-back { opacity: 1; }
 }
@@ -511,39 +496,14 @@ del p['style']
 hero_h1['class'] = ['mk-h1']
 del hero_h1['style']
 del hero_h1['data-r']
-swiss_inline(card, toned=False)   # the profile card's internals are restyled elsewhere
+swiss_inline(card)
 in_head(card.find(string=lambda t: t.strip() == 'Denny Ryanto').parent)   # the card's name
 card['style'] = re.sub(r'(flex|width|margin-top):[^;]*;?\s*', '', card['style'])
-# header on the grid: a 72px (64px on small screens) round photo, the name, the role in the quiet tone; the lime goes (outcomes and the one action only)
-head_row = card.find('img', alt='Denny Ryanto').find_parent('div').find_parent('div').find_parent('div')
-head_row['class'] = ['pc-head']
-del head_row['style']
-img_el = card.find('img', alt='Denny Ryanto')
-photo_wrap = img_el.find_parent('div').find_parent('div')
-img_el.parent['class'] = ['pc-photo']
-del img_el.parent['style']
-img_el['style'] = ''
-del img_el['style']
-photo_wrap.replace_with(img_el.parent.extract())
-role_el = card.find(string=re.compile(r'head / avp', re.I))
-role_el.parent['class'] = ['pc-role']
-del role_el.parent['style']
-yrs = card.find(string=lambda t: t.strip() == '15+ years').parent
-yrs['class'] = ['pc-years']
-del yrs['style']
-tags_el = card.find(attrs={'data-r': 'pc-tags'})
-tags_el['class'] = ['mk-spec']
-del tags_el['style']
-for sp in tags_el.find_all('span'):
-    del sp['class']
-    del sp['style']
-
 for el in card.find_all(string=lambda t: t.strip() == 'HEAD / AVP,'):   # the card's title line, two lines in capitals
     title_line = el.parent
     title_line.clear()
     title_line.append('Head / AVP, Product Design')
-    title_line['class'] = ['pc-role']
-hero_new = soup('<div data-r="wrap" class="mk-open mk-hang">' + label_col('', ['Portfolio 2026'])
+hero_new = soup('<div data-r="wrap" class="mk-open mk-hang">' + label_col('', ['Portfolio 2026', 'Head / AVP, Product Design'])
                 + '<div class="mk-open-h"></div><div class="mk-open-text"></div></div>').div
 slot_h, slot_t = hero_new.find(class_='mk-open-h'), hero_new.find(class_='mk-open-text')
 for n in list(hero_left.contents):
@@ -593,28 +553,6 @@ clients = soup(read('clients'))
 RAINBOW_SVG = open(os.path.join(HERE, '..', 'sections', 'logo-rainbow.svg'), encoding='utf-8').read()
 clients.find('img', alt='Rainbow logo')['src'] = 'data:image/svg+xml;base64,' + base64.b64encode(RAINBOW_SVG.encode('utf-8')).decode('ascii')
 LOGO_SCALE = {'MAP logo': 1.15, 'Jasamarga logo': 1.6, 'Summarecon logo': 1.35, 'Galeries Lafayette logo': 1.2, 'Genki Sushi logo': 1.5}
-# The logo files carry their ink at very different alpha: SOGO, DANA, Philips, Netflix, Tokopedia and the rest were exported at 40-75% opacity,
-# Lafayette, Genki and Ismaya at 95-100%. The white filter keeps that alpha, so the faint ones read grey next to the solid ones. LOGO_INK is the alpha
-# of each mark's ink (the measured plateau of its alpha histogram); the alpha is divided by it, so every mark's ink comes out solid and the
-# strip's one opacity (.8) is the only thing that sets its tone. Antialiased edges keep their proportion.
-LOGO_INK = {'Ismaya Group logo': .95, 'SOGO logo': .53, 'MAP logo': .55, 'Philips logo': .65, 'DANA logo': .47, 'Tokopedia logo': .4,
-            'Netflix logo': .57, 'Jasamarga logo': .75, 'Summarecon logo': .5}
-
-
-def level_alpha(src, ink):
-    import io
-    from PIL import Image
-    im = Image.open(io.BytesIO(base64.b64decode(src.split(',', 1)[1]))).convert('RGBA')
-    r, g, b, al = im.split()
-    im = Image.merge('RGBA', (r, g, b, al.point(lambda v: min(255, round(v / ink)))))
-    buf = io.BytesIO()
-    im.save(buf, 'PNG', optimize=True)
-    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
-
-
-for im in clients.find_all('img'):
-    if im.get('alt') in LOGO_INK:
-        im['src'] = level_alpha(im['src'], LOGO_INK[im['alt']])
 client_logos = ''.join('<div class="mk-client"><img src="%s" alt="%s" style="--s:%s"></div>' % (im['src'], im.get('alt', ''), LOGO_SCALE.get(im.get('alt', ''), 1)) for im in clients.find_all('img'))
 # the white rabbit that roams the page (design/sections/egg-matrix.html places it at <!--RABBIT--> and moves it); 2px pixels
 RABBIT_ROWS = ['..X.X.....', '..X.X.....', '..XXX.....', '.XXXXX....', '.XEXXX....', '..XXXXXX..', '.XXXXXXXX.', '.XXXXXXXXX', '..XX..XX..']
@@ -952,47 +890,13 @@ LAB_BAND = ('<div class="mk-lab-band"><div class="mk-lab-wrap mk-hang"><div clas
             '<p>Personal builds, made with Claude Code: real software on my own hardware, and a concept for an app I use every day.</p></div></div></div>')
 
 
-# a short strip of real screens under each case hero's text, so a visitor who never opens a case study still sees shipped work.
-# The images are captured from the built page by design/tools/hero_shots.js into design/images/hero/ (400px tall, 2x the tallest they
-# show at). No captions and no numbers: the key numbers stay inside the case studies.
-PEEK = {
-    'linkaja': [('linkaja-1', 'LinkAja home screen'), ('linkaja-2', 'LinkAja support chat sending a transaction complaint to an agent'), ('linkaja-3', 'MyPaylater activation screen')],
-    'komunal': [('komunal-1', 'DepositoBPR bank detail page with its deposit products'), ('komunal-2', 'DepositoBPR amount step with the recommended transfer rail'), ('komunal-3', 'DepositoBPR deposit success screen')],
-    'board': [('board-1', 'Dash table-ordering menu on a tablet'), ('board-2', 'Dash captain app showing the restaurant tables on a tablet')],
-    'ai': [('ai-1', 'Decision desk, an AI workflow that ends in an approval'), ('ai-2', 'Chrona, an AI-first social-planning app, drafting a plan')],
-    'lab': [('lab-1', 'Garmin Daily Brief e-ink panel on a nightstand, face 1'), ('lab-2', 'Garmin Daily Brief e-ink panel on a nightstand, face 2')],
-    'lab-ui': [('lab-ui-1', 'Garmin Connect cockpit concept: home, at a glance'), ('lab-ui-2', 'Garmin Connect cockpit concept: the same screen, dense'),
-               ('lab-ui-3', 'Garmin Connect cockpit concept: on a hard day'), ('lab-ui-4', 'Garmin Connect cockpit concept: training, plan first')],
-}
-# the strip's width at 1440 (the text column, columns 4 to 8; for the Independent hero, columns 9 to 12) and the tallest it stands
-PEEK_COL = {'ai': 389}
-PEEK_COL_DEFAULT, PEEK_MAX, PEEK_GAP = 493, 200, 16
-
-
-def peek_html(cid):
-    if cid not in PEEK:
-        return ''
-    from PIL import Image
-    imgs, k = '', 0.0
-    for f, alt in PEEK[cid]:
-        path = os.path.join(HERE, '..', 'images', 'hero', f + '.webp')
-        w, h = Image.open(path).size
-        k += w / h
-        imgs += ('<img%s alt="%s" width="%d" height="%d" loading="lazy" decoding="async" src="data:image/webp;base64,%s">'
-                 % (' class="l"' if w > h else '', _html.escape(alt, quote=True), w, h, base64.b64encode(open(path, 'rb').read()).decode()))
-    col = PEEK_COL.get(cid, PEEK_COL_DEFAULT)
-    ph = min(PEEK_MAX, int((col - PEEK_GAP * (len(PEEK[cid]) - 1)) / k))   # the tallest at which every screen and the gaps fit the column
-    return ('<figure class="mk-peek" data-peek aria-label="Screens from the case study" style="--peek-h: %dpx; --peek-k: %.4f; --peek-n: %d">%s</figure>'
-            % (ph, k, len(PEEK[cid]), imgs))
-
-
 def split_hero(h2_html, sub_html, fig_html, toggle_html, flip, cid=''):
     # the case hero on the grid: label column, then title and description (columns 4 to 8) beside the drawing (9 to 12);
     # the toggle hangs from the fourth column under it
     return ('<div class="mk-hang mk-hero">' + meta_html(cid) +
             '<div class="mk-split-text">' + h2_html + '<p class="mk-sub">' + sub_html + '</p>' + spec_html(cid)
             + (('<div class="mk-abouts">' + about_html(cid) + '</div>') if cid in ABOUT_CO else '') + '</div>'
-            + fig_html + peek_html(cid) + '</div><div class="mk-hang mk-tog"><div class="mk-hb">' + toggle_html + '</div></div>')
+            + fig_html + '</div><div class="mk-hang mk-tog"><div class="mk-hb">' + toggle_html + '</div></div>')
 
 
 H2 = '<h2 class="mk-h2">%s</h2>'
@@ -1228,8 +1132,6 @@ for row in career[1].find_all(recursive=False):
     sp = row.find_all('span')
     key = (sp[0].get_text(strip=True), sp[1].get_text(strip=True))
     row.append(BeautifulSoup('<span class="mk-co-about">' + ABOUT[key] + '</span>', 'html.parser'))
-for row in career[1].find_all(recursive=False):   # the same 2px cream rule on every entry: lime is for outcomes and the one action
-    row['style'] = re.sub(r'border-top:\s*2px solid [^;]+', 'border-top: 2px solid rgba(242, 239, 232, .25)', row['style'])
 swiss_inline(career[1])
 swiss_inline(earlier[1])
 swiss_inline(caps[0])
@@ -1332,7 +1234,7 @@ for node in list(soup('<div class="cc-track"><div class="cc" hidden><div class="
 .cc-bubble { position: absolute; right: -6px; bottom: calc(100% + 12px); width: max-content; max-width: min(280px, calc(100vw - 40px)); padding: 10px 12px;
   border-radius: 10px; background: #232429; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 32px -16px rgba(0, 0, 0, .9);
   font: 500 12px/1.5 'IBM Plex Mono', monospace; letter-spacing: .02em; color: #f2f2f4; text-align: left;
-  opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast), transform var(--t-fast); pointer-events: none; }
+  opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
 .cc-bubble::after { content: ''; position: absolute; right: 20px; top: 100%; border: 6px solid transparent; border-top-color: #232429; }
 .cc-bubble.on { opacity: 1; transform: none; pointer-events: auto; }
 .cc-bubble a { color: oklch(0.9 0.2 122); text-decoration: none; white-space: nowrap; }
@@ -1449,9 +1351,6 @@ more_html, lifted = floor_type(portable(more_html), True)
 case_html, lifted2 = floor_type(portable(case_html))
 top_html, lifted3 = floor_type(str(top), True)
 hero_html, lifted4 = floor_type(str(hero), True)
-# no half-pixel type on the page's own text: the earlier-work captions (12.5px) take the 13px label size of their siblings. (The 13.5px
-# certification names are inside the profile card, whose internals another task restyles; product screens, diagrams and demos keep their sizes.)
-more_html = more_html.replace('font: 400 0.78125rem', 'font: 400 0.8125rem')
 print('type: floored to 11px and/or converted to rem on', lifted + lifted2 + lifted3 + lifted4, 'elements')
 
 # the mock-ups' own font families (and the Archivo the captures were set in) become the site's family, in the stylesheet and in inline styles alike
