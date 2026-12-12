@@ -1,0 +1,237 @@
+/* All rules belong to this demo. The stage sits on the page's board ground; LinkAja's red stays inside the screen.
+   The screen is laid out in screenshot pixels (900 x 2000, an Android) scaled to the frame's 412 pt: --k is pt per screenshot px.
+   `--x` is a column centre and `--y` a top, both in screenshot px, on the items that use them. */
+.lh {
+  & .ss-stage {
+    overflow: hidden;
+    background: var(--lh-ground, #1a1b1f);
+    --ss-accent: oklch(0.9 0.2 122);
+    --ss-font: 'Switzer', 'Mk Arrows', system-ui, -apple-system, sans-serif;
+    --lh-red: #e0202a;
+    --lh-ink: #1d2036;
+    --lh-sub: #3d4258;
+    --lh-app-font: 'Mulish', 'Switzer', system-ui, sans-serif;
+    --k: 0.45778;
+  }
+
+  .lh-phone {
+    position: absolute;
+    top: 24px;
+    left: 30px;
+  }
+  & .ss-stage[data-layout='compact'] .lh-phone {
+    top: 16px;
+    left: 16px;
+  }
+
+  .lh-app {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    font-family: var(--lh-app-font);
+    font-weight: 500;
+    background: linear-gradient(180deg, #f2f3f8 0, #f6f7fb 330px);
+    color: var(--lh-ink);
+    letter-spacing: 0;
+  }
+  /* Everything below is positioned in screenshot px */
+  .lh-app > * { position: absolute; }
+  .lh-street {
+    top: 0;
+    left: 0;
+    width: calc(900px * var(--k));
+    height: calc(380px * var(--k));
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .lh-sb {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(120px * var(--k));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px calc(43px * var(--k)) 0;
+    color: #6a6d78;
+    font: 600 calc(31px * var(--k)) / 1 var(--lh-app-font);
+  }
+  .lh-sb__g { display: flex; align-items: center; gap: 5px; }
+  .lh-batt {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 4px;
+    background: #4a4c52;
+    color: #fff;
+    font: 800 11px/1 var(--lh-app-font);
+  }
+
+  .lh-logo { top: calc(180px * var(--k)); left: calc(34px * var(--k)); width: calc(86px * var(--k)); height: calc(86px * var(--k)); }
+  .lh-ibtn { top: calc(182px * var(--k)); width: calc(86px * var(--k)); height: calc(84px * var(--k)); }
+  .lh-ibtn--1 { left: calc(678px * var(--k)); }
+  .lh-ibtn--2 { left: calc(780px * var(--k)); }
+
+  .lh-hero {
+    top: calc(317px * var(--k));
+    left: calc(34px * var(--k));
+    width: calc(832px * var(--k));
+    height: calc(258px * var(--k));
+    overflow: hidden;
+    border-radius: calc(22px * var(--k));
+    color: #fff;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.12) 0 calc(150px * var(--k)), transparent calc(151px * var(--k))),
+      linear-gradient(118deg, #d82024 0%, #dd2429 56%, #cf1c22 100%);
+  }
+  .lh-hero__hi { position: absolute; left: calc(31px * var(--k)); top: calc(34px * var(--k)); font: 700 calc(26px * var(--k)) / 1.2 var(--lh-app-font); }
+  .lh-bal {
+    position: absolute;
+    top: calc(96px * var(--k));
+    width: calc(247px * var(--k));
+    height: calc(128px * var(--k));
+    padding: calc(28px * var(--k)) 0 0 calc(17px * var(--k));
+    border-radius: calc(14px * var(--k));
+    background: #fff;
+    color: var(--lh-ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    display: grid;
+    align-content: start;
+    gap: calc(24px * var(--k));
+  }
+  .lh-bal--1 { left: calc(31px * var(--k)); }
+  .lh-bal--2 { left: calc(305px * var(--k)); }
+  .lh-bal--3 { left: calc(579px * var(--k)); }
+  .lh-bal__k { display: flex; align-items: center; gap: calc(8px * var(--k)); font: 500 calc(22px * var(--k)) / 1 var(--lh-app-font); white-space: nowrap; }
+  .lh-bal__v {
+    display: flex;
+    align-items: center;
+    gap: calc(14px * var(--k));
+    height: calc(30px * var(--k));
+    font: 800 calc(27px * var(--k)) / 1 var(--lh-app-font);
+    white-space: nowrap;
+  }
+  .lh-bal__v--cta { color: var(--lh-red); gap: calc(12px * var(--k)); }
+  .lh-go {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(26px * var(--k));
+    height: calc(26px * var(--k));
+    border-radius: 50%;
+    background: var(--lh-red);
+    color: #fff;
+  }
+  .lh-coin {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(34px * var(--k));
+    height: calc(34px * var(--k));
+    margin-right: calc(-4px * var(--k));
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffc247, #f58f1e);
+    color: #fff;
+    font: 800 calc(20px * var(--k)) / 1 var(--lh-app-font);
+  }
+  .lh-ec { flex: none; display: block; width: calc(34px * var(--k)); height: calc(34px * var(--k)); }
+
+  .lh-quick {
+    top: calc(611px * var(--k));
+    left: calc(35px * var(--k));
+    width: calc(830px * var(--k));
+    height: calc(160px * var(--k));
+    border-radius: calc(16px * var(--k));
+    background: #fff;
+    box-shadow: inset 0 0 0 1.4px #e6e8f1;
+  }
+  .lh-quick__i {
+    position: absolute;
+    top: calc(26px * var(--k));
+    left: calc(var(--x) * var(--k) * 1px);
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(22px * var(--k));
+    font: 500 calc(23px * var(--k)) / 1 var(--lh-app-font);
+    color: var(--lh-sub);
+    white-space: nowrap;
+  }
+  .lh-quick__i img { display: block; width: calc(62px * var(--k)); height: calc(62px * var(--k)); object-fit: contain; }
+
+  .lh-svc {
+    top: calc(var(--y) * var(--k) * 1px);
+    left: calc(var(--x) * var(--k) * 1px);
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(14px * var(--k));
+  }
+  .lh-svc img { display: block; width: calc(86px * var(--k)); height: calc(86px * var(--k)); }
+  .lh-svc__l { display: grid; justify-items: center; font: 500 calc(23px * var(--k)) / calc(38px * var(--k)) var(--lh-app-font); color: var(--lh-sub); white-space: nowrap; }
+
+  .lh-banner { top: calc(1322px * var(--k)); left: calc(107px * var(--k)); width: calc(686px * var(--k)); height: calc(214px * var(--k)); }
+
+  .lh-special {
+    top: calc(1570px * var(--k));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top: calc(17px * var(--k)) solid #eeeff5;
+    background: #fff;
+  }
+  .lh-special__t { position: absolute; left: calc(35px * var(--k)); top: calc(40px * var(--k)); font: 800 calc(31px * var(--k)) / 1.2 var(--lh-app-font); color: #111426; }
+  .lh-promo { position: absolute; left: 0; top: calc(110px * var(--k)); width: calc(900px * var(--k)); height: auto; }
+
+  .lh-tabs {
+    top: calc(1848px * var(--k));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    box-shadow: 0 -1px 0 #e7e9f0, 0 -8px 20px -14px rgba(0, 0, 0, 0.3);
+  }
+  .lh-tab {
+    position: absolute;
+    top: calc(20px * var(--k));
+    left: calc(var(--x) * var(--k) * 1px);
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(14px * var(--k));
+    color: #4a4f66;
+    font: 600 calc(23px * var(--k)) / 1 var(--lh-app-font);
+  }
+  .lh-tab svg { display: block; flex: none; width: calc(54px * var(--k)); height: calc(54px * var(--k)); }
+  .lh-tab--on { color: var(--lh-red); }
+  .lh-homeicon { color: var(--lh-red); }
+  .lh-tab--pay { top: calc(88px * var(--k)); color: #3b3f55; }
+  .lh-fab {
+    top: calc(1820px * var(--k));
+    left: calc(407px * var(--k));
+    width: calc(86px * var(--k));
+    height: calc(86px * var(--k));
+    display: grid;
+    place-items: center;
+    border-radius: calc(22px * var(--k));
+    background: linear-gradient(160deg, #ef3a3f, #dc1f27);
+    box-shadow: 0 6px 14px -6px rgba(224, 32, 42, 0.7);
+  }
+  .lh-fab__frame {
+    position: absolute;
+    inset: calc(14px * var(--k));
+    --c: #fff;
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / 30% 2.4px no-repeat, linear-gradient(var(--c), var(--c)) 0 0 / 2.4px 30% no-repeat,
+      linear-gradient(var(--c), var(--c)) 100% 0 / 30% 2.4px no-repeat, linear-gradient(var(--c), var(--c)) 100% 0 / 2.4px 30% no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 100% / 30% 2.4px no-repeat, linear-gradient(var(--c), var(--c)) 0 100% / 2.4px 30% no-repeat,
+      linear-gradient(var(--c), var(--c)) 100% 100% / 30% 2.4px no-repeat, linear-gradient(var(--c), var(--c)) 100% 100% / 2.4px 30% no-repeat;
+  }
+  .lh-qris { position: relative; display: block; width: calc(40px * var(--k)); height: auto; filter: brightness(0) invert(1); }
+}
