@@ -497,6 +497,7 @@ Owner: "get back to the wireframe mockup and implement the changes".
   block, and the toggle meta counts them. This also settles F3's duplicate
   numbers: the case index is the only place a headline number shows before
   a drawer opens.
+  Superseded in "Design review, December 2026", December 2026: heroes now also carry a strip of real screens; the numbers still stay in the drawers.
 - **Same changes in the hi-fi** (owner: "apply the same changes to the
   hifi"):
   - The case index drops its logos (LinkAja, DepositoBPR and Dash marks),
@@ -866,6 +867,7 @@ https://claude.ai/artifact/4RueWNnvUFU4onFqKDnCUo. Shipped as PR #37.
   (owner, from a comment on the artifact). Reduced motion and no JavaScript leave them in place.
 - **A lead outcome numeral in each hero was tried and reverted** (owner: "put the metrics inside the case study, respect
   AUDIT.md"). Heroes stay clean: headline, one line, the stack. The numbers live in the drawer's Key numbers.
+  Superseded in "Design review, December 2026", December 2026: heroes now also carry a strip of real screens; the metrics still stay in the drawers.
 
 **Lab hero**
 
@@ -1374,6 +1376,133 @@ the narrow-board padding in the funnel, support model, transformation and placem
 It now writes the stack with double quotes when the attribute is single-quoted. Affected attributes in the built page: 9 before (8 scaled screens and one amber label in Dash), 0 after.
 The scaled screens now keep what followed the font: `display: flex` and the backgrounds, so the LinkAja phones fill their frames (the CTA sits at the foot), the Fiorella menu
 tablet and the Dash tablet are full height and the Dash and Lumio laptops show their content where the main pane was blank.
+
+## Design review, December 2026
+
+A design-only assessment of the built page, then a build of the parts the owner agreed. The commits are 742c7bd (fixes),
+b9f9292 (lime accent rule and the profile card on the grid) and 7be1d5f (a strip of real screens in each case hero).
+
+**Evidence.** 90 screenshots at 1440, 1024, 768 and 390 wide, with each case open at 1440 and 390; page measurements; a motion
+inventory. Every check ran in headless Chromium. Safari, Firefox and real devices were not tested.
+
+### Findings
+
+| Id | Finding | Status |
+|---|---|---|
+| F1 | No real work visible on the collapsed page | Built (hero strips) |
+| F2 | Dead space in heroes beside the drawing | Reduced by the strips, not otherwise addressed |
+| F3 | Lime doing too many jobs (30 lime elements collapsed, 8 in the first viewport at 1440) | Built (accent rule) |
+| F4 | The opening repeats itself and the profile card was a boxed card off the grid | Built |
+| F5 | Background is the weakest content and is always visible | Open, owner decision needed |
+| F6 | Case-study order and page length on phones (13 screens at 390 before this round) | Open; the strips made the phone page longer |
+| F7 | Direct links to a case could leave the hero drawing blank (7 of 12 loads) | Fixed |
+| F8 | The headline word rolls through digits on load for about 2s | Open |
+| F9 | Token drift (24 font sizes, about 27 durations and 20 easings) | Partly addressed (motion tokens, near-duplicate alphas collapsed, caption size) |
+| F10 | The board section fill is cool (#1a1b1f) against the warm page (#161511) | Mock first, not built |
+| F11 | Lab band heading size | Open |
+| F12 | Client logos uneven in brightness | Fixed |
+| F13 | No navigation on phones beyond the case index | Open |
+| F14 | Missing hover and focus states | Fixed for the index, wordmark and links touched in this round |
+| F15 | Closing a drawer left the reader away from the hero | Fixed |
+| F16 | Dash screens inside the drawer are too small to read | Mock first, not built |
+| F17 | Access items: contrast on Komunal rejected rails, tap targets under 44px, motion that ignored reduced motion | Fixed |
+| F18 | The rabbit easter egg | Reduced-motion behaviour fixed; whether it stays is open |
+
+### Owner decisions
+
+Chosen by the owner from options:
+
+- **Scope:** the safe fixes plus the options below.
+- **Real work in heroes:** a poster strip of real screens under the text. This supersedes the earlier decision that heroes
+  stay clean (headline, one line, the stack). The key numbers and every other metric stay inside the drawers.
+- **Profile card:** set on the grid. Photo, rows, the spinning seals and the flip easter egg are kept; the border, the
+  gradient and the duplicate role line are dropped. On phones the case index comes before it.
+- **Lime:** reserved for outcomes plus one action.
+
+### What was built
+
+**742c7bd, fixes.**
+- Direct-link drawings. In `stack.js` the observers read the first entry of a batch, which on a deep link is the stale
+  off-screen one; they read the newest now. Stacks that arrive together build in document order (the Independent pair: left,
+  then right). The canvases are in the tab order from load, and tabbing to one mounts it.
+- Client logos. The source marks carried their ink at partial alpha (DANA .47, SOGO .53, Netflix .57), so they read grey
+  beside the solid ones. `LOGO_INK` in `build_hifi.py` holds each mark's ink alpha and `level_alpha()` levels the image to it.
+- Hover and focus. An index cell answers as a whole: its number turns lime on hover and focus. The wordmark has a hover
+  state; the hero link, contact buttons and mail link share the nav's .2s.
+- Closing a case study lands with the section just under the top bar and the toggle on screen.
+- Motion tokens on `:root` in `hifi_shell.html`: `--t-fast` (.2s), `--t-mid` (.5s), `--t-slow` (.9s), `--ease-out`
+  (the drawer's curve) and `--ease-inout` (the chevron flip's curve). Rule going forward: page-level transitions take a
+  token. As used now, `--t-fast` is for colour and outline changes on hover and focus, `--t-mid` is the chevron flip and
+  `--t-slow` is the fan card. Drawings, demos and signature timings keep their own values.
+- Access. Rejected rails in the placement routing read 4.73:1 (was 2.84). The hero link and the cockpit fan ticks have 44px
+  hit areas, and the availability link has a 46px one at 390. Under reduced motion the seal shimmer stops, the footer cursor
+  is steady and the rabbit stays in one place.
+- Type. The four Earlier work captions are 13px (were 12.5). Cream alphas within .04 of a token use the token.
+
+**b9f9292, the accent rule and the profile card.**
+- Rule: lime marks outcomes (the headline word, the stack decisions, lead key numbers, the diagrams) and the control that
+  opens a case study or starts a conversation. Anything else is neutral. Neutral now: the Resume link, the index and case
+  ordinals (and the labs' "Lab" label), the career timeline's rules, the "What changed" ordinals, "After: colour by family",
+  and the card's role line and "15+ years". New lime needs to be an outcome or that one action.
+- The profile card has no box: no border, gradient, radius or padding. Photo, name and role, then four rows on hairlines
+  across columns 9 to 12, and the sectors as a plain line instead of pills. Its top lines up with the intro paragraph and
+  the availability link sits at the foot of the text column, level with the card's last line. The label column says
+  "Portfolio 2026" only.
+- The seals, the ten-tap flip, its wobble and its sparks are kept. Both faces share one cell, so nothing moves when it turns.
+- At 900px and below the case index comes before the profile block (CSS order; the opening is `display: contents` in a flex
+  column). The index's first cell moves from y 1132 to 529 at 390 wide.
+
+**7be1d5f, the hero strip.**
+- Each case hero carries a short strip of real screens under its text, so the work is visible before a drawer is opened.
+  No captions and no numbers.
+- Definition: the `PEEK` table in `build_hifi.py` maps a case id to a list of (image name, alt text). `peek_html()` reads
+  `design/images/hero/<name>.webp`, and `split_hero()` places the `figure.mk-peek`. Images are lazy-loaded and named by
+  content hash like the rest. The strip sits in columns 4 to 8; in the Independent hero, which has its drawings under the text,
+  it sits in columns 9 to 12. Every screen is the same height: the tallest at which all fit the column (`PEEK_COL`,
+  `PEEK_COL_DEFAULT`), capped at `PEEK_MAX` (200px), through the `--peek-h`, `--peek-k` and `--peek-n` properties. At 900px
+  and below the cap is 150px and the strip sits under the drawing.
+- Behaviour: a click on the strip opens the case, the same as the toggle (it does nothing once the case is open). The strip
+  adds no tab stops; the toggle stays the one keyboard control. Hover lifts the screens' 1px outline from .14 to .3 alpha.
+- Screens: LinkAja home, support chat and MyPaylater; Komunal's three deposit steps; Dash ordering and captain tables; the
+  decision desk and Chrona; two e-ink faces; four cockpit concept screens.
+- To add or re-capture a screen: `design/tools/hero_shots.js` captures them from the built page into `design/images/hero/`
+  (400px tall, WebP quality about 82 and stepped down if a file passes 30 KB, rounded corners kept as transparency). Steps:
+  rebuild the site (`build_hifi.py`, then `build_site.py`); serve the repo root with
+  `python3 -m http.server 8813 --directory .`; run `node design/tools/hero_shots.js [base url]` (default
+  `http://localhost:8813`); commit the images; rebuild. It needs Playwright and Python 3 with Pillow. The demos are shot at their
+  finished frame under reduced motion; the Komunal flow is a loop, so its three steps are reached on a fake clock; the drawer
+  screens are shot where they are laid out; the photos and concept screens are the image files resized. Re-run it when a demo, a
+  product screen in a drawer, a photo or a concept screen changes. A new screen also needs its entry in `PEEK` and a capture call in the script.
+
+### Known trade-offs
+
+- On widths up to 900px the profile block is shown after the case index, but Tab reaches it first (CSS order, DOM unchanged).
+- Where text plus strip is taller than the drawing (Komunal, board, Lab) the hero grows, and the strip and drawing bottoms no
+  longer align.
+- On phones the strip sits under the drawing. The collapsed page is about 1000px longer at 390 (300px longer at 1440).
+- One Earlier work caption now wraps.
+- `og_image.js` does not reproduce the committed `assets/og-image.png` byte for byte, so the link preview was left as it is.
+
+### Verification
+
+Run after the build, on the built page, in headless Chromium only (the raw results are not kept in the repo).
+- The rebuild from `build_hifi.py` and `build_site.py` leaves a clean tree.
+- Collapsed page at 1440, 1024, 768 and 390: no horizontal overflow, no console errors, no failed requests, no responses of
+  400 or above. Page height 7498, 7986, 10838 and 12012px.
+- All six hero strips load every image; a click on a strip opens its case and the close control shuts it again, at 1440 and 390.
+- Deep links to the six cases, 24 loads (normal and reduced motion, twice each): the drawer is open and every hero canvas is
+  done in all 24. Normal motion takes about 3s, and 6s for the Independent pair.
+- Keyboard, 60 Tab presses at 1440: every focused element has a visible 2px outline; nothing inside a closed drawer takes
+  focus; no strip image takes focus.
+- The easter egg flips at 1440 and 390 and the first index cell does not move (707.3 and 528.6px).
+- First paint with no scroll: 23 images and 238,516 bytes at 1440, 16 and 143,326 at 390. The strips are lazy, but the nearest
+  ones are still fetched: 10 of 16 strip images (126,200 bytes) at 1440 and 3 of 16 (31,010 bytes) at 390. Lab and Lab AI-assisted UI
+  strips are not fetched at either width.
+- Lime in the first viewport: 2 visible elements at 1440 and at 390 (the headline word and the availability link's underline), down from 8.
+
+### Still open for the owner
+
+F5, F6, F8, F11, F13 and F18; the mock-first items F10 and F16; and whether the strip should sit above the drawing on phones.
 
 ## Section mockups (2026-10-13)
 
