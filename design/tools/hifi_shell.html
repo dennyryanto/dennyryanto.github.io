@@ -285,14 +285,33 @@ div:has(> [style*="width: 104%"]) { padding-inline: 2%; }
   .ss-chrona > div:last-child { padding-inline: 16px; }
 }
 
-/* ---- the lab: a band that introduces the two personal builds, a spec line in each hero ---- */
-.mk-lab-band { border-top: 1px solid var(--rule); }
+/* ---- the lab: a band that introduces the personal builds, a spec line in each hero ---- */
+.mk-lab-band { border-top: 1px solid var(--rule); scroll-margin-top: 50px; }
 .mk-lab-wrap { max-width: 1216px; margin: 0 auto; padding: 80px var(--pad) 0; }
 .mk-lab-t { font: 800 clamp(32px, 4vw, 51px)/1 var(--head); font-stretch: 125%; letter-spacing: -.02em; color: var(--fg); }
 .mk-lab-wrap p { margin: 16px 0 0; max-width: 54ch; font: 400 17px/1.6 var(--display); color: var(--fg-2); text-wrap: pretty; }
 .mk-lab { position: relative; --lime: oklch(0.84 0.12 215); }   /* the lab's own accent: instrument cyan, in step with LAB_OKLCH in build_hifi.py */
 .mk-lab > * { position: relative; z-index: 1; }
 @media (max-width: 900px) { .mk-lab-wrap { padding-top: 56px; } }
+
+/* pictures of screens (the restaurant OS and the space station): one or two to a row, the caption under each */
+.mk-pics { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: 28px var(--gut); }
+.mk-pics + .mk-pics { margin-top: 28px; }
+.mk-pic { margin: 0; min-width: 0; }
+.mk-pic img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.mk-pic.bare img { border-radius: 0; }
+.mk-pic figcaption { margin-top: 10px; max-width: 60ch; font: 400 14px/1.5 var(--display); color: var(--fg-2); text-wrap: pretty; }
+.mk-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 236px)); justify-content: space-evenly; gap: 20px; }
+.mk-phones figcaption { text-align: center; font-size: 13px; }
+.mk-refs { margin: 0; max-width: 70ch; font: 400 14px/1.6 var(--display); color: var(--fg-3); text-wrap: pretty; }
+@media (max-width: 600px) {
+  .mk-pics { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .mk-pics + .mk-pics { margin-top: 24px; }
+  .mk-pic img { border-radius: 10px; }
+  /* the three phones swipe sideways, so each stays readable */
+  .mk-phones { grid-template-columns: repeat(3, 68%); justify-content: start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
+  .mk-phones .mk-pic { scroll-snap-align: start; }
+}
 
 /* the Dash table app bleeds past the page edge on the live site; inside a drawer it sits in the column */
 .mk-drawer [data-r="bleed-col"] { width: 100%; max-width: 1040px; margin-inline: auto; }

@@ -1401,6 +1401,29 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
+## Lab: restaurant OS and space station (2026-12-28)
+
+Two new Lab entries, `lab-os` and `lab-station`, before the e-ink brief and the cockpit. Status: on the hi-fi artifact for
+review; `index.html` and `assets/` are rebuilt once the owner approves.
+
+- **Owner's decisions:** the space station screens can be public. The restaurant entry appears without a "personal concept"
+  line, and its product name is never written (copy, captions, alt text); only the D mark shows, on the collapsed rail.
+  Four full Lab entries are fine.
+- **Pattern:** the usual hero and drawer. No key numbers, because neither has a measured result (`case_section` now skips the
+  unit when a case has none). The Lab band moves to the first Lab case (`LAB_FIRST`) and is the target of the nav's Lab link
+  (`#labs`); `#lab` still opens the e-ink brief, so old links keep working.
+- **Drawings:** scenes `restaurant` (guests' phones, kitchen tickets, dashboard) and `station` (modules, readings, crew wall)
+  in `stack.js`.
+- **Pictures:** `design/images/lab/*.webp`, about 1.5 MB together, placed by `pic()` and `pics()`. `phone=True` swaps in
+  `<name>-m.webp` up to 600px wide, where a whole wide screen can't be read. They are photographs of the prototypes and 3D
+  renders in the owner's private experiments repo. The dashboard is captured with `.shell.is-collapsed`, and its public voice
+  section (other companies' logos) is left out.
+- **Dates on the screens differ:** the dashboard is 21 and 24 December, the kitchen 11 December. The copy treats them as
+  separate moments, not one night.
+- **Kitchen screen:** shown once, under the restaurant; the space station entry says its look came from there.
+- **Local checks:** give `portfolio-hifi.html` a doctype and a charset first, as the artifact host does. Opened as a bare
+  file it is in quirks mode and the line drawings never start.
+
 ## Section mockups (2026-10-13)
 
 One section at a time can be polished in isolation:
