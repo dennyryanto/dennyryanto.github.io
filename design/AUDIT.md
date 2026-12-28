@@ -1414,10 +1414,11 @@ review; `index.html` and `assets/` are rebuilt once the owner approves.
   (`#labs`); `#lab` still opens the e-ink brief, so old links keep working.
 - **Drawings:** scenes `restaurant` (guests' phones, kitchen tickets, dashboard) and `station` (modules, readings, crew wall)
   in `stack.js`.
-- **Pictures:** `design/images/lab/*.webp`, about 1.5 MB together, placed by `pic()` and `pics()`. `phone=True` swaps in
+- **Pictures:** `design/images/lab/*.webp`, about 2 MB together, placed by `pic()` and `pics()`. `phone=True` swaps in
   `<name>-m.webp` up to 600px wide, where a whole wide screen can't be read. They are photographs of the prototypes and 3D
-  renders in the owner's private experiments repo. The dashboard is captured with `.shell.is-collapsed`, and its public voice
-  section (other companies' logos) is left out.
+  renders in the owner's private experiments repo. The dashboard is captured with `.shell.is-collapsed`.
+- **Added after the first preview (owner):** the dashboard's OSINT part, under its on-screen name "Public voice" (the Google,
+  Instagram and TikTok marks stay, because they name the source), and the medic's screens.
 - **Dates on the screens differ:** the dashboard is 21 and 24 December, the kitchen 11 December. The copy treats them as
   separate moments, not one night.
 - **Kitchen screen:** shown once, under the restaurant; the space station entry says its look came from there.

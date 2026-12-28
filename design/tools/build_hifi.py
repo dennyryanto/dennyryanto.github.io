@@ -899,14 +899,14 @@ TEASE = {'linkaja': 'Home screen today, OPEX chart, support model, intent routin
          'komunal': 'Transformation map, design system, sprint, routing, funnel, shipped flow',
          'board': 'Dash ordering and back office, Lumio signage, governance',
          'ai': 'Decision desk, Chrona product, habit loop, engine',
-         'lab-os': 'Owner dashboard, guest menu, kitchen screen',
-         'lab-station': 'Crew wall, fire alarm, spacewalk, badge',
+         'lab-os': 'Owner dashboard, public voice, guest menu, kitchen screen',
+         'lab-station': 'Crew wall, medic, fire alarm, spacewalk, badge',
          'lab': 'Faces, architecture, deployment, shoe tracker',
          'lab-ui': 'Four screens, the question, close-ups'}
 
 
 # what the lab builds are made of, one line under the description: specs, not outcomes (the numbers stay in the drawer)
-SPEC = {'lab-os': ['Owner dashboard', 'Guest menu', 'Kitchen screen'], 'lab-station': ['Crew wall', 'Suit and wrist', 'Badge'],
+SPEC = {'lab-os': ['Owner dashboard', 'Guest menu', 'Kitchen screen'], 'lab-station': ['Crew wall', 'Medic', 'Suit and wrist', 'Badge'],
         'lab': ['7.5″ e-ink panel', 'TRMNL DIY kit', 'ESP32'], 'lab-ui': ['4 concept screens', 'Dark glass', 'One pointer']}
 
 
@@ -937,7 +937,7 @@ H2 = '<h2 class="mk-h2">%s</h2>'
 # frame of their loop) and inside scaled product screens (UI, not copy) is left out. Then 8s per image up to 8 (each scaled product
 # screen counts as one image), 30s per demo, and about 30s for a case study with diagrams from design/sections/.
 # Re-measured 2026-11-11 after the copy trim and corrected the same day (numbers in design/AUDIT.md).
-READ = {'linkaja': 3, 'komunal': 5, 'board': 2, 'ai': 3, 'lab-os': 2, 'lab-station': 2, 'lab': 2, 'lab-ui': 2}
+READ = {'linkaja': 3, 'komunal': 5, 'board': 2, 'ai': 3, 'lab-os': 2, 'lab-station': 3, 'lab': 2, 'lab-ui': 2}
 
 
 toggle = toggle.replace('%%READ%%', '%d min read. %s.' % (READ['linkaja'], TEASE['linkaja']))
@@ -992,7 +992,7 @@ CASES = [
                   'Each screen fits its place: the owner plans the week at a desk or on a phone, the guest orders on their own phone, and the cook reads from a step away with busy hands.']),
     dict(id='lab-station', scene='station', n='LAB / SPACE STATION', role='', icon=FLASK,
          h2='A space station where the crew chooses what the wall shows.',
-         sub='Screens for a crew of seven: a wall in the galley, a fire alarm, a display for spacewalks and a badge to talk with. They grew out of the kitchen screen above, because both are read from a distance by people with busy hands.',
+         sub='Screens for a crew of seven: a wall in the galley, a screen for the medic, a fire alarm, a display for spacewalks and a badge to talk with. They grew out of the kitchen screen above, because both are read from a distance by people with busy hands.',
          alt='Line drawing: three tablet-shaped layers (the station’s modules seen from above, the crew’s readings, and the crew wall as a wireframe of eight cards). A lit module and a lit reading land as one person’s name and their bar on the wall.',
          bullets=['Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.',
                   'Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.',
@@ -1118,6 +1118,11 @@ OS_SCREENS = (
          + pics(pic('os-insight', 'An AI suggestion to order by Tuesday 10:00, beside the supplier amounts it rests on', 'A suggestion beside the records that back it.', phone=True),
                 pic('os-live', 'The dashboard during Christmas Eve dinner, dark, with sales, guests seated and tables in use on plan', 'Christmas Eve, 19:40. The same page turns dark for the evening.', phone=True)),
          ['Illustrative data'], ['It starts with what to do today, and the charts come after.'])
+    + unit('Public voice',
+           pics(pic('os-voice', 'The dashboard’s public voice section: 17 Google Maps reviews, 44 Instagram posts and 5 TikTok videos this week, the rating by day, and the themes people mention', 'One week of public posts by source, with the rating for each day.', phone=True),
+                pic('os-voice-back', 'Two cards that link public posts to findings: 24 mentions of the Bistecca and 11 of panettone, each with one quote', 'Public posts back a finding from the restaurant’s own records.', phone=True)),
+           ['Illustrative data'], ['Part of the dashboard. The AI reads what people say in public on Google, Instagram and TikTok, groups it into themes, and keeps it apart from the restaurant’s own records.',
+                                   'Quotes carry no names, and no profile of a guest is kept.'])
     + unit('Guest menu',
            board('<div class="mk-phones">' + pic('os-dish', 'The Margherita page of the menu, marked popular today, with an Ask button on the photo', 'Popular today', cls='bare')
                  + pic('os-ask', 'A guest asks whether the Quattro Formaggi has nuts; the menu answers from the recipe and offers to tell the staff about an allergy', 'Ask about a dish', cls='bare')
@@ -1136,6 +1141,11 @@ STATION_SCREENS = (
          + pics(pic('st-amber', 'Close view of two cards: Vance is outside with a heart rate of 124, and Selin’s short sleep is in amber', 'Amber means look here. Selin slept 4 hours 10.'),
                 pic('st-share', 'The captain’s own page, with a private or crew sees switch for each reading', 'One switch for each reading.'), cols=2),
          [], ['It hangs where everyone eats, so it has to be useful without telling too much.'])
+    + unit('Medic',
+           pics(pic('st-medic', 'The medic’s screen: Brandt’s readings, pain on the left side shown on a drawing of the body, and three ways forward, treat here, ask the ground or go home', 'Brandt has pain on the left side. Three ways forward, each with one number.', phone=True))
+           + pics(pic('st-blood', 'Vance needs blood: a list of who can give, with blood type, place and minutes away, and the steps to follow', 'Vance is bleeding. Who can give, and how far away they are.'),
+                  pic('st-blood-stop', 'The test shows that Okafor is A pos and the badge was wrong, so the screen stops and moves to Ryanto', 'The test disagrees with the badge, so it stops and offers the next person.'), cols=2),
+           [], ['Only the medic and the patient see it. The ship suggests, and the medic decides.'])
     + unit('Fire alarm',
            pics(pic('st-fire1', 'The whole wall in red: fire in the gym', 'The first three seconds say one thing.'),
                 pic('st-fire2', 'The alarm gives one order, stay here and mask on, lists four people not yet safe, and shows the fire on a map of the station', 'One order, and who is still missing.'),
@@ -1150,8 +1160,8 @@ STATION_SCREENS = (
            pics(pic('st-badge', 'The crew badge, the size of an ID card, with a name, a role, blood type and one key with a finger reader', 'Hold the key and say a name. Three presses raise the alarm.', phone=True),
                 pic('st-ways', 'Four ways to wear the badge: on a cord, with a magnet, with a clip or on a belt', 'Four ways to wear it.'), cols=2),
            [], ['For talking inside the station. The ship knows where everyone is, so you call a person and not a room.'])
-    + unit('References', '<p class="mk-refs">NASA-STD-3001 and NASA/SP-2010-3407, the screens Territory Studio made for The Martian, and Natural Earth for the map. '
-           'The people and their readings are made up, and the designs have not been tested in real use.</p>'))
+    + unit('References', '<p class="mk-refs">NASA-STD-3001 and NASA/SP-2010-3407, the Canadian Urological Association on kidney stones, US Central Command on giving blood, the screens Territory Studio made for The Martian, and Natural Earth for the map. '
+           'The people and their readings are made up. The designs have not been tested in real use and are not medical advice.</p>'))
 
 LIVE = {
     'lab-os': OS_SCREENS,
