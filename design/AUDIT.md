@@ -1401,16 +1401,20 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
-## Site revamp, round two: three directions (2026-12-28, open)
+## Site revamp, round two: six directions (2026-12-28, open)
 
 Asked for: start over, carry nothing across from the site or from round one, change the story too, with new ui-catalogue references and GMUNK
-references from the web. `design/mockups/revamp-2/` holds three live directions in one page (keys 1 to 3). Preview: "Revamp, round two",
+references from the web. `design/mockups/revamp-2/` holds six live directions in one page (keys 1 to 6; 4 to 6 were added when more designs were asked for). Preview: "Revamp, round two",
 https://claude.ai/artifact/UV6r4c2gbU1tNfFNb2Tzqq. Build with `python3 design/mockups/revamp-2/build.py <outdir>`.
 
 - **Pause** (Onest): a film about pausing films to look at the screens. Scrolling moves one camera past glowing panes; the text is subtitles; Space or the button
   stops the film and shows notes on the screen in view. Recommended.
 - **Hundred** (Host Grotesk): each project told as a hundred people. The same 100 blocks rearrange to the true counts (72 and 28, 43 then 55), one flat colour each.
 - **Disc** (Unbounded and Onest): one screen, no scroll. Roles are arcs of light placed by their real dates; turning the disc shows which ran together.
+- **Ask** (Mona Sans): each project opens with a user's question in window-sized letters, which melt into the answer. The questions are written for the page.
+- **Day** (Red Hat Display): one day from sunrise to orbit, told by a glass clock over a shader sky. The last scene shows the real time in Jakarta.
+  The people and times are invented scenes, apart from 19:40 and 09:42, which are on the screens.
+- **Still** (Geologica): "I take things away." A white relief with traced shadows; two coloured lights add up to white, so colour shows only in shadow.
 
 Facts come from the resume and the site. The restaurant entry never names Dash. The Dash, LinkAja and Komunal panes are simplified drawings, not screenshots.
 Full case studies are not written for any direction yet. References, with links, are in `refs.json` and in each direction's Notes. gmunk.com refuses
