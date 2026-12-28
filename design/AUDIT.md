@@ -1401,6 +1401,18 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
+## Site revamp: six directions (2026-12-28, open)
+
+Asked for: a fresh, minimal, brutalist look led by type and layout, with glass, bold colour and shaders, built with three.js and GSAP.
+The content and its order stay as agreed. `design/mockups/revamp/` holds six live directions in one page (keys 1 to 6): Signal (red, Anton, dither),
+Lens (white, Geist, liquid glass over the headline), Flute (cobalt, Instrument Sans, reeded glass and sideways panes), Block (poster colours, Inter Tight,
+stacked sheets), Burst (dark, Archivo expanded, light streaks) and Plates (pink, Switzer, 3D glass sheets).
+Each option lists its ui-catalogue references with credit under "About" (`refs.json`); video references were judged from their poster frames.
+
+- Build: `python3 design/mockups/revamp/build.py <outdir>`. `lib.js` is three.js 0.170 and GSAP 3.13 bundled with esbuild from `lib-entry.js`.
+- Artifact: "Revamp options" (https://claude.ai/artifact/VwgUQ6CFp8UcMUpxCENsJE), updated in place.
+- Nothing in `index.html` or `assets/` has changed. The Lab entries above are held until a direction is chosen.
+
 ## Lab: restaurant OS and space station (2026-12-28)
 
 Two new Lab entries, `lab-os` and `lab-station`, before the e-ink brief and the cockpit. Status: on the hi-fi artifact for
