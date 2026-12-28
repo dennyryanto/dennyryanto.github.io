@@ -1401,6 +1401,24 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
+## Site revamp, round three: three complete routes (2026-12-28, open)
+
+Numbered on from round two. Unlike the earlier rounds, each one is a whole site with all eight case studies designed in it.
+Live as the "Revamp, round three" artifact (slug `694acaef-ec86-4dcb-bc33-fa89367a41b7`); sources in `design/mockups/revamp-3/`.
+
+- **7 Sentence:** the portfolio is one sentence that always fills the window. Phrases unfold into more words; solid phrases open
+  a case. Familjen Grotesk, two flat colours at a time, taken from the product. GSAP only.
+- **8 Size:** "Same job, different distance." Screens stand on one three.js studio floor at true relative size, from the crew badge
+  to a billboard, and scrolling walks the camera back. Anybody, whose letters widen as the screens grow.
+- **9 Dial:** "How much should the screen decide?" One glass control rebuilds the page in five steps, from a table to one button.
+  Orange means something waits for a person, so the middle step, his answer, is all orange. Hanken Grotesk.
+- **Copy:** `cases.js` holds the case studies once for all three; only facts from the current site and the resume.
+- **Sizes in Size:** only the badge (86 by 55 by 5 mm) and the panel (7.5 inch) are facts. The others are estimates for the scene and
+  are never printed. The opening line does not claim to show every screen.
+- **Charts:** the Komunal 43 and 55 sit on a track whose full width is 100.
+- **Build:** `python3 design/mockups/revamp-3/build.py <outdir> [route ...]`; `shot.cjs` takes screenshots and reports errors.
+- **Not measured:** smoothness on real devices. Everything here was seen through a software renderer.
+
 ## Site revamp, round two: six directions (2026-12-28, open)
 
 Asked for: start over, carry nothing across from the site or from round one, change the story too, with new ui-catalogue references and GMUNK
