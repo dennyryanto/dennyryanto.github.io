@@ -88,7 +88,7 @@ def landing():
     import pages.home as H
     H.apply(L)
     # About is the third link of the bar and another page, so the closing is the fourth part the bar follows
-    body = H.career(K, L.page()).replace('class="c2 closing', 'class="c3 closing').replace("timeline-scope: --c0, --c1, --c2", "timeline-scope: --c0, --c1, --c2, --c3", 1)
+    body = H.career(K, L.page(), L.glass("night")).replace('class="c2 closing', 'class="c3 closing').replace("timeline-scope: --c0, --c1, --c2", "timeline-scope: --c0, --c1, --c2, --c3", 1)
     write("index.html", "Denny Ryanto, product design leader in Jakarta", L.SAY, L.STYLE.replace("</style>", K.CSS + H.CSS + "</style>"), body)
 
 

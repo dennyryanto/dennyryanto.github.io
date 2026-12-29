@@ -1450,6 +1450,15 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   [cycling widget](https://x.com/disarto_max/status/1995908175673827734), and "Opt-in performance", no link in the catalogue),
   [Mertcan](https://x.com/sitenley/status/2090206983328526418), [Akash](https://x.com/a1x45h/status/2096637936372727883),
   [Flo](https://x.com/flohoeller), [Halil](https://x.com/halil_works/status/1998362663727071576), [James](https://x.com/jmsbaduor/status/1997334274681213123).
+- **Profile card (owner asked where it fits, then to restyle it for this site):** on the landing, beside the paragraph
+  that sums up the fifteen years, above the career line: the live site's place for it (text, then the card in the last
+  columns). `card()` in `pages/home.py`: portrait, name, "Product design leader, Jakarta", Experience, Now, Board, and
+  Certified with the live site's seals, which turn one after another and stop with reduced motion. Styling is this
+  site's: a plate of the same smoked glass as the bar and the facts panel (`glass("night")`, light under the pointer),
+  16 px corners, Mona Sans, and the seals in pale metal instead of gold, since the site has no accent. Left out: the
+  three tags (the hero's line says the same) and the card's easter egg, whose text counts three eggs that this site does
+  not have. Below 980 px the card goes under the paragraph. About is unchanged. *Checked:* no sideways scroll or console
+  error at 1440, 820 and 390; the seals run nine animations and none with reduced motion. Chromium only.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

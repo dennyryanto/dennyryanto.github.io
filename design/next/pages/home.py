@@ -33,15 +33,65 @@ CAREER = [("2011-07", "2016-09", 0, "Appsindo", "Lead UI/UX Designer", "about.ht
           ("2021-01", None, 2, "Board of Dash and Lumio", "Commissioner", "dash-lumio.html#board")]
 
 
-def career(K, body):
-    """the fifteen years as one line, under the paragraph that sums them up; every bar opens its page"""
-    strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}<p><a href="about.html">About me{K.icon("go")}</a></p></div>'
-    a = body.index('<div id="about"'); z = body.index("</p>", a) + len("</p>")
-    return body[:z] + "\n" + strip + body[z:]
+MARK = '<svg aria-label="Anthropic" fill="currentColor" height="9" class="me-mark" role="img" viewBox="2 2 178.6 20" width="80"><path d="M38.247 15.874L29.553 2.338H24.86v19.337h4.002V8.139l8.694 13.536h4.693V2.338h-4.003v13.536zm7.313-9.807h6.487v15.608h4.14V6.067h6.487v-3.73H45.56v3.73zm33.686 3.978h-9.109V2.338h-4.14v19.337h4.14v-7.9h9.109v7.9h4.14V2.338h-4.14v7.707zm13.39-3.978h5.108c2.043 0 3.12.746 3.12 2.155 0 1.408-1.077 2.154-3.12 2.154h-5.107v-4.31zm12.37 2.155c0-3.647-2.679-5.884-7.068-5.884h-9.443v19.337h4.142v-7.57h4.61l4.142 7.57h4.583l-4.586-8.146c2.302-.885 3.62-2.75 3.62-5.307zm12.686 9.91c-3.257 0-5.244-2.32-5.244-6.104 0-3.84 1.987-6.16 5.244-6.16 3.23 0 5.189 2.32 5.189 6.16 0 3.784-1.96 6.105-5.189 6.105zm0-16.132c-5.575 0-9.522 4.144-9.522 10.028 0 5.828 3.947 9.972 9.522 9.972 5.547 0 9.466-4.144 9.466-9.972C127.158 6.144 123.24 2 117.692 2zm22.59 8.929h-5.109V6.067h5.11c2.043 0 3.12.829 3.12 2.43 0 1.603-1.077 2.432-3.12 2.432zm.194-8.591h-9.445v19.337h4.142v-7.017h5.303c4.39 0 7.07-2.32 7.07-6.16 0-3.84-2.68-6.16-7.07-6.16zm35.108 12.839c-.718 1.878-2.153 2.956-4.113 2.956-3.257 0-5.244-2.32-5.244-6.105 0-3.84 1.987-6.16 5.244-6.16 1.96 0 3.395 1.077 4.113 2.955h4.388C178.896 4.68 175.667 2 171.472 2c-5.576 0-9.523 4.144-9.523 10.028 0 5.828 3.947 9.972 9.522 9.972 4.223 0 7.453-2.707 8.529-6.823h-4.416zm-26.39-12.84l7.705 19.338h4.225L153.42 2.338h-4.225zM9.277 14.024l2.636-6.796 2.637 6.796H9.276zm.428-11.685L2 21.675h4.307l1.576-4.06h8.06l1.575 4.06h4.307L14.121 2.338H9.704z"></path></svg>'     # the Anthropic wordmark, as the live site's card has it
 
+CERTS = ["AI-Native SDLC Playbook", "Claude Code 101", "AI Fluency: Framework and Foundations"]
+
+
+def seal(i):
+    """the live site's seal, in this site's pale metal and not in gold: a scalloped disc with a tick cut out of it, five layers thick, turning on its axis"""
+    edge = "".join(f'<i class="gs-edge" style="--z: {z}px"></i>' for z in (-1, 0, 1))
+    return f'<span class="gold-seal" aria-hidden="true" style="--spin-delay: {-.45 * i:.2f}s"><i class="gs-back"></i>{edge}<i class="gs-front"></i></span>'
+
+
+def card(glass=""):
+    """the profile card of the live site as a plate of this site's glass: who, how long, what now, the board seat, the certificates"""
+    certs = "".join(f"<li>{seal(i)}{c}</li>" for i, c in enumerate(CERTS))
+    rows = [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"),
+            ("Board", "Commissioner, Dash and Lumio")]
+    rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+    return (f'<aside class="me-card g-night see" data-glass aria-label="Profile" style="{glass}">'
+            '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="88" height="88">'
+            '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
+            f'<dl>{rows}<div><dt>Certified</dt><dd><ul>{certs}</ul><p class="me-by">{MARK}<span>2026</span></p></dd></div></dl></aside>')
+
+
+def career(K, body, glass=""):
+    """the paragraph that sums up fifteen years with the profile card beside it, then the years as one line; every bar opens its page"""
+    strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}<p><a href="about.html">About me{K.icon("go")}</a></p></div>'
+    a = body.index('<div id="about"'); p = body.index("<p", a); z = body.index("</p>", a) + len("</p>")
+    return body[:p] + '<div class="home-top">' + body[p:z] + card(glass) + "</div>\n" + strip + body[z:]
+
+
+SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cmask id='m'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 "
+        "4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z' fill='white' stroke='white' stroke-width='1.6' "
+        "stroke-linejoin='round'/%3E%3Cpath d='m8.6 12.2 2.3 2.3 4.6-4.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E"
+        "%3Crect width='24' height='24' fill='white' mask='url%28%23m%29'/%3E%3C/svg%3E")
 
 CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-and-lumio > .band-tall{top:24%;height:76%}"
        "#dash-and-lumio > .band-veil{background:linear-gradient(180deg,#121110 0,#121110 24%,rgba(18,17,16,.78) 31%,rgba(18,17,16,0) 50%)}}"
+       ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,404px);gap:clamp(32px,6cqw,104px);align-items:start}"
+       ".me-card{box-sizing:border-box;padding:24px 24px 20px}"
+       ".me-top{display:flex;align-items:center;gap:16px;margin:0 0 20px}.me-top img{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover}"
+       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:20px;line-height:1.15}"
+       ".me-top span{font-size:15px;line-height:1.3;color:#E8E0D4}"
+       ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)}"
+       ".me-card dl > div:last-child{padding-bottom:4px}"
+       ".me-card dt{font-size:15px;line-height:1.45;color:#E8E0D4}.me-card dd{margin:0;font-size:15px;line-height:1.45;font-weight:600}"
+       ".me-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.me-card li{display:flex;align-items:center;gap:9px;line-height:1.3}"
+       ".me-by{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;line-height:1;color:#E8E0D4}.me-mark{display:block;flex:none}"
+       ".gold-seal{display:inline-block;flex:none;position:relative;width:18px;height:18px;transform-style:preserve-3d}"
+       f".gold-seal > i{{position:absolute;inset:0;-webkit-mask:url(\"{SEAL}\") center / contain no-repeat;mask:url(\"{SEAL}\") center / contain no-repeat;"
+       "-webkit-backface-visibility:hidden;backface-visibility:hidden}"
+       ".gold-seal > .gs-front,.gold-seal > .gs-back{background:linear-gradient(115deg,#BDB3A4 0%,#D8CFC1 38%,#F1E9DD 45%,#FFFFFF 50%,#F1E9DD 55%,#D8CFC1 62%,#BDB3A4 100%) 50% 0 / 320% 100%}"
+       ".gold-seal > .gs-front{transform:translateZ(2px)}.gold-seal > .gs-back{transform:translateZ(-2px) rotateY(180deg)}"
+       ".gold-seal > .gs-edge{background:#857D71;transform:translateZ(var(--z));-webkit-backface-visibility:visible;backface-visibility:visible}"
+       "@media (prefers-reduced-motion: no-preference){"
+       ".gold-seal{animation:gold-spin 5.6s cubic-bezier(.45,0,.2,1) var(--spin-delay,0s) infinite}"
+       ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"
+       "@keyframes gold-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}"
+       "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
+       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-card{max-width:440px}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")
