@@ -27,7 +27,7 @@ ARROWS = [("go", "Further in", "A room, a project or the next page."),
           ("back", "Back", "To where you came from. This one goes before the words."),
           ("down", "Down", "Further down the page you are on."),
           ("out", "Out", "Away from this site, to LinkedIn or to an email. Drawn, and not used on the two pages yet.")]
-BADGE = [("One badge", "The four badges on a table are gone. There is one, the captain's, lying flat on its cord and seen from straight above. The edge of the screen cuts one corner. It is not a render: the page draws its bevelled edge, the glass over its face, its shadows and the glow of its light."),
+BADGE = [("One badge", "The four badges on a table are gone. There is one, the captain's, lying flat on its cord and seen from straight above. The edge of the screen cuts one corner. It is not a render: the page draws its bevelled edge, the glass over its face with a soft glare, its shadows and the glow of its light."),
          ("The light works", "The light along the top edge is drawn by the page over the picture. Choose one of its six states beside the badge and the light changes: white, blue and moving, the middle part alone, red and flashing, amber."),
          ("The finger reader", "The reader in the key turns green while you talk, because that is when it reads your finger. A new row below shows what the badge allows when the finger is yours, not read, or someone else's."),
          ("Sharper pictures", "The four fire alarm screens and the three badge drawings are taken again from the lab's own pages at twice the size, so they hold up at the full width of the window.")]

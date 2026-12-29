@@ -1604,8 +1604,9 @@ Sources in `design/mockups/worlds/`.
   - **A realistic look, without a render and without an angle** (three notes in a row: "The badge needs to have realistic 3D
     look to it", then "Don't use 3d render", then "Lay flat, don't shoot from an angle"): the badge is still the flat cut-out,
     seen from straight above. Its depth is drawn by the page with what a thing on a table has. A bevelled edge is bright where
-    the light comes from (upper left) and dark opposite (`.bdg-edge`). Glass lies over the face with a hard-edged glare that
-    slides as the page scrolls (`.bdg-glass`), and the face has a fine grain. The key is set into the face (`.bdg-cap`). Three
+    the light comes from (upper left) and dark opposite (`.bdg-edge`). Glass lies over the face with a soft glare that
+    slides as the page scrolls (`.bdg-glass`; a hard-edged glare was tried first, and the owner chose the soft one: "Keep a soft
+    glare for the badge"), and the face has a fine grain. The key is set into the face (`.bdg-cap`). Three
     shadows under the badge say how thick it is: a tight one, a short one and a wide soft one, all falling down and right
     (`.bdg-sh`). The light glows onto the name plate below it and onto the table above the top edge, in the colour of the
     state (`.bdg-sp`). The cord is shaded as a round braided cord with its own shadow, and the table has a soft pool of light
