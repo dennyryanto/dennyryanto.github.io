@@ -11,5 +11,17 @@
  "steps": "/_blob/4692e6f08509db20bda62df7280ae926",
  "table": "/_blob/71b1e50eee559ca9c17c1e3978429d59",
  "recesses": "/_blob/b8745a0ecce81e87d22488ada87684c0",
- "doorstep": "/_blob/afa14db0a17f01d486a94bc14666104c"
+ "doorstep": "/_blob/afa14db0a17f01d486a94bc14666104c",
+ "fire": "/_blob/6fabaa4cab5b501632a261c6ee521dd4",
+ "wall": "/_blob/8feebb8492cefb44ceb7748f7a688497",
+ "d-amber": "/_blob/17479a14d99b329a4e7ec6123db5ba7c",
+ "d-share": "/_blob/0beae535a0217dce337bbfef32b26f81",
+ "d-blood": "/_blob/cf7eb3c7d3190913a4ce9fe15d8fd09a",
+ "d-blood-stop": "/_blob/0d9f376aac83b6e57941c303020ee210",
+ "d-fire2": "/_blob/a11181269f31f43764573bb916c5cea9",
+ "d-fire3": "/_blob/062f4fb8c14d59fbb839db35f64eb8a6",
+ "d-fire4": "/_blob/968512cc07bc3cfd3b927133e7f08f84",
+ "d-wrist": "/_blob/754d196dfb1221f985aeb7229844832a",
+ "d-badge": "/_blob/3a085f0c2bd2f657140160ec9bc74b2f",
+ "d-ways": "/_blob/7917870bd9b7e7e94f34c6aca199af60"
 }

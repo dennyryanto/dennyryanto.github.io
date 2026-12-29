@@ -27,7 +27,8 @@ SIZE = (2400, 1500)
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
           "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.178, 1.654, .0),
-          "medic": ("station-medic", 2.4, 1.654, .0), "suit": ("station-suit", 2.4, 1.654, .0)}
+          "medic": ("station-medic", 2.4, 1.654, .0), "suit": ("station-suit", 2.4, 1.654, .0),
+          "fire": ("station-fire", 2.4, 1.654, .0)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -396,6 +397,7 @@ def window(d, patch, far=90):
 ROOMS = {  # scene: the screen it shows, and whether it is day
     "linkaja": ("phone", True), "komunal": ("komunal", True), "kitchen": ("kitchen", False), "crew": ("wide", False),
     "medic": ("medic", False), "suit": ("suit", False),                           # the same long wall as crew, the camera moves
+    "fire": ("fire", False),                                                      # the crew wall in an alarm: same spot, same camera, the warm light turned low
     "door": (None, False), "doorday": (None, True),
     # places with no work in them yet, to show the set: where each remaining project will stand
     "bench": (None, True), "pier": (None, True), "steps": (None, True), "table": (None, True), "recesses": (None, True),
@@ -459,9 +461,10 @@ def room(kind):
         root, mid, H = panel(k, GRAPHITE, 7, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
     cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62),
             "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84)}
+    cams["fire"] = cams["crew"]
     if k:
         off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
-        if kind == "crew": target = mid + Vector((1.2, 0, .55))                   # the wall runs away to the right
+        if kind in ("crew", "fire"): target = mid + Vector((1.2, 0, .55))                   # the wall runs away to the right
         if kind == "komunal": target = mid + Vector((-.5, 0, .1))
         if kind == "linkaja": target = mid + Vector((-.6, 0, .25))
         if kind == "suit": target = mid + Vector((-1.1, 0, .2))                   # the panel sits right of centre, the label goes left
@@ -492,9 +495,9 @@ def room(kind):
     area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
     if kind == "kitchen":
         area((0, .12, 3.24), (0, .75, 1.0), 3.0, .16, 300, warm, 150)             # the niche has its own light, hidden behind its head
-    if kind in ("crew", "medic", "suit"):
-        R, way = {"crew": (w / 2 + 1.5, -1), "medic": (-w / 2 - 5.0, 1), "suit": (w / 2 + 5.2, -1)}[kind]       # where the warm light stands, and which way it rakes
-        rake = area((R, -.5, 2.6), (R + 9 * way, -.05, 1.8), .3, 5.6, 700, warm, 120); rake.visible_glossy = False
+    if kind in ("crew", "medic", "suit", "fire"):
+        R, way = {"crew": (w / 2 + 1.5, -1), "medic": (-w / 2 - 5.0, 1), "suit": (w / 2 + 5.2, -1), "fire": (w / 2 + 1.5, -1)}[kind]   # where the warm light stands, and which way it rakes
+        rake = area((R, -.5, 2.6), (R + 9 * way, -.05, 1.8), .3, 5.6, 180 if kind == "fire" else 700, warm, 120); rake.visible_glossy = False
     if door:
         GLOW = light("glow", warm, 1.1); box(1.2, 7.6, 9.0, 9.1, 0, 9.0, GLOW, 0, name="beyond")   # a lit wall in the next room
         area((4.4, 2.6, 5.2), (4.4, -7, 0), 2.0, 3.0, 1100, warm, 100)                              # and its light, falling through the doorway

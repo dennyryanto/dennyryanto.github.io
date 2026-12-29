@@ -43,10 +43,10 @@ REST = [("Dash", "Table, captain and back office apps for 30+ chains.", "Founder
         ("Appsindo", "Apps for retail, F&B and entertainment brands.", "Lead UI/UX, 2011 to 2016")]
 
 
-def glass(t, blur=22):     # goes with class g-<t>, which sets the colours
+def glass(t, blur=22, r="24px"):     # goes with class g-<t>, which sets the colours; r is the corner, 999px for a pill
     return ("background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), var(--tint); "
             f"-webkit-backdrop-filter: blur({blur}px) saturate(1.3); backdrop-filter: blur({blur}px) saturate(1.3); "
-            "border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 4px; color: var(--on)")
+            f"border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: {r}; color: var(--on)")
 
 
 def gvars(t):
@@ -67,16 +67,16 @@ def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture co
 
 
 def button(t, label, href, solid=True):
-    B = "display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; font: 600 17px 'Hanken Grotesk', sans-serif; text-decoration: none; border-radius: 4px"
+    B = "display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; font: 600 17px 'Hanken Grotesk', sans-serif; text-decoration: none; border-radius: 999px"
     if solid: return f'<a href="{href}" style="{B}; background: var(--solid); color: var(--solidInk); border: 1px solid var(--solid)">{label}</a>'
-    return f'<a data-glass class="g-{t}" href="{href}" style="{B}; {glass(t)}">{label}</a>'
+    return f'<a data-glass class="g-{t}" href="{href}" style="{B}; {glass(t, 22, "999px")}">{label}</a>'
 
 
 def bar():
     L = "display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 17px; font-weight: 500; color: inherit; text-decoration: none"
     links = "\n".join(f'<a href="#{x.lower()}" style="{L}">{x}</a>' for x in ("Work", "Lab", "About", "Contact"))
     return f'''<div style="position: sticky; top: 0; z-index: 5; height: 0">
-<nav data-glass class="g-night" aria-label="Main" style="position: absolute; left: 24px; right: 24px; top: 24px; padding: 4px 10px 4px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; {glass("night")}">
+<nav data-glass class="g-night" aria-label="Main" style="position: absolute; left: 24px; right: 24px; top: 20px; padding: 6px 12px 6px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; {glass("night", 22, "32px")}">
 <a href="#top" style="{L}; padding: 0; {H["name"]}">Denny Ryanto</a>
 <div style="display: flex; flex-wrap: wrap">
 {links}
@@ -90,7 +90,7 @@ def hero():
 {stage("door", "An empty cast concrete wall at night. Warm light falls through a tall doorway on the right and across the floor", "80%")}
 <h1 class="on-wall" style="--top: {at(.47)}; margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
 <div class="hero-plate">
-<div data-glass class="g-night" style="box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; {glass("night")}">
+<div data-glass class="g-night" style="box-sizing: border-box; padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 18px; {glass("night")}">
 <p style="margin: 0; font-size: 19px; line-height: 1.45">I lead product design and the transformations that make it stick.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 {button("night", "Walk in", "#work")}
@@ -105,7 +105,7 @@ def room(name, pic, t, side, px, what, who, alt):
     return f'''<section id="{name.lower().replace(" ", "-")}" style="position: relative; margin-top: clamp(48px, 8cqw, 120px)">
 {stage(pic, alt, px, True)}
 <div class="label label-{side}">
-<div data-glass class="g-{t}" style="box-sizing: border-box; padding: 22px 24px 24px; {glass(t)}">
+<div data-glass class="g-{t}" style="box-sizing: border-box; padding: 24px 26px 26px; {glass(t)}">
 <h2 style="margin: 0; {H["label"]}">{name}</h2>
 <p style="margin: 12px 0 0; font-size: 19px; line-height: 1.45">{e(what)}</p>
 <p style="margin: 8px 0 18px; font-size: 16px; line-height: 1.4; color: var(--soft)">{e(who)}</p>

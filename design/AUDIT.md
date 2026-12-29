@@ -1533,8 +1533,25 @@ Sources in `design/mockups/worlds/`.
   faces each on the first screen, and eight references from the ui-catalogue. Credits and source links are in
   `moodboard/iter_refs.json`: Ovyon Labs, tejas, aron, Chatto, Loti, Kailash, Manu Arora, chakib. The catalogue does not name
   typefaces, so the type references were chosen by eye.
-- **Open:** which arrival and which face; the page for a shipped product (LinkAja or Komunal), which needs more screens captured;
-  fresh sharp captures of every screen; then the final scenes.
+- **Owner's fourth review (2026-12-29):** the project page "looks too much of a gallery style instead of a product/project
+  walkthrough", and the UI should be modern, with rounded edges and glassmorphism, in the same concrete world. This replaces
+  "square, not round" from the live glass notes: the bar, the buttons and the list of parts are pills, glass plates have 24 px
+  corners and pictures sit in frames with corners up to 32 px (`glass(t, blur, r)` in `gen_landing.py`).
+- **Project page as a walkthrough** (`moodboard/gen_room.py`, rewritten; the gallery version is in the history). Order: kind of
+  project as chips, headline and one paragraph, a first picture with four facts on glass, one part for each screen, the rules,
+  sources and what is not tested, the next project. A part has its name and reason on the left, which stay in view, and on the
+  right the room and then flat close views with one sentence each (`design/images/lab` pictures, and crops of the flat crew
+  wall and of the sharing page). The gunmetal renders are not used. A glass pill at the foot of the window lists the parts and
+  marks the current one with CSS only (`view-timeline` on each part, `timeline-scope` on the page); `test_room.js` checks it at
+  1440 and 390. Wording on this page is plain ("Next project", "Open Restaurant OS", "All work"); the landing keeps the gallery
+  wording the owner approved.
+- **Fire alarm scene** (`room-fire`, `screens/station-fire.png`): the crew wall in the same spot with the same camera, the warm
+  light turned low so the red screen lights the floor. It leads the fire alarm part, followed by the three later moments.
+- **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas, with the page at desktop and phone width).
+  Credits and links in `moodboard/walk_refs.json`: Bakers Studio, Jerry, Kota, Kevser, Zafar Ismatullaev, Voiceflow, Tony, kush.
+- **Open:** which arrival and which face; whether the landing's full-width rooms should also become round frames; the page for
+  a shipped product (LinkAja or Komunal), which needs more screens captured and would put results after the facts; fresh sharp
+  captures of every screen; then the final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 
