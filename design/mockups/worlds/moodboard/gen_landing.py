@@ -39,20 +39,20 @@ G = {  # the two plates of glass: smoked for night rooms and the bar, milky for 
              glow="rgba(255, 255, 255, 0.5)", on="#141312", soft="#34312D", solid="#141312", solidInk="#F4EEE4", sheen=".5", back="brightness(1)"),
 }
 # name, picture, light, where the label sits, where the work is in the picture (for the crop on a phone), what, who and when, alt
-ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "The home screen, redesigned and co-led: three balance cards and 53 icons for 70M+ users.",
+ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "Self-service flows cut customer-service cost by up to 80%. I co-led the home screen for 70M+ users.",
           "Product Design Lead, 2021 to 2023", "The LinkAja home screen on a phone, leaning on a concrete wall above a ledge, in daylight"),
-         ("Komunal", "komunal", "day", "left", "64%", "The deposit flow. Completion went from about 43% to about 55%.",
+         ("Komunal", "komunal", "day", "left", "64%", "One design system and one sprint. Deposit completion rose from about 43% to 55%.",
           "Senior Manager, Product Design, 2024 to 2025", "The Komunal deposit screen on a phone, standing in the corner of two concrete walls, in daylight"),
-         ("Restaurant OS", "kitchen", "night", "left", "47%", "The kitchen screen of a restaurant system.",
+         ("Restaurant OS", "kitchen", "night", "left", "47%", "One restaurant on three screens. The AI proposes, and a person decides.",
           "Lab", "A kitchen order screen standing in a lit niche in a dark concrete wall"),
-         ("Space station", "crew", "night", "right", "29%", "The crew wall: one screen for a crew of seven.",
+         ("Space station", "crew", "night", "right", "29%", "Screens for a crew of seven. Each person chooses what the others see.",
           "Lab", "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall")]
-REST = [("Dash", "Table, captain and back office apps for 30+ chains.", "Founder and director, 2016 to 2024"),
-        ("Lumio", "A signage CMS for 150+ locations.", "VP of Design"),
-        ("Chrona", "An AI-first social-planning app.", "Independent consultant, 2025 to now"),
-        ("Decision desk", "A data-to-decision workflow for the people running a business.", "Independent consultant, 2025 to now"),
-        ("Lab hardware", "An e-ink panel, shoe labels and a Garmin cockpit concept.", "Personal work"),
-        ("Appsindo", "Apps for retail, F&B and entertainment brands.", "Lead UI/UX, 2011 to 2016")]
+REST = [("Dash", "A restaurant ordering platform, live across 30+ chains with about 200,000 diners a month.", "Founder and director, 2016 to 2024. On the board since 2021."),
+        ("Lumio", "A cloud platform that turns signage screens into revenue, across 150+ locations.", "VP of Design"),
+        ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "Independent consultant, 2025 to now"),
+        ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Independent consultant, 2025 to now"),
+        ("Lab hardware", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Personal work"),
+        ("Appsindo", "Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX, 2011 to 2016")]
 
 
 R = {"s": "8px", "m": "12px", "l": "16px"}     # corners: small parts and pictures, rows and choosers, cards and frames
@@ -170,7 +170,7 @@ def hero(glass=True):
 <div class="on-wall g-night" style="--top: {at(.44)}">
 <h1 style="margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
 <p class="door-say">I lead product design and the transformations that make it stick.</p>
-{sign("down", "Walk in", "#work", "tip-side")}
+{sign("down", "See the work", "#work", "tip-side")}
 </div>
 </header>'''
     return f'''<header class="door" style="position: relative; --fx: {int(DOOR_X[:-1]) / 100}">
@@ -178,7 +178,7 @@ def hero(glass=True):
 <div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
 <h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS["door-glass"]})"><span>Design leadership,</span> <span>measured in outcomes.</span></h1>
 <p class="door-say">I lead product design and the transformations that make it stick.</p>
-{sign("down", "Walk in", "#work", "tip-side")}
+{sign("down", "See the work", "#work", "tip-side")}
 </div>
 </header>'''
 
@@ -187,7 +187,7 @@ def band(i, n, name, pic, t, side, px, what, who, alt):
     """One project of the cascade: a short picture the full width of the page with its words on the wall. The whole band opens
        the room. Its top line holds the name and a round arrow, and stays in view when the next band slides over the rest."""
     slug = name.lower().replace(" ", "-")
-    return f'''<a class="band g-{t}" id="{slug}" href="#{slug}-room" style="--i: {i}; --n: {n}; --tw: {BAND[pic]}; --veil: {VEIL.get(pic, 0)}">
+    return f'''<a class="band g-{t}" id="{slug}" href="#{slug}-case" style="--i: {i}; --n: {n}; --tw: {BAND[pic]}; --veil: {VEIL.get(pic, 0)}">
 <img class="pic arrive band-wide" src="{PICS["band-" + pic]}" alt="{e(alt)}">
 <img class="pic band-tall" src="{PICS[pic]}" alt="" loading="lazy" style="--px: {px}">
 <span class="band-veil"></span>
@@ -195,7 +195,7 @@ def band(i, n, name, pic, t, side, px, what, who, alt):
 <h2 style="{H["label"]}">{name}</h2>
 <p class="band-what">{e(what)}</p>
 <p class="band-who">{e(who)}</p>
-<span class="vh">Enter this room</span>
+<span class="vh">Read the case study</span>
 </div>
 {sign("go")}
 </a>'''
@@ -214,17 +214,20 @@ def page():
 {bar()}
 {hero()}
 <div id="about" class="c2" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
-<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: lower cost to serve, higher conversion, and platforms used by tens of millions.</p>
+<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Fifteen years across four companies. I have turned design strategy into P&amp;L results: lower cost to serve, higher conversion and platforms used by tens of millions. I have also rebuilt how teams design, plan and ship.</p>
 </div>
 <div id="work" class="c0 cascade">
 {rooms}
 </div>
 <div id="lab" class="c1" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
-<h2 style="margin: 0 0 28px; {H["h2"]}">More rooms</h2>
+<h2 style="margin: 0 0 28px; {H["h2"]}">More work</h2>
 {rest}
 </div>
 <footer id="contact" class="c3" style="{PAD}; min-height: min(60vh, 640px); padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<p style="margin: 0; max-width: 860px; {H["big"]}">Product and AI design consultant, Jakarta.</p>
+<div style="max-width: 860px">
+<p style="margin: 0; {H["big"]}">Open to a Head or AVP of Product Design role in Jakarta.</p>
+<p style="margin: 20px 0 0; max-width: 620px; font-size: clamp(17px, 1.35cqw, 20px); line-height: 1.45; color: {MUTED}">A role where design owns outcomes, across fintech, platform or consumer products.</p>
+</div>
 <div class="g-night">{word("Get in touch", "#contact")}</div>
 </footer>
 </div>'''
@@ -399,7 +402,7 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .band.g-day .band-veil{{background:linear-gradient(180deg,rgba(238,234,228,.62) 0,rgba(238,234,228,.5) 28%,rgba(238,234,228,0) 46%)}}
 .band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
 .door.plain .stage{{height:112cqw !important}}
-.band-what{{font-size:16px}}.band-who{{font-size:13px;margin-top:8px}}
+.band-what{{font-size:16px;margin-right:-40px}}.band-who{{font-size:13px;margin-top:8px}}
 .band > .rb{{right:12px}}
 }}
 @container (max-width: 600px){{

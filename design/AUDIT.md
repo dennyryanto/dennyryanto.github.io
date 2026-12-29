@@ -1823,6 +1823,19 @@ Sources in `design/mockups/worlds/`.
     with `clip-path: inset(0 -100vmax)`), while the thin lines between rows stay as wide as the text. It shows on press
     and on keyboard focus, and on hover only where a pointer can hover, so it no longer stays lit after a tap. Checked
     with the state forced at a phone size and at 1440 wide; no sideways scroll. Not checked on a real phone.
+  - **The room is for the renders only; new copy (same day):** the owner: "Ditch the room concept, what I meant was for
+    the render only. And let's come up with new copies given the context on my original website contents". This
+    reverses the earlier "gallery wording kept". The concrete rooms stay as the pictures. The words no longer call a
+    project a room: "Walk in" is "See the work", "Enter this room" is "Read the case study", "More rooms" is "More work".
+    New copy on the landing, every line taken from the live site (`index.html`) or the Lab entries in `build_hifi.py`,
+    nothing invented: the paragraph after the door ("Fifteen years across four companies..."), the four bands
+    (LinkAja: self-service and the 80% cut, then the home screen; Komunal: one design system and one sprint, then 43% to
+    55%; Restaurant OS: three screens, the AI proposes and a person decides; Space station: each person chooses what the
+    others see), the six rows of "More work" (Dash with 30+ chains and about 200,000 diners a month and the board seat,
+    Lumio, Chrona, Decision desk, Lab hardware, Appsindo with its four clients) and the closing line ("Open to a Head or
+    AVP of Product Design role in Jakarta."). On a phone the sentence of a band now runs under the round button, and the
+    Komunal sentence is kept to two lines so its role line stays off the picture. Open: the headline and its sentence
+    are unchanged; whether the availability also goes in the hero; the project pages' copy waits for the rebuild.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
