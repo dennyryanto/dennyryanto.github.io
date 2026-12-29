@@ -1674,6 +1674,26 @@ Sources in `design/mockups/worlds/`.
     reduced motion (0 columns, 0:04). No sideways scroll at 1440, 1920, 1024, 820 and 390. Looked at on the canvas, where the
     row is in the last board of each width.
   - **Open:** the wrist computer has a voice sample too ("Talking. Just answer." over the open page), not shown yet.
+- **The landing, second look: research only (2026-12-29):** the owner's notes on the doorway landing: "we only need one large
+  hero/landing", "the small left corner card below it made it look weird", the project pictures "are competing with it with
+  full immersive image", "maybe made the height shorter, with cascading projects underneath", "the button sizes and stylings
+  looks competing with each other, let's minimize text on the buttons and explore with icons instead of texts", "is it still
+  possible using a round button next to the rounded buttons?", and "research first". Nothing is built into the landing yet.
+  `moodboard/gen_land2.py` writes the board "The landing, second look" (canvas page "Landing: the doorway", beside the landing).
+  - **The door without its plate:** the sentence stands on the wall under the headline, Walk in is a round arrow that points
+    down, and Get in touch is said once, in the bar. Every piece of the bar is 44 px high.
+  - **Three ways to lay the projects under it,** drawn at half size with the real pictures: A, the cascade (sheets with the
+    name on the top line and a 21:9 picture, each sliding over the picture of the one before so the names pile up; sticky only,
+    no script; my pick), B, one list of all ten projects with the line in the middle of the window open, C, two columns with
+    the right one starting lower.
+  - **Buttons, a sign or words and not both:** three sets shown on the bar of a project page and on the door. 1, round signs
+    beside rounded words (my pick: round has one job, a sign with no words that moves you, and it repeats the round holes in
+    the wall), 2, one 12 px corner for everything, 3, everything round. A table lists which words become signs; Get in touch
+    is the one button that keeps its words.
+  - **References:** seventeen from the ui-catalogue, credited on the board and in `moodboard/land2_refs.json` (the stills are
+    on the canvas only, not in this repo).
+  - **Open:** which layout, which set of buttons, whether More rooms stays a separate list, whether the sentence between the
+    door and the first project stays.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.
