@@ -1401,6 +1401,39 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
+## Scenes in one world: three candidate worlds (2026-12-29, open)
+
+A reset. All nine revamp directions below are parked; only the facts and the case copy carry over. Before any page layout, the
+look is settled with a moodboard: the "Three worlds moodboard" artifact (a design canvas, slug `124e85d4-7eb6-40a3-99be-95f13e4b6074`).
+Sources in `design/mockups/worlds/`.
+
+- **Idea:** every app is rendered into a scene, like the kitchen screen and the crew wall, so all the work shares one frame and one
+  visual language. Every app sits in one imagined place with one set of materials and one light.
+- **Art direction:** strong typography, strong layout, glass and shaders stay. "Brutalist" and "bold flat colour" give way to clean,
+  organic, futuristic, minimalist.
+- **Just the scene (owner's correction):** the screen is a plain thin glass panel. No designed housings or shells around it. The
+  work goes into the place and the light. Shipped screens (LinkAja, Komunal) are exact and keep real phone proportions.
+- **One frame:** every scene is 16:10 landscape, with the screen inside the middle 4:5 so the same picture crops for phones.
+  `worlds.py` prints where the panel falls in the frame; the wide panel sits from 31% to 69% of the width.
+- **No people or hands. No logos except on the screens.** Stills first in Blender, motion later.
+- **Three worlds:** Daylight (pale plaster studio, one low sun, frosted glass, near white with one accent), Dark glass (black bench,
+  wall of smoked glass lit from behind, black and warm white, no neon), Greenhouse (frosted panes with a garden out of focus behind,
+  pale stone, water, colour from the backdrop). Each has two test renders from the same camera: the LinkAja home screen and the
+  crew wall.
+- **Eighteen scenes in the chosen world:** LinkAja; Komunal; Dash table app; Dash captain app; Dash back office; Lumio (CMS and one
+  sign); Chrona; Decision desk; Restaurant dashboard; Guest menu; Kitchen screen; Crew wall; Medic; Suit and wrist; Badge; E-ink
+  panel and shoe label; Garmin concept; Appsindo. The fire alarm is a state of the crew wall.
+- **Redraws:** both e-ink faces, the shoe label and the Genki Sushi kiosk are redrawn from pictures; the other three Appsindo apps
+  are shown small at the quality they have. Real e-ink PNG output replaces the redraw if it arrives.
+- **Kept:** the gunmetal kitchen and crew wall renders stay as they are in the Lab repo and the LinkedIn posts. Both get rendered
+  again in the chosen world.
+- **References:** eight per world from the ui-catalogue, credited by creator with a link on each board. The thumbnails are other
+  people's work and are not in this repo; `moodboard/credits.json` holds the names and links.
+- **Build:** `python3 design/mockups/worlds/worlds.py OUT_DIR SCALE SAMPLES [shot ...]` (needs `pip install bpy`). The moodboard
+  pictures are SCALE .66667 and 72 samples, 1600 by 1000. On four CPU cores a full-size shot (SCALE 1, 200 samples) takes about a
+  quarter of an hour. `moodboard/gen.py` writes the canvas boards.
+- **Open:** which world, or which mix. After that, fresh sharp captures of every screen and the eighteen final scenes.
+
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 
 Numbered on from round two. Unlike the earlier rounds, each one is a whole site with all eight case studies designed in it.
