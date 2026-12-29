@@ -37,6 +37,8 @@ PARTS = [
   ("s-suit", "Inside: whoever watches sees the whole suit.",
    "The suit display inside the station: Vance has 3 hours 6 minutes before turning back, with air, heart rate and supplies around a drawing of the suit", 1820, 1254, "wall", "lead", COOL)]),
  ("badge", "Badge", "For talking inside the station. The ship knows where everyone is, so you call a person and not a room.", [
+  ("d-talk", "Ryanto holds the key and talks to Okafor. The wall draws the voice and counts the seconds.",
+   "The crew wall while the captain talks to Okafor by badge: a moving graph of the voice, the words Let go to listen, and a count of seconds", 2420, 1668, "wall", "lead", COOL),
   ("d-badge", "Hold the key and say a name. Three presses raise the alarm.", "The crew badge drawn from the front and the side, the size of an ID card, with the light, the key, the speaker and the switch for Quiet marked", 2480, 1668, "sheet", "side", COOL),
   ("d-finger", "Your finger gives your orders. If it is damp, dry or in a glove, an order needs the code at a wall.", "Three cases for the finger reader, your finger, not read and someone else's, with what each may do: talk, ask the ship, give an order, raise the alarm", 2480, 1668, "sheet", "side", COOL),
   ("d-ways", "Four ways to wear it.", "Four ways to wear the badge: on a cord, with a magnet, with a clip or on a belt", 2480, 1668, "sheet", "side", COOL)]),
@@ -109,6 +111,34 @@ def projw(u, v):
     x, y = u - .5, (v - .5) * AH
     return (.5 + x * math.cos(a) - y * math.sin(a)) * 100, (AH / 2 + x * math.sin(a) + y * math.cos(a)) / AH * 100
 
+# The voice graph is the lab's own (voicePath in Crew-iPad-talk): columns of 3 px, 3 px apart, mirrored round a middle line, 25
+# columns a second, and the same sum for each column. The screen is taken without it (grab_parts.js) and the page draws it over
+# the picture as one long strip that steps to the left behind a window, so it moves without a script. The count of seconds is
+# a strip of ten pictures from the lab page, stepped once a second. Both start again after ten seconds.
+VW, VH, VP = 93, 81, 250           # columns in the window, its height, columns in one round of the loop
+VBOX = (630.25, 282.5, 555, 81)    # where the graph stands on the lab page, which is 1210 by 834
+CBOX = (907.75 - 180, 475.5, 360, 112)     # where the count stands: its middle, and the width of the strip's pictures
+SHOWS = 4                          # the second on show when nothing moves, as in the lab's picture
+
+def voice_strip():
+    half = (VH / 3 - 1) / 2
+    def hsh(k):
+        x = math.sin(k * 12.9898) * 43758.5453
+        return x - math.floor(x)
+    def cells(j):     # how many cells a column rises from the middle; near the join of the loop the voice drops, as between words
+        k = j % VP + 40 + 37
+        swell = max(0, math.sin(k * .23) * .65 + math.sin(k * .09 + 1.7) * .55)
+        join = min(1, (j % VP + 1) / 8, (VP - j % VP) / 8)
+        return math.floor(half * min(1, swell) * (.3 + .7 * hsh(k)) * join + .5)
+    n = VP + VW
+    d = "".join(f"M{j * 6} {(half - c) * 3:g}h3v{(2 * c + 1) * 3}h-3z" for j, c in ((j, cells(j)) for j in range(n)))
+    return f'<svg viewBox="0 0 {n * 6 - 3} {VH}" preserveAspectRatio="none" aria-hidden="true"><path d="{d}"/></svg>'
+
+def talk_live():     # what the page draws over the picture of the talk screen
+    (x, y, w, h), (cx, cy, cw, ch) = VBOX, CBOX
+    return (f'<span class="vox" aria-hidden="true" style="left: {x / 12.10:.3f}%; top: {y / 8.34:.3f}%; width: {w / 12.10:.3f}%; height: {h / 8.34:.3f}%">{voice_strip()}</span>'
+            f'<span class="vox-n" aria-hidden="true" style="left: {cx / 12.10:.3f}%; top: {cy / 8.34:.3f}%; width: {cw / 12.10:.3f}%; height: {ch / 8.34:.3f}%"><img src="{L.PICS["d-talk-count"]}" alt=""></span>')
+
 GLYPH = '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><path d="M48 44V64M48 71V84M39 84V46A9 9 0 0 1 57 46V60M57 68V84M30 66V46A18 18 0 0 1 66 46V84M30 73V80M21 74V46A27 27 0 0 1 75 46V54M75 61V76M12 52V46A36 36 0 0 1 84 46V68M12 59V68"/></svg>'
 RULES = ["Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.",
          "Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.",
@@ -138,7 +168,7 @@ def row(k, flip, key, text, alt, w, h, shell, place, glow):     # one screenshot
 <div class="ex-wall par-far" aria-hidden="true"></div>
 <div class="ex-in {cls}" style="{PAD}">
 <div class="ex-col" style="--r: {w / h:.4f}">
-<div class="shell {shell} par-near"><img src="{L.PICS[key]}" alt="{e(alt)}" style="display: block; width: 100%; aspect-ratio: {w} / {h}"></div>
+<div class="shell {shell} par-near"><div class="shot"><img src="{L.PICS[key]}" alt="{e(alt)}" style="display: block; width: 100%; aspect-ratio: {w} / {h}">{talk_live() if key == "d-talk" else ""}</div></div>
 </div>
 <figcaption class="par-cap">{e(text)}</figcaption>
 </div>
@@ -340,6 +370,11 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .ex-col::before{{content:"";position:absolute;inset:-22% -16%;background:radial-gradient(closest-side,var(--glow),rgba(0,0,0,0));pointer-events:none}}
 .shell{{position:relative;box-sizing:border-box;background:#050505;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 44px 80px -28px rgba(0,0,0,.85),0 10px 24px -10px rgba(0,0,0,.6)}}
 .shell img{{background:#0A0A0B}}
+.shot{{position:relative}}
+.vox{{position:absolute;overflow:hidden;-webkit-clip-path:polygon(0 48%,7.6% 0,92.4% 0,100% 48%,100% 52%,92.4% 100%,7.6% 100%,0 52%);clip-path:polygon(0 48%,7.6% 0,92.4% 0,100% 48%,100% 52%,92.4% 100%,7.6% 100%,0 52%)}}
+.vox svg{{display:block;width:calc(100% * {(VP + VW) * 6 - 3} / {VW * 6 - 3});height:100%;fill:#7fd3e6}}
+.vox-n{{position:absolute;overflow:hidden}}
+.shot .vox-n img{{display:block;width:100%;height:1000%;border-radius:0;background:none;transform:translateY(-{SHOWS * 10}%)}}
 .shell.wall{{padding:clamp(5px,.7cqw,10px);border-radius:10px}}.shell.wall img{{border-radius:3px}}
 .shell.tab{{padding:clamp(8px,1.15cqw,17px);border-radius:clamp(14px,1.7cqw,24px)}}.shell.tab img{{border-radius:clamp(4px,.5cqw,7px)}}
 .shell.sheet{{padding:0;border-radius:6px;overflow:clip}}
@@ -457,7 +492,11 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 @media (prefers-reduced-motion: no-preference){{
 .bdg-lt.l2 i, .bdg-sp.l2 i{{animation:bdvoice 1.4s steps(1) infinite}}
 .bdg-lt.l4 i, .bdg-sp.l4 i{{animation:bdflash 1.2s steps(1) infinite}}
+.vox svg{{animation:vox {VP / 25:g}s steps({VP // 2}) infinite}}
+.shot .vox-n img{{animation:voxn {VP / 25:g}s steps(10) infinite}}
 }}
+@keyframes vox{{to{{transform:translateX(-{VP * 6 / ((VP + VW) * 6 - 3) * 100:.4f}%)}}}}
+@keyframes voxn{{from{{transform:translateY(0)}}to{{transform:translateY(-100%)}}}}
 @keyframes bdvoice{{0%{{opacity:1}}30%{{opacity:.55}}50%{{opacity:.9}}80%{{opacity:.65}}}}
 @keyframes bdflash{{0%{{opacity:1}}50%{{opacity:.35}}}}
 .reel-wall,.reel-line{{display:none}}

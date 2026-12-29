@@ -46,6 +46,12 @@ const { chromium } = require('playwright');
     out.push('wrist page. ' + pages.join('; '));
     await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700); out.push('wrist, arrow left on the keyboard: ' + await shown());
     out.push('wrist arm, left edge ' + await p.evaluate(() => Math.round(document.querySelector('.wst-arm').getBoundingClientRect().left)) + ', right edge ' + await p.evaluate(() => Math.round(document.querySelector('.wst-arm').getBoundingClientRect().right)) + ' of ' + w);
+    // the talk screen: the voice graph steps to the left and the count of seconds follows; with reduced motion both hold still
+    const voice = () => p.evaluate(() => { const m = (s) => new DOMMatrix(getComputedStyle(document.querySelector(s)).transform); const g = document.querySelector('.vox svg').getBoundingClientRect(), n = document.querySelector('.vox-n img').getBoundingClientRect();
+      return 'graph ' + Math.round(-m('.vox svg').e / g.width * 343) + ' columns, count 0:0' + Math.round(-m('.vox-n img').f / n.height * 10); });
+    await p.evaluate(() => document.querySelector('.vox').scrollIntoView({ block: 'center' })); await p.waitForTimeout(200);
+    const v = [await voice()]; await p.waitForTimeout(2000); v.push(await voice());
+    out.push('talk screen, two seconds apart: ' + v.join('; '));
     console.log(w, rm, '\n  ' + out.join('\n  '));
     await p.close();
   }

@@ -1582,7 +1582,7 @@ Sources in `design/mockups/worlds/`.
     own stand-in viewer and saves one element with nothing behind it; the five badges it made are in `worlds/parts/`. The Badge
     part opened with four of them on a dark table, the captain's badge cut by the right edge. The seventh review replaced
     that with one badge.
-  - **Canvas:** the page is about 18,500 px in a tall frame (17,200 before the wrist computer got a part of its own), so it is three boards at desktop width and two at phone width,
+  - **Canvas:** the page is about 19,600 px in a tall frame (17,200 before the wrist computer got a part of its own, 18,500 before the talk screen), so it is three boards at desktop width and two at phone width,
     cut where a row begins and of about equal height (`shot_room.js` writes the cuts, and measures in a tall frame because the
     row sizes depend on the window's height).
   - **Checked:** `test_room.js` at 1440 and 390: each part marks its own link; the wall, shell and sentence of a row have
@@ -1657,6 +1657,23 @@ Sources in `design/mockups/worlds/`.
     own sentence, and the arrow key moves to the page before. The arm starts left of the screen at both widths. No sideways
     scroll at 1440, 1920, 1024, 820 and 390. Looked at on the canvas after the update; choosing a page was tested in a local
     copy, not clicked on the canvas.
+- **The voice sample, with its graph moving (2026-12-29):** the owner's note: "I need the audio or voice UI sample with the
+  audio graph animated". The sample is the lab's `Crew-iPad-talk` page, the crew wall while Ryanto holds the key and talks to
+  Okafor. It is the first row of the Badge part, after the badge itself, in the same drawn wall shell as the other screens.
+  - **The picture has no graph in it:** `grab_parts.js` (`VOICE`) takes the page at twice its size with `svg.voice` hidden
+    (`parts/d-talk.png`), and prints where the graph and the count stand, which `VBOX` and `CBOX` in `gen_room.py` repeat.
+  - **The page draws the graph:** `voice_strip()` uses the lab's own sum (`voicePath` in the lab page: columns of 3 px, 3 px
+    apart, mirrored round a middle line, colour `#7fd3e6`) to draw one strip of 343 columns, and `.vox` shows 93 of them. The
+    strip steps two columns to the left every 80 ms, the lab's speed, with `steps()` and no script. One round is 250 columns,
+    ten seconds; the last 93 columns repeat the first 93, and the voice drops to the middle line at the join, so the loop has
+    no jump. The window is cut to a point at both ends with `clip-path`, where the lab shrinks the columns one by one.
+  - **The count follows:** `parts/d-talk-count.png` is the lab's count from 0:00 to 0:09 as one strip, stepped once a second
+    in time with the graph. It starts again at 0:00 with the loop, which a real call would not do.
+  - **Still when asked:** with reduced motion nothing moves and the screen reads 0:04, as the lab's own picture does.
+  - **Checked:** `test_room.js` reads the strip two seconds apart at 1440 and 390 (it moves, and the count matches) and with
+    reduced motion (0 columns, 0:04). No sideways scroll at 1440, 1920, 1024, 820 and 390. Looked at on the canvas, where the
+    row is in the last board of each width.
+  - **Open:** the wrist computer has a voice sample too ("Talking. Just answer." over the open page), not shown yet.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.

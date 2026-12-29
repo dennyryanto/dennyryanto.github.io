@@ -12,6 +12,9 @@ const JOBS = [['Badge-crew.dc.html', '.bd-body', 'badge']];     // page, what to
 const BARE = [['Wrist-arm.dc.html', '.wr-onarm', 'wrist-arm', { x: 0, y: 95, width: 1873, height: 900 }]];
 // the computer by itself, once for each page the dial turns to. The first is cut from the page with the arm.
 const UNITS = [['Wrist-arm.dc.html', 'wrist-time'], ['Wrist-body.dc.html', 'wrist-body'], ['Wrist-outside.dc.html', 'wrist-outside'], ['Wrist-job.dc.html', 'wrist-job'], ['Wrist-back.dc.html', 'wrist-back']];
+// a screen with a voice on it, taken without the voice graph so the page can draw the graph moving, and the count of seconds
+// from 0:00 to 0:09 as one tall strip that the page steps through: page, what to hide, what to stack, name
+const VOICE = [['Crew-iPad-talk.dc.html', 'svg.voice', '.talk__count', 'd-talk']];
 // whole pages taken at twice their size, for the rows of the project page: page, name
 const SHOTS = [['Crew-iPad-alarm.dc.html', 'd-fire1'], ['Crew-iPad-fire.dc.html', 'd-fire2'], ['Crew-iPad-safe.dc.html', 'd-fire3'], ['Crew-iPad-clear.dc.html', 'd-fire4'],
   ['Badge.dc.html', 'd-badge'], ['Badge-finger.dc.html', 'd-finger'], ['Badge-ways.dc.html', 'd-ways']];
@@ -49,6 +52,33 @@ const SHOTS = [['Crew-iPad-alarm.dc.html', 'd-fire1'], ['Crew-iPad-fire.dc.html'
     const r = await p.locator('.wr-unit').first().boundingBox();
     await p.locator('.wr-unit').first().screenshot({ path: path.join(OUT, name + '.png') });
     console.log(name, r.width * 2, 'x', r.height * 2);
+    await p.close();
+  }
+  for (const [file, hide, count, name] of VOICE) {
+    const [, w, h] = fs.readFileSync(path.join(LAB, 'project', file), 'utf8').match(/"width":(\d+),"height":(\d+)/);
+    const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    await p.route('**/support.js', (r) => r.fulfill({ contentType: 'text/javascript', body: RT }));
+    await p.goto('file://' + path.join(LAB, 'project', file));
+    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
+    const box = (s) => p.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }, s);
+    console.log(name, w * 2, 'x', h * 2, 'graph at', JSON.stringify(await box(hide)), 'count at', JSON.stringify(await box(count)),
+      'graph', await p.evaluate((s) => document.querySelector(s).getAttribute('viewBox') + ' ' + getComputedStyle(document.querySelector(s)).fill, hide));
+    await p.addStyleTag({ content: hide + '{visibility:hidden !important}' });
+    await p.screenshot({ path: path.join(OUT, name + '.png') });
+    // ten copies of the count, one under the other, on the panel's own ground. The strip is taller than the screen, so the
+    // window is made taller first, and the copies stand on the body, where the page's own frame cannot cut them
+    const H = Math.round((await box(count))[3]);
+    await p.setViewportSize({ width: +w, height: Math.max(+h, H * 10) }); await p.waitForTimeout(400);
+    const size = await p.evaluate(([s, H]) => {
+      const el = document.querySelector(s), W = 360;
+      let bg = 'transparent'; for (let q = el; q && /transparent|rgba\(0, 0, 0, 0\)/.test(bg); q = q.parentElement) bg = getComputedStyle(q).backgroundColor;
+      const box = document.createElement('div'); box.className = el.closest('.g-page').className;
+      box.style.cssText = `position:absolute;left:0;top:0;z-index:99999;width:${W}px;height:${H * 10}px;background:${bg}`;
+      for (let i = 0; i < 10; i++) { const c = el.cloneNode(true); c.textContent = '0:0' + i; c.style.cssText = `margin:0;width:${W}px;height:${H}px;overflow:hidden`; box.appendChild(c); }
+      document.body.appendChild(box); return [W, H * 10];
+    }, [count, H]);
+    await p.screenshot({ path: path.join(OUT, name + '-count.png'), clip: { x: 0, y: 0, width: size[0], height: size[1] } });
+    console.log(name + '-count', size[0] * 2, 'x', size[1] * 2);
     await p.close();
   }
   for (const [file, name] of SHOTS) {
