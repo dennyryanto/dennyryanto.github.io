@@ -1,0 +1,22 @@
+{
+ "BDDPD9": {"blob": "/_blob/2ffe8ef16dbb0caeccea0c2fc044c9a8", "title": "Minsang Choi", "short": "Minsang Choi's site", "by": "Minsang Choi", "url": "https://minsangchoi.com/", "group": "name", "still": true, "id": "01M4RCDDEBZFK1H0WZKFBDDPD9",
+  "take": "The years sit on the name's line, small and grey. The sentence comes under both. The years belong to the name, so they cannot be read as more of the sentence."},
+ "W425GR": {"blob": "/_blob/6514e6d9215cd9c96988140654d22931", "title": "Frosted Glass Portfolio Cards UI", "short": "Frosted glass cards", "by": "Refraction", "url": "https://x.com/refractionweb/status/1993434672127467945", "group": "name", "still": false, "id": "01M50P8WGQA8GZHXR6J0W425GR",
+  "take": "Cards of frosted glass. Each row is a name with its category straight under it, grey and a little smaller. Nothing else is in the row, so grey is enough."},
+ "4PBN5S": {"blob": "/_blob/9182f5a6103a4ea48f1c5d31691c191e", "title": "Minimal Designer Portfolio with Focus Hover and Transitions", "short": "A list with dates at the far end", "by": "Jace", "url": "https://x.com/JaceThings/status/2053219696250417640", "group": "name", "still": true, "id": "01M4Y775NY3Y9AGSXBS84PBN5S",
+  "take": "The name is on the left and the date at the far right of the same row, small and grey. The distance between them does the separating."},
+ "DZBRBX": {"blob": "/_blob/04f01b14529366274bf7a4173d52ec8d", "title": "Street Style Fashion Editorial Case Study", "short": "A case study header", "by": "Georgi", "url": "https://x.com/GotinGeorgiG/status/1995915628562051112", "group": "table", "still": false, "id": "01M4ZZG3C63228SCCZ7YDZBRBX",
+  "take": "The subtitle is the title's face in grey, one size down. The facts go to a table at the side: label in grey, value in black, a thin line between the rows."},
+ "HTC5GN": {"blob": "/_blob/ec854c5b894456bd5bd7261e31bf8fb4", "title": "Interactive Dark Mode Portfolio Case Study Slider", "short": "A case study card", "by": "Widya Bayu W", "url": "https://x.com/RalconStudio/status/2004492392595144750", "group": "table", "still": true, "id": "01M4ZMBS8SCRGQMZPP6DHTC5GN",
+  "take": "The client's name sits small above the title. Year, timeline and services are rows under it, and the services are chips."},
+ "NH62HF": {"blob": "/_blob/115d90eacb435dc83ee6545996372347", "title": "Agency Website Navigation and Drawer Menu Animation", "short": "A table of works", "by": "Dhimas Putra", "url": "https://x.com/halodhimas/status/2053056962922004644", "group": "table", "still": true, "id": "01M4Y78C1K2NMCV7VB3ENH62HF",
+  "take": "The list of work is a table. Industry, year, brand and scope each have a column, and the brand is the only dark text in a row."},
+ "9N1NBX": {"blob": "/_blob/75513480e8c7fbea388068c2d265d7c8", "title": "Forma Architecture Studio Mobile Experience", "short": "Project facts on a phone", "by": "Tony", "url": "https://x.com/Tony_dsgn/status/2001889584234553556", "group": "table", "still": false, "id": "01M4ZT6MTERN1FMA4Q2V9N1NBX",
+  "take": "Year, location and type are rows at the foot of the screen, label on the left and value on the right. The face is a mono, which we ruled out, but the rows work in any face."},
+ "B2067Z": {"blob": "/_blob/87ae8c6ab88335df28ee57a5cccc30b9", "title": "Trifold Portfolio Interaction and Theme Toggle", "short": "Tags in boxes", "by": "Nick Stepuk", "url": "https://x.com/stfnco/status/2000929029931905086", "group": "voice", "still": true, "id": "01M4ZXA91VCW7KR0M4ZBB2067Z",
+  "take": "Each row is a name, then its tags in small boxes, then the year. The box makes a tag read as a different kind of thing from the name."},
+ "RKDT4C": {"blob": "/_blob/93bee3872eb13f20144beceda76e910d", "title": "Interactive Bento Portfolio with Retro Screen Drawer", "short": "A career as a timeline", "by": "Mackenzie Child", "url": "https://x.com/mackenziechild/status/1995572135511900503", "group": "voice", "still": true, "id": "01M50FM7QPM36X6ZX59XRKDT4C",
+  "take": "Role and company share a line with a dot between them. The dates sit under it in a small mono face."},
+ "1GBHYJ": {"blob": "/_blob/169f4e998346e8244b86983160ed4022", "title": "Minimalist Personal Portfolio with Hover Previews", "short": "The year leads the line", "by": "bobby giangeruso", "url": "https://x.com/_bgian/status/2105434285205541183", "group": "voice", "still": true, "id": "01M5NZ7DX9VGDG7SFSFZ1GBHYJ",
+  "take": "The year has its own column at the start of each line. The sentence follows in the same face and size, and the column alone tells them apart."}
+}

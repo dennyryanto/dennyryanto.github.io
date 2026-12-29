@@ -1807,6 +1807,16 @@ Sources in `design/mockups/worlds/`.
     Mona Sans (`FACT`: wdth 80, weight 500, 14 px, 13 on a phone; 15 in the list of more rooms), so the page uses three
     widths of one family: wide for names, regular for text, narrow for facts. Open: whether "title" meant the sentence
     above it or the project's name, and whether the fact labels of the project page should take the narrow cut too.
+  - **Role line, references and five ways (same day):** the owner then asked for references from ui-catalogue "on how to
+    do this subtitle or subheader". Board `moodboard/gen_sub.py` ("The role line: references and five ways", first page of
+    the canvas; credits in `sub_refs.json`, the stills only on the canvas). Ten designs kept of 24 looked at. What they
+    say: none sets the fact as a plain line under a sentence, which is where ours sits; they put it on the name's line,
+    straight under the name, or in a column or table of its own; in one face it is smaller and grey; a second look is a
+    mono (ruled out here) or a box. Five ways drawn on the LinkAja band at a 1440 window and on a phone, with the top
+    line of the next band over the foot: A under the sentence in the narrow cut (what is built), B on the name's line in
+    the text face, small and grey, and under the name on a phone (my pick: the stacked bands then say name and role),
+    C under the name in the narrow cut, D the role in a chip of glass, E two rows with labels (runs into the picture on a
+    phone; better for the top of a project page). Nothing is built from the board yet: it waits for the owner's choice.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
