@@ -1817,6 +1817,12 @@ Sources in `design/mockups/worlds/`.
     the text face, small and grey, and under the name on a phone (my pick: the stacked bands then say name and role),
     C under the name in the narrow cut, D the role in a chip of glass, E two rows with labels (runs into the picture on a
     phone; better for the top of a project page). Nothing is built from the board yet: it waits for the owner's choice.
+  - **Pressed row runs edge to edge (same day):** the owner, on a phone screenshot of "More rooms" with the Dash row lit
+    only as wide as the text: "The selected or active state needs to be edge to edge or full width". The lit state of a
+    row (`.rest-row`) now fills the full width of the window (a spread shadow of the same tint, cut to the row's height
+    with `clip-path: inset(0 -100vmax)`), while the thin lines between rows stay as wide as the text. It shows on press
+    and on keyboard focus, and on hover only where a pointer can hover, so it no longer stays lit after a tap. Checked
+    with the state forced at a phone size and at 1440 wide; no sideways scroll. Not checked on a real phone.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of

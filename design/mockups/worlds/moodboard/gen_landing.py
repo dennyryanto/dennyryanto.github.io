@@ -317,7 +317,9 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 .cell-note{{margin-left:auto;font-weight:400;color:var(--soft)}}.cell-note + .ic{{margin-left:0}}
 .card-foot > .cell{{margin:0 -26px;padding:0 20px 0 26px;border-radius:0 0 15px 15px}}
 .rest-row > .ic{{position:absolute;right:4px;top:26px;color:{MUTED}}}
-.rest-row:hover{{background:rgba(255,255,255,.04)}}
+.rest-row:active,.rest-row:focus-visible{{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}
+.rest-row{{--row:rgba(255,255,255,.07);-webkit-tap-highlight-color:transparent}}
+@media (hover: hover){{.rest-row:hover{{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}}}
 .bar-do:hover{{color:var(--solidInk)}}.bar-quiet:hover{{color:var(--on)}}
 .c0{{view-timeline-name:--c0}}.c1{{view-timeline-name:--c1}}.c2{{view-timeline-name:--c2}}.c3{{view-timeline-name:--c3}}.c4{{view-timeline-name:--c4}}
 .c0,.c1,.c2,.c3,.c4{{view-timeline-axis:block;view-timeline-inset:46% 46%}}
