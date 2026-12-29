@@ -1922,6 +1922,25 @@ Sources in `design/mockups/worlds/`.
       on a phone: A "Design leadership, measured in outcomes." (now), B "I lead design that moves the numbers." (my
       pick), C "Design strategy, turned into results.", D "I build design teams that deliver results.", E "Lower cost,
       higher conversion." All fit in two lines at 1440. The landing keeps A until the owner picks.
+  - **The all-screen badge on the space station page (same day):** the owner: "There's an update on the badge design on
+    the space station part". The lab's badge (experiments-lab `main`, pull request 27) is now a screen for its whole
+    front, with one light strip, a line of words under it, the key on the side and the finger reader in the key.
+    - *The badge on the table.* One picture for each of the lab's eight states, cut from its "what the screen shows"
+      page (`grab_parts.js`, `Badge-screens.dc.html`): at rest, you talk, someone talks, a voice waits, the ship asks,
+      a notice, alarm, charge it. The page shows the chosen one; "The ship asks" is shown first, because it has the
+      light, the print and the arrow at the key. The page still draws the depth itself (no render, seen from straight
+      above): bevel, glass, shadows, the cord, the glow of the light on the table, and now the key as a nub on the
+      right side, lit where the lab lights it. A dark veil over the strip moves the light for a voice and an alarm,
+      in the lab's own steps, and not at all with reduced motion. The old three-part light, the square key on the
+      face and the green print over it are gone.
+    - *Rows.* The three sheets (front and sides, whose finger, four ways to wear it) are taken again from the lab, and
+      one is added: the six screens of a yes to the ship (`Badge-yes.dc.html`).
+    - *Credit.* The references line now names Meta's Muse Charm, which the lab's README gives as the source of the
+      all-screen badge.
+    - *Checked:* `test_room.js` (each of the eight choices shows its own screen, light colour, movement and key, by
+      click and by keyboard; no movement with reduced motion), and looked at 1440, 820 and 390 in Chromium. The check
+      of the canvas leaves the new pictures out, so they were looked at in the local build only. Not on a real phone,
+      Safari or Firefox.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of

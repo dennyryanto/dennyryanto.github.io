@@ -29,13 +29,15 @@ const { chromium } = require('playwright');
     }
     await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(150);
     out.push('first picture after 500 px: ' + await y('.hero .pic'));
-    // the badge: which parts of the light are lit, and the finger reader, before a choice and after each one
-    const lit = () => p.evaluate(() => { const on = [...document.querySelectorAll('.bdg-lt')].filter((e) => getComputedStyle(e).opacity === '1');
-      return (on.length ? [...on[0].children].map((i) => i.className || '-').join('') : '---') + (on.length > 1 ? ' (' + on.length + ' layers)' : '') + ', reader ' + (getComputedStyle(document.querySelector('.bdg-rd')).opacity === '1' ? 'green' : 'off'); });
+    // the badge: which screen is shown, the colour its light throws, whether the light moves and whether the key is lit,
+    // before a choice and after each one
+    const lit = () => p.evaluate(() => { const on = [...document.querySelectorAll('.bdg-scr')].map((e, i) => getComputedStyle(e).opacity === '1' ? i : '').join('');
+      const cs = getComputedStyle(document.querySelector('.bdg')), dim = getComputedStyle(document.querySelector('.bdg-dim')).animationName, key = getComputedStyle(document.querySelector('.bdg-key')).backgroundImage;
+      return 'screen ' + on + ' light ' + (cs.getPropertyValue('--lc').trim() || 'off') + (dim !== 'none' ? ' ' + dim : '') + (/255, 255, 255/.test(key) ? ' key lit' : ''); });
     await p.evaluate(() => document.querySelector('.bdg').scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
     const states = ['no choice: ' + await lit()];
-    for (let k = 0; k < 6; k++) { await p.locator('.st' + k).click(); states.push(k + ': ' + await lit()); }
-    out.push('badge light. ' + states.join('; '));
+    for (let k = 0; k < 8; k++) { await p.locator('.st' + k).click(); states.push(k + ': ' + await lit()); }
+    out.push('badge. ' + states.join('; '));
     await p.keyboard.press('ArrowUp'); out.push('badge, arrow up on the keyboard: ' + await lit());
     // the wrist computer: which page its screen shows and which sentence is under the dial, before a choice and after each one
     const shown = () => p.evaluate(() => { const on = [...document.querySelectorAll('.wst-face img')].map((e, i) => getComputedStyle(e).opacity === '1' ? i : '').join('');

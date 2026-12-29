@@ -6,7 +6,8 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const [, , LAB, OUT] = process.argv;
 const src = fs.readFileSync(path.join(LAB, 'build/shot.js'), 'utf8');
 const RT = (0, eval)(src.slice(src.indexOf('const RT=') + 9, src.indexOf('`;\n(async') + 1));
-const JOBS = [['Badge-crew.dc.html', '.bd-body', 'badge']];     // page, what to cut, name
+// the badge is all screen now, so each state is a picture of its own: the eight of the lab's "what the screen shows" page
+const JOBS = [['Badge-screens.dc.html', '.bf-body', 'badge', 1960, 6]];     // page, what to cut, name, the page's width, how many times its size
 // the arm of the suit without the computer on it, so the page can lay the computer on the arm and put a shadow between them:
 // page, what to hide, name, the part of the page to keep (the arm's own box)
 const BARE = [['Wrist-arm.dc.html', '.wr-onarm', 'wrist-arm', { x: 0, y: 95, width: 1873, height: 900 }]];
@@ -17,11 +18,11 @@ const UNITS = [['Wrist-arm.dc.html', 'wrist-time'], ['Wrist-body.dc.html', 'wris
 const VOICE = [['Crew-iPad-talk.dc.html', 'svg.voice', '.talk__count', 'd-talk']];
 // whole pages taken at twice their size, for the rows of the project page: page, name
 const SHOTS = [['Crew-iPad-alarm.dc.html', 'd-fire1'], ['Crew-iPad-fire.dc.html', 'd-fire2'], ['Crew-iPad-safe.dc.html', 'd-fire3'], ['Crew-iPad-clear.dc.html', 'd-fire4'],
-  ['Badge.dc.html', 'd-badge'], ['Badge-finger.dc.html', 'd-finger'], ['Badge-ways.dc.html', 'd-ways']];
+  ['Badge.dc.html', 'd-badge'], ['Badge-yes.dc.html', 'd-yes'], ['Badge-finger.dc.html', 'd-finger'], ['Badge-ways.dc.html', 'd-ways']];
 (async () => {
   const b = await chromium.launch();
-  for (const [file, sel, name] of JOBS) {
-    const p = await b.newPage({ viewport: { width: 1240, height: 1800 }, deviceScaleFactor: 8 });
+  for (const [file, sel, name, pw, times] of JOBS) {
+    const p = await b.newPage({ viewport: { width: pw, height: 1800 }, deviceScaleFactor: times, reducedMotion: 'reduce' });
     await p.route('**/support.js', (r) => r.fulfill({ contentType: 'text/javascript', body: RT }));
     await p.goto('file://' + path.join(LAB, 'project', file));
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
