@@ -1730,6 +1730,16 @@ Sources in `design/mockups/worlds/`.
     widths. `shot_cascade.js` takes the window at several scroll stops. Not checked: a real phone, Safari, a screen reader.
   - **Open:** whether the paragraph stays between the door and the first band; whether the six other projects get bands when
     their rooms have work in them; the door on a phone still has its words under the picture and not on it.
+- **Typeface pairings (2026-12-29):** the owner asked to "see some typeface pairings". Board `moodboard/gen_pairs.py`, page
+  "Typeface pairings" on the canvas. Six pairs of a heading face and a text face, each set on the same real pieces of the
+  landing (bar, door, paragraph, the Komunal band, three rows, the foot) at three quarters of their size; the pieces come
+  from `gen_landing.py` and only the faces, weights and heading sizes change, through variables on each sample.
+  - A. Unbounded with Hanken Grotesk (on the pages now). B. Unbounded with Plus Jakarta Sans. C. Mona Sans, wide (wdth 125)
+    for headings and regular for text (my pick). D. Funnel Display with Funnel Sans. E. Geist for everything. F. Archivo
+    wide and heavy with Hanken Grotesk (the heading face of the live site; Switzer, its text face, is not on Google Fonts and
+    is not shown).
+  - All eight faces load from Google Fonts. Nothing is decided: the pages still use A.
+  - **Not checked:** phone widths, and how each face holds up in the long text of a project page.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.
