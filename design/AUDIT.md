@@ -1582,7 +1582,7 @@ Sources in `design/mockups/worlds/`.
     own stand-in viewer and saves one element with nothing behind it; the five badges it made are in `worlds/parts/`. The Badge
     part opened with four of them on a dark table, the captain's badge cut by the right edge. The seventh review replaced
     that with one badge.
-  - **Canvas:** the page is about 17,200 px in a tall frame, so it is three boards at desktop width and two at phone width,
+  - **Canvas:** the page is about 18,500 px in a tall frame (17,200 before the wrist computer got a part of its own), so it is three boards at desktop width and two at phone width,
     cut where a row begins and of about equal height (`shot_room.js` writes the cuts, and measures in a tall frame because the
     row sizes depend on the window's height).
   - **Checked:** `test_room.js` at 1440 and 390: each part marks its own link; the wall, shell and sentence of a row have
@@ -1634,6 +1634,29 @@ Sources in `design/mockups/worlds/`.
   - **Board** (`moodboard/gen_buttons.py`, "Buttons with arrows, and one badge"): the three kinds, the four arrows, before
     and now, what changed in the Badge part, and twelve references with credits (`btn_refs.json`): eight designs and four app
     screens.
+- **The wrist computer on its arm, with no frame (2026-12-29):** the owner's note: "let's move to the wrist computer and give it
+  the same treatment, exclude the frame and bring out the arm into the edge of the page". The Spacewalk part showed the lab's
+  drawing of the arm inside a drawn frame; that row is gone and `wrist()` in `gen_room.py` takes its place.
+  - **Two cut-outs:** `grab_parts.js` takes the arm of the suit from the lab's `Wrist-arm` page with the computer hidden and
+    nothing behind it (`wrist-arm.png`), and the computer by itself once for each page the dial turns to (`wrist-time`, `-body`,
+    `-outside`, `-job`, `-back`), all in `worlds/parts/`. The page lays the computer on the arm, so it can put shadows between
+    the two.
+  - **Placement:** the arm lies flat, seen from straight above, turned 4 degrees (`WZ`), and comes in from the left edge of the
+    screen, which cuts its sleeve. In a wide window it is 94 percent of the width, so the glove ends near the right edge. On a
+    phone it is wider than the screen, so the computer can be read and the right edge cuts the glove.
+  - **Depth, drawn by the page as on the badge:** the arm has a shadow on the table and is shaded as a round sleeve, lighter
+    along the top and dark along the bottom (`.wst-round`, masked with the arm's own picture). The computer has three shadows
+    falling on the arm, a bevelled edge, glass with the same soft glare set into the housing, two raised keys and a dial shaded
+    as a roller.
+  - **The dial works:** under the arm, "Turn the dial to see a page" has the five pages, Time, Body, Outside, Job and Way back.
+    Choosing one changes the screen on the arm and the sentence under the row. It is the badge's mechanism: radio buttons and
+    `:has()`, no script, and the arrow keys work.
+  - **Captions:** four, level, each with a dot and an upright line, placed by `projw()`: the strap, the keys, the dial and the
+    large type. On a phone two of the lines are longer so that captions on one side stand clear of each other.
+  - **Checked:** `test_room.js` at 1440, 390 and 1440 with reduced motion: each of the five choices shows its own page and its
+    own sentence, and the arrow key moves to the page before. The arm starts left of the screen at both widths. No sideways
+    scroll at 1440, 1920, 1024, 820 and 390. Looked at on the canvas after the update; choosing a page was tested in a local
+    copy, not clicked on the canvas.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.

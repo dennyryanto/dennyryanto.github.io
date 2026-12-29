@@ -274,7 +274,7 @@ a:hover > .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:trans
 def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html"):
     b = b or page()
     if plain:
-        b = b.replace(' onPointerMove="{{ move }}"', "").replace('src="/_blob/', 'src="blob/')
+        b = b.replace(' onPointerMove="{{ move }}"', "").replace('src="/_blob/', 'src="blob/').replace('url(/_blob/', 'url(blob/')
         return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title}</title>\n{LINKTAG}\n{STYLE}\n</head>\n<body>\n{b}\n</body>\n</html>\n'
     props = json.dumps({"$preview": {"width": 1440, "height": SIZES.get(key, 6400)}})
     return f'''<!doctype html>

@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
     const top = await p.evaluate(() => document.querySelector('#medic .ex').getBoundingClientRect().top + scrollY);
     for (const d of [-h + 60, -h / 2, 0, h / 2]) {
       await p.evaluate((v) => scrollTo(0, v), top + d); await p.waitForTimeout(150);
-      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.bdg-box'));
+      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.bdg-box') + ', wrist ' + await y('.wst-box'));
     }
     const r = await p.evaluate(() => { const e = document.querySelector('.reel').getBoundingClientRect(); return [e.top + scrollY, e.height]; });
     for (const f of [0, 0.5, 1]) {
@@ -37,6 +37,15 @@ const { chromium } = require('playwright');
     for (let k = 0; k < 6; k++) { await p.locator('.st' + k).click(); states.push(k + ': ' + await lit()); }
     out.push('badge light. ' + states.join('; '));
     await p.keyboard.press('ArrowUp'); out.push('badge, arrow up on the keyboard: ' + await lit());
+    // the wrist computer: which page its screen shows and which sentence is under the dial, before a choice and after each one
+    const shown = () => p.evaluate(() => { const on = [...document.querySelectorAll('.wst-face img')].map((e, i) => getComputedStyle(e).opacity === '1' ? i : '').join('');
+      const d = [...document.querySelectorAll('.wst-d')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.textContent.split(' ')[0]).join('+'); return on + ' "' + d + '"'; });
+    await p.evaluate(() => document.querySelector('.wst').scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
+    const pages = ['no choice: ' + await shown()];
+    for (let k = 0; k < 5; k++) { await p.locator('.pg' + k).click(); await p.waitForTimeout(700); pages.push(k + ': ' + await shown()); }
+    out.push('wrist page. ' + pages.join('; '));
+    await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700); out.push('wrist, arrow left on the keyboard: ' + await shown());
+    out.push('wrist arm, left edge ' + await p.evaluate(() => Math.round(document.querySelector('.wst-arm').getBoundingClientRect().left)) + ', right edge ' + await p.evaluate(() => Math.round(document.querySelector('.wst-arm').getBoundingClientRect().right)) + ' of ' + w);
     console.log(w, rm, '\n  ' + out.join('\n  '));
     await p.close();
   }

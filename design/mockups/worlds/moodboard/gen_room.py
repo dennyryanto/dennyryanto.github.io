@@ -35,8 +35,7 @@ PARTS = [
   ("d-fire4", "All clear, with what happened and when.", "All clear, with the times of each step from the alarm to its end", 2420, 1668, "wall", "lead", GREEN)]),
  ("spacewalk", "Spacewalk", "Both ends of the radio read the same numbers. What runs out first decides when to turn back.", [
   ("s-suit", "Inside: whoever watches sees the whole suit.",
-   "The suit display inside the station: Vance has 3 hours 6 minutes before turning back, with air, heart rate and supplies around a drawing of the suit", 1820, 1254, "wall", "lead", COOL),
-  ("d-wrist", "Outside: the computer on the wrist, with keys and a dial for a gloved hand.", "The computer on the arm of the space suit, showing the same 3 hours 6 minutes", 1600, 742, "sheet", "side", COOL)]),
+   "The suit display inside the station: Vance has 3 hours 6 minutes before turning back, with air, heart rate and supplies around a drawing of the suit", 1820, 1254, "wall", "lead", COOL)]),
  ("badge", "Badge", "For talking inside the station. The ship knows where everyone is, so you call a person and not a room.", [
   ("d-badge", "Hold the key and say a name. Three presses raise the alarm.", "The crew badge drawn from the front and the side, the size of an ID card, with the light, the key, the speaker and the switch for Quiet marked", 2480, 1668, "sheet", "side", COOL),
   ("d-finger", "Your finger gives your orders. If it is damp, dry or in a glove, an order needs the code at a wall.", "Three cases for the finger reader, your finger, not read and someone else's, with what each may do: talk, ask the ship, give an order, raise the alarm", 2480, 1668, "sheet", "side", COOL),
@@ -83,6 +82,33 @@ _SVG = '<svg class="bdg-cord {c}" viewBox="-700 -330 1348 744" fill="none" strok
 CORD = (_SVG.format(c="shade", b="".join(f'<path d="{d}" stroke="#000" stroke-width="19"/>' for d in _LOOPS))
         + _SVG.format(c="", b='<defs><linearGradient id="clipface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74767e"/><stop offset=".3" stop-color="#3d3f45"/><stop offset="1" stop-color="#1d1e22"/></linearGradient></defs>'
                       + "".join(_tube(d) for d in _LOOPS) + _clip(100) + _clip(548)))
+# The computer on the wrist gets the same treatment as the badge, and no frame: the arm of the suit is cut out of the lab page
+# without the computer (grab_parts.js), comes in from the edge of the screen and lies flat, turned a little. The computer is laid
+# on it as a layer of its own, so the page can put shadows between the two, glass over the screen and a raised edge on the keys.
+# The dial turns the pages, so the pages can be chosen: name, what it shows, picture.
+WZ = -4                            # the arm is turned by this many degrees
+AH = 900 / 1873                    # the arm's height over its width
+PAGES = [("Time", "Turn back in counts down, and Outside for counts up.", "w-time"),
+         ("Body", "Helmet CO2, heart and warmth, each beside its usual range.", "w-body"),
+         ("Outside", "Time to sunset, the orbit, and how hot the handrail is.", "w-outside"),
+         ("Job", "One step at a time, with its part lit in the drawing.", "w-job"),
+         ("Way back", "How far the airlock is, and which rail leads to it.", "w-back")]
+WRIST = ("The computer on the arm of the space suit, seen from straight above. The arm comes in from the edge of the page. The screen shows 3 hours 6 minutes before turning back, and beside it are two keys and a thumb dial",
+         "Outside: the computer on the wrist, with keys and a dial for a gloved hand.")
+# a caption: where it points on the arm's picture (across and down, 0 to 1), up or down, which way its words run, how long its line
+# is (in arm widths) in a wide window and on a phone, where two captions share a level and one has to stand clear of the other,
+# the words
+WTAGS = [(.216, .06, "up", "l", .06, .06, "Strapped to the arm of the suit"),
+         (.668, .298, "up", "r", .14, .21, "Two keys, named on the screen"),
+         (.7443, .493, "dn", "r", .25, .25, "A thumb dial turns the pages"),
+         (.17, .783, "dn", "l", .13, .13, "Large type, read at arm's length through a visor")]
+
+def projw(u, v):
+    """the same as proj(), for the arm"""
+    a = math.radians(WZ)
+    x, y = u - .5, (v - .5) * AH
+    return (.5 + x * math.cos(a) - y * math.sin(a)) * 100, (AH / 2 + x * math.sin(a) + y * math.cos(a)) / AH * 100
+
 GLYPH = '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><path d="M48 44V64M48 71V84M39 84V46A9 9 0 0 1 57 46V60M57 68V84M30 66V46A18 18 0 0 1 66 46V84M30 73V80M21 74V46A27 27 0 0 1 75 46V54M75 61V76M12 52V46A36 36 0 0 1 84 46V68M12 59V68"/></svg>'
 RULES = ["Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.",
          "Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.",
@@ -163,12 +189,52 @@ def badge():     # the badge on a table, seen from above, and beside it the stat
 </figure>'''
 
 
+def wrist():     # the computer on the arm of the suit, with no frame: the arm comes in from the edge of the screen
+    alt, say = WRIST
+    pics = "\n".join(f'<img class="p{k}" src="{L.PICS[key]}" alt="{e(alt) if k == 0 else ""}">' for k, (_, _, key) in enumerate(PAGES))
+    tags = "\n".join(f'<span class="wst-tag {d} {side}" style="left: {x:.2f}%; top: {y:.2f}%; --ln: {ln}; --lp: {lp}"><span>{e(t)}</span></span>'
+                     for (x, y), d, side, ln, lp, t in ((projw(u, v), d, side, ln, lp, t) for u, v, d, side, ln, lp, t in WTAGS))
+    pages = "\n".join(f'<label class="pg pg{k}"><input type="radio" name="wst-page" value="{k}"><span>{n}</span></label>' for k, (n, _, _) in enumerate(PAGES))
+    says = "\n".join(f'<p class="wst-d d{k}" style="margin: 0">{e(d)}</p>' for k, (_, d, _) in enumerate(PAGES))
+    return f'''<figure class="ex wst" style="margin: 0">
+<div class="wst-stage">
+<div class="wst-box">
+<div class="wst-obj">
+<img class="wst-arm" src="{L.PICS["w-arm"]}" alt="">
+<i class="wst-round" aria-hidden="true" style="-webkit-mask-image: url({L.PICS["w-arm"]}); mask-image: url({L.PICS["w-arm"]})"></i>
+<div class="wst-unit">
+<i class="wst-sh far" aria-hidden="true"></i><i class="wst-sh mid" aria-hidden="true"></i><i class="wst-sh near" aria-hidden="true"></i>
+<div class="wst-face">
+{pics}
+<i class="wst-glass" aria-hidden="true"></i>
+<i class="wst-key k1" aria-hidden="true"></i><i class="wst-dial" aria-hidden="true"></i><i class="wst-key k2" aria-hidden="true"></i>
+<i class="wst-edge" aria-hidden="true"></i>
+</div>
+</div>
+</div>
+{tags}
+</div>
+</div>
+<figcaption class="wst-side" style="{PAD}">
+<p class="wst-say" style="margin: 0">{e(say)}</p>
+<fieldset class="wst-pages" style="margin: 0; min-width: 0">
+<legend>Turn the dial to see a page</legend>
+<div class="wst-row">
+{pages}
+</div>
+{says}
+</fieldset>
+</figcaption>
+</figure>'''
+
+
 def part(i, cid, name, why, rows):
     out, flip = [], False
     if cid == "badge": out.append(badge())
     for k, r in enumerate(rows):
         out.append(row(k, flip, *r))
         if r[6] == "side": flip = not flip
+    if cid == "spacewalk": out.append(wrist())
     body = "\n".join(out)
     if cid == REEL:
         body = f'''<div class="reel" style="--n: {len(rows)}">
@@ -346,6 +412,48 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .st-n{{font-size:17px;line-height:1.3;font-weight:600}}
 .st-d{{grid-column:2;font-size:15px;line-height:1.35;color:#CFC7BB}}
 .bdg-note{{font-size:16px;line-height:1.45;color:#CFC7BB}}
+.wst{{position:relative;padding:0;--aw:min(94cqw,150vh);background:radial-gradient(46% 62% at 42% 46%,rgba(255,232,204,.13),rgba(255,232,204,0) 72%),radial-gradient(60% 80% at 20% 10%,rgba(255,224,188,.08),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
+.wst-stage{{position:relative;width:var(--aw);margin-left:calc(var(--aw) * -.03);padding:calc(var(--aw) * var(--pt,.03) + 40px) 0 calc(var(--aw) * .05 + 56px)}}
+.wst-box{{position:relative;aspect-ratio:1873 / 900;--dy:2cqw}}
+.wst-obj{{position:absolute;inset:0;transform:rotate({WZ}deg)}}
+.wst-arm{{position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(calc(var(--aw) * .003) calc(var(--aw) * .006) calc(var(--aw) * .005) rgba(0,0,0,.9)) drop-shadow(calc(var(--aw) * .016) calc(var(--aw) * .034) calc(var(--aw) * .034) rgba(0,0,0,.62))}}
+.wst-round{{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:linear-gradient(180deg,rgba(255,255,255,0) 10%,rgba(255,255,255,.085) 24%,rgba(255,255,255,.03) 44%,rgba(0,0,0,0) 56%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.6));pointer-events:none}}
+.wst-unit{{position:absolute;left:11.212%;top:19.222%;width:66.204%;height:60.444%;--ur:calc(var(--aw) * .0022)}}
+.wst-unit > *{{position:absolute;inset:0}}
+.wst-sh{{border-radius:var(--ur);background:#000}}
+.wst-sh.near{{inset:-.3%;opacity:.95;filter:blur(calc(var(--aw) * .003))}}
+.wst-sh.mid{{inset:1.6% -1.2% -4% 1.2%;opacity:.88;filter:blur(calc(var(--aw) * .009))}}
+.wst-sh.far{{inset:5% -3.6% -13% 3.6%;opacity:.66;filter:blur(calc(var(--aw) * .03))}}
+.wst-face{{border-radius:var(--ur);overflow:hidden;background:#26282d}}
+.wst-face > *{{position:absolute}}
+.wst-face img{{inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .16s linear}}
+.wst-face::before{{content:"";position:absolute;inset:0;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:calc(var(--aw) * .14);opacity:.06;mix-blend-mode:overlay;pointer-events:none}}
+.wst-glass{{left:1.855%;top:4.228%;width:76.774%;height:91.176%;z-index:2;box-shadow:inset calc(var(--aw) * .0016) calc(var(--aw) * .0032) calc(var(--aw) * .005) rgba(0,0,0,.9),inset calc(var(--aw) * -.0006) calc(var(--aw) * -.0012) calc(var(--aw) * .002) rgba(255,255,255,.14);background:linear-gradient(128deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 22%,rgba(255,255,255,0) 40%),linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.03) 38%,rgba(255,255,255,.07) 46%,rgba(255,255,255,.03) 54%,rgba(255,255,255,0) 62%),radial-gradient(90% 120% at 100% 100%,rgba(0,0,0,.26),rgba(0,0,0,0) 60%);background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,38% 0,0 0;background-repeat:no-repeat;pointer-events:none}}
+.wst-key, .wst-dial{{left:79.919%;width:18.065%;z-index:2;pointer-events:none}}
+.wst-key{{height:26.471%;background:linear-gradient(158deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 38%,rgba(0,0,0,.2));box-shadow:calc(var(--aw) * .0016) calc(var(--aw) * .0034) calc(var(--aw) * .004) rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.3),inset -1px calc(var(--aw) * -.0018) 0 rgba(0,0,0,.5)}}
+.wst-key.k1{{top:4.228%}}.wst-key.k2{{top:68.934%}}
+.wst-dial{{top:33.64%;height:32.353%;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,0) 26%,rgba(255,255,255,.13) 50%,rgba(0,0,0,0) 74%,rgba(0,0,0,.62));box-shadow:inset 0 calc(var(--aw) * .003) calc(var(--aw) * .005) rgba(0,0,0,.9),inset 0 calc(var(--aw) * -.002) calc(var(--aw) * .003) rgba(0,0,0,.6)}}
+.wst-edge{{inset:0;z-index:3;border-radius:var(--ur);padding:calc(var(--aw) * .0036);background:linear-gradient(128deg,rgba(255,255,255,.9),rgba(255,255,255,.3) 20%,rgba(255,255,255,.04) 44%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.88));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}}
+.wst:not(:has(input:checked)) .wst-face .p0, .wst:has(input[value="0"]:checked) .wst-face .p0, .wst:has(input[value="1"]:checked) .wst-face .p1, .wst:has(input[value="2"]:checked) .wst-face .p2, .wst:has(input[value="3"]:checked) .wst-face .p3, .wst:has(input[value="4"]:checked) .wst-face .p4{{opacity:1}}
+.wst:not(:has(input:checked)) .d0, .wst:has(input[value="0"]:checked) .d0, .wst:has(input[value="1"]:checked) .d1, .wst:has(input[value="2"]:checked) .d2, .wst:has(input[value="3"]:checked) .d3, .wst:has(input[value="4"]:checked) .d4{{display:block}}
+.wst-tag{{position:absolute;width:0;height:0;font-size:clamp(13px,1.1cqw,16px);line-height:1.3;white-space:nowrap;color:#CFC7BB;--len:calc(var(--aw) * var(--ln))}}
+.wst-tag::before{{content:"";position:absolute;left:0;width:1px;height:var(--len);background:currentColor;opacity:.6}}
+.wst-tag::after{{content:"";position:absolute;left:-2px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:currentColor}}
+.wst-tag > span{{position:absolute;text-shadow:0 0 8px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.8)}}
+.wst-tag.up::before{{bottom:0}}.wst-tag.up > span{{bottom:calc(var(--len) + 6px)}}
+.wst-tag.dn::before{{top:0}}.wst-tag.dn > span{{top:calc(var(--len) + 6px)}}
+.wst-tag.l > span{{left:0}}.wst-tag.r > span{{right:0}}
+.wst-side{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding-bottom:clamp(44px,6.4cqw,100px)}}
+.wst-say{{grid-column:1 / span 5;font-weight:300;font-size:clamp(21px,2.05cqw,29px);line-height:1.3;letter-spacing:-.005em}}
+.wst-pages{{grid-column:7 / span 6;padding:0;border:0}}
+.wst-pages legend{{padding:0 8px 8px;font-size:15px;line-height:1.3;color:#CFC7BB}}
+.wst-row{{display:flex;gap:2px;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:{L.R["l"]};background:rgba(255,255,255,.045)}}
+.pg{{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border-radius:{L.R["s"]};font-size:16px;line-height:1.3;font-weight:600;white-space:nowrap;cursor:pointer}}
+.pg input{{position:absolute;opacity:0;width:1px;height:1px;margin:0}}
+.pg:hover{{background:rgba(255,255,255,.06)}}
+.pg:has(:checked), .wst:not(:has(input:checked)) .pg0{{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}
+.pg:has(:focus-visible){{outline:2px solid currentColor;outline-offset:2px}}
+.wst-d{{display:none;padding:12px 8px 0;font-size:16px;line-height:1.45;color:#CFC7BB}}
 @media (prefers-reduced-motion: no-preference){{
 .bdg-lt.l2 i, .bdg-sp.l2 i{{animation:bdvoice 1.4s steps(1) infinite}}
 .bdg-lt.l4 i, .bdg-sp.l4 i{{animation:bdflash 1.2s steps(1) infinite}}
@@ -361,6 +469,8 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .par-cap{{animation:cap linear both;animation-timeline:view()}}
 .bdg-box{{animation:bdgmove linear both;animation-timeline:view()}}
 .bdg-glass{{animation:bdgglare linear both;animation-timeline:view()}}
+.wst-box{{animation:bdgmove linear both;animation-timeline:view()}}
+.wst-glass{{animation:bdgglare linear both;animation-timeline:view()}}
 .hero{{view-timeline-name:--hero;view-timeline-axis:block}}
 .hero .pic{{animation:heropic linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}}
 .hero .hero-h{{animation:herotext linear both;animation-timeline:--hero;animation-range:exit 0% exit 70%}}
@@ -384,6 +494,13 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 }}
 @container (max-width: 900px){{
 .bdg{{--bw:min(92cqw,620px)}}
+.wst{{--aw:min(120cqw,900px);--pt:.09}}
+.wst-stage{{margin-left:calc(var(--aw) * -.078)}}
+.wst-tag{{--len:calc(var(--aw) * var(--lp))}}
+.wst-side{{display:flex;flex-direction:column;gap:22px}}
+.wst-pages{{order:-1}}
+.wst-say{{font-size:21px;font-weight:400;line-height:1.35;letter-spacing:0}}
+.pg{{font-size:15px;padding:0 4px}}
 .bdg-in{{display:block;min-height:0;padding-top:0}}
 .bdg-stage{{position:relative;left:auto;top:auto;margin-left:calc(0px - clamp(20px, 6.7cqw, 96px) - var(--bw) * .018);padding:calc(var(--bw) * .37) 0 calc(var(--bw) * .2)}}
 .bdg-side{{margin-top:0;gap:20px}}
