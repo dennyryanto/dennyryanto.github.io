@@ -1889,6 +1889,26 @@ Sources in `design/mockups/worlds/`.
     - *Checked:* Chromium at 1440 by 900, 1366 by 650, 820 by 1100, 390 by 780, 375 by 553, 360 by 640; the tests
       `test_touch_hover`, `test_glass_landing`, `test_landing`, `test_glass_parallax`, `test_room` pass; the canvas draws
       both pages. Not checked: Safari, Firefox, a real phone (so `dvh`, the safe area and the 520 line are untried there).
+  - **Answers, darker glass and tracking (same day):** the owner: "Chrona is my own product, I stepped back on an
+    advisory role during my tenure at linkaja and Komunal, yes restore pm oversight. Yes darken the letters and I think
+    they're too tight together, check the kerning and tracking". On the canvas as version 1798553886.
+    - *Copy.* Chrona's role is "My own product, 2025 to now". Dash and Lumio: "Founder and director, VP of Design, 2016
+      to 2024. From 2021 I stepped back to an advisory role, as commissioner on its board." Komunal: "Senior Manager,
+      Product Design and PM oversight, 2024 to 2025"; it takes two lines in the strip on a phone. The decision desk was
+      not answered and stays "Independent consultant".
+    - *Glass over the doorway.* One more layer in the letters, under the sheen and over the baked picture: a dark tint
+      (rgba 26 22 18 at .6, `--dk`) from 65% to 83% of the picture's width, which is the opening and its lit side. It is
+      laid on the door behind the letters, so it does not drift with the picture inside them. Letters against what is
+      behind them, in the doorway: median 7.4:1 at 1440 (was 4.6), and 3:1 or more for 100% of the letter pixels at
+      1440, 99% at 1920, 95% at 820 and 91% at 390 wide (were 92, 91, 92 and 69). On the wall nothing changed (5.5:1).
+    - *Tracking.* Kerning is on and the face has it ("To" is 9.6 px and "AV" 12.1 px tighter than unkerned at 96 px).
+      The tightness was the tracking: the headline had -0.03em on the bold wide cut, with an outline and a shadow on
+      top, and its letters touched. It is 0 now; the headline still takes two lines at 1440 (1,223 of 1,248 px), 1920
+      and 820, and four at 390. The other wide headings go from -0.025em to -0.01em (hero and big), -0.02em to -0.008em
+      (section heads) and -0.015em to -0.005em (list names).
+    - *Widths in between.* Under 1100 wide the role sits under the name in the strip; the phone layout of the bands
+      starts at 720 (640 for an hour), so the longer Komunal role never reaches the phone in the picture.
+    - *Checked:* the same five tests pass, Chromium only. Not on a real phone, Safari or Firefox.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of

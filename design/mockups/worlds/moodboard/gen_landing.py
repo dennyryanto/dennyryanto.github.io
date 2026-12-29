@@ -16,17 +16,17 @@ LINKTAG = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?famil
 SANS = "font-family: 'Mona Sans', sans-serif"
 HEAD = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400"     # headings, names and the wordmark: the wide cut of the same family
 H = {  # the sizes the heading face is used at
- "hero": f"{HEAD}; font-size: clamp(30px, 4.3cqw, 62px); line-height: 1.08; letter-spacing: -0.025em",
- "big": f"{HEAD}; font-size: clamp(26px, 3.5cqw, 50px); line-height: 1.12; letter-spacing: -0.025em",
- "h2": f"{HEAD}; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.02em",
- "label": f"{HEAD}; font-weight: 500; font-size: 30px; line-height: 1.12; letter-spacing: -0.02em",
- "row": f"{HEAD}; font-size: 25px; line-height: 1.2; letter-spacing: -0.015em",
+ "hero": f"{HEAD}; font-size: clamp(30px, 4.3cqw, 62px); line-height: 1.08; letter-spacing: -0.01em",
+ "big": f"{HEAD}; font-size: clamp(26px, 3.5cqw, 50px); line-height: 1.12; letter-spacing: -0.01em",
+ "h2": f"{HEAD}; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em",
+ "label": f"{HEAD}; font-weight: 500; font-size: 30px; line-height: 1.12; letter-spacing: -0.008em",
+ "row": f"{HEAD}; font-size: 25px; line-height: 1.2; letter-spacing: -0.005em",
  "name": f"{HEAD}; font-weight: 600; font-size: 16px",
 }
 # the headline of the door: the bold weight of the wide cut, made of glass (class glass-h, on a wall with class on-wall)
 # a line of facts under a text (role and years): the narrow cut, medium, smaller, so it does not read as more of the text above it
 FACT = "font-stretch: 80%; font-weight: 500; letter-spacing: 0.012em"
-GLASS_H = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 700; line-height: 1.03; letter-spacing: -0.03em"
+GLASS_H = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 700; line-height: 1.03; letter-spacing: 0"
 PAGE, INK, MUTED, RULE = "#0D0D0E", "#F1E9DD", "#A69E93", "#2B2927"
 # The smoked plate is a grey a little lighter than a dark wall, not a black: black glass on a dark wall drew as a black disc,
 # and it has to hold without the blur of what is behind it too. back is what the smoked plate does to what is behind it:
@@ -42,14 +42,14 @@ G = {  # the two plates of glass: smoked for night rooms and the bar, milky for 
 ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "Self-service flows cut customer-service cost by up to 80%, for 70M+ users.",
           "Product Design Lead, 2021 to 2023", "The LinkAja home screen on a phone, leaning on a concrete wall above a ledge, in daylight"),
          ("Komunal", "komunal", "day", "left", "64%", "Three teams on one design system and one sprint. Deposit completion rose from about 43% to 55%.",
-          "Senior Manager, Product Design, 2024 to 2025", "The Komunal deposit screen on a phone, standing in the corner of two concrete walls, in daylight"),
+          "Senior Manager, Product Design and PM oversight, 2024 to 2025", "The Komunal deposit screen on a phone, standing in the corner of two concrete walls, in daylight"),
          ("Restaurant OS", "kitchen", "night", "left", "47%", "One restaurant on three screens. The AI proposes, and a person decides.",
           "Lab", "A kitchen order screen standing in a lit niche in a dark concrete wall"),
          ("Space station", "crew", "night", "right", "29%", "Screens for a crew of seven. Each person chooses what the others see.",
           "Lab", "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall")]
 REST = [("Dash and Lumio", "The product company I founded. Dash is a restaurant ordering platform, live across 30+ chains with about 200,000 diners a month. Lumio turns signage screens into revenue across 150+ locations.",
-         "Founder and director, VP of Design, 2016 to 2024. On its board as commissioner since 2021."),
-        ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "Independent consultant, 2025 to now"),
+         "Founder and director, VP of Design, 2016 to 2024. From 2021 I stepped back to an advisory role, as commissioner on its board."),
+        ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "My own product, 2025 to now"),
         ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Independent consultant, 2025 to now"),
         ("Hardware builds", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Lab"),
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
@@ -393,9 +393,9 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 --bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
 --sx:calc(var(--gx) + var(--pad) + var(--PW)*{DOOR_EDGE} - 33cqw + var(--mx,0)*-7cqw);
 background-color:#B8B4AE;
-background-image:radial-gradient(22cqw circle at var(--lx,-99cqw) var(--ly,-99cqw),rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
-background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P);
-background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
+background-image:radial-gradient(22cqw circle at var(--lx,-99cqw) var(--ly,-99cqw),rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),linear-gradient(90deg,rgba(26,22,18,0) {DOOR_EDGE * 100 - .5:.1f}%,rgba(26,22,18,var(--dk,.6)) {DOOR_EDGE * 100 + .3:.1f}%,rgba(26,22,18,var(--dk,.6)) 82.9%,rgba(26,22,18,0) 83.7%),var(--glass);
+background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P),var(--PW) var(--P);
+background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--gx) + var(--pad)) calc(var(--gy) + var(--pad) + var(--H)*{WALL_DRIFT}*var(--sc,0)),calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
 -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.3);filter:var(--ds)}}
 }}
 @media (prefers-reduced-motion: reduce){{.glass-h{{--mx:0;--my:0}}}}
@@ -419,6 +419,12 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .band-who{{font-size:16px;font-weight:400;line-height:24px;color:var(--soft)}}
 .band-what{{margin:6px 0 0;font-size:clamp(22px,2.1cqw,30px);font-weight:500;line-height:1.2;letter-spacing:-0.012em;text-wrap:balance}}
 .band > .rb{{position:absolute;right:24px;top:calc((var(--S) - 44px) / 2)}}
+@container (max-width: 1100px){{
+.band-name{{display:block;padding-top:13px}}
+.band-name > span{{display:block}}.band-name > span:first-child{{line-height:24px}}
+.band-who{{font-size:14px;line-height:20px}}
+}}
+@container (max-width: 800px){{.band-who{{font-size:13px}}}}
 @media (min-height: 520px) and (max-height: 2400px){{
 .band{{position:sticky;top:calc(var(--T) + var(--i) * var(--S));margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--S))}}
 .band + .band{{margin-top:calc((var(--i) - var(--n)) * var(--S))}}
@@ -434,16 +440,16 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .door.plain .stage{{height:112cqw !important}}
 .cascade{{--B:max(33.3333cqw,300px)}}
 }}
-@container (max-width: 640px){{
+@container (max-width: 720px){{
 .cascade{{--S:64px;--T:68px;--B:128cqw}}
 .band > .band-wide{{display:none}}
 .band > .band-tall{{display:block;object-position:var(--px) 100%}}
 .band-text{{left:24px;right:64px;width:auto}}
 .band.g-day .band-veil{{background:linear-gradient(180deg,rgba(238,234,228,.62) 0,rgba(238,234,228,.5) 28%,rgba(238,234,228,0) 46%)}}
 .band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
-.band-name{{display:block;padding-top:11px;white-space:normal}}
-.band-name > span{{display:block}}.band-name > span:first-child{{font-size:18px;line-height:23px}}
-.band-who{{font-size:13px;line-height:18px}}
+.band-name{{padding-top:10px;white-space:normal}}
+.band-name > span:first-child{{font-size:18px;line-height:22px}}
+.band-who{{font-size:13px;line-height:16px;white-space:normal;padding-right:40px}}
 .band-what{{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}}
 .band > .rb{{right:12px}}
 }}
