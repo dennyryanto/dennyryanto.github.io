@@ -1439,8 +1439,20 @@ Sources in `design/mockups/worlds/`.
   "Concrete room, dark and light" board of the moodboard; `moodboard/gen_concrete.py` writes it.
 - **Catalogue note:** the ui-catalogue has little on concrete rooms (its search reads only titles and descriptions), so that board
   uses four new references and four carried over from Dark glass.
-- **Open:** dark, light, or both (dark screens at night, light screens by day, since it is one set). After that, fresh sharp
-  captures of every screen and the eighteen final scenes.
+- **Owner's review of the concrete room (2026-12-29):** the direction is right ("a gallery look and feel and a modern timeless
+  design"), but the glass in the picture is too distracting. The glass moves out of the render and becomes live interface on the
+  page.
+- **Gallery room:** the same room rendered bare. No slot, no glass rods, no smoked sheet; the screen leans on the wall itself and
+  the tie holes sit above it. Shots `gallery-phone`, `gallery-wide` (night) and `galleryday-phone`, `galleryday-wide` (day), from
+  `raw(kind, lit, bare=True)` in `worlds.py`. Board "Gallery room, night and day" (`moodboard/gen_gallery.py`).
+- **Live glass:** three page elements, drawn with `backdrop-filter` over whatever scene is behind them: a glass bar (navigation), a
+  glass plate (title and facts) and a fluted strip at the picture's edge that shows the next scene through it and crosses the
+  picture only when the scene changes. A soft light follows the pointer on the plates; none of it moves by itself, and it all
+  stops under reduced motion. Working example: the "Live glass" artboard (`moodboard/gen_live.py`; `test_live.js` checks the
+  logic, `shot_live.js` takes pictures of it at 1440, 820 and 390 wide). It was looked at on the canvas; the button press could
+  not be driven there, so the night and day states were checked in a plain copy of the same markup.
+- **Open:** night, day, or both (dark screens at night, light screens by day, since it is one set), and whether the live glass is
+  right. After that, fresh sharp captures of every screen and the eighteen final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 

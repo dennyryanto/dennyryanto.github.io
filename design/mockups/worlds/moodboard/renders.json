@@ -40,5 +40,35 @@
    "Sky in the rods",
    "#D9DBDC"
   ]
+ ],
+ "gallery": {
+  "wide": "/_blob/c33c9a72b9765741de2e4eb2005a2c7c",
+  "phone": "/_blob/7d1e3d9c5f02859fc095b97bcca64f7d"
+ },
+ "galleryday": {
+  "wide": "/_blob/9f5333b0fc1169e2ce05e77c3b016695",
+  "phone": "/_blob/1230c8bab3dc27eed5ba5b587530f092"
+ },
+ "gallery_swatches": [
+  [
+   "Shade",
+   "#343433"
+  ],
+  [
+   "Wall at night",
+   "#3F3C39"
+  ],
+  [
+   "Lit wall",
+   "#ECDCC3"
+  ],
+  [
+   "Wall by day",
+   "#9E9992"
+  ],
+  [
+   "Floor by day",
+   "#606060"
+  ]
  ]
 }

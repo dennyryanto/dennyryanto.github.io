@@ -7,7 +7,7 @@ prints where the panel falls in the frame). Two screens are tried in each world:
     pip install bpy (5.3, Python 3.13), then from this folder:
     python3 worlds.py OUT_DIR SCALE SAMPLES [shot ...]        full size: SCALE 1, SAMPLES 200
     the moodboard pictures: SCALE .66667, SAMPLES 72 (1600 by 1000)
-    shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide green-phone green-wide
+    shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide gallery-phone gallery-wide galleryday-phone galleryday-wide green-phone green-wide
 
 As in the kitchen and crew wall scenes, each shot is two passes: the scene with the screen as dark glass, then the
 screen's own light alone, added on top, so the noise filter never touches the words on the screen. Units are 10 cm.
@@ -274,8 +274,9 @@ def cast(name, lo, hi, rough=.8, pits=.55, cloud=.9):
     l.new(keep.outputs[0], b1.inputs["Height"]); l.new(fine.outputs[0], b2.inputs["Height"]); l.new(b1.outputs[0], b2.inputs["Normal"]); l.new(b2.outputs[0], p.inputs["Normal"])
     return m
 
-def raw(kind, lit=False):
-    """lit = the same room by day: sun from the left, sky in the slot"""
+def raw(kind, lit=False, bare=False):
+    """lit = the same room by day: sun from the left, sky in the slot.
+    bare = the room alone, as a gallery: no slot, no rods, no glass sheet; the glass is drawn live on the page instead"""
     global GLASSBLACK
     WALL = cast("concrete", (.30, .29, .275), (.50, .49, .47)) if lit else cast("concrete", (.085, .082, .078), (.19, .185, .175))
     PLINTH = (cast("plinth", (.20, .196, .188), (.34, .335, .32), rough=.34, pits=.12, cloud=.5) if lit else
@@ -290,25 +291,31 @@ def raw(kind, lit=False):
     sc = -(w / 2 + (1.25 if wide else 1.0)); a, b = sc - .4, sc + .4  # a slot in the wall, floor to ceiling
     seam = round(h * .56, 2); D = 1.7                                  # the wall is cast in lifts and bays; the joints and tie holes show
     bays = [(-60, a - 8.8), (a - 8.8, a - 4.4), (a - 4.4, a), (b, b + 4.4), (b + 4.4, b + 8.8), (b + 8.8, 60)]
+    if bare: bays = [(-60, b - 8.8), (b - 8.8, b - 4.4), (b - 4.4, b), (b, b + 4.4), (b + 4.4, b + 8.8), (b + 8.8, 60)]
     for x0, x1 in bays:
         for z0, z1 in ((0, seam), (seam, 9.5)):
             pc = box(x0, x1, 0, D, z0, z1, WALL, .012, 2, "cast")
-            ties = [cylinder((x, 0, z0 + .62), .09, .4, WALL, "Y", 0, 32) for x in (x0 + .7, x1 - .7) if -9 < x < 9 and z0 > 0]
+            inset, up = (1.1, 1.05 if wide else .82) if bare else (.7, .62)      # in the bare room the tie holes sit above the screen, two to a bay
+            ties = [cylinder((x, 0, z0 + up), .09, .4, WALL, "Y", 0, 32) for x in (x0 + inset, x1 - inset) if -9 < x < 9 and z0 > 0]
             if ties: cut(pc, ties)
-    n = 8                                                              # the slot is closed with glass rods; a warm light stands behind them
+    n = 0 if bare else 8                                               # the slot is closed with glass rods; a warm light stands behind them
     for k in range(n): cylinder((a + (k + .5) * .8 / n, .5, 4.6), .8 / n / 2 - .001, 9.6, ROD, "Z", 0, 28)
-    box(sc - .05, sc + .05, 1.15, 1.2, 0, 9.5, WARM, 0, name="line")
-    box(a - .2, b + .2, D, D + .1, 0, 9.5, BACK, 0, name="backing")
+    if not bare:
+        box(sc - .05, sc + .05, 1.15, 1.2, 0, 9.5, WARM, 0, name="line")
+        box(a - .2, b + .2, D, D + .1, 0, 9.5, BACK, 0, name="backing")
     e = .014 if kind == "phone" else .07; Hp = h + 2 * e               # a sheet of smoked glass leans on the wall; the panel leans on the glass
     hs, th, T = h + (.34 if wide else .30), math.radians(3.0), .1
     x0, x1 = -(w / 2 + .36), w / 2 + (1.55 if wide else 1.15)
-    sheet = plate(x1 - x0, hs, 0, -T, 0, SMOKE, .01, 2, "sheet", z=hs / 2, x=(x0 + x1) / 2)
-    sy = -hs * math.sin(th) - .012; sheet.location = (0, sy, 0); sheet.rotation_euler = (-th, 0, 0)
-    root, mid, H = panel(kind, GRAPHITE, 7, sy - T + Hp * math.cos(math.radians(7)) * math.tan(th))
+    if bare: root, mid, H = panel(kind, GRAPHITE, 7, 0)
+    else:
+        sheet = plate(x1 - x0, hs, 0, -T, 0, SMOKE, .01, 2, "sheet", z=hs / 2, x=(x0 + x1) / 2)
+        sy = -hs * math.sin(th) - .012; sheet.location = (0, sy, 0); sheet.rotation_euler = (-th, 0, 0)
+        root, mid, H = panel(kind, GRAPHITE, 7, sy - T + Hp * math.cos(math.radians(7)) * math.tan(th))
     if lit:
         d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)     # low sun from the left, cut by a window we never see
         t = 9.0 / d.y; off = Vector((-d.x * t, 0, -d.z * t)); q = w / 2
         patch = [(-q - 3.3, -4), (q + 9, -4), (q + 9, h + 2.6), (-q - 2.0, h + 2.6)]
+        if bare: patch = [(-q - 2.3, -4), (q + 9, -4), (q + 9, h + 2.6), (-q - 1.0, h + 2.6)]     # the sun's edge crosses the wall
         bm = bmesh.new(); inner = [bm.verts.new((x + off.x, -9, z + off.z)) for x, z in patch]
         outer = [bm.verts.new((x + off.x, -9, z + off.z)) for x, z in ((-60, -60), (60, -60), (60, 60), (-60, 60))]
         for i in range(4): bm.faces.new([outer[i], outer[(i + 1) % 4], inner[(i + 1) % 4], inner[i]])
@@ -422,7 +429,7 @@ def green(kind):
     area((-5, -9, 4), (0, 0, 1.0), 9, 6, 150, (1, .97, .92))           # soft light from the room side
     return dict(camera(kind, mid), expo=1.0, bloom=.2)
 
-WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "green": green}
+WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "gallery": lambda kind: raw(kind, False, True), "galleryday": lambda kind: raw(kind, True, True), "green": green}
 
 # ---------------------------------------------------------------- one shot
 def blur(ch, px):
