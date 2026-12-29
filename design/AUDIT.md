@@ -1836,6 +1836,25 @@ Sources in `design/mockups/worlds/`.
     AVP of Product Design role in Jakarta."). On a phone the sentence of a band now runs under the round button, and the
     Komunal sentence is kept to two lines so its role line stays off the picture. Open: the headline and its sentence
     are unchanged; whether the availability also goes in the hero; the project pages' copy waits for the rebuild.
+  - **Critique by a design manager (same day):** the owner: "Critique the design, deploy a design manager for this". A
+    separate agent, briefed with the pages and not with opinions, looked at the landing, the space station page and the
+    live site at 1440, 390 and 820 wide. Verdict: better looking and a quarter of the length of the live site (304 words
+    against 1,175), but weaker for the goal, because it sells craft more than leadership. Findings, most serious first:
+    (1) the first screen names no role, city or aim; the "open to" line is at the very end, where the live site has it
+    in the first screen; (2) two of the four bands are lab work while Dash and Lumio, the strongest leadership evidence,
+    are list rows; (3) in a band the outcome is a caption and the role the smallest text, and "One design system and one
+    sprint" can be read as "it took one sprint"; (4) "four companies" against five named employers, Lumio without dates,
+    the board years overlapping two jobs unexplained, three names for personal work; (5) one way to make contact, no
+    resume or LinkedIn; (6) the bar's order (Work, Lab, About, Contact) is not the page's, "Lab" leads to "More work",
+    and two items light at the end; (7) on a phone the dock covers the last button by 14 px and the project page's bar
+    cuts "Badge"; (8) the project page shows its thinking ("Four rules") 94% of the way down; (9) its screens are about
+    35% of their size on a phone and cannot be enlarged, and its 25 pictures all load at once; (10) the stack of bands
+    switches off under 700 px of window height, which a phone's toolbars can cross; (11) letters of the headline over
+    the doorway fall to 1.3:1 to 3.5:1 against their surround; (12) the focus ring on "Get in touch" is 1.05:1 to
+    1.54:1, the dock's links are 40 px high, no main landmark or skip link, the title is still "The doorway". It
+    challenged two settled decisions: the door hero carries no information about the person, and the phones are too
+    small in the LinkAja and Komunal pictures to tell shipped work from lab work. Not acted on yet: it waits for the
+    owner. The agent's measurements are its own; (6), (10) and the title are confirmed in the generator.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
