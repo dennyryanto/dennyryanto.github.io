@@ -1748,6 +1748,24 @@ Sources in `design/mockups/worlds/`.
     on a full picture the heavy wide headline takes over and the medium one does not. No reference uses a light, soft, wide
     face like Unbounded at 300, and none is a portfolio on dark room pictures. The catalogue is searched by its words and few
     entries name their faces; site references are one frame of a video. The stills live only on the canvas.
+- **Hero: wide type in glass (2026-12-29):** after the references the owner wrote "a wide bold typeface for the hero and add
+  glass effect will be cool i think", then "like jesko jets design on your board", then "don't split it up, just the typeface
+  effect". So: the headline stays one block (no words on either side of the door, no new render), set wide and bold, and
+  made of glass. Board `moodboard/gen_glasshero.py`, third board on the page "Typeface pairings".
+  - **How the glass is made:** a second copy of the door picture lies exactly over the first, changed by a CSS filter and cut
+    to the letters with an SVG `clipPath` of `<text>`; an edge of light, a sheen and a soft shadow are drawn from the same
+    letters; the real `h1` stays for screen readers. A first try with `backdrop-filter` cut by the same clip path lost its
+    cut inside a rounded, scaled frame in Chromium (it filled the box of the text), so it was dropped.
+  - **Three kinds of glass:** smoked (blur, then invert .84 with hue turned back: pale letters on the wall, dark letters in
+    the doorway, so the headline may cross the light; my pick, two lines at 96 px), clear (blur and brighten only; must stay
+    on the wall, three lines at 78 px) and frosted (heavier tint).
+  - **Three faces:** Mona Sans wdth 125 weight 700 (my pick: the bold of pair C's family, nearest to Jesko Jets), Archivo
+    wdth 125 weight 800 (live site), Unbounded 700. A phone frame (390 by 720) sets the headline in four lines on the picture;
+    the landing as built puts the words under the picture on a phone, so choosing glass changes that.
+  - **Checked** (`test_glass_contrast.js` then `test_glass_contrast.py`, Chromium, against 3:1 for large type): smoked 5.2:1
+    on the wall and 4.2:1 in the doorway, with about a tenth of the letter area in the doorway under 3:1 at the edge of the
+    door; frosted 4.4:1; clear 2.8:1, under the level. **Not checked:** Safari, Firefox, a real phone, the headline while the
+    page scrolls, and a responsive build (the board uses fixed sizes at 1440 and 390; line breaks are set by hand).
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.
