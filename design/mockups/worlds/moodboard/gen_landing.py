@@ -160,7 +160,7 @@ DOOR_EDGE = .65     # where the doorway starts, as a part of the picture's width
 DOOR_X = "63%"     # on a narrow window the picture is cut tall; this keeps the wall on the left and the doorway on the right
 
 
-HEADLINE = ("Design leadership,", "measured in outcomes.")
+HEADLINE = ("I lead design that", "moves the numbers.")     # chosen by the owner from the headline board; the live site says "Design leadership, measured in outcomes."
 
 
 def hero(glass=True, lines=None):
@@ -179,7 +179,7 @@ def hero(glass=True, lines=None):
         return f'''<header class="door plain" style="position: relative">
 {stage("door", DOOR_ALT, "80%")}
 <div class="on-wall g-night" style="--top: {at(.44)}">
-<h1 style="margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
+<h1 style="margin: 0; {H["hero"]}; color: #F4EEE4">{e(" ".join(HEADLINE))}</h1>
 <p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
 </div>
@@ -390,6 +390,8 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 .glass-wall{{left:var(--L);right:var(--L);width:auto}}
 .glass-h{{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-5px)}}
 .glass-h span{{display:block}}
+/* on a phone the two halves run on, so no word is left alone on a line */
+@container (max-width: 560px){{.glass-h span{{display:inline}}}}
 .glass-wall .door-say{{margin-top:clamp(18px,1.7cqw,26px)}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){{
 .glass-h{{--ds:drop-shadow(0 clamp(5px,.62cqw,10px) clamp(5px,.62cqw,10px) rgba(0,0,0,.5));

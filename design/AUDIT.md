@@ -1941,6 +1941,12 @@ Sources in `design/mockups/worlds/`.
       click and by keyboard; no movement with reduced motion), and looked at 1440, 820 and 390 in Chromium. The check
       of the canvas leaves the new pictures out, so they were looked at in the local build only. Not on a real phone,
       Safari or Firefox.
+  - **Headline chosen (same day):** the owner said yes to B, so the mock-up landing now reads "I lead design that moves
+    the numbers." The live site still says "Design leadership, measured in outcomes." until the rebuild. On a phone
+    the two halves run on, so it breaks as "I lead design / that moves / the numbers." and no word stands alone
+    (`@container (max-width: 560px)`). The headline board marks B as chosen and A as the live site's.
+    *Checked:* two lines at 1440, 1920 and 820, three at 390; the glass, band, hover and parallax tests pass. In the
+    doorway 3:1 or more for 97% of the letter pixels at 1440, 93% at 1920, 91% at 820 and 88% at 390. Chromium only.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of

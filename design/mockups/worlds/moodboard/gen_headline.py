@@ -8,9 +8,9 @@ import gen_landing as L
 e = html.escape
 KEY, TITLE = "Headline.dc.html", "The headline: five wordings"
 OPTS = [
- ("A", ("Design leadership,", "measured in outcomes."), "On your site now",
+ ("A", ("Design leadership,", "measured in outcomes."), "On your live site",
   "It names the field and the promise. Nobody acts in it, so it reads as a motto."),
- ("B", ("I lead design that", "moves the numbers."), "My pick",
+ ("B", ("I lead design that", "moves the numbers."), "Chosen, on the landing now",
   "A full sentence with you in it. The bands under it give the numbers, so it does not have to."),
  ("C", ("Design strategy,", "turned into results."), "",
   "From your own sentence on the site, \u201cI\u2019ve turned design strategy into P&L results\u201d."),
