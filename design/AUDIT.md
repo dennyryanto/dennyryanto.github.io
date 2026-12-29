@@ -1516,8 +1516,25 @@ Sources in `design/mockups/worlds/`.
   `gen_landing.py` for the glass, the stage and the sweep, and both read `landing_pics.json`.
 - **Wide screens on phones:** under 600 wide a stage holding a landscape screen is 80% of the page width high, not a full
   screen, so the screen is not cut (`WIDEWORK` in `gen_landing.py`); each scene gives the horizontal position to hold.
-- **Open:** the page for a shipped product (LinkAja or Komunal), which needs more screens captured; fresh sharp captures of every
-  screen; then the final scenes.
+- **Owner's third review (2026-12-29):** the fluted strip that swept across a room as it arrived is rejected ("the curtain glass
+  effect is not that good"); the transition should act on the whole picture. The typeface should look more futuristic, so the
+  serif headline face (Instrument Serif) is dropped. The impeccable skill is no longer used on this work.
+- **Whole-picture arrival** (`gen_landing.py`, class `arrive` on the stage picture): the picture starts blurred, a little dim
+  and slightly enlarged and comes into focus as the room scrolls in (`animation-timeline: view()`, entry 0% to 78%); still under
+  reduced motion and in browsers without scroll timelines. `test_landing.js` reads the blur at seven scroll offsets (30 px down
+  to 0, and 0 throughout under reduced motion). This is the recommendation, applied to the landing and the room page; the owner
+  has not chosen yet.
+- **Futuristic type:** sixteen Google faces were tried on the doorway picture (`shot_fonts.js`). Four are offered: Unbounded 300
+  (applied as the recommendation: wide, soft, nine weights, clear numerals), Michroma (the family of the space station screens;
+  one weight, odd percent sign), Jura (thin, technical) and Anybody at 135% width. Running text stays Hanken Grotesk. Heading
+  styles sit in `HEAD` and `H` in `gen_landing.py`, so changing the face is one edit.
+- **Comparison board** (`moodboard/gen_iter.py`, page "Motion and type" on the canvas): the four arrivals on a loop (A the glass
+  clears; B a full sheet of fluted glass that fades; C the doorway opens, a tall slot widening; D the lights come up), the four
+  faces each on the first screen, and eight references from the ui-catalogue. Credits and source links are in
+  `moodboard/iter_refs.json`: Ovyon Labs, tejas, aron, Chatto, Loti, Kailash, Manu Arora, chakib. The catalogue does not name
+  typefaces, so the type references were chosen by eye.
+- **Open:** which arrival and which face; the page for a shipped product (LinkAja or Komunal), which needs more screens captured;
+  fresh sharp captures of every screen; then the final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 

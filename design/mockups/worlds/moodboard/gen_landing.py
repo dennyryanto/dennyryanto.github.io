@@ -8,9 +8,17 @@ PICS = json.load(open(os.path.join(HERE, "landing_pics.json")))     # door, link
 SIZES = json.load(open(os.path.join(HERE, "sizes.json")))
 e = html.escape
 LINKTAG = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700'
-           '&amp;family=Instrument+Serif&amp;display=swap">')
+           '&amp;family=Unbounded:wght@200..900&amp;display=swap">')
 SANS = "font-family: 'Hanken Grotesk', sans-serif"
-SERIF = "font-family: 'Instrument Serif', serif; font-weight: 400"
+HEAD = "font-family: 'Unbounded', sans-serif; font-weight: 300"     # headings, names and the wordmark; wide, so sizes are smaller than a serif's
+H = {  # the sizes the heading face is used at
+ "hero": f"{HEAD}; font-size: clamp(30px, 4.1cqw, 62px); line-height: 1.08; letter-spacing: -0.02em",
+ "big": f"{HEAD}; font-size: clamp(26px, 3.3cqw, 50px); line-height: 1.12; letter-spacing: -0.02em",
+ "h2": f"{HEAD}; font-size: clamp(24px, 2.4cqw, 34px); line-height: 1.18; letter-spacing: -0.015em",
+ "label": f"{HEAD}; font-weight: 400; font-size: 28px; line-height: 1.12; letter-spacing: -0.015em",
+ "row": f"{HEAD}; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em",
+ "name": f"{HEAD}; font-weight: 500; font-size: 16px",
+}
 PAGE, INK, MUTED, RULE = "#0D0D0E", "#F1E9DD", "#A69E93", "#2B2927"
 G = {  # the two plates of glass: smoked for night rooms and the bar, milky for day rooms
  "night": dict(tint="rgba(16, 15, 14, 0.58)", edge="rgba(255, 255, 255, 0.16)", lip="rgba(255, 255, 255, 0.22)", shade="rgba(0, 0, 0, 0.4)",
@@ -49,18 +57,12 @@ def at(f):     # a spot on the picture, f being the fraction from its top; holds
     return f"calc(var(--H) - {1 - f:.3f} * var(--P))"
 
 
-FLUTE = ("flex: 1 1 0; -webkit-backdrop-filter: blur(8px) brightness(1.05); backdrop-filter: blur(8px) brightness(1.05); "
-         "background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0.14))")
-SWEEP = '<div class="sweep" aria-hidden="true">\n' + "\n".join(f'<div style="{FLUTE}"></div>' for _ in range(10)) + "\n</div>"
-
-
 WIDEWORK = {"kitchen", "crew", "medic", "suit"}     # landscape screens: on a phone their picture is kept low and wide, so the screen is not cut
 
 
-def stage(name, alt, px="50%", sweep=False):     # sweep: a band of fluted glass crosses the room once as it scrolls into view
+def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture comes into focus as the room scrolls in, like frosted glass clearing
     return f'''<div class="stage{" wide" if name in WIDEWORK else ""}" style="position: relative; width: 100%; height: var(--H); overflow: clip; background: #1A1918">
-<img class="pic" src="{PICS[name]}" alt="{e(alt)}" style="--px: {px}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-{SWEEP if sweep else ""}
+<img class="pic{" arrive" if arrive else ""}" src="{PICS[name]}" alt="{e(alt)}" style="--px: {px}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 </div>'''
 
 
@@ -75,7 +77,7 @@ def bar():
     links = "\n".join(f'<a href="#{x.lower()}" style="{L}">{x}</a>' for x in ("Work", "Lab", "About", "Contact"))
     return f'''<div style="position: sticky; top: 0; z-index: 5; height: 0">
 <nav data-glass class="g-night" aria-label="Main" style="position: absolute; left: 24px; right: 24px; top: 24px; padding: 4px 10px 4px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; {glass("night")}">
-<a href="#top" style="{L}; padding: 0; {SERIF}; font-size: 24px">Denny Ryanto</a>
+<a href="#top" style="{L}; padding: 0; {H["name"]}">Denny Ryanto</a>
 <div style="display: flex; flex-wrap: wrap">
 {links}
 </div>
@@ -86,7 +88,7 @@ def bar():
 def hero():
     return f'''<header style="position: relative">
 {stage("door", "An empty cast concrete wall at night. Warm light falls through a tall doorway on the right and across the floor", "80%")}
-<h1 class="on-wall" style="--top: {at(.47)}; margin: 0; {SERIF}; font-size: clamp(44px, 6.1cqw, 96px); line-height: 0.98; letter-spacing: -0.01em; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
+<h1 class="on-wall" style="--top: {at(.47)}; margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
 <div class="hero-plate">
 <div data-glass class="g-night" style="box-sizing: border-box; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; {glass("night")}">
 <p style="margin: 0; font-size: 19px; line-height: 1.45">I lead product design and the transformations that make it stick.</p>
@@ -104,7 +106,7 @@ def room(name, pic, t, side, px, what, who, alt):
 {stage(pic, alt, px, True)}
 <div class="label label-{side}">
 <div data-glass class="g-{t}" style="box-sizing: border-box; padding: 22px 24px 24px; {glass(t)}">
-<h2 style="margin: 0; {SERIF}; font-size: 44px; line-height: 1">{name}</h2>
+<h2 style="margin: 0; {H["label"]}">{name}</h2>
 <p style="margin: 12px 0 0; font-size: 19px; line-height: 1.45">{e(what)}</p>
 <p style="margin: 8px 0 18px; font-size: 16px; line-height: 1.4; color: var(--soft)">{e(who)}</p>
 {button(t, "Enter this room", "#" + pic)}
@@ -116,7 +118,7 @@ def room(name, pic, t, side, px, what, who, alt):
 def page():
     rooms = "\n".join(room(*r) for r in ROOMS)
     rest = "\n".join(f'''<a href="#{n.lower().replace(" ", "-")}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
-<span style="flex: 1 1 220px; {SERIF}; font-size: 36px; line-height: 1.1">{n}</span>
+<span style="flex: 1 1 260px; {H["row"]}">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
 <span style="flex: 1 1 240px; font-size: 18px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
 </a>''' for n, what, who in REST)
@@ -125,17 +127,17 @@ def page():
 {bar()}
 {hero()}
 <div id="about" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
-<p style="margin: 0; max-width: 1040px; {SERIF}; font-size: clamp(30px, 3.4cqw, 48px); line-height: 1.15">Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: lower cost to serve, higher conversion, and platforms used by tens of millions.</p>
+<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: lower cost to serve, higher conversion, and platforms used by tens of millions.</p>
 </div>
 <div id="work">
 {rooms}
 </div>
 <div id="lab" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
-<h2 style="margin: 0 0 28px; {SERIF}; font-size: clamp(34px, 3.4cqw, 48px); line-height: 1.1">More rooms</h2>
+<h2 style="margin: 0 0 28px; {H["h2"]}">More rooms</h2>
 {rest}
 </div>
 <footer id="contact" style="{PAD}; padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<p style="margin: 0; max-width: 760px; {SERIF}; font-size: clamp(40px, 5cqw, 72px); line-height: 1">Product and AI design consultant, Jakarta.</p>
+<p style="margin: 0; max-width: 860px; {H["big"]}">Product and AI design consultant, Jakarta.</p>
 <div class="g-night">{button("night", "Get in touch", "#contact")}</div>
 </footer>
 </div>'''
@@ -170,7 +172,7 @@ body{{margin:0}}
 a{{color:inherit}}a:hover{{color:inherit;text-decoration:underline}}
 a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .pic{{object-position:50% 100%}}
-.on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:54%}}
+.on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}}
 .hero-plate{{position:absolute;left:clamp(24px,6.7%,96px);bottom:clamp(20px,2.6cqw,40px);width:clamp(320px,36%,500px)}}
 .label{{position:absolute;bottom:clamp(20px,2.6cqw,40px);width:clamp(300px,30%,420px)}}
 .label-left{{left:clamp(24px,6.7%,96px)}}.label-right{{right:clamp(24px,6.7%,96px)}}
@@ -183,13 +185,12 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 @container (max-width: 600px){{
 .stage.wide{{height:80cqw !important}}
 }}
-.sweep{{display:none}}
 @supports (animation-timeline: view()){{
 @media (prefers-reduced-motion: no-preference){{
-.sweep{{display:flex;position:absolute;top:0;bottom:0;left:0;width:20%;transform:translateX(-110%);box-shadow:0 0 40px rgba(0,0,0,.18);animation:sweep linear both;animation-timeline:view();animation-range:entry 12% entry 92%}}
+.pic.arrive{{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 78%;will-change:filter,transform}}
 }}
 }}
-@keyframes sweep{{from{{transform:translateX(-110%)}}to{{transform:translateX(520%)}}}}
+@keyframes arrive{{from{{filter:blur(30px) brightness(.62) saturate(.8);transform:scale(1.09)}}60%{{filter:blur(7px) brightness(.9) saturate(.95);transform:scale(1.03)}}to{{filter:blur(0) brightness(1) saturate(1);transform:scale(1)}}}}
 @media (prefers-reduced-motion: reduce){{*{{transition:none !important}}}}
 </style>"""
 

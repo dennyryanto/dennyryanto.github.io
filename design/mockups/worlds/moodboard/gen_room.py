@@ -28,7 +28,7 @@ def scene(pic, side, px, name, why, shows, alt, first=False):
 {L.stage(pic, alt, px, True)}
 <div class="label label-{side}">
 <div data-glass class="g-night" style="box-sizing: border-box; padding: 22px 24px 24px; {L.glass("night")}">
-<h2 style="margin: 0; {L.SERIF}; font-size: 44px; line-height: 1">{name}</h2>
+<h2 style="margin: 0; {L.H["label"]}">{name}</h2>
 <p style="margin: 12px 0 0; font-size: 19px; line-height: 1.45">{e(why)}</p>
 <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: var(--soft)">{e(shows)}</p>
 </div>
@@ -43,12 +43,12 @@ def page():
 {L.bar()}
 <header style="{PAD}; padding-top: clamp(140px, 14cqw, 200px); padding-bottom: clamp(48px, 6cqw, 88px)">
 <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.4; color: {L.MUTED}">Space station. Lab, GUI exploration, 2026.</p>
-<h1 style="margin: 0; max-width: 1100px; {L.SERIF}; font-size: clamp(44px, 6.1cqw, 96px); line-height: 0.98; letter-spacing: -0.01em">A space station where the crew chooses what the wall shows.</h1>
+<h1 style="margin: 0; max-width: 1180px; {L.H["hero"]}">A space station where the crew chooses what the wall shows.</h1>
 <p style="margin: 32px 0 0; max-width: 760px; font-size: 21px; line-height: 1.5">Screens for a crew of seven: a wall in the galley, a screen for the medic, a fire alarm, a display for spacewalks and a badge to talk with. They grew out of the kitchen screen, because both are read from a distance by people with busy hands.</p>
 </header>
 {s[0]}
 <div style="{PAD}; padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(8px, 2cqw, 24px); display: flex; flex-wrap: wrap; gap: 24px 64px">
-<h2 style="flex: 1 1 260px; margin: 0; {L.SERIF}; font-size: clamp(34px, 3.4cqw, 48px); line-height: 1.1">Four rules for every screen</h2>
+<h2 style="flex: 1 1 260px; margin: 0; {L.H["h2"]}">Four rules for every screen</h2>
 <ul style="flex: 2 1 480px; margin: 0; padding: 0; list-style: none">
 {rules}
 </ul>
@@ -59,7 +59,7 @@ def page():
 <p style="margin: 0; max-width: 760px; font-size: 20px; line-height: 1.5; color: {L.MUTED}">Still to come to this wall: the fire alarm, the wrist computer and the badge.</p>
 </div>
 <footer class="g-night" style="{PAD}; padding-top: clamp(48px, 6cqw, 88px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<p style="margin: 0; {L.SERIF}; font-size: clamp(40px, 5cqw, 72px); line-height: 1">Next room: Restaurant OS</p>
+<p style="margin: 0; {L.H["big"]}">Next room: Restaurant OS</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 {L.button("night", "Enter the next room", "#restaurant-os")}
 {L.button("night", "Back to the doorway", "#top", False)}

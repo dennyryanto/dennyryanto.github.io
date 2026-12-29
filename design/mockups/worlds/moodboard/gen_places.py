@@ -18,7 +18,7 @@ HAVE = [("linkaja", "LinkAja", "The ledge"), ("komunal", "Komunal", "The corner"
 def board():
     cells = "\n".join(f'''<div>
 <img src="{L.PICS[k]}" alt="{e(place)}, empty" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
-<h3 style="margin: 20px 0 6px; {L.SERIF}; font-size: 44px; line-height: 1.05">{n}</h3>
+<h3 style="margin: 20px 0 6px; {L.HEAD}; font-size: 34px; line-height: 1.1; letter-spacing: -0.015em">{n}</h3>
 <p style="margin: 0; font-size: 24px; line-height: 1.4">{e(place)}.</p>
 <p style="margin: 2px 0 0; font-size: 22px; line-height: 1.4; color: {L.MUTED}">{e(scenes)}</p>
 </div>''' for k, n, place, scenes in PLACES)
@@ -27,7 +27,7 @@ def board():
 <p style="margin: 14px 0 0; font-size: 24px; line-height: 1.4"><span style="font-weight: 600">{n}</span>. {e(place)}.</p>
 </div>''' for k, n, place in HAVE)
     return f'''<div style="width: 2400px; box-sizing: border-box; padding: 112px 96px 120px; background: {L.PAGE}; color: {L.INK}; {L.SANS}">
-<h1 style="margin: 0; {L.SERIF}; font-size: 168px; line-height: 0.95; letter-spacing: -0.01em">Ten places in one building</h1>
+<h1 style="margin: 0; {L.HEAD}; font-size: 116px; line-height: 1.02; letter-spacing: -0.025em">Ten places in one building</h1>
 <p style="margin: 40px 0 0; max-width: 1560px; font-size: 40px; line-height: 1.35">Each project has one place, and its screens stay there while the camera moves. Four places have work in them. Six are empty and wait for their screens.</p>
 <div style="margin-top: 96px">
 <h2 style="margin: 0 0 28px; font-size: 27px; line-height: 1.3; font-weight: 600">With work in them</h2>
