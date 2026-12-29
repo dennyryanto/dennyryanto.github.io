@@ -1450,8 +1450,21 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   [cycling widget](https://x.com/disarto_max/status/1995908175673827734), and "Opt-in performance", no link in the catalogue),
   [Mertcan](https://x.com/sitenley/status/2090206983328526418), [Akash](https://x.com/a1x45h/status/2096637936372727883),
   [Flo](https://x.com/flohoeller), [Halil](https://x.com/halil_works/status/1998362663727071576), [James](https://x.com/jmsbaduor/status/1997334274681213123).
-- **Open:** going live (the build would replace the root `index.html` and `assets/`, and needs the owner's yes); the size of
-  the phone in the LinkAja and Komunal renders; whether "Blood: O pos" on the badge is real; a word beside the landing's arrow.
+- **Closed after a last look:**
+  - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
+    and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
+    picture, `#c8f23c` in the demo), so the two agree. The site's own chrome has no accent.
+  - *The size of the phones.* Each device is set to fill about the same share of its picture (the two phones stand at
+    about half the frame's height), so every screen reads at one size in the bands. No picture shows two devices
+    together, so nothing gives their relative size away. Kept.
+  - *The landing's arrow.* It stays a sign with no word, which is what the owner asked of buttons. It is named "See the
+    work" for screen readers, shows that name beside it on hover and focus, and "Work" stands in words in the bar or the
+    dock in the same view.
+  - *Widths.* After the chart rework all nine pages were run again at 820 and 390 as well as 1440: no sideways scroll, no
+    console error.
+- **Open, for the owner only:** going live (the build would replace the root `index.html` and `assets/`); and the badge
+  reads "O pos" because the lab prototype's badge of the captain does (`build/badge-people.js`), so say if that should
+  not be shown.
 
 ## Scenes in one world: three candidate worlds (2026-12-29, open)
 
