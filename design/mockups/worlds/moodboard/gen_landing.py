@@ -26,11 +26,15 @@ H = {  # the sizes the heading face is used at
 # the headline of the door: the bold weight of the wide cut, made of glass (class glass-h, on a wall with class on-wall)
 GLASS_H = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 700; line-height: 1.03; letter-spacing: -0.03em"
 PAGE, INK, MUTED, RULE = "#0D0D0E", "#F1E9DD", "#A69E93", "#2B2927"
+# The smoked plate is a grey a little lighter than a dark wall, not a black: black glass on a dark wall drew as a black disc,
+# and it has to hold without the blur of what is behind it too. back is what the smoked plate does to what is behind it:
+# it pulls it towards a dark grey, so a dark wall comes out a little lighter and a pale floor much darker, and pale words read on both.
+SHEEN = "linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1))))"     # light on the top edge of a plate, and a little off the foot
 G = {  # the two plates of glass: smoked for night rooms and the bar, milky for day rooms
- "night": dict(tint="rgba(16, 15, 14, 0.58)", edge="rgba(255, 255, 255, 0.16)", lip="rgba(255, 255, 255, 0.22)", shade="rgba(0, 0, 0, 0.4)",
-               glow="rgba(255, 255, 255, 0.12)", on="#F4EEE4", soft="#CFC7BB", solid="#F1E9DD", solidInk="#141312"),
+ "night": dict(tint="rgba(48, 46, 43, 0.62)", edge="rgba(255, 255, 255, 0.26)", lip="rgba(255, 255, 255, 0.3)", shade="rgba(0, 0, 0, 0.4)",
+               glow="rgba(255, 255, 255, 0.12)", on="#F4EEE4", soft="#CFC7BB", solid="#F1E9DD", solidInk="#141312", back="contrast(.6) brightness(.8)"),
  "day": dict(tint="rgba(255, 255, 255, 0.62)", edge="rgba(255, 255, 255, 0.7)", lip="rgba(255, 255, 255, 0.9)", shade="rgba(40, 36, 30, 0.22)",
-             glow="rgba(255, 255, 255, 0.5)", on="#141312", soft="#34312D", solid="#141312", solidInk="#F4EEE4"),
+             glow="rgba(255, 255, 255, 0.5)", on="#141312", soft="#34312D", solid="#141312", solidInk="#F4EEE4", sheen=".5", back="brightness(1)"),
 }
 # name, picture, light, where the label sits, where the work is in the picture (for the crop on a phone), what, who and when, alt
 ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "The home screen, redesigned and co-led: three balance cards and 53 icons for 70M+ users.",
@@ -58,8 +62,8 @@ VEIL = {"komunal": ".52", "linkaja": ".2"}     # how far the wall under the word
 
 
 def glass(t, blur=22, r=R["l"]):     # goes with class g-<t>, which sets the colours; r is the corner
-    return ("background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), var(--tint); "
-            f"-webkit-backdrop-filter: blur({blur}px) saturate(1.3); backdrop-filter: blur({blur}px) saturate(1.3); "
+    return ("background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), " + SHEEN + ", var(--tint); "
+            f"-webkit-backdrop-filter: blur({blur}px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur({blur}px) saturate(1.3) var(--back, brightness(1)); "
             f"border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: {r}; color: var(--on)")
 
 
@@ -140,15 +144,24 @@ def bar(kind="home", links=None, signs=None):
 
 
 DOOR_ALT = "An empty cast concrete wall at night. Warm light falls through a tall doorway on the right and across the floor"
+GLASS_TOP = .33     # where the headline starts, as a part of the picture's height from its top
+WALL_DRIFT, GLASS_DRIFT = .16, .23     # over one height of the door scrolled: how far the wall lags, and the picture in the letters
+DOOR_EDGE = .65     # where the doorway starts, as a part of the picture's width from its left
 DOOR_X = "63%"     # on a narrow window the picture is cut tall; this keeps the wall on the left and the doorway on the right
 
 
 def hero(glass=True):
     """The door: the one picture that fills the window. The words stand on the wall, and one round arrow leads down.
-       glass: the headline is wide, bold and made of smoked glass. The wall covers the whole picture and carries a second
-       picture, the door as the glass sees it, cut to the letters of the headline (background-clip: text). So the headline is
-       real text, wraps by itself, and stays exactly over the picture at any size. Without glass it is the plain headline
-       the boards before 2026-12-29 used."""
+       glass: the headline is wide, bold and made of smoked glass. It carries a second picture, the door as the glass sees
+       it, cut to its letters (background-clip: text) and laid by calc exactly over the door picture, so the headline is real
+       text and wraps by itself. Three things move, so the light plays on the glass:
+       parallax, the wall moves more slowly than the page and the headline, so the letters travel over the wall;
+       refraction, the picture inside the letters moves a little further than the wall does, and sideways;
+       reflection, a streak of the doorway's warm light lies on the letters beside the door and slides along them.
+       Scrolling drives all three through --sc, 0 with the door's top at the top of the window and 1 when the door has left,
+       set on the door by the script (SCROLL_JS); the pointer adds to them through --mx and --my. A CSS scroll timeline did
+       the same until a still board of the canvas drew it at its end, with the picture pushed down.
+       Without glass it is the plain headline the boards before 2026-12-29 used."""
     if not glass:
         return f'''<header class="door plain" style="position: relative">
 {stage("door", DOOR_ALT, "80%")}
@@ -158,10 +171,10 @@ def hero(glass=True):
 {sign("down", "Walk in", "#work", "tip-side")}
 </div>
 </header>'''
-    return f'''<header class="door" style="position: relative">
+    return f'''<header class="door" style="position: relative; --fx: {int(DOOR_X[:-1]) / 100}">
 {stage("door", DOOR_ALT, DOOR_X)}
-<div data-glass class="on-wall glass-wall g-night" style="--top: {at(.33)}; --gx: {DOOR_X}; --glass: url({PICS["door-glass"]})">
-<h1 class="glass-h" style="margin: 0; {GLASS_H}"><span>Design leadership,</span> <span>measured in outcomes.</span></h1>
+<div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
+<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS["door-glass"]})"><span>Design leadership,</span> <span>measured in outcomes.</span></h1>
 <p class="door-say">I lead product design and the transformations that make it stick.</p>
 {sign("down", "Walk in", "#work", "tip-side")}
 </div>
@@ -215,15 +228,34 @@ def page():
 </div>'''
 
 
+# how far the door has left the window, as --sc on the door; S holds the state (the component on the canvas, a plain object elsewhere)
+SCROLL_JS = r'''const sc = () => {
+if (S.sraf || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+S.sraf = requestAnimationFrame(() => {
+S.sraf = 0;
+if (!S.door || !S.door.isConnected) S.door = document.querySelector('.door:not(.plain)') || [...document.querySelectorAll('*')].map((el) => el.shadowRoot && el.shadowRoot.querySelector('.door:not(.plain)')).find(Boolean);
+if (!S.door) return;
+const r = S.door.getBoundingClientRect();
+S.door.style.setProperty('--sc', (r.height ? Math.min(1, Math.max(0, -r.top / r.height)) : 0).toFixed(4));
+});
+};
+window.addEventListener('scroll', sc, { passive: true, capture: true });
+window.addEventListener('resize', sc);'''
 LOGIC = r'''class Component extends DCLogic {
 renderVals() {
 if (!this.h) {
+const S = this;
+try {
+SCROLL_JS_HERE
+} catch (err) {}
 this.h = { move: (e) => {
 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const root = e.currentTarget, x = e.clientX, y = e.clientY;
 if (this.raf) return;
 this.raf = requestAnimationFrame(() => {
 this.raf = 0;
+root.style.setProperty('--mx', (x / window.innerWidth * 2 - 1).toFixed(3));
+root.style.setProperty('--my', (y / window.innerHeight * 2 - 1).toFixed(3));
 root.querySelectorAll('[data-glass]').forEach((el) => {
 const r = el.getBoundingClientRect();
 if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
@@ -236,7 +268,7 @@ el.style.setProperty('--ly', Math.round((y - r.top) * k) + 'px');
 }
 return { move: this.h.move };
 }
-}'''
+}'''.replace("SCROLL_JS_HERE", SCROLL_JS)
 STYLE = f"""<style>
 body{{margin:0}}
 .g-night{{{gvars("night")}}}
@@ -253,7 +285,7 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar-links a{{flex:none;display:flex;align-items:center;height:34px;padding:0 15px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap}}
 .bar-links a:hover{{background:rgba(255,255,255,.1)}}
 .bar-right{{justify-self:end;display:flex;gap:8px}}
-.rb{{position:relative;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);text-decoration:none;transition:background .18s ease-out,color .18s ease-out}}
+.rb{{position:relative;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:{SHEEN},var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);text-decoration:none;transition:background .18s ease-out,color .18s ease-out}}
 a.rb:hover,.band:hover .rb,.next-grid:hover .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}
 .rb .ic-go{{margin-left:1px}}
 .rb::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;padding:7px 13px;border-radius:17px;background:rgba(16,15,14,.9);border:1px solid rgba(255,255,255,.16);color:#F4EEE4;font:500 14px/1.3 'Mona Sans',sans-serif;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out;pointer-events:none}}
@@ -308,18 +340,29 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 }}
 .on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}}
 .door-say{{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}}
-.glass-wall{{left:0;top:0;right:0;bottom:0;width:auto;box-sizing:border-box;padding:var(--top) clamp(24px,6.7%,96px) 0;--ds:drop-shadow(0 clamp(5px,.62cqw,10px) clamp(5px,.62cqw,10px) rgba(0,0,0,.5));filter:var(--ds)}}
-.glass-h{{font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4}}
+.door{{--f:.5;--L:clamp(24px,6.7cqw,96px);--PW:calc(var(--P)*1.6);--gx:calc((100cqw - var(--PW))*var(--f) - var(--L));--gy:calc(var(--P)*-{GLASS_TOP})}}
+.glass-wall{{left:var(--L);right:var(--L);width:auto}}
+.glass-h{{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-5px)}}
 .glass-h span{{display:block}}
 .glass-wall .door-say{{margin-top:clamp(18px,1.7cqw,26px)}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){{
-.glass-wall{{background:radial-gradient(340px circle at var(--lx,-999px) var(--ly,-999px),rgba(255,255,255,.26),rgba(255,255,255,0) 70%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass) 50% 100%/cover no-repeat;background-color:#B8B4AE;-webkit-background-clip:text;background-clip:text}}
-.glass-h{{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.3)}}
+.glass-h{{--ds:drop-shadow(0 clamp(5px,.62cqw,10px) clamp(5px,.62cqw,10px) rgba(0,0,0,.5));
+--bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
+--sx:calc(var(--gx) + var(--pad) + var(--PW)*{DOOR_EDGE} - 33cqw + var(--mx,0)*-7cqw);
+background-color:#B8B4AE;
+background-image:radial-gradient(22cqw circle at var(--lx,-99cqw) var(--ly,-99cqw),rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
+background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P);
+background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
+-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.3);filter:var(--ds)}}
 }}
+@media (prefers-reduced-motion: reduce){{.glass-h{{--mx:0;--my:0}}}}
 @media (prefers-reduced-motion: no-preference){{
-.glass-wall{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s both}}
+.glass-h{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s both}}
+.glass-wall > :not(h1){{animation:fade 1.1s ease-out .3s both}}
+.door .stage .pic{{translate:0 calc(var(--H)*{WALL_DRIFT}*var(--sc,0))}}
 }}
 @keyframes focus{{from{{opacity:0;filter:blur(22px) var(--ds)}}to{{opacity:1;filter:blur(0) var(--ds)}}}}
+@keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
 .cascade{{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}}
 .band{{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}}
 .band:hover{{color:var(--on);text-decoration:none}}
@@ -342,8 +385,7 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 @container (max-width: 820px){{
 .pic{{object-position:var(--px) 100%}}
 .door.plain .on-wall{{position:static;width:auto;padding:28px 24px 0}}
-.door:not(.plain){{--H:max(480px,min(100vh,215cqw));--P:var(--H)}}
-.glass-wall{{background-position:0 0,0 0,var(--gx) 100%}}
+.door:not(.plain){{--H:max(480px,min(100vh,215cqw));--P:max(var(--H),62.5cqw);--f:var(--fx)}}
 .glass-wall .door-say{{max-width:54cqw}}
 .cascade{{--S:60px;--T:68px;--B:128cqw}}
 .band > .band-wide{{display:none}}
@@ -371,7 +413,9 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html", width=1440):
     b = b or page()
     if plain:
-        b = b.replace(' onPointerMove="{{ move }}"', "").replace('src="/_blob/', 'src="blob/').replace('url(/_blob/', 'url(blob/')
+        body = LOGIC[LOGIC.index("move: (e) => {") + len("move: (e) => {"):LOGIC.index("} };")].replace("this.raf", "S.raf")
+        b = b.replace(' onPointerMove="{{ move }}"', "") + "\n<script>\n(() => { const S = { raf: 0 };\n" + SCROLL_JS + "\ndocument.getElementById('top').addEventListener('pointermove', (e) => {" + body + "}); })();\n</script>"
+        b = b.replace('src="/_blob/', 'src="blob/').replace('url(/_blob/', 'url(blob/')
         return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title}</title>\n{LINKTAG}\n{STYLE}\n</head>\n<body>\n{b}\n</body>\n</html>\n'
     props = json.dumps({"$preview": {"width": width, "height": SIZES.get(key, 6400)}})
     return f'''<!doctype html>

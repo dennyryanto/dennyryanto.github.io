@@ -1770,10 +1770,11 @@ Sources in `design/mockups/worlds/`.
   glass board with "cool, go with your recco". Decided: smoked glass, crossing the doorway; Mona Sans for the whole site
   (wide and bold for the headline, wide for headings and names, regular for text; this closes the typeface round, pair C);
   on a phone the headline stands on the picture, not under it; build it into the landing.
-  - **How it is made now** (`moodboard/gen_landing.py`, `hero()`): the headline is real text. The wall (`.glass-wall`) covers
-    the whole door picture and carries a second picture, `renders/door-glass.jpg`, cut to the letters with
-    `background-clip: text`; the letters are transparent with a thin light stroke, a sheen and a drop shadow. Because the
-    wall is the same box as the picture and uses the same `cover` and position, the two always lie exactly over each other.
+  - **How it is made now** (`moodboard/gen_landing.py`, `hero()`): the headline is real text. It carries a second
+    picture, `renders/door-glass.jpg`, cut to its letters with `background-clip: text`; the letters are transparent with a
+    thin light stroke, a sheen and a drop shadow. The second picture is sized and placed by `calc` from the same numbers
+    as the door's `cover` (`--P`, `--PW`, `--f`), so at rest the two lie exactly over each other (measured: 0.0 px off at
+    four windows). First it sat on a wall-sized box with `cover`; it moved to the headline so it can travel (see parallax).
     `moodboard/bake_glass.py` makes the second picture from the door render (blur, then the invert, hue, saturate and
     contrast numbers of the board's smoked glass, at half size, 14 KB). This replaces the board's SVG clip path, which
     needed hand-set lines and fixed sizes. The headline wraps by itself: two lines from about 700 px wide, four on a phone.
@@ -1781,6 +1782,21 @@ Sources in `design/mockups/worlds/`.
     letters are a flat pale grey; with reduced motion nothing moves.
   - **Motion:** the words come into focus once when the page opens (blur 22 px to 0 and fade, 1.1 s). Under the pointer the
     letters catch a light, through the same `data-glass` handler as the bar.
+  - **Parallax on the headline (same day):** the owner asked: "Make headline have parallax effect so the light can reflect
+    and refract on the glass text." Three things move. Parallax: the wall lags the page by 16% of the scroll, so the
+    letters travel over it. Refraction: the picture inside the letters moves 23%, and 3cqw sideways, so what the glass
+    shows slides against the wall behind it. Reflection: a warm streak with a bright core lies on the letters beside the
+    door and crosses the headline as the page scrolls. The pointer adds to all three (`--mx`, `--my`: the headline shifts
+    up to 8 px, its picture 18 px the other way, the streak 7cqw). Scroll is read by a small script (`SCROLL_JS`) that
+    sets `--sc` on the door, 0 to 1; a CSS scroll timeline did it first, but my check of the canvas drew the phone board
+    at the end of the timeline, with the picture pushed down, and the script also works where scroll timelines do not
+    exist. Reduced motion: nothing moves. `test_glass_parallax.js` shoots three scroll and three pointer positions.
+  - **Smoked plates (same day):** the owner: "check on the buttons glass effect, some are black". The smoked tint was a
+    58% black, so on a dark wall a round button or a bar pill drew darker than the wall, as a black disc. Now the tint is
+    a dark grey (`rgba(48, 46, 43, .62)`), with a lit top edge (`SHEEN`), a clearer rim, and `--back` on the backdrop
+    (`contrast(.6) brightness(.8)`), which pulls what is behind towards a dark grey: a dark wall comes out a little
+    lighter, a pale floor much darker. Words on the phone dock over a pale room: contrast 5.6 (lowest 5%: 4.5), measured.
+    It applies to every smoked plate in `gen_landing.py` and `gen_room.py`.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
@@ -1789,9 +1805,10 @@ Sources in `design/mockups/worlds/`.
     the plain headline with `hero(glass=False)`).
   - **Checked** in Chromium (`shot_landing.js`, `test_landing.js`, `test_glass_landing.js`, then
     `test_glass_contrast.py land`): no sideways scroll at 1440, 820 and 390; the letters' picture sits at the same position
-    as the door's at four windows; contrast of the letters against 3:1 for large type: on the wall 4.5 to 5.1 (98% or more
-    of the letter area passes), in the doorway 4.4 to 5.1 with 92% passing at 1440 and 1920, and on a phone only the word
-    "in" stands at the door's edge, where 69% passes. **Not checked:** Safari and Firefox (not installed here), a real
+    as the door's at four windows; contrast of the letters against 3:1 for large type, at rest, measured again with the
+    streak: on the wall 5.0 to 5.5 (98% or more of the letter area passes), in the doorway 4.5 to 4.6 with 91 to 92%
+    passing at 1440, 1920 and 820, and on a phone only the word "in" stands at the door's edge, where 69% passes. While
+    the page scrolls the letters at the door's edge show wall where the door is, by up to 7% of the scroll; not measured. **Not checked:** Safari and Firefox (not installed here), a real
     phone, the light under the pointer, and the live site, which is untouched.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
