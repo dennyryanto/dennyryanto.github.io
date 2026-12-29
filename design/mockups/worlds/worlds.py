@@ -452,9 +452,9 @@ def room(kind):
             sun(Vector((-.30, -.58, -.76)).normalized(), 4.2, (1, .90, .76), .8); bg.inputs[1].default_value = .55
             area((0, -16, 7), (0, 0, 2), 12, 8, 160, (.92, .95, 1))
             return dict(cam, expo=1.0, bloom=.0)
-        if kind == "linkaja":                                                     # sun from the right; its edge crosses the wall right of the phone
+        if kind == "linkaja":                                                     # sun from the right
             d = Vector((-.66, .48, -.58)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
-            window(d, [(-40, -40), (1.1, -40), (2.1, 16), (-40, 16)])
+            window(d, [(-40, -40), (40, -40), (40, 3.05), (-40, 3.75)])       # a lintel cuts the sun: a band of light along the ledge
             area((-5, -9, 3), (0, 0, 1), 8, 6, 110, (.92, .95, 1))
         else:
             d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)

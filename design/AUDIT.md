@@ -1484,8 +1484,22 @@ Sources in `design/mockups/worlds/`.
 - **Options board** (`moodboard/gen_options.py`, references in `option_refs.json`): the four draft rooms, three landings that show
   no line-up (A the doorway; B one room at a time, with a glass index; C wall text, with one small picture), and eight
   references from the ui-catalogue with credits. Put to the owner as questions; nothing is chosen yet.
-- **Open:** which landing, whether rooms follow the screen's own light (light screens by day, dark at night), the list of places
-  for all the projects, and the headline face. After that, fresh sharp captures of every screen and the final scenes.
+- **Owner's answers (2026-12-29), "yes to all":** landing A, the doorway, with the projects following as full-screen rooms on
+  scroll; each room takes the light that suits its screen (light screens by day, dark screens at night); one place per project,
+  and every scene of that project stays in that place while the camera moves (LinkAja on the ledge, Komunal in the corner,
+  Restaurant OS in the niche, the space station on the long wall); headlines in a quiet serif (Instrument Serif) with Hanken
+  Grotesk for text, and expanded Archivo retired in this direction; live glass kept to three jobs: the navigation bar, a small
+  label by each work, and a fluted sweep when the room changes.
+- **Landing A as a working page** (`moodboard/gen_landing.py`, pictures in `landing_pics.json`): the doorway with the headline on
+  the wall, a short statement, four rooms and a plain list of the rest. The bar and labels are live glass with the pointer
+  light. The sweep is CSS only (`animation-timeline: view()`): a band of ten flutes crosses each room as it scrolls in and is
+  off the picture when the room has arrived; without support, or under reduced motion, there is no band. The stage uses
+  `overflow: clip`, because `hidden` would make the stage the scroller the sweep is timed against. On pages 820 wide and under,
+  the headline and labels sit below the pictures and day labels turn smoked, since they are then on the dark page. Checked on
+  plain copies at 1440, 820 and 390 wide (`shot_landing.js`, no sideways scroll), the sweep by scroll position
+  (`test_landing.js`) and the pointer light (`test_landing_light.js`), both also under reduced motion.
+- **Open:** places for the remaining projects, what "Enter this room" opens, and whether the page keeps any accent colour. After
+  that, fresh sharp captures of every screen and the final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 
