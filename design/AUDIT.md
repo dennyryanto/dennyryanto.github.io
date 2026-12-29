@@ -1474,8 +1474,18 @@ Sources in `design/mockups/worlds/`.
   reduced motion). On the canvas the pages were looked at as stills only; the pointer could not be driven there.
 - **Not used:** `hall-empty` (the empty wall at night) rendered with a stray strip of light on the floor at the left. It is not on
   any page and its picture is not in `renders/`. Fix the rake light before using that shot.
-- **Open:** which landing page (or which parts of several), and night, day, or both. After that, fresh sharp captures of every
-  screen and the eighteen final scenes.
+- **Owner's review of the landing pages (2026-12-29):** "A gallery feel per product or project is what I meant." Every project
+  needs its own camera angle or scene on a similar concrete setting, and the landing needs a different look that does not display
+  all the products at once. The four studies above moved to a canvas page called "Landing, first round".
+- **A room for each project** (`room(kind)` in `worlds.py`, drafts only): the same cast concrete, a different place and camera
+  for each project. `room-linkaja` on a ledge, from the right and a little below, by day; `room-komunal` in a corner, from the
+  left and above, by day; `room-kitchen` in a niche with its own light, almost square on, at night; `room-crew` on the floor of a
+  long wall, low along it, at night; `room-door` and `room-doorday` are a doorway of light and no work, for a landing.
+- **Options board** (`moodboard/gen_options.py`, references in `option_refs.json`): the four draft rooms, three landings that show
+  no line-up (A the doorway; B one room at a time, with a glass index; C wall text, with one small picture), and eight
+  references from the ui-catalogue with credits. Put to the owner as questions; nothing is chosen yet.
+- **Open:** which landing, whether rooms follow the screen's own light (light screens by day, dark at night), the list of places
+  for all the projects, and the headline face. After that, fresh sharp captures of every screen and the final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 

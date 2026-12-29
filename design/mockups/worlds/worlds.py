@@ -383,6 +383,103 @@ def hall(kind, lit=False):
         only(rims, roots)
     return dict(cam, expo=1.0, bloom=.4)
 
+# ================================================================ one room for each project
+def window(d, patch, far=90):
+    """the sun reaches the wall only inside this patch (x and z on the wall), as if cut by a window we never see"""
+    t = 9.0 / d.y; off = Vector((-d.x * t, 0, -d.z * t))
+    bm = bmesh.new(); inner = [bm.verts.new((px + off.x, -9, pz + off.z)) for px, pz in patch]
+    outer = [bm.verts.new((px + off.x, -9, pz + off.z)) for px, pz in ((-far, -far), (far, -far), (far, far), (-far, far))]
+    for i in range(4): bm.faces.new([outer[i], outer[(i + 1) % 4], inner[(i + 1) % 4], inner[i]])
+    unseen(mesh("window", bm, solid("hole", (.012, .012, .012), rough=.7), smooth=False))
+
+ROOMS = {  # scene: the screen it shows, and whether it is day
+    "linkaja": ("phone", True), "komunal": ("komunal", True), "kitchen": ("kitchen", False), "crew": ("wide", False),
+    "door": (None, False), "doorday": (None, True)}
+
+def room(kind):
+    """the same cast concrete for every project, but each one gets its own place in it and its own camera:
+    linkaja = on a ledge, seen from the right and a little from below; komunal = in a corner, seen from the left and above;
+    kitchen = in a niche with its own light, seen square on; crew = on the floor, seen low along the wall;
+    door, doorday = no work at all: the wall and a doorway of light, for a landing page"""
+    global GLASSBLACK
+    k, lit = ROOMS[kind]
+    WALL = cast("concrete", (.30, .29, .275), (.50, .49, .47)) if lit else cast("concrete", (.085, .082, .078), (.19, .185, .175))
+    FLOOR = (cast("plinth", (.20, .196, .188), (.34, .335, .32), rough=.34, pits=.12, cloud=.5) if lit else
+             cast("plinth", (.05, .049, .047), (.10, .098, .094), rough=.30, pits=.12, cloud=.5))
+    GRAPHITE = solid("graphite", (.035, .035, .04), metal=.6, rough=.42, grain=.03, scale=200)
+    GLASSBLACK = solid("glassblack", (.004, .004, .005), rough=.08, spec=.3)
+    door = kind.startswith("door")
+    box(-80, 80, -80, 30 if door else 1.7, -4, 0, FLOOR, 0, name="floor")
+    seam, D, pitch = .93, 1.7, 4.4
+    shift = {"kitchen": -2.2, "door": -1.2, "doorday": -1.2}.get(kind, 1.3)      # where the joints fall
+    tools = []
+    if kind == "kitchen": tools = [box(-1.7, 1.7, -.2, 1.1, 1.0, 3.3, WALL, 0, name="niche")]          # a niche: sill, back and head
+    if door: tools = [box(3.2, 5.6, -.2, D + .2, -.1, 7.0, WALL, 0, name="doorway")]
+    for i in range(-16, 16):
+        x0 = i * pitch + shift; x1 = x0 + pitch
+        for z0, z1 in ((0, seam), (seam, 4.3), (4.3, 10.3)):
+            pc = box(x0, x1, 0, D, z0, z1, WALL, .012, 2, "cast")
+            ties = [cylinder((x, 0, 3.7), .09, .4, WALL, "Y", 0, 32) for x in (x0 + 1.1, x1 - 1.1) if abs(x) < 24 and z0 == seam]
+            hit = [t for t in tools if x0 < 5.6 and x1 > -1.7 and (door or z0 < 3.3)]
+            if ties or hit: cut(pc, ties + hit)
+    rest, up, x = 0.0, 0.0, 0.0
+    if kind == "linkaja":                                                         # a ledge runs along the wall
+        for i in range(-8, 8): box(i * pitch + shift, (i + 1) * pitch + shift, -1.5, 0, 0, .9, WALL, .012, 2, "ledge")
+        up = .9
+    if kind == "komunal":                                                         # a second wall meets the first
+        for j in range(0, 12):
+            for z0, z1 in ((0, seam), (seam, 4.3), (4.3, 10.3)):
+                pc = box(1.35, 1.35 + D, -(j + 1) * pitch, -j * pitch, z0, z1, WALL, .012, 2, "side")
+                if z0 == seam: cut(pc, [cylinder((1.35, -j * pitch - y, 3.7), .09, .4, WALL, "X", 0, 32) for y in (1.1, 3.3)])
+        x = .1
+    if kind == "kitchen": rest, up = 1.1, 1.0
+    root = mid = None; w = 2.4
+    if k:
+        root, mid, H = panel(k, GRAPHITE, 7, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
+    cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62)}
+    if k:
+        off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
+        if kind == "crew": target = mid + Vector((1.2, 0, .55))                   # the wall runs away to the right
+        if kind == "komunal": target = mid + Vector((-.5, 0, .1))
+        if kind == "linkaja": target = mid + Vector((-.6, 0, .25))
+        cam = dict(cam=target + Vector(off), to=target, lens=lens, focus=mid, f=40)
+    else:
+        target = Vector((1.2, -.2, 3.0)); cam = dict(cam=target + Vector((-2.4, -22, -.8)), to=target, lens=62, focus=Vector((3, 0, 2)), f=56)
+    bg = S.world.node_tree.nodes["Background"]
+    if lit:
+        bg.inputs[0].default_value = (.80, .85, .97, 1); bg.inputs[1].default_value = .38
+        if door:                                                                  # the sun comes over the wall and through the doorway
+            sun(Vector((-.30, -.58, -.76)).normalized(), 4.2, (1, .90, .76), .8); bg.inputs[1].default_value = .55
+            area((0, -16, 7), (0, 0, 2), 12, 8, 160, (.92, .95, 1))
+            return dict(cam, expo=1.0, bloom=.0)
+        if kind == "linkaja":                                                     # sun from the right; its edge crosses the wall right of the phone
+            d = Vector((-.66, .48, -.58)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
+            window(d, [(-40, -40), (1.1, -40), (2.1, 16), (-40, 16)])
+            area((-5, -9, 3), (0, 0, 1), 8, 6, 110, (.92, .95, 1))
+        else:
+            d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
+            window(d, [(-1.9, -40), (40, -40), (40, 16), (-.7, 16)])
+            area((-6, -9, 3), (0, 0, 1), 8, 6, 110, (.92, .95, 1))
+        return dict(cam, expo=1.0, bloom=.0)
+    bg.inputs[1].default_value = 0
+    warm = (1, .74, .48)
+    area((0, -.9, 9.4), (0, -.05, 0), 44, .35, 420 if not door else 520, (.9, .94, 1), 34)      # a hidden strip in the ceiling grazes the wall
+    area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
+    if kind == "kitchen":
+        area((0, .12, 3.24), (0, .75, 1.0), 3.0, .16, 300, warm, 150)             # the niche has its own light, hidden behind its head
+    if kind == "crew":
+        R = w / 2 + 1.5; rake = area((R, -.5, 2.6), (R - 9, -.05, 1.8), .3, 5.6, 700, warm, 120); rake.visible_glossy = False
+    if door:
+        GLOW = light("glow", warm, 1.1); box(1.2, 7.6, 9.0, 9.1, 0, 9.0, GLOW, 0, name="beyond")   # a lit wall in the next room
+        area((4.4, 2.6, 5.2), (4.4, -7, 0), 2.0, 3.0, 1100, warm, 100)                              # and its light, falling through the doorway
+    if root:
+        rims = [area((x - 1.0, -1.0 + rest, 7.5 + up), (x, -.2 + rest, 1.0 + up), 6, .6, 240, (1, .93, .86), 90),
+                area((x + 6.5, -2.6, 1.6 + up), (x, -.2, 1.0 + up), .4, 4.2, 100, (.86, .92, 1), 90),
+                area((x - 6.5, -4, 2.0 + up), (x, -.2, 1.0 + up), .4, 4.2, 60, (1, .95, .9), 90)]
+        only(rims, root)
+    return dict(cam, expo=1.0, bloom=.4)
+
+
 # ================================================================ world three: Greenhouse
 def garden(path, seed=11):
     """what the frosted panes show: a garden out of focus, drawn in layers, near leaves sharper than far ones"""
@@ -478,7 +575,7 @@ def green(kind):
     area((-5, -9, 4), (0, 0, 1.0), 9, 6, 150, (1, .97, .92))           # soft light from the room side
     return dict(camera(kind, mid), expo=1.0, bloom=.2)
 
-WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "gallery": lambda kind: raw(kind, False, True), "galleryday": lambda kind: raw(kind, True, True), "hall": hall, "hallday": lambda kind: hall(kind, True), "green": green}
+WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "gallery": lambda kind: raw(kind, False, True), "galleryday": lambda kind: raw(kind, True, True), "hall": hall, "hallday": lambda kind: hall(kind, True), "room": room, "green": green}
 
 # ---------------------------------------------------------------- one shot
 def blur(ch, px):
