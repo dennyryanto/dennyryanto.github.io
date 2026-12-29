@@ -7,7 +7,7 @@ prints where the panel falls in the frame). Two screens are tried in each world:
     pip install bpy (5.3, Python 3.13), then from this folder:
     python3 worlds.py OUT_DIR SCALE SAMPLES [shot ...]        full size: SCALE 1, SAMPLES 200
     the moodboard pictures: SCALE .66667, SAMPLES 72 (1600 by 1000)
-    shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide gallery-phone gallery-wide galleryday-phone galleryday-wide green-phone green-wide
+    shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide gallery-phone gallery-wide galleryday-phone galleryday-wide hall-row hall-empty hallday-row hallday-empty green-phone green-wide
 
 As in the kitchen and crew wall scenes, each shot is two passes: the scene with the screen as dark glass, then the
 screen's own light alone, added on top, so the noise filter never touches the words on the screen. Units are 10 cm.
@@ -25,7 +25,8 @@ OUT, SCALE, SAMPLES = Path(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
 SIZE = (2400, 1500)
 # name: file, width, height (units), corner radius of the glass
-SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0)}
+SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
+          "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.178, 1.654, .0)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -161,7 +162,7 @@ def empty(at=(0, 0, 0), rot=(0, 0, 0)):
 def panel(kind, edge, lean=7.0, rest=0.0):
     """the screen as it is: a thin panel of glass with a fine metal edge, leaning back on whatever is behind it at y = rest"""
     _, w, h, r = SCREEN[kind]
-    e, T = (.014, .085) if kind == "phone" else (.07, .1)
+    e, T = (.014, .085) if r else (.07, .1)
     W, H, th = w + 2 * e, h + 2 * e, math.radians(lean)
     root = empty((0, rest - H * math.sin(th) - .004, .002), (-th, 0, 0))
     plate(W, H, r + e if r else .06, -T, 0, edge, .012, 3, "panel", root, z=H / 2)
@@ -177,9 +178,9 @@ def camera(kind, mid, side=-1.9):
 
 def only(lights, root):
     """these lights touch the panel alone"""
-    c = bpy.data.collections.new("panel")
+    c = bpy.data.collections.new("panel"); roots = root if isinstance(root, (list, tuple)) else [root]
     for o in S.objects:
-        if o.parent == root: c.objects.link(o)
+        if o.parent in roots: c.objects.link(o)
     for q in lights: q.light_linking.receiver_collection = c
 
 # ================================================================ world one: Daylight
@@ -334,6 +335,54 @@ def raw(kind, lit=False, bare=False):
     only(rims, root)
     return dict(camera(kind, mid), expo=1.0, bloom=.5)
 
+def hall(kind, lit=False):
+    """the gallery wall for a landing page: row = four works leaning in a row, with wall above them for a headline; empty = the wall alone"""
+    global GLASSBLACK
+    WALL = cast("concrete", (.30, .29, .275), (.50, .49, .47)) if lit else cast("concrete", (.085, .082, .078), (.19, .185, .175))
+    FLOOR = (cast("plinth", (.20, .196, .188), (.34, .335, .32), rough=.34, pits=.12, cloud=.5) if lit else
+             cast("plinth", (.05, .049, .047), (.10, .098, .094), rough=.30, pits=.12, cloud=.5))
+    GRAPHITE = solid("graphite", (.035, .035, .04), metal=.6, rough=.42, grain=.03, scale=200)
+    GLASSBLACK = solid("glassblack", (.004, .004, .005), rough=.08, spec=.3)
+    row = kind == "row"
+    box(-80, 80, -80, 1.7, -4, 0, FLOOR, 0, name="floor")
+    seam, D, pitch = .93, 1.7, 4.4
+    for i in range(-16, 16):
+        x0 = i * pitch + 1.3; x1 = x0 + pitch
+        for z0, z1 in ((0, seam), (seam, 4.3), (4.3, 10.3)):                 # three lifts; the tie holes sit high, under the upper joint,
+            pc = box(x0, x1, 0, D, z0, z1, WALL, .012, 2, "cast")            # so the wall between them and the works stays clear for a headline
+            ties = [cylinder((x, 0, 3.7), .09, .4, WALL, "Y", 0, 32) for x in (x0 + 1.1, x1 - 1.1) if abs(x) < 24 and z0 == seam]
+            if ties: cut(pc, ties)
+    kinds = ["komunal", "phone", "kitchen", "wide"] if row else []
+    gap = .95; total = sum(SCREEN[k][1] for k in kinds) + gap * (len(kinds) - 1); x = -total / 2; roots = []
+    for k in kinds:
+        root, mid, H = panel(k, GRAPHITE, 7, 0); root.location.x = x + SCREEN[k][1] / 2; roots.append(root); x += SCREEN[k][1] + gap
+    half = total / 2 if row else 1.2
+    target = Vector((0, -.2, 1.9 if row else 2.0)); dist = 27.0 if row else 20.0
+    cam = dict(cam=target + Vector((-3.4 if row else -1.9, -dist, 1.3)), to=target, lens=84, focus=Vector((0, -.25, .9)), f=28)
+    if lit:
+        d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
+        t = 9.0 / d.y; off = Vector((-d.x * t, 0, -d.z * t))
+        patch = [(-half - 2.6, -40), (half + 30, -40), (half + 30, 16), (-half + 1.6, 16)]
+        bm = bmesh.new(); inner = [bm.verts.new((px + off.x, -9, pz + off.z)) for px, pz in patch]
+        outer = [bm.verts.new((px + off.x, -9, pz + off.z)) for px, pz in ((-90, -90), (90, -90), (90, 90), (-90, 90))]
+        for i in range(4): bm.faces.new([outer[i], outer[(i + 1) % 4], inner[(i + 1) % 4], inner[i]])
+        unseen(mesh("window", bm, solid("hole", (.012, .012, .012), rough=.7), smooth=False))
+        S.world.node_tree.nodes["Background"].inputs[0].default_value = (.80, .85, .97, 1); S.world.node_tree.nodes["Background"].inputs[1].default_value = .38
+        area((5, -9, 3), (0, 0, 1), 8, 6, 110, (.92, .95, 1))
+        return dict(cam, expo=1.0, bloom=.0)
+    S.world.node_tree.nodes["Background"].inputs[1].default_value = 0
+    L = -half - 1.3
+    rake = area((L, -.5, 2.6), (L + 9, -.05, 1.8), .3, 5.6, 900 if row else 420, (1, .74, .48), 120)   # one warm light rakes along the wall from the left
+    rake.visible_glossy = False
+    area((0, -.9, 9.4), (0, -.05, 0), 44, .35, 420, (.9, .94, 1), 34)
+    area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
+    if roots:
+        rims = [area((0, -1.0, 7.5), (0, -.2, 1.0), 14, .6, 520, (1, .93, .86), 90),
+                area((half + 3, -2.6, 1.6), (0, -.2, 1.0), .4, 4.2, 160, (.86, .92, 1), 90),
+                area((-half - 3, -4, 2.0), (0, -.2, 1.0), .4, 4.2, 100, (1, .95, .9), 90)]
+        only(rims, roots)
+    return dict(cam, expo=1.0, bloom=.4)
+
 # ================================================================ world three: Greenhouse
 def garden(path, seed=11):
     """what the frosted panes show: a garden out of focus, drawn in layers, near leaves sharper than far ones"""
@@ -429,7 +478,7 @@ def green(kind):
     area((-5, -9, 4), (0, 0, 1.0), 9, 6, 150, (1, .97, .92))           # soft light from the room side
     return dict(camera(kind, mid), expo=1.0, bloom=.2)
 
-WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "gallery": lambda kind: raw(kind, False, True), "galleryday": lambda kind: raw(kind, True, True), "green": green}
+WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "gallery": lambda kind: raw(kind, False, True), "galleryday": lambda kind: raw(kind, True, True), "hall": hall, "hallday": lambda kind: hall(kind, True), "green": green}
 
 # ---------------------------------------------------------------- one shot
 def blur(ch, px):
@@ -453,9 +502,12 @@ def render(name):
     cam.data.dof.focus_distance = (cam.matrix_world.inverted() @ Vector(c["focus"])).z * -1
     r = S.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = int(SIZE[0] * SCALE), int(SIZE[1] * SCALE); r.resolution_percentage = 100
     bpy.context.view_layer.update()
-    pn = next(o for o in S.objects if o.name.startswith("panel") and o.type == "MESH")
-    pts = [world_to_camera_view(S, cam, pn.matrix_world @ Vector(q)) for q in pn.bound_box]
+    pns = [o for o in S.objects if o.name.startswith("panel") and o.type == "MESH"]
+    pts = [world_to_camera_view(S, cam, pn.matrix_world @ Vector(q)) for pn in pns for q in pn.bound_box] or [Vector((0, 0, 0))]
     print("panel", name, "x %.3f to %.3f, y %.3f to %.3f" % (min(q.x for q in pts), max(q.x for q in pts), min(q.y for q in pts), max(q.y for q in pts)), flush=True)
+    for pn in pns if len(pns) > 1 else []:
+        q = [world_to_camera_view(S, cam, pn.matrix_world @ Vector(c)) for c in pn.bound_box]
+        print("  each x %.3f to %.3f, top %.3f, foot %.3f" % (min(v.x for v in q), max(v.x for v in q), 1 - max(v.y for v in q), 1 - min(v.y for v in q)), flush=True)
     r.image_settings.file_format = "OPEN_EXR"; r.image_settings.color_depth = "16"; r.image_settings.color_mode = "RGB"
     S.view_settings.view_transform = "Standard"; S.view_settings.look = "None"
     S.cycles.device = "CPU"; S.cycles.samples = SAMPLES; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .015

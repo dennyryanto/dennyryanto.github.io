@@ -1451,8 +1451,31 @@ Sources in `design/mockups/worlds/`.
   stops under reduced motion. Working example: the "Live glass" artboard (`moodboard/gen_live.py`; `test_live.js` checks the
   logic, `shot_live.js` takes pictures of it at 1440, 820 and 390 wide). It was looked at on the canvas; the button press could
   not be driven there, so the night and day states were checked in a plain copy of the same markup.
-- **Open:** night, day, or both (dark screens at night, light screens by day, since it is one set), and whether the live glass is
-  right. After that, fresh sharp captures of every screen and the eighteen final scenes.
+- **Owner's pick (2026-12-29):** the gallery room with live glass. The rest is archived: on the canvas the three worlds and the
+  concrete room boards moved to an "Archive" page, and nothing was deleted. The artifact is now called "Gallery room moodboard".
+- **The hall:** a longer run of the same wall for landing pages (`hall(kind, lit)` in `worlds.py`). `hall-row` and `hallday-row`
+  show four works leaning in a row (Komunal and LinkAja on phones, the kitchen pass, the crew wall); `hall-empty` and
+  `hallday-empty` are the wall alone. The tie holes sit in one row high on the wall, so the wall between them and the works is
+  clear for a headline. `worlds.py` prints where each work sits in the frame, and the wall labels page places its captions from
+  those numbers.
+- **Glass and type board** (`moodboard/gen_heroes.py`, references in `moodboard/hero_refs.json`): four kinds of live glass over
+  the same render (smoked, milky, clear, fluted) with their values, three rules (six layers make one plate; corners stay almost
+  square; small text sits on glass and only the headline sits on the wall), twelve references from the ui-catalogue with credits,
+  and four ways to set the headline.
+- **Four landing page studies**, each a fluid page with the site's real headline and one pairing of glass and type:
+  the title wall (night row, wide Anybody on the wall, glass bar and a glass plate for the lede); type behind glass (empty wall by
+  day, heavy expanded Archivo, a fluted band that follows the pointer and blurs the letters behind it); wall labels (day row,
+  Instrument Serif, a small glass caption under each work that links to its case); the glass column (one work at night, a tall
+  smoked column that holds a light-weight headline, the lede, the buttons and a short list of work). On phones the plates drop
+  below the picture and the wall labels become a plain list. The hero is 16:10 but never taller than the window (it gives up at
+  most an eighth of the picture, from the top), and the picture is pinned to the floor, so the headline and the labels keep their
+  place on the wall. Checked in plain copies at 1440, 820 and 390 wide and in windows 900, 780 and 600 tall (`shot_heroes.js`);
+  `test_heroes.js` runs the pointer handler (the glass light and the fluted band follow the pointer, and both stay still under
+  reduced motion). On the canvas the pages were looked at as stills only; the pointer could not be driven there.
+- **Not used:** `hall-empty` (the empty wall at night) rendered with a stray strip of light on the floor at the left. It is not on
+  any page and its picture is not in `renders/`. Fix the rake light before using that shot.
+- **Open:** which landing page (or which parts of several), and night, day, or both. After that, fresh sharp captures of every
+  screen and the eighteen final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 

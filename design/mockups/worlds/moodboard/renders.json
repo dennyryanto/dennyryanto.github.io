@@ -70,5 +70,12 @@
    "Floor by day",
    "#606060"
   ]
- ]
+ ],
+ "hall": {
+  "row": "/_blob/9b363b24c3b32e42efaac5efcdc061e1"
+ },
+ "hallday": {
+  "row": "/_blob/ddae8401be96e4f30b84e954847b43ed",
+  "empty": "/_blob/17b11a7e79016d62cd7f1302cf072985"
+ }
 }
