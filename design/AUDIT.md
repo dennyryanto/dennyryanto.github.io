@@ -1550,13 +1550,50 @@ Sources in `design/mockups/worlds/`.
   alarm's first screen runs from edge to edge of the window (`bleed()`), cut only in its empty red margins; that picture is the
   1000 px capture enlarged to two colours with clean edges, until a sharper capture exists. On a phone the hero is a 4:5 crop.
   The medic and suit scenes and `room-fire` are not on the page any more; they stay as renders.
-- **Canvas limit:** a board shows at most 8,000 px of height, and this page is about 10,000. `gen_room.py` writes the page and a
-  second board that starts where a part begins (`RoomEnd`, `RoomPhoneEnd`; the cut comes from `shot_room.js`).
+- **Canvas limit:** a board shows at most 8,000 px of height. `gen_room.py` writes the page and further boards that carry on
+  where a row begins (`RoomMid`, `RoomEnd`, `RoomPhoneEnd`; the cuts come from `shot_room.js`).
 - **Fire alarm scene** (`room-fire`, `screens/station-fire.png`): the crew wall in the same spot with the same camera, the warm
   light turned low so the red screen lights the floor. Rendered for the fourth review; kept for the landing or a later use.
-- **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas, with the page at desktop and phone width).
-  Credits and links in `moodboard/walk_refs.json`: Bakers Studio, Jerry, Kota, Kevser, Zafar Ismatullaev, Voiceflow, Tony, kush.
-- **Open:** which arrival and which face; whether the landing's full-width rooms should also become round frames; the page for
+- **Owner's sixth review (2026-12-29), the bar, the corners and the rows:** "Let's iterate the header or navbar more", "rework
+  the corner radius, too rounded", and for the screenshots inside a project: "use parallax effect and showcase them on a single
+  line instead of bunching them up like thumbnails, we can create a mock shell or environment, don't use 3d render". Then, while
+  that was being built: single elements may be taken from the lab's own pages, "for example the badge", laid flat at a natural
+  tilt, and may bleed off the edge of the page.
+  - **Bar** (`bar()` in `gen_landing.py`): three pieces on one line, each on its own glass: the name, the links with the
+    current one filled, one or two actions. On a project page the links are the parts of the project, so the pill at the foot
+    of the window is gone. When the window is too narrow for all three (720 px on the landing, 1120 px on a project page) the
+    links drop to the foot of the window as a dock. The mark is CSS only (`view-timeline` on each section, `timeline-scope` on
+    the page). The landing's last section is at least 60% of the window tall so that Contact can be marked. Two other bars are
+    drawn on the board for comparison: plain words on a hairline that turn to glass after the first screen, and a dock at the
+    foot on every size. The owner has not chosen yet.
+  - **Corners** (`R` in `gen_landing.py`): 8 px for small parts and pictures, 12 px for buttons and bars, 16 px for cards and
+    frames. Pills are gone. A drawn tablet keeps its own rounder corner because it is a device, not a control.
+  - **Rows** (`row()` in `gen_room.py`): each screenshot has a full-width row. The screen sits in a shell drawn in CSS (a thin
+    frame for a wall screen, a tablet, or no frame for a drawing) on a wall drawn in CSS (seams, tie holes, one warm light, a
+    glow in the colour of the screen). A leading screenshot takes the width of the page, never taller than 74% of the window;
+    a closer view takes eight columns with its sentence beside it, on alternate sides. Nothing below the hero is a render.
+  - **Parallax:** the wall, the shell and the sentence run on `animation-timeline: view()` at different speeds, and the hero
+    picture falls back as it leaves. All of it is off with reduced motion, and off in a frame taller than 2,400 px, which is
+    how the canvas shows a page (nothing scrolls there, so each row would freeze at a different offset).
+  - **Fire alarm on one line** (`.reel`): the four moments stand side by side in a part that holds still (`position: sticky`)
+    while the line moves sideways with the scroll. From 900 px wide, with motion allowed; otherwise the four are ordinary rows.
+    This is also the horizontal reading of "a single line", shown beside the vertical one so the owner can choose.
+  - **Things cut out of the screens:** `moodboard/grab_parts.js` opens a page of `experiments-lab/crew-health` with the lab's
+    own stand-in viewer and saves one element with nothing behind it; the five badges it made are in `worlds/parts/`. The Badge
+    part opens with four of them on a dark table, the captain's badge 60% of the page wide, turned 8 degrees and cut by the
+    right edge (`SPREAD` in `gen_room.py`). Each one drifts and turns a little with the scroll.
+  - **Canvas:** the page is about 17,200 px in a tall frame, so it is three boards at desktop width and two at phone width,
+    cut where a row begins and of about equal height (`shot_room.js` writes the cuts, and measures in a tall frame because the
+    row sizes depend on the window's height).
+  - **Checked:** `test_room.js` at 1440 and 390: each part marks its own link; the wall, shell and sentence of a row have
+    different offsets as it crosses the window; the fire alarm line holds at the top and moves 0, half and all of the way;
+    with reduced motion every offset is 0 and the line is four rows. No sideways scroll at 1440, 1920, 1024, 820 and 390.
+    Scrolling was tested in a local copy, not inside the canvas.
+- **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
+  before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
+  fourth review, with its eight references (`walk_refs.json`), is in the history.
+- **Open:** which of the three bars; whether "a single line" means a row each or the sideways line for every part; which other
+  elements to cut out of the screens; which arrival and which face; the page for
   a shipped product (LinkAja or Komunal), which needs more screens captured and would put results after the facts; fresh sharp
   captures of every screen; then the final scenes.
 

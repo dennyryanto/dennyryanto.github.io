@@ -43,7 +43,10 @@ REST = [("Dash", "Table, captain and back office apps for 30+ chains.", "Founder
         ("Appsindo", "Apps for retail, F&B and entertainment brands.", "Lead UI/UX, 2011 to 2016")]
 
 
-def glass(t, blur=22, r="24px"):     # goes with class g-<t>, which sets the colours; r is the corner, 999px for a pill
+R = {"s": "8px", "m": "12px", "l": "16px"}     # corners: small parts and pictures, controls and bars, cards and frames
+
+
+def glass(t, blur=22, r=R["l"]):     # goes with class g-<t>, which sets the colours; r is the corner
     return ("background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), var(--tint); "
             f"-webkit-backdrop-filter: blur({blur}px) saturate(1.3); backdrop-filter: blur({blur}px) saturate(1.3); "
             f"border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: {r}; color: var(--on)")
@@ -67,21 +70,29 @@ def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture co
 
 
 def button(t, label, href, solid=True):
-    B = "display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; font: 600 17px 'Hanken Grotesk', sans-serif; text-decoration: none; border-radius: 999px"
+    B = "display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; font: 600 17px 'Hanken Grotesk', sans-serif; text-decoration: none; border-radius: " + R["m"]
     if solid: return f'<a href="{href}" style="{B}; background: var(--solid); color: var(--solidInk); border: 1px solid var(--solid)">{label}</a>'
-    return f'<a data-glass class="g-{t}" href="{href}" style="{B}; {glass(t, 22, "999px")}">{label}</a>'
+    return f'<a data-glass class="g-{t}" href="{href}" style="{B}; {glass(t, 22, R["m"])}">{label}</a>'
 
 
-def bar():
-    L = "display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 17px; font-weight: 500; color: inherit; text-decoration: none"
-    links = "\n".join(f'<a href="#{x.lower()}" style="{L}">{x}</a>' for x in ("Work", "Lab", "About", "Contact"))
-    return f'''<div style="position: sticky; top: 0; z-index: 5; height: 0">
-<nav data-glass class="g-night" aria-label="Main" style="position: absolute; left: 24px; right: 24px; top: 20px; padding: 6px 12px 6px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; {glass("night", 22, "32px")}">
-<a href="#top" style="{L}; padding: 0; {H["name"]}">Denny Ryanto</a>
-<div style="display: flex; flex-wrap: wrap">
-{links}
-</div>
+def bar(kind="home", links=None, right=None):
+    """Three pieces on one line: the name, the links with the current one marked, and one or two actions. kind is home or project;
+       when the window is too narrow for all three, the links drop to the foot of the window as a dock.
+       links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
+    links = links or [("Work", "#work"), ("Lab", "#lab"), ("About", "#about"), ("Contact", "#contact")]
+    right = right or [("Get in touch", "#contact", True)]
+    a = "\n".join(f'<a class="s{i}" href="{h}">{x}</a>' for i, (x, h) in enumerate(links))
+    r = "\n".join(f'<a class="bar-do{"" if solid else " bar-quiet g-night"}"{"" if solid else " data-glass"} href="{h}" style="{"" if solid else glass("night", 22, R["m"])}">{x}</a>' for x, h, solid in right)
+    return f'''<div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
+<div class="bar bar-{kind}">
+<a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, R["m"])}; {H["name"]}">Denny Ryanto</a>
+<nav data-glass class="g-night bar-links" aria-label="{"Main" if kind == "home" else "Parts of this project"}" style="{glass("night", 22, R["m"])}">
+{a}
 </nav>
+<div class="bar-right g-night">
+{r}
+</div>
+</div>
 </div>'''
 
 
@@ -123,20 +134,20 @@ def page():
 <span style="flex: 1 1 240px; font-size: 18px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
 </a>''' for n, what, who in REST)
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
-    return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw)">
+    return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2, --c3">
 {bar()}
 {hero()}
-<div id="about" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
+<div id="about" class="c2" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
 <p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: lower cost to serve, higher conversion, and platforms used by tens of millions.</p>
 </div>
-<div id="work">
+<div id="work" class="c0">
 {rooms}
 </div>
-<div id="lab" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
+<div id="lab" class="c1" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
 <h2 style="margin: 0 0 28px; {H["h2"]}">More rooms</h2>
 {rest}
 </div>
-<footer id="contact" style="{PAD}; padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<footer id="contact" class="c3" style="{PAD}; min-height: min(60vh, 640px); padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <p style="margin: 0; max-width: 860px; {H["big"]}">Product and AI design consultant, Jakarta.</p>
 <div class="g-night">{button("night", "Get in touch", "#contact")}</div>
 </footer>
@@ -172,6 +183,39 @@ body{{margin:0}}
 a{{color:inherit}}a:hover{{color:inherit;text-decoration:underline}}
 a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .pic{{object-position:50% 100%}}
+.bar{{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}}
+.bar > *{{pointer-events:auto}}
+.bar a{{text-decoration:none}}.bar a:hover{{text-decoration:none}}
+.bar-name{{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:48px;padding:0 18px;white-space:nowrap}}
+.bar-links{{box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}}
+.bar-links::-webkit-scrollbar{{display:none}}
+.bar-links a{{flex:none;display:flex;align-items:center;height:38px;padding:0 14px;border-radius:{R["s"]};font-size:16px;font-weight:500;white-space:nowrap}}
+.bar-links a:hover{{background:rgba(255,255,255,.1)}}
+.bar-right{{justify-self:end;display:flex;gap:8px}}
+.bar-do{{box-sizing:border-box;display:flex;align-items:center;height:48px;padding:0 20px;border-radius:{R["m"]};font-size:16px;font-weight:600;white-space:nowrap;background:var(--solid);color:var(--solidInk);border:1px solid var(--solid)}}
+.bar-do:hover{{color:var(--solidInk)}}.bar-quiet:hover{{color:var(--on)}}
+.c0{{view-timeline-name:--c0}}.c1{{view-timeline-name:--c1}}.c2{{view-timeline-name:--c2}}.c3{{view-timeline-name:--c3}}.c4{{view-timeline-name:--c4}}
+.c0,.c1,.c2,.c3,.c4{{view-timeline-axis:block;view-timeline-inset:46% 46%}}
+@supports (animation-timeline: view()){{
+@media (max-height: 2400px){{
+.bar-links .s0{{animation:spy linear;animation-timeline:--c0}}.bar-links .s1{{animation:spy linear;animation-timeline:--c1}}.bar-links .s2{{animation:spy linear;animation-timeline:--c2}}.bar-links .s3{{animation:spy linear;animation-timeline:--c3}}.bar-links .s4{{animation:spy linear;animation-timeline:--c4}}
+}}
+}}
+@keyframes spy{{from,to{{background:var(--solid);color:var(--solidInk)}}}}
+@container (max-width: 720px){{
+.bar-home{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
+.bar-home .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 84px);max-width:calc(100cqw - 24px)}}
+.bar-home .bar-links a{{height:44px}}
+}}
+@container (max-width: 1120px){{
+.bar-project{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
+.bar-project .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 84px);max-width:calc(100cqw - 24px)}}
+.bar-project .bar-links a{{height:44px}}
+}}
+@container (max-width: 520px){{
+.bar-project .bar-quiet{{display:none}}
+.bar-project .bar-links a{{padding:0 8px;font-size:14px}}
+}}
 .on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}}
 .hero-plate{{position:absolute;left:clamp(24px,6.7%,96px);bottom:clamp(20px,2.6cqw,40px);width:clamp(320px,36%,500px)}}
 .label{{position:absolute;bottom:clamp(20px,2.6cqw,40px);width:clamp(300px,30%,420px)}}

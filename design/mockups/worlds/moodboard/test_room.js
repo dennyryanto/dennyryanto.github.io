@@ -1,22 +1,35 @@
-// the list of parts: which pill is marked as the page scrolls, and that it stays at the foot of the window
+// The project page as it scrolls, at 1440 and 390: which part the bar marks, that the wall, the shell and the sentence move at
+// different speeds, that the fire alarm line holds still and moves sideways, and that reduced motion turns all of it off.
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch();
-  for (const [w, h] of [[1440, 900], [390, 800]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h } });
+  for (const [w, h, rm] of [[1440, 900, 'no-preference'], [390, 800, 'no-preference'], [1440, 900, 'reduce']]) {
+    const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: rm });
     await p.goto('file://' + __dirname + '/_plain/Room.html', { waitUntil: 'networkidle' });
     const out = [];
-    for (const id of ['top', 'crew-wall', 'medic', 'fire-alarm', 'spacewalk', 'badge']) {
+    if (rm === 'no-preference') for (const id of ['top', 'crew-wall', 'medic', 'fire-alarm', 'spacewalk', 'badge']) {
       await p.evaluate((i) => { const el = document.getElementById(i); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (i === 'top' ? 0 : window.innerHeight * 0.3)); }, id);
       await p.waitForTimeout(250);
       out.push(id + ' -> ' + await p.evaluate(() => {
-        const on = [...document.querySelectorAll('.spy a')].filter((a) => getComputedStyle(a).backgroundColor !== 'rgba(0, 0, 0, 0)').map((a) => a.textContent);
-        const r = document.querySelector('.spy').getBoundingClientRect();
-        return '[' + on.join(',') + '] pill ' + Math.round(r.top) + '..' + Math.round(r.bottom) + ' w' + Math.round(r.width);
+        const on = [...document.querySelectorAll('.bar-links a')].filter((a) => getComputedStyle(a).backgroundColor !== 'rgba(0, 0, 0, 0)').map((a) => a.textContent);
+        const r = document.querySelector('.bar-links').getBoundingClientRect();
+        return '[' + on.join(',') + '] links at ' + Math.round(r.top) + '..' + Math.round(r.bottom) + ', ' + Math.round(r.left) + '..' + Math.round(r.right);
       }));
-      if (id === 'fire-alarm') await p.screenshot({ path: `${__dirname}/_plain/Room-${w}-fire.png` });
     }
-    console.log(w, '\n  ' + out.join('\n  '));
+    const y = (e) => p.evaluate((s) => { const m = new DOMMatrix(getComputedStyle(document.querySelector(s)).transform); return Math.round(m.m42) + (Math.round(m.m41) ? ' x' + Math.round(m.m41) : ''); }, e);
+    const top = await p.evaluate(() => document.querySelector('#medic .ex').getBoundingClientRect().top + scrollY);
+    for (const d of [-h + 60, -h / 2, 0, h / 2]) {
+      await p.evaluate((v) => scrollTo(0, v), top + d); await p.waitForTimeout(150);
+      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.thing:last-of-type'));
+    }
+    const r = await p.evaluate(() => { const e = document.querySelector('.reel').getBoundingClientRect(); return [e.top + scrollY, e.height]; });
+    for (const f of [0, 0.5, 1]) {
+      await p.evaluate((v) => scrollTo(0, v), r[0] + f * (r[1] - h)); await p.waitForTimeout(150);
+      out.push('fire line at ' + f + ': ' + await p.evaluate(() => getComputedStyle(document.querySelector('.reel-pin')).position + ', top ' + Math.round(document.querySelector('.reel-pin').getBoundingClientRect().top) + ', moved ' + Math.round(new DOMMatrix(getComputedStyle(document.querySelector('.reel-track')).transform).m41)));
+    }
+    await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(150);
+    out.push('first picture after 500 px: ' + await y('.hero .pic'));
+    console.log(w, rm, '\n  ' + out.join('\n  '));
     await p.close();
   }
   await b.close();
