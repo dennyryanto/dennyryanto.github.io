@@ -1401,6 +1401,54 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
+## The whole site in the new direction (2026-12-29, open, not live)
+
+Nine pages built in `design/next/` from the landing and project page chosen below: the landing, seven project pages and About.
+The live site (`index.html`, `assets/`) is untouched. Open `design/next/site/index.html` through a local server to read it.
+
+- **How it is built:** `python3 build.py` writes `site/`. The landing comes from `moodboard/gen_landing.py`, the space station
+  from `moodboard/gen_room.py`, and every other page from a `SPEC` in `pages/<name>.py` laid out by `kit.py` (hero, facts,
+  summary, up to five parts, next project, contact). Pictures are registered by `pics.py` in `pics.json`; sources are
+  `shots/` (flat captures), `assets/img/` and `mockups/worlds/renders/`. Copy is taken from the live site and the resume only.
+- **Pages and order:** LinkAja, Komunal, Dash and Lumio, Independent consulting (Decision desk and Chrona), Restaurant OS,
+  Space station, Lab; each ends on the next. About is reached from the bar and the landing. Restaurant OS never names Dash
+  and carries no "personal concept" line; the cockpit concept keeps "Personal concept, not affiliated with Garmin."
+- **Renders (Blender, `worlds.py`):** three new rooms in the same concrete, `room-dash` (tablet on a cast table, warm lamp),
+  `room-desk` (wide screen on a bench, cool light) and `room-cockpit` (phone against a pier), and `band-dash` for the landing,
+  which now has five bands. A hero needs bare wall under its headline, so four rooms have a second view with the camera
+  shifted sideways (`VIEWS` in `worlds.py`: `kitchenside`, `dashside`, `deskside`, `cockpitside`). The room view is still used
+  for the landing's phone crop and the "next project" card.
+- **About has no render.** A rendered scene is for the landing and a project's hero. A daylight doorway was rendered, looked
+  flat and was removed; About opens on type (`"hero": None` in its `SPEC`).
+- **Animate or not:** a looping stageshow demo stands in for a screen only where the flow is the point (LinkAja routing chat,
+  Komunal shipped flow, decision desk, Chrona). Drawings build once when they scroll into view. Hero renders and every other
+  screen are still. A screen enlarges in a dialog; the button shows on hover, focus and touch.
+- **Timelines** (the owner likes chronological UI): the career as bars on one line of years on the landing (a list below
+  820 px) and as rows on About, with months from the resume; the board years on Dash and Lumio; table 12 minute by minute on
+  the kitchen screen, with the times that are on the captured screens; one day of the e-ink panel as a ruler of half hours.
+- **Charts:** the two line charts are one smooth curve over a fading fill, with a tick for each month and a dashed drop at
+  the last point. The Komunal funnel is a tapering funnel in five stages, the last one lit, instead of bars. Illustrative
+  figures stay marked as illustrative in their captions.
+- **Flat kitchen screens** come from the lab prototype (`pass.html`, `station.html`, round 3) at 1366 by 1024, not from a render.
+- **Checked** (Chromium only, `tools/`): `check.py` finds no broken link, anchor, missing picture, missing alt, duplicate id,
+  second h1 or banned word on any page; `look.js` reports no sideways scroll and no console error on all nine pages at 1440,
+  820 and 390, and every screen at 390 and 1440 was looked at; `still.js` finds nothing left invisible with reduced motion
+  asked for or with scripts off. **Not checked:** Safari and Firefox, a real phone, the demos' playback frame by frame, the
+  Lighthouse scores, and the link-preview image, which is still the live site's.
+- **References** (ui-catalogue, looked at, not copied; thumbnails are not in this repo):
+  diagrams: [Tuki](https://x.com/TukiFromKL/status/1989691748004573519), [Harsh Singh](https://x.com/haaarshsingh/status/2113295780450587049),
+  [Ayush Soni](https://x.com/ayushsoni_io/status/1994736782857089119), [Ava Thiery](https://x.com/ava_thiery/status/1994453232211333521);
+  timelines: [Sebastiano Guerriero](https://x.com/guerriero_se/status/2042249935022612725), [erik](https://x.com/flowstated/status/2019882228512354729),
+  [Sepide Moqadasi](https://x.com/sepide_moqadasi/status/1993667193666752598), [UFO Timeline](https://ufotimeline.com/),
+  [Monalog](https://x.com/monalogco/status/2102024991558525114), [cristian rus](https://x.com/CristianRus4/status/2081354194842497167);
+  charts: Matt ([line chart](https://x.com/uixmat/status/2013271851133284763), [funnel](https://x.com/uixmat/status/2025661070547820636)),
+  Maxim Kuznetsov ([support analytics](https://x.com/disarto_max/status/2099609107787337930), [request throughput](https://x.com/disarto_max/status/2004607348787306698),
+  [cycling widget](https://x.com/disarto_max/status/1995908175673827734), and "Opt-in performance", no link in the catalogue),
+  [Mertcan](https://x.com/sitenley/status/2090206983328526418), [Akash](https://x.com/a1x45h/status/2096637936372727883),
+  [Flo](https://x.com/flohoeller), [Halil](https://x.com/halil_works/status/1998362663727071576), [James](https://x.com/jmsbaduor/status/1997334274681213123).
+- **Open:** going live (the build would replace the root `index.html` and `assets/`, and needs the owner's yes); the size of
+  the phone in the LinkAja and Komunal renders; whether "Blood: O pos" on the badge is real; a word beside the landing's arrow.
+
 ## Scenes in one world: three candidate worlds (2026-12-29, open)
 
 A reset. All nine revamp directions below are parked; only the facts and the case copy carry over. Before any page layout, the

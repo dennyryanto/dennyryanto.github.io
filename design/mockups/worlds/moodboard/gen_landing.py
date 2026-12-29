@@ -446,7 +446,7 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .cascade{{--B:max(33.3333cqw,300px)}}
 }}
 @container (max-width: 720px){{
-.cascade{{--S:64px;--T:68px;--B:128cqw}}
+.cascade{{--S:68px;--T:68px;--B:128cqw}}
 .band > .band-wide{{display:none}}
 .band > .band-tall{{display:block;object-position:var(--px) 100%}}
 .band-text{{left:24px;right:64px;width:auto}}
@@ -454,7 +454,7 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
 .band-name{{padding-top:10px;white-space:normal}}
 .band-name > span:first-child{{font-size:18px;line-height:22px}}
-.band-who{{font-size:13px;line-height:16px;white-space:normal;padding-right:40px}}
+.band-who{{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:16px;white-space:normal}}
 .band-what{{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}}
 .band > .rb{{right:12px}}
 }}

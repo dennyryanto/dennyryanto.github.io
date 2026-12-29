@@ -8,8 +8,10 @@ prints where the panel falls in the frame). Two screens are tried in each world:
     python3 worlds.py OUT_DIR SCALE SAMPLES [shot ...]        full size: SCALE 1, SAMPLES 200
     the moodboard pictures: SCALE .66667, SAMPLES 72 (1600 by 1000)
     shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide gallery-phone gallery-wide galleryday-phone galleryday-wide hall-row hall-empty hallday-row hallday-empty green-phone green-wide
-    wide cuts of the rooms for the landing's cascade: band-linkaja band-komunal band-kitchen band-crew (3600 by 1200 at SCALE 1;
-    the ones on the landing are SCALE .8, SAMPLES 64)
+    rooms, one for each project: room-linkaja room-komunal room-kitchen room-crew room-medic room-suit room-fire room-dash
+    room-desk room-cockpit, and room-door room-doorday with no screen (2400 by 1500 at SCALE 1)
+    wide cuts of the rooms for the landing's cascade: band-linkaja band-komunal band-kitchen band-crew band-dash (3600 by 1200
+    at SCALE 1; the ones on the landing are SCALE .8, SAMPLES 64)
 
 As in the kitchen and crew wall scenes, each shot is two passes: the scene with the screen as dark glass, then the
 screen's own light alone, added on top, so the noise filter never touches the words on the screen. Units are 10 cm.
@@ -29,12 +31,15 @@ SIZE = (2400, 1500)
 # a band: the same room cut wide and short (3:1) for the landing's cascade, with the work right of the middle so the words have
 # the wall on the left. shot band-<room>; each gives the lens, and how far the view is moved sideways and up (in frame widths)
 BAND = (3600, 1200)
-BANDS = {"kitchen": (56, -.17, 0), "crew": (60, -.22, -.05), "linkaja": (60, -.12, -.03), "komunal": (61, -.14, 0)}
+BANDS = {"kitchen": (56, -.17, 0), "crew": (60, -.22, -.05), "linkaja": (60, -.12, -.03), "komunal": (61, -.14, 0),
+         "dash": (45, -.16, .017)}
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
           "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.206, 1.654, .0),     # the flat pass screen, taken from the lab's own page at 1366 by 1024
           "medic": ("station-medic", 2.4, 1.654, .0), "suit": ("station-suit", 2.4, 1.654, .0),
-          "fire": ("station-fire", 2.4, 1.654, .0)}
+          "fire": ("station-fire", 2.4, 1.654, .0),
+          "dash": ("dash-table", 2.4, 1.8, .0), "desk": ("decision-desk", 3.2, 1.564, .0),
+          "cockpit": ("cockpit-home", .71, 1.537, .088)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -400,11 +405,17 @@ def window(d, patch, far=90):
     for i in range(4): bm.faces.new([outer[i], outer[(i + 1) % 4], inner[(i + 1) % 4], inner[i]])
     unseen(mesh("window", bm, solid("hole", (.012, .012, .012), rough=.7), smooth=False))
 
+# another view of a room that is already built: the room, then what the camera does differently. "shift" moves the view sideways
+# and up by that share of the frame without turning it (the kitchen's niche goes right, so a headline has the wall on the left);
+# "off", "to" and "lens" stand the camera somewhere else
+VIEWS = {"kitchenside": ("kitchen", dict(shift=(-.2, 0))), "dashside": ("dash", dict(shift=(-.12, 0))),
+         "deskside": ("desk", dict(shift=(-.2, 0))), "cockpitside": ("cockpit", dict(shift=(-.13, 0)))}
 ROOMS = {  # scene: the screen it shows, and whether it is day
     "linkaja": ("phone", True), "komunal": ("komunal", True), "kitchen": ("kitchen", False), "crew": ("wide", False),
     "medic": ("medic", False), "suit": ("suit", False),                           # the same long wall as crew, the camera moves
     "fire": ("fire", False),                                                      # the crew wall in an alarm: same spot, same camera, the warm light turned low
     "door": (None, False), "doorday": (None, True),
+    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False),   # on the table, on the bench, against the pier
     # places with no work in them yet, to show the set: where each remaining project will stand
     "bench": (None, True), "pier": (None, True), "steps": (None, True), "table": (None, True), "recesses": (None, True),
     "doorstep": (None, True)}
@@ -418,6 +429,9 @@ def room(kind):
     linkaja = on a ledge, seen from the right and a little from below; komunal = in a corner, seen from the left and above;
     kitchen = in a niche with its own light, seen square on; crew = on the floor, seen low along the wall;
     medic, suit = the same long wall as crew, from the right and above, and close and square on;
+    dash = on the table under one warm lamp, seen from the right and above; desk = on the seat of a long bench, leaning on its
+    back, in a band of moonlight, seen low from the left; cockpit = against the pier, a warm light on the wall behind it,
+    seen from the right and near the floor;
     bench, pier, steps, table, recesses, doorstep = places with no work in them yet;
     door, doorday = no work at all: the wall and a doorway of light, for a landing page"""
     global GLASSBLACK
@@ -430,7 +444,7 @@ def room(kind):
     door = kind.startswith("door")
     box(-80, 80, -80, 30 if door else 1.7, -4, 0, FLOOR, 0, name="floor")
     seam, D, pitch = .93, 1.7, 4.4
-    shift = -1.2 if door else {"kitchen": -2.2, "recesses": -2.2, "pier": 2.6}.get(kind, 1.3)      # where the joints fall
+    shift = -1.2 if door else {"kitchen": -2.2, "recesses": -2.2, "pier": 2.6, "dash": 2.2, "desk": .4, "cockpit": 2.9}.get(kind, 1.3)      # where the joints fall
     tools = []                                                                    # holes in the wall: the tool, its x range, its top
     if kind == "kitchen": tools = [(box(-1.7, 1.7, -.2, 1.1, 1.0, 3.3, WALL, 0, name="niche"), -1.7, 1.7, 3.3)]   # a niche: sill, back and head
     if door: tools = [(box(3.2, 5.6, -.2, D + .2, -.1, 7.0, WALL, 0, name="doorway"), 3.2, 5.6, 7.0)]
@@ -443,7 +457,7 @@ def room(kind):
             ties = [cylinder((x, 0, 3.7), .09, .4, WALL, "Y", 0, 32) for x in (x0 + 1.1, x1 - 1.1) if abs(x) < 24 and z0 == seam]
             hit = [t for t, xa, xb, top in tools if x0 < xb and x1 > xa and z0 < top and z1 > .95]
             if ties or hit: cut(pc, ties + hit)
-    rest, up, x = 0.0, 0.0, 0.0
+    rest, up, x, lean = 0.0, 0.0, 0.0, 7
     if kind == "linkaja":                                                         # a ledge runs along the wall
         for i in range(-8, 8): box(i * pitch + shift, (i + 1) * pitch + shift, -1.5, 0, 0, .9, WALL, .012, 2, "ledge")
         up = .9
@@ -454,19 +468,26 @@ def room(kind):
                 if z0 == seam: cut(pc, [cylinder((1.35, -j * pitch - y, 3.7), .09, .4, WALL, "X", 0, 32) for y in (1.1, 3.3)])
         x = .1
     if kind == "kitchen": rest, up = 1.1, 1.0
-    if kind == "bench":                                                           # a long bench with a back, cast out of the floor
-        box(-4.6, 4.6, -4.6, -2.6, 0, .5, WALL, .012, 2, "seat"); box(-4.6, 4.6, -2.95, -2.6, .5, 1.15, WALL, .012, 2, "back")
-    if kind == "pier": box(-.6, .8, -4.4, -3.0, 0, 10.3, WALL, .012, 2, "pier")   # a pier standing free of the wall
+    if kind in ("bench", "desk"):                                                 # a long bench with a back, cast out of the floor
+        end = -3.1 if kind == "desk" else -4.6                                    # the desk's bench is shorter, so its end is in the picture
+        box(end, 4.6, -4.6, -2.6, 0, .5, WALL, .012, 2, "seat"); box(end, 4.6, -2.95, -2.6, .5, 1.15, WALL, .012, 2, "back")
+    if kind in ("pier", "cockpit"): box(-.6, .8, -4.4, -3.0, 0, 10.3, WALL, .012, 2, "pier")   # a pier standing free of the wall
     if kind == "steps":                                                           # a flight of steps climbing along the wall
         for i in range(12): box(-2.2 + i * .78, 40, -2.6, 0, i * .26, (i + 1) * .26, WALL, .008, 2, "step")
-    if kind == "table":                                                           # a table: a slab on two blades
+    if kind in ("table", "dash"):                                                 # a table: a slab on two blades
         box(-2.3, 2.3, -2.0, -.12, .98, 1.12, WALL, .012, 2, "top")
         for a in (-1.95, 1.8): box(a, a + .15, -1.9, -.25, 0, .98, WALL, .008, 2, "leg")
+    if kind == "dash": up = 1.12                                                  # on the table top, leaning back to the wall
+    if kind == "desk":                                                            # on the seat, leaning on the top edge of the bench's back
+        lean, up = 12, .5
+        rest = -2.95 + (SCREEN[k][2] + .14) * math.sin(math.radians(lean)) - (1.15 - up) * math.tan(math.radians(lean))
+    if kind == "cockpit": rest, x = -4.4, .1                                      # on the floor, against the face of the pier
     root = mid = None; w = 2.4
     if k:
-        root, mid, H = panel(k, GRAPHITE, 7, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
+        root, mid, H = panel(k, GRAPHITE, lean, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
     cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62),
-            "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84)}
+            "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84),
+            "dash": ((5.4, -10.6, 2.7), 70), "desk": ((-6.4, -12.0, 1.3), 62), "cockpit": ((4.0, -8.9, .55), 70)}
     cams["fire"] = cams["crew"]
     if k:
         off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
@@ -497,17 +518,34 @@ def room(kind):
         return dict(cam, expo=1.0, bloom=.0)
     bg.inputs[1].default_value = 0
     warm = (1, .74, .48)
-    area((0, -.9, 9.4), (0, -.05, 0), 44, .35, 420 if not door else 520, (.9, .94, 1), 34)      # a hidden strip in the ceiling grazes the wall
+    strip = {"dash": 120, "desk": 140, "cockpit": 110}.get(kind, 420 if not door else 520)
+    area((0, -.9, 9.4), (0, -.05, 0), 44, .35, strip, (.9, .94, 1), 34)      # a hidden strip in the ceiling grazes the wall
     area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
     if kind == "kitchen":
         area((0, .12, 3.24), (0, .75, 1.0), 3.0, .16, 300, warm, 150)             # the niche has its own light, hidden behind its head
     if kind in ("crew", "medic", "suit", "fire"):
         R, way = {"crew": (w / 2 + 1.5, -1), "medic": (-w / 2 - 5.0, 1), "suit": (w / 2 + 5.2, -1), "fire": (w / 2 + 1.5, -1)}[kind]   # where the warm light stands, and which way it rakes
         rake = area((R, -.5, 2.6), (R + 9 * way, -.05, 1.8), .3, 5.6, 180 if kind == "fire" else 700, warm, 120); rake.visible_glossy = False
+    if kind == "dash":                                                            # one warm lamp we never see, hung over the table
+        d = bpy.data.lights.new("lamp", "SPOT"); d.energy, d.color = 2600, warm
+        d.spot_size, d.spot_blend, d.shadow_soft_size = math.radians(46), .7, .25
+        o = bpy.data.objects.new("lamp", d); S.collection.objects.link(o); o.location = (-.2, -1.7, 7.4)
+        o.rotation_euler = (Vector((0, -.35, 1.6)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    if kind == "desk":                                                            # moonlight through a high opening: one cool slanting band
+        d = Vector((.45, .60, -.66)).normalized(); sun(d, 2.6, (.60, .74, 1), 1.0)
+        window(d, [(.2, -9), (4.4, -9), (6.6, 4.4), (2.4, 4.4)])
+    if kind == "cockpit":                                                         # a warm light stands hidden behind the pier and lights the wall
+        area((.1, -2.85, 1.3), (.1, 0, 2.0), 1.0, 2.2, 190, warm, 160)
+        area((-5, -11, 4), (.1, -4.4, 1.0), 4, 4, 75, (.80, .88, 1))              # and a breath of cool light on the pier's face
     if door:
         GLOW = light("glow", warm, 1.1); box(1.2, 7.6, 9.0, 9.1, 0, 9.0, GLOW, 0, name="beyond")   # a lit wall in the next room
         area((4.4, 2.6, 5.2), (4.4, -7, 0), 2.0, 3.0, 1100, warm, 100)                              # and its light, falling through the doorway
-    if root:
+    if root and kind in ("dash", "desk", "cockpit"):                              # the same three rims, carried to where the panel stands
+        y = rest if kind != "dash" else 0
+        only([area((x - 1.0, y - 1.0, 7.5 + up), (x, y - .2, 1.0 + up), 6, .6, 200, (1, .93, .86), 90),
+              area((x + 6.5, y - 2.6, 1.6 + up), (x, y - .2, 1.0 + up), .4, 4.2, 80, (.86, .92, 1), 90),
+              area((x - 6.5, y - 4, 2.0 + up), (x, y - .2, 1.0 + up), .4, 4.2, 50, (1, .95, .9), 90)], root)
+    elif root:
         rims = [area((x - 1.0, -1.0 + rest, 7.5 + up), (x, -.2 + rest, 1.0 + up), 6, .6, 240, (1, .93, .86), 90),
                 area((x + 6.5, -2.6, 1.6 + up), (x, -.2, 1.0 + up), .4, 4.2, 100, (.86, .92, 1), 90),
                 area((x - 6.5, -4, 2.0 + up), (x, -.2, 1.0 + up), .4, 4.2, 60, (1, .95, .9), 90)]
@@ -626,12 +664,15 @@ def render(name):
     S.world = S.world or bpy.data.worlds.new("w"); S.world.use_nodes = True
     world, kind = name.split("-")
     band = world == "band"
+    kind, view = VIEWS.get(kind, (kind, {}))
     c = WORLDS["room" if band else world](kind)
+    if "to" in view: c = dict(c, to=Vector(view["to"]), cam=Vector(view["to"]) + Vector(view["off"]), lens=view["lens"])
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
     cam.location = c["cam"]; cam.rotation_euler = (Vector(c["to"]) - Vector(c["cam"])).to_track_quat("-Z", "Y").to_euler()
     cam.data.lens = c["lens"]; cam.data.sensor_fit = "HORIZONTAL"; cam.data.sensor_width = 36; cam.data.clip_end = 400
     size = BAND if band else SIZE
     if band: cam.data.lens, cam.data.shift_x, cam.data.shift_y = BANDS[kind]
+    if "shift" in view: cam.data.shift_x, cam.data.shift_y = view["shift"]
     cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = c["f"] / 10
     bpy.context.view_layer.update()
     cam.data.dof.focus_distance = (cam.matrix_world.inverted() @ Vector(c["focus"])).z * -1
