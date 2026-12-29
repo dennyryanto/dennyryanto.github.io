@@ -1432,7 +1432,15 @@ Sources in `design/mockups/worlds/`.
 - **Build:** `python3 design/mockups/worlds/worlds.py OUT_DIR SCALE SAMPLES [shot ...]` (needs `pip install bpy`). The moodboard
   pictures are SCALE .66667 and 72 samples, 1600 by 1000. On four CPU cores a full-size shot (SCALE 1, 200 samples) takes about a
   quarter of an hour. `moodboard/gen.py` writes the canvas boards.
-- **Open:** which world, or which mix. After that, fresh sharp captures of every screen and the eighteen final scenes.
+- **Owner's pick (2026-12-29):** Dark glass, with the background changed to an industrial, brutalist concrete room that has glass in
+  it. Built as a fourth world in `worlds.py`: a cast concrete wall with joints and tie holes, a honed concrete floor, one slot closed
+  with glass rods and lit from behind, and a sheet of smoked glass leaning on the wall with the screen leaning on it. Shots
+  `raw-phone`, `raw-wide` (night) and `pale-phone`, `pale-wide` (the same room by day, asked for as a comparison). Both are on the
+  "Concrete room, dark and light" board of the moodboard; `moodboard/gen_concrete.py` writes it.
+- **Catalogue note:** the ui-catalogue has little on concrete rooms (its search reads only titles and descriptions), so that board
+  uses four new references and four carried over from Dark glass.
+- **Open:** dark, light, or both (dark screens at night, light screens by day, since it is one set). After that, fresh sharp
+  captures of every screen and the eighteen final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 

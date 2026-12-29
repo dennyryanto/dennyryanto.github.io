@@ -7,7 +7,7 @@ prints where the panel falls in the frame). Two screens are tried in each world:
     pip install bpy (5.3, Python 3.13), then from this folder:
     python3 worlds.py OUT_DIR SCALE SAMPLES [shot ...]        full size: SCALE 1, SAMPLES 200
     the moodboard pictures: SCALE .66667, SAMPLES 72 (1600 by 1000)
-    shots: day-phone day-wide dark-phone dark-wide green-phone green-wide
+    shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide green-phone green-wide
 
 As in the kitchen and crew wall scenes, each shot is two passes: the scene with the screen as dark glass, then the
 screen's own light alone, added on top, so the noise filter never touches the words on the screen. Units are 10 cm.
@@ -244,6 +244,89 @@ def dark(kind):
     only(rims, root)
     return dict(camera(kind, mid), expo=1.0, bloom=.55)
 
+# ================================================================ world two, second take: dark glass in a concrete room
+def cast(name, lo, hi, rough=.8, pits=.55, cloud=.9):
+    """cast concrete: a cloudy tone, a fine grain and air holes; every cast piece comes out a little different"""
+    m, n, l = nodes(name); p = n["Principled BSDF"]; p.inputs["Roughness"].default_value = rough; p.inputs["Specular IOR Level"].default_value = .35
+    co, info, add = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeObjectInfo"), n.new("ShaderNodeVectorMath")
+    sc = n.new("ShaderNodeVectorMath"); sc.operation = "SCALE"; sc.inputs["Scale"].default_value = 40
+    l.new(info.outputs["Random"], sc.inputs[0]); l.new(co.outputs["Object"], add.inputs[0]); l.new(sc.outputs[0], add.inputs[1])
+    big, fine, vor = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeTexVoronoi")
+    big.inputs["Scale"].default_value = cloud; big.inputs["Detail"].default_value = 7; big.inputs["Roughness"].default_value = .62
+    fine.inputs["Scale"].default_value = 70; fine.inputs["Detail"].default_value = 8; fine.inputs["Roughness"].default_value = .7
+    vor.inputs["Scale"].default_value = 7.5
+    for t in (big, fine, vor): l.new(add.outputs[0], t.inputs["Vector"])
+    ramp = n.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = .32; ramp.color_ramp.elements[1].position = .72
+    ramp.color_ramp.elements[0].color = (*lo, 1); ramp.color_ramp.elements[1].color = (*hi, 1)
+    tone, hsv = n.new("ShaderNodeMapRange"), n.new("ShaderNodeHueSaturation")
+    tone.inputs["To Min"].default_value = .84; tone.inputs["To Max"].default_value = 1.16
+    l.new(big.outputs[0], ramp.inputs[0]); l.new(info.outputs["Random"], tone.inputs["Value"]); l.new(ramp.outputs[0], hsv.inputs["Color"])
+    l.new(tone.outputs[0], hsv.inputs["Value"]); l.new(hsv.outputs[0], p.inputs["Base Color"])
+    # air holes: a pit in about one cell in four
+    hole = n.new("ShaderNodeMapRange"); hole.inputs["From Max"].default_value = .11
+    pick, dig, keep = n.new("ShaderNodeMath"), n.new("ShaderNodeMath"), n.new("ShaderNodeMath")
+    pick.operation = "GREATER_THAN"; pick.inputs[1].default_value = .62; dig.operation = "MULTIPLY"; keep.operation = "SUBTRACT"; keep.inputs[0].default_value = 1
+    inv = n.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1
+    l.new(vor.outputs["Distance"], hole.inputs["Value"]); l.new(hole.outputs[0], inv.inputs[1]); l.new(vor.outputs["Color"], pick.inputs[0])
+    l.new(pick.outputs[0], dig.inputs[0]); l.new(inv.outputs[0], dig.inputs[1]); l.new(dig.outputs[0], keep.inputs[1])
+    b1, b2 = n.new("ShaderNodeBump"), n.new("ShaderNodeBump")
+    b1.inputs["Strength"].default_value = pits; b1.inputs["Distance"].default_value = .05; b2.inputs["Strength"].default_value = .16; b2.inputs["Distance"].default_value = .01
+    l.new(keep.outputs[0], b1.inputs["Height"]); l.new(fine.outputs[0], b2.inputs["Height"]); l.new(b1.outputs[0], b2.inputs["Normal"]); l.new(b2.outputs[0], p.inputs["Normal"])
+    return m
+
+def raw(kind, lit=False):
+    """lit = the same room by day: sun from the left, sky in the slot"""
+    global GLASSBLACK
+    WALL = cast("concrete", (.30, .29, .275), (.50, .49, .47)) if lit else cast("concrete", (.085, .082, .078), (.19, .185, .175))
+    PLINTH = (cast("plinth", (.20, .196, .188), (.34, .335, .32), rough=.34, pits=.12, cloud=.5) if lit else
+              cast("plinth", (.05, .049, .047), (.10, .098, .094), rough=.30, pits=.12, cloud=.5))   # the floor is honed, so it holds a soft mirror
+    SMOKE = glass("smoke", (.72, .71, .69), rough=0, shadow=(.66, .65, .63)) if lit else glass("smoke", (.60, .58, .56), rough=0, shadow=(.55, .53, .51))
+    ROD = glass("rod", (.95, .96, .95), rough=.02, shadow=(.9, .9, .9))
+    GRAPHITE = solid("graphite", (.035, .035, .04), metal=.6, rough=.42, grain=.03, scale=200)
+    WARM, BACK = (light("warm", (.9, .95, 1), 2.5), light("back", (.86, .92, 1), 5)) if lit else (light("warm", (1, .68, .40), 14), light("back", (1, .62, .34), .5))
+    GLASSBLACK = solid("glassblack", (.004, .004, .005), rough=.08, spec=.3)
+    _, w, h, _ = SCREEN[kind]; wide = kind == "wide"
+    box(-60, 60, -60, 1.7, -4, 0, PLINTH, 0, name="floor")            # a honed concrete floor
+    sc = -(w / 2 + (1.25 if wide else 1.0)); a, b = sc - .4, sc + .4  # a slot in the wall, floor to ceiling
+    seam = round(h * .56, 2); D = 1.7                                  # the wall is cast in lifts and bays; the joints and tie holes show
+    bays = [(-60, a - 8.8), (a - 8.8, a - 4.4), (a - 4.4, a), (b, b + 4.4), (b + 4.4, b + 8.8), (b + 8.8, 60)]
+    for x0, x1 in bays:
+        for z0, z1 in ((0, seam), (seam, 9.5)):
+            pc = box(x0, x1, 0, D, z0, z1, WALL, .012, 2, "cast")
+            ties = [cylinder((x, 0, z0 + .62), .09, .4, WALL, "Y", 0, 32) for x in (x0 + .7, x1 - .7) if -9 < x < 9 and z0 > 0]
+            if ties: cut(pc, ties)
+    n = 8                                                              # the slot is closed with glass rods; a warm light stands behind them
+    for k in range(n): cylinder((a + (k + .5) * .8 / n, .5, 4.6), .8 / n / 2 - .001, 9.6, ROD, "Z", 0, 28)
+    box(sc - .05, sc + .05, 1.15, 1.2, 0, 9.5, WARM, 0, name="line")
+    box(a - .2, b + .2, D, D + .1, 0, 9.5, BACK, 0, name="backing")
+    e = .014 if kind == "phone" else .07; Hp = h + 2 * e               # a sheet of smoked glass leans on the wall; the panel leans on the glass
+    hs, th, T = h + (.34 if wide else .30), math.radians(3.0), .1
+    x0, x1 = -(w / 2 + .36), w / 2 + (1.55 if wide else 1.15)
+    sheet = plate(x1 - x0, hs, 0, -T, 0, SMOKE, .01, 2, "sheet", z=hs / 2, x=(x0 + x1) / 2)
+    sy = -hs * math.sin(th) - .012; sheet.location = (0, sy, 0); sheet.rotation_euler = (-th, 0, 0)
+    root, mid, H = panel(kind, GRAPHITE, 7, sy - T + Hp * math.cos(math.radians(7)) * math.tan(th))
+    if lit:
+        d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)     # low sun from the left, cut by a window we never see
+        t = 9.0 / d.y; off = Vector((-d.x * t, 0, -d.z * t)); q = w / 2
+        patch = [(-q - 3.3, -4), (q + 9, -4), (q + 9, h + 2.6), (-q - 2.0, h + 2.6)]
+        bm = bmesh.new(); inner = [bm.verts.new((x + off.x, -9, z + off.z)) for x, z in patch]
+        outer = [bm.verts.new((x + off.x, -9, z + off.z)) for x, z in ((-60, -60), (60, -60), (60, 60), (-60, 60))]
+        for i in range(4): bm.faces.new([outer[i], outer[(i + 1) % 4], inner[(i + 1) % 4], inner[i]])
+        unseen(mesh("window", bm, solid("hole", (.012, .012, .012), rough=.7), smooth=False))
+        S.world.node_tree.nodes["Background"].inputs[0].default_value = (.80, .85, .97, 1); S.world.node_tree.nodes["Background"].inputs[1].default_value = .38
+        area((5, -9, 3), (0, 0, 1), 8, 6, 110, (.92, .95, 1))
+        return dict(camera(kind, mid), expo=1.0, bloom=.0)
+    S.world.node_tree.nodes["Background"].inputs[1].default_value = 0
+    rake = area((b + .15, -.42, 2.0), (b + 7, -.05, 1.3), .25, 4.4, 420, (1, .74, .48), 120)   # the slot's light rakes along the wall
+    rake.visible_glossy = False
+    area((0, -.9, 8.2), (0, -.05, 0), 30, .35, 300, (.9, .94, 1), 34)       # a hidden strip in the ceiling grazes the wall
+    area((7, -11, 5), (0, 0, 1), 8, 6, 22, (.82, .90, 1))                  # the rest of the room, barely
+    rims = [area((-1.0, -1.0, 7.5), (0, -.2, 1.0), 6, .6, 240, (1, .93, .86), 90),
+            area((6.5, -2.6, 1.6), (0, -.2, 1.0), .4, 4.2, 100, (.86, .92, 1), 90),
+            area((-6.5, -4, 2.0), (0, -.2, 1.0), .4, 4.2, 60, (1, .95, .9), 90)]
+    only(rims, root)
+    return dict(camera(kind, mid), expo=1.0, bloom=.5)
+
 # ================================================================ world three: Greenhouse
 def garden(path, seed=11):
     """what the frosted panes show: a garden out of focus, drawn in layers, near leaves sharper than far ones"""
@@ -339,7 +422,7 @@ def green(kind):
     area((-5, -9, 4), (0, 0, 1.0), 9, 6, 150, (1, .97, .92))           # soft light from the room side
     return dict(camera(kind, mid), expo=1.0, bloom=.2)
 
-WORLDS = {"day": day, "dark": dark, "green": green}
+WORLDS = {"day": day, "dark": dark, "raw": raw, "pale": lambda kind: raw(kind, True), "green": green}
 
 # ---------------------------------------------------------------- one shot
 def blur(ch, px):
