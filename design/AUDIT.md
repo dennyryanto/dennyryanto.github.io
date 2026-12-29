@@ -1537,16 +1537,23 @@ Sources in `design/mockups/worlds/`.
   walkthrough", and the UI should be modern, with rounded edges and glassmorphism, in the same concrete world. This replaces
   "square, not round" from the live glass notes: the bar, the buttons and the list of parts are pills, glass plates have 24 px
   corners and pictures sit in frames with corners up to 32 px (`glass(t, blur, r)` in `gen_landing.py`).
-- **Project page as a walkthrough** (`moodboard/gen_room.py`, rewritten; the gallery version is in the history). Order: kind of
-  project as chips, headline and one paragraph, a first picture with four facts on glass, one part for each screen, the rules,
-  sources and what is not tested, the next project. A part has its name and reason on the left, which stay in view, and on the
-  right the room and then flat close views with one sentence each (`design/images/lab` pictures, and crops of the flat crew
-  wall and of the sharing page). The gunmetal renders are not used. A glass pill at the foot of the window lists the parts and
-  marks the current one with CSS only (`view-timeline` on each part, `timeline-scope` on the page); `test_room.js` checks it at
-  1440 and 390. Wording on this page is plain ("Next project", "Open Restaurant OS", "All work"); the landing keeps the gallery
-  wording the owner approved.
+- **Project page as a walkthrough** (`moodboard/gen_room.py`, rewritten; the gallery version is in the history). A glass pill at
+  the foot of the window lists the parts and marks the current one with CSS only (`view-timeline` on each part, `timeline-scope`
+  on the page); `test_room.js` checks it at 1440 and 390. Wording on this page is plain ("Next project", "Open Restaurant OS",
+  "All work"); the landing keeps the gallery wording the owner approved.
+- **Owner's fifth review (2026-12-29), the room only at the top:** "You don't need to put the project or the screenshots in a
+  gallery scene each time." The rendered scene is for the landing and for the hero of a project page, as on a portfolio or a
+  shop's product page. Inside the page the screenshots themselves show and explain the work, and the hero or other pictures may
+  fill the width. So the page is now: the room from edge to edge with the headline and five facts on glass; one paragraph; one
+  part for each screen (name and reason, the flat screenshot at the width of the page, closer views with one sentence each);
+  the rules; sources; the next project, which is the one other place a room appears, as the door to that project. The fire
+  alarm's first screen runs from edge to edge of the window (`bleed()`), cut only in its empty red margins; that picture is the
+  1000 px capture enlarged to two colours with clean edges, until a sharper capture exists. On a phone the hero is a 4:5 crop.
+  The medic and suit scenes and `room-fire` are not on the page any more; they stay as renders.
+- **Canvas limit:** a board shows at most 8,000 px of height, and this page is about 10,000. `gen_room.py` writes the page and a
+  second board that starts where a part begins (`RoomEnd`, `RoomPhoneEnd`; the cut comes from `shot_room.js`).
 - **Fire alarm scene** (`room-fire`, `screens/station-fire.png`): the crew wall in the same spot with the same camera, the warm
-  light turned low so the red screen lights the floor. It leads the fire alarm part, followed by the three later moments.
+  light turned low so the red screen lights the floor. Rendered for the fourth review; kept for the landing or a later use.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas, with the page at desktop and phone width).
   Credits and links in `moodboard/walk_refs.json`: Bakers Studio, Jerry, Kota, Kevser, Zafar Ismatullaev, Voiceflow, Tony, kush.
 - **Open:** which arrival and which face; whether the landing's full-width rooms should also become round frames; the page for

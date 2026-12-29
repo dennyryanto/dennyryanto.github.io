@@ -10,13 +10,13 @@ H2 = f"margin: 0 0 12px; {L.HEAD}; font-size: 46px; line-height: 1.1; letter-spa
 H3 = "margin: 0 0 12px; font-size: 27px; line-height: 1.3; font-weight: 600"
 P = f"margin: 0; font-size: 26px; line-height: 1.5; color: {L.INK}"
 CARD = "box-sizing: border-box; padding: 32px 34px 36px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 32px"
-CHANGES = [("Facts before the story", "Who it is for, which screens, the design system and the state of the data sit on glass on the first picture."),
+CHANGES = [("The room once, at the top", "The rendered room fills the top of the page from edge to edge, as on the landing. It is not used again inside the page."),
            ("A list of parts stays in view", "A glass pill at the foot of the window names the parts of the project and marks the one you are in."),
-           ("The reason comes first", "Each part opens with its name and why it exists. That text stays on the left while the pictures pass on the right."),
-           ("The room, then close views", "The room shows the screen in its place. Flat close views under it show the parts that matter, large enough to read."),
-           ("Steps where there is a sequence", "The fire alarm is told as four moments in order, from the first three seconds to all clear."),
+           ("Facts and reason first", "The facts sit on glass on the first picture. Each part then opens with its name and why it exists."),
+           ("Screenshots as they are", "Inside the page each screen is shown flat and whole at the width of the page, with closer views under it, large enough to read."),
+           ("One picture from edge to edge", "The fire alarm takes the whole width of the window, as it takes the whole wall. Its three later moments follow in a row."),
            ("Round glass", "The bar, the buttons and the list of parts are pills. Cards and pictures have large round corners. The square corners are gone.")]
-PARTS = ["Kind of project, as chips", "Headline and one paragraph", "First picture with the facts on glass", "One part for each screen: reason, room, close views",
+PARTS = ["The room from edge to edge, with the headline and the facts on glass", "One paragraph", "One part for each screen: reason, screenshot, closer views",
          "The rules behind every screen", "Sources and what is not tested", "Next project"]
 
 
@@ -34,7 +34,7 @@ def board():
     parts = "\n".join(f'<li style="padding: 14px 26px; font-size: 24px; line-height: 1.3; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(255, 255, 255, 0.045)">{e(x)}</li>' for x in PARTS)
     return f'''<div style="width: 2400px; box-sizing: border-box; padding: 112px 96px 120px; background: {L.PAGE}; color: {L.INK}; {L.SANS}">
 <h1 style="margin: 0; {L.HEAD}; font-size: 116px; line-height: 1.02; letter-spacing: -0.025em">A project page that walks you through</h1>
-<p style="margin: 40px 0 0; max-width: 1560px; font-size: 40px; line-height: 1.35">The first project page read like a gallery: full pictures and small labels. This one explains the project part by part. The concrete rooms, the warm light and the glass stay, and the glass is now round.</p>
+<p style="margin: 40px 0 0; max-width: 1560px; font-size: 40px; line-height: 1.35">The first project page read like a gallery: a room for every screen. Now the room appears once, at the top, as on a shop's product page. Below it the screenshots themselves explain the project, part by part. The glass is round.</p>
 <div style="margin-top: 96px">
 <h2 style="{H2}">What changed on the page</h2>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px">
