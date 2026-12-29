@@ -174,7 +174,7 @@ def board():
 </div>''' for a, k, b in SWAPS)
     return f'''<div class="mock g-night" style="width: 2400px; box-sizing: border-box; padding: 112px 96px 120px; background: {L.PAGE}; color: {L.INK}; {L.SANS}">
 <h1 style="margin: 0; {L.HEAD}; font-size: 116px; line-height: 1.02; letter-spacing: -0.025em">The landing, second look</h1>
-<p style="margin: 40px 0 0; max-width: 1560px; font-size: 40px; line-height: 1.35">Research and sketches for three notes: keep the door as the one large picture, make the projects under it shorter, and make the buttons quieter. Nothing on this board is built into the landing yet. It is here so you can choose.</p>
+<p style="margin: 40px 0 0; max-width: 1560px; font-size: 40px; line-height: 1.35">Research and sketches for three notes: keep the door as the one large picture, make the projects under it shorter, and make the buttons quieter. The landing beside this board is now built from it, with three changes you asked for: the cascade runs the full width with its words on the picture, the buttons with words are as round as the sign buttons, and Get in touch carries a letter.</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 72px">
 {heard}
 </div>

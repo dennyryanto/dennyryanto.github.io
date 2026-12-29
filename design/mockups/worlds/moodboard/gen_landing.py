@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes landing A, the doorway: an empty wall with the headline and a doorway of light, then one room to a screen.
+"""Writes landing A, the doorway: an empty wall with the headline and a doorway of light, the only picture that fills the window.
+   The projects follow as short bands the full width of the page, each sliding over the one before so the names pile up.
    usage: gen_landing.py [plain]   (plain also writes _plain/Landing.html, with the handler hole removed, to look at locally)"""
 import json, sys, os, html
 
@@ -43,7 +44,12 @@ REST = [("Dash", "Table, captain and back office apps for 30+ chains.", "Founder
         ("Appsindo", "Apps for retail, F&B and entertainment brands.", "Lead UI/UX, 2011 to 2016")]
 
 
-R = {"s": "8px", "m": "12px", "l": "16px"}     # corners: small parts and pictures, controls and bars, cards and frames
+R = {"s": "8px", "m": "12px", "l": "16px"}     # corners: small parts and pictures, rows and choosers, cards and frames
+PILL = "22px"     # buttons and the pieces of the bar are 44 px high and fully round at the ends, so they match the round sign buttons
+# a band of the cascade is a wide cut of the same room (worlds.py, shot band-<room>), three times as wide as it is high, with the
+# work right of the middle. The number is how wide the words may run on the wall before they reach the work.
+BAND = {"linkaja": "42cqw", "komunal": "42cqw", "kitchen": "32cqw", "crew": "34cqw"}
+VEIL = {"komunal": ".52", "linkaja": ".2"}     # how far the wall under the words is lifted, so the small grey line stays readable
 
 
 def glass(t, blur=22, r=R["l"]):     # goes with class g-<t>, which sets the colours; r is the corner
@@ -70,11 +76,29 @@ def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture co
 
 
 # an arrow says where a press leads: go, further into the site; back, to where you came from; down, further down this page; out, away from the site
-IC = {"go": "M7.5 4.5 13 10l-5.5 5.5", "back": "M12.5 4.5 7 10l5.5 5.5", "down": "M10 4v12M5 11l5 5 5-5", "out": "M6 14 14 6M7.5 6H14v6.5"}
+IC = {"go": "M7.5 4.5 13 10l-5.5 5.5", "back": "M12.5 4.5 7 10l5.5 5.5", "down": "M10 4v12M5 11l5 5 5-5", "out": "M6 14 14 6M7.5 6H14v6.5",
+      # signs that say what a thing is: a letter for getting in touch, four squares for all the work
+      "mail": "M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3",
+      "grid": "M4 4h4.5v4.5H4zM11.5 4H16v4.5h-4.5zM4 11.5h4.5V16H4zM11.5 11.5H16V16h-4.5z"}
 
 
 def icon(k):
-    return f'<svg class="ic ic-{k}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IC[k]}"/></svg>'
+    return f'<svg class="ic ic-{k}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="{1.7 if k in ("mail", "grid") else 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IC[k]}"/></svg>'
+
+
+def sign(ic, label="", href=None, cls=""):
+    """A round button that carries a sign and no words. It only moves you: down the page, on to the next thing, to all the work.
+       Its name is read out by a screen reader and shown beside it when it is pointed at. With no href it is a mark on something
+       that is itself the link, such as a band of the cascade."""
+    if href is None:
+        return f'<span class="rb {cls}" aria-hidden="true">{icon(ic)}</span>'
+    return f'<a class="rb {cls}" href="{href}" aria-label="{e(label)}" data-tip="{e(label)}">{icon(ic)}</a>'
+
+
+def word(label, href, ic="mail"):
+    """The one kind of button that keeps its words: filled, as high as the round ones and round at the ends, with a sign before
+       the words that says what it is."""
+    return f'<a class="wb" href="{href}" aria-label="{e(label)}">{icon(ic)}<span>{label}</span></a>'
 
 
 def button(t, label, href, solid=True, ic="go"):
@@ -89,18 +113,18 @@ def cell(label, href, ic="go", note=""):     # the third kind: a row with its ar
     return f'<a class="cell" href="{href}"><span>{label}</span>{n}{icon(ic)}</a>'
 
 
-def bar(kind="home", links=None, right=None):
-    """Three pieces on one line: the name, the links with the current one marked, and one or two actions. kind is home or project;
+def bar(kind="home", links=None, signs=None):
+    """Three pieces on one line, all 44 px high: the name, the links with the current one marked, and the actions. The actions
+       are round signs (signs: icon, name, href) and then Get in touch, the one button with words. kind is home or project;
        when the window is too narrow for all three, the links drop to the foot of the window as a dock.
        links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
     links = links or [("Work", "#work"), ("Lab", "#lab"), ("About", "#about"), ("Contact", "#contact")]
-    right = right or [("Get in touch", "#contact", True)]
     a = "\n".join(f'<a class="s{i}" href="{h}">{x}</a>' for i, (x, h) in enumerate(links))
-    r = "\n".join(f'<a class="bar-do{"" if solid else " bar-quiet g-night"}"{"" if solid else " data-glass"} href="{h}" style="{"" if solid else glass("night", 22, R["m"])}">{"" if solid else icon("back")}<span>{x}</span>{icon("go") if solid else ""}</a>' for x, h, solid in right)
+    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + [word("Get in touch", "#contact")])
     return f'''<div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
 <div class="bar bar-{kind}">
-<a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, R["m"])}; {H["name"]}">Denny Ryanto</a>
-<nav data-glass class="g-night bar-links" aria-label="{"Main" if kind == "home" else "Parts of this project"}" style="{glass("night", 22, R["m"])}">
+<a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, PILL)}; {H["name"]}">Denny Ryanto</a>
+<nav data-glass class="g-night bar-links" aria-label="{"Main" if kind == "home" else "Parts of this project"}" style="{glass("night", 22, PILL)}">
 {a}
 </nav>
 <div class="bar-right g-night">
@@ -110,38 +134,37 @@ def bar(kind="home", links=None, right=None):
 </div>'''
 
 
-def hero():
-    return f'''<header style="position: relative">
+def hero():     # the door: the one picture that fills the window. The words stand on the wall, and one round arrow leads down
+    return f'''<header class="door" style="position: relative">
 {stage("door", "An empty cast concrete wall at night. Warm light falls through a tall doorway on the right and across the floor", "80%")}
-<h1 class="on-wall" style="--top: {at(.47)}; margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
-<div class="hero-plate">
-<div data-glass class="g-night" style="box-sizing: border-box; padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 18px; {glass("night")}">
-<p style="margin: 0; font-size: 19px; line-height: 1.45">I lead product design and the transformations that make it stick.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
-{button("night", "Walk in", "#work", True, "down")}
-{button("night", "Get in touch", "#contact", False)}
-</div>
-</div>
+<div class="on-wall g-night" style="--top: {at(.44)}">
+<h1 style="margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
+<p class="door-say">I lead product design and the transformations that make it stick.</p>
+{sign("down", "Walk in", "#work", "tip-side")}
 </div>
 </header>'''
 
 
-def room(name, pic, t, side, px, what, who, alt):
-    return f'''<section id="{name.lower().replace(" ", "-")}" style="position: relative; margin-top: clamp(48px, 8cqw, 120px)">
-{stage(pic, alt, px, True)}
-<div class="label label-{side}">
-<div data-glass class="g-{t} card-foot" style="box-sizing: border-box; padding: 24px 26px 0; {glass(t)}">
-<h2 style="margin: 0; {H["label"]}">{name}</h2>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.45">{e(what)}</p>
-<p style="margin: 8px 0 20px; font-size: 16px; line-height: 1.4; color: var(--soft)">{e(who)}</p>
-{cell("Enter this room", "#" + pic)}
+def band(i, n, name, pic, t, side, px, what, who, alt):
+    """One project of the cascade: a short picture the full width of the page with its words on the wall. The whole band opens
+       the room. Its top line holds the name and a round arrow, and stays in view when the next band slides over the rest."""
+    slug = name.lower().replace(" ", "-")
+    return f'''<a class="band g-{t}" id="{slug}" href="#{slug}-room" style="--i: {i}; --n: {n}; --tw: {BAND[pic]}; --veil: {VEIL.get(pic, 0)}">
+<img class="pic arrive band-wide" src="{PICS["band-" + pic]}" alt="{e(alt)}">
+<img class="pic band-tall" src="{PICS[pic]}" alt="" loading="lazy" style="--px: {px}">
+<span class="band-veil"></span>
+<div class="band-text">
+<h2 style="{H["label"]}">{name}</h2>
+<p class="band-what">{e(what)}</p>
+<p class="band-who">{e(who)}</p>
+<span class="vh">Enter this room</span>
 </div>
-</div>
-</section>'''
+{sign("go")}
+</a>'''
 
 
 def page():
-    rooms = "\n".join(room(*r) for r in ROOMS)
+    rooms = "\n".join(band(i, len(ROOMS), *r) for i, r in enumerate(ROOMS))
     rest = "\n".join(f'''<a class="rest-row" href="#{n.lower().replace(" ", "-")}" style="position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 44px 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
 <span style="flex: 1 1 260px; {H["row"]}">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
@@ -155,7 +178,7 @@ def page():
 <div id="about" class="c2" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
 <p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: lower cost to serve, higher conversion, and platforms used by tens of millions.</p>
 </div>
-<div id="work" class="c0">
+<div id="work" class="c0 cascade">
 {rooms}
 </div>
 <div id="lab" class="c1" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
@@ -164,7 +187,7 @@ def page():
 </div>
 <footer id="contact" class="c3" style="{PAD}; min-height: min(60vh, 640px); padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <p style="margin: 0; max-width: 860px; {H["big"]}">Product and AI design consultant, Jakarta.</p>
-<div class="g-night">{button("night", "Get in touch", "#contact")}</div>
+<div class="g-night">{word("Get in touch", "#contact")}</div>
 </footer>
 </div>'''
 
@@ -201,17 +224,29 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar{{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}}
 .bar > *{{pointer-events:auto}}
 .bar a{{text-decoration:none}}.bar a:hover{{text-decoration:none}}
-.bar-name{{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:48px;padding:0 18px;white-space:nowrap}}
+.bar-name{{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 20px;white-space:nowrap}}
 .bar-links{{box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}}
 .bar-links::-webkit-scrollbar{{display:none}}
-.bar-links a{{flex:none;display:flex;align-items:center;height:38px;padding:0 14px;border-radius:{R["s"]};font-size:16px;font-weight:500;white-space:nowrap}}
+.bar-links a{{flex:none;display:flex;align-items:center;height:34px;padding:0 15px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap}}
 .bar-links a:hover{{background:rgba(255,255,255,.1)}}
 .bar-right{{justify-self:end;display:flex;gap:8px}}
+.rb{{position:relative;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);text-decoration:none;transition:background .18s ease-out,color .18s ease-out}}
+a.rb:hover,.band:hover .rb,.next-grid:hover .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}
+.rb .ic-go{{margin-left:1px}}
+.rb::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;padding:7px 13px;border-radius:17px;background:rgba(16,15,14,.9);border:1px solid rgba(255,255,255,.16);color:#F4EEE4;font:500 14px/1.3 'Hanken Grotesk',sans-serif;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out;pointer-events:none}}
+span.rb::after{{content:none}}
+.rb.tip-side::after{{top:50%;right:auto;left:calc(100% + 10px);transform:translate(-4px,-50%)}}
+a.rb:hover::after,a.rb:focus-visible::after{{opacity:1;transform:none}}
+a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{{transform:translate(0,-50%)}}
+.wb{{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:22px;background:var(--solid);color:var(--solidInk);font:600 16px 'Hanken Grotesk',sans-serif;white-space:nowrap;text-decoration:none;transition:box-shadow .18s ease-out}}
+.wb:hover{{color:var(--solidInk);text-decoration:none;box-shadow:0 0 0 4px rgba(128,128,128,.34)}}
+.wb .ic{{width:20px;height:20px}}
+.vh{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .bar-do{{box-sizing:border-box;display:flex;align-items:center;gap:6px;height:48px;padding:0 12px 0 18px;border-radius:{R["m"]};font-size:16px;font-weight:600;white-space:nowrap;background:var(--solid);color:var(--solidInk);border:1px solid var(--solid)}}
 .bar-do.bar-quiet{{padding:0 18px 0 10px}}
 .bar-do .ic{{width:18px;height:18px}}
 .ic{{flex:none;transition:transform .18s ease-out}}
-a:hover > .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:translateX(-3px)}}a:hover > .ic-down{{transform:translateY(3px)}}a:hover > .ic-out{{transform:translate(2px,-2px)}}
+a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:translateX(-3px)}}a:hover > .ic-down{{transform:translateY(3px)}}a:hover > .ic-out{{transform:translate(2px,-2px)}}
 .btn,.lnk,.cell{{box-sizing:border-box;align-items:center;font:600 17px 'Hanken Grotesk',sans-serif;text-decoration:none}}
 .btn:hover,.lnk:hover,.cell:hover,.rest-row:hover{{text-decoration:none}}
 .btn{{display:inline-flex;gap:10px;min-height:48px;padding:0 14px 0 20px;border-radius:{R["m"]};background:var(--solid);color:var(--solidInk)}}
@@ -237,26 +272,50 @@ a:hover > .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:trans
 @container (max-width: 720px){{
 .bar-home{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
 .bar-home .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 84px);max-width:calc(100cqw - 24px)}}
-.bar-home .bar-links a{{height:44px}}
+.bar-home .bar-links a{{height:40px;border-radius:20px}}
 }}
 @container (max-width: 1120px){{
 .bar-project{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
 .bar-project .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 84px);max-width:calc(100cqw - 24px)}}
-.bar-project .bar-links a{{height:44px}}
+.bar-project .bar-links a{{height:40px;border-radius:20px}}
 }}
 @container (max-width: 520px){{
-.bar-project .bar-quiet{{display:none}}
+.bar-project .wb{{width:44px;padding:0;justify-content:center}}.bar-project .wb span{{display:none}}
 .bar-project .bar-links a{{padding:0 8px;font-size:14px}}
 }}
 .on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}}
+.door-say{{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}}
+.cascade{{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}}
+.band{{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}}
+.band:hover{{color:var(--on);text-decoration:none}}
+.band:focus-visible{{outline-offset:-4px}}
+.band > .pic{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}}
+.band > .band-tall,.band-veil{{display:none}}
+.band.g-day .band-veil{{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(238,234,228,var(--veil,0)) 0,rgba(238,234,228,var(--veil,0)) calc(var(--tw) + 6%),rgba(238,234,228,0) calc(var(--tw) + 26%))}}
+.band-text{{position:absolute;left:clamp(24px,6.7%,96px);top:0;width:var(--tw)}}
+.band-text h2{{margin:0;height:var(--S);display:flex;align-items:center;white-space:nowrap}}
+.band-what{{margin:2px 0 0;font-size:clamp(17px,1.35cqw,20px);line-height:1.45}}
+.band-who{{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--soft)}}
+.band > .rb{{position:absolute;right:24px;top:calc((var(--S) - 44px) / 2)}}
+@media (min-height: 700px) and (max-height: 2400px){{
+.band{{position:sticky;top:calc(var(--T) + var(--i) * var(--S));margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--S))}}
+.band + .band{{margin-top:calc((var(--i) - var(--n)) * var(--S))}}
+}}
 .hero-plate{{position:absolute;left:clamp(24px,6.7%,96px);bottom:clamp(20px,2.6cqw,40px);width:clamp(320px,36%,500px)}}
 .label{{position:absolute;bottom:clamp(20px,2.6cqw,40px);width:clamp(300px,30%,420px)}}
 .label-left{{left:clamp(24px,6.7%,96px)}}.label-right{{right:clamp(24px,6.7%,96px)}}
 @container (max-width: 820px){{
 .pic{{object-position:var(--px) 100%}}
 .on-wall{{position:static;width:auto;padding:28px 24px 0}}
-.hero-plate,.label{{position:static;width:auto;padding:20px 24px 0}}
-.label .g-day{{{gvars("night")}}}
+.cascade{{--S:60px;--T:68px;--B:128cqw}}
+.band > .band-wide{{display:none}}
+.band > .band-tall{{display:block;object-position:var(--px) 100%}}
+.band-text{{left:24px;right:64px;width:auto}}
+.band.g-day .band-veil{{background:linear-gradient(180deg,rgba(238,234,228,.62) 0,rgba(238,234,228,.5) 28%,rgba(238,234,228,0) 46%)}}
+.band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
+.door .stage{{height:112cqw !important}}
+.band-what{{font-size:16px}}.band-who{{font-size:14px;margin-top:4px}}
+.band > .rb{{right:12px}}
 }}
 @container (max-width: 600px){{
 .stage.wide{{height:80cqw !important}}

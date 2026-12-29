@@ -8,6 +8,8 @@ prints where the panel falls in the frame). Two screens are tried in each world:
     python3 worlds.py OUT_DIR SCALE SAMPLES [shot ...]        full size: SCALE 1, SAMPLES 200
     the moodboard pictures: SCALE .66667, SAMPLES 72 (1600 by 1000)
     shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide gallery-phone gallery-wide galleryday-phone galleryday-wide hall-row hall-empty hallday-row hallday-empty green-phone green-wide
+    wide cuts of the rooms for the landing's cascade: band-linkaja band-komunal band-kitchen band-crew (3600 by 1200 at SCALE 1;
+    the ones on the landing are SCALE .8, SAMPLES 64)
 
 As in the kitchen and crew wall scenes, each shot is two passes: the scene with the screen as dark glass, then the
 screen's own light alone, added on top, so the noise filter never touches the words on the screen. Units are 10 cm.
@@ -24,9 +26,13 @@ HERE = Path(__file__).parent.resolve()
 OUT, SCALE, SAMPLES = Path(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
 SIZE = (2400, 1500)
+# a band: the same room cut wide and short (3:1) for the landing's cascade, with the work right of the middle so the words have
+# the wall on the left. shot band-<room>; each gives the lens, and how far the view is moved sideways and up (in frame widths)
+BAND = (3600, 1200)
+BANDS = {"kitchen": (56, -.17, 0), "crew": (60, -.22, -.05), "linkaja": (60, -.12, -.03), "komunal": (61, -.14, 0)}
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
-          "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.178, 1.654, .0),
+          "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.206, 1.654, .0),     # the flat pass screen, taken from the lab's own page at 1366 by 1024
           "medic": ("station-medic", 2.4, 1.654, .0), "suit": ("station-suit", 2.4, 1.654, .0),
           "fire": ("station-fire", 2.4, 1.654, .0)}
 
@@ -619,14 +625,17 @@ def render(name):
     SCREENS = []
     S.world = S.world or bpy.data.worlds.new("w"); S.world.use_nodes = True
     world, kind = name.split("-")
-    c = WORLDS[world](kind)
+    band = world == "band"
+    c = WORLDS["room" if band else world](kind)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
     cam.location = c["cam"]; cam.rotation_euler = (Vector(c["to"]) - Vector(c["cam"])).to_track_quat("-Z", "Y").to_euler()
     cam.data.lens = c["lens"]; cam.data.sensor_fit = "HORIZONTAL"; cam.data.sensor_width = 36; cam.data.clip_end = 400
+    size = BAND if band else SIZE
+    if band: cam.data.lens, cam.data.shift_x, cam.data.shift_y = BANDS[kind]
     cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = c["f"] / 10
     bpy.context.view_layer.update()
     cam.data.dof.focus_distance = (cam.matrix_world.inverted() @ Vector(c["focus"])).z * -1
-    r = S.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = int(SIZE[0] * SCALE), int(SIZE[1] * SCALE); r.resolution_percentage = 100
+    r = S.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = int(size[0] * SCALE), int(size[1] * SCALE); r.resolution_percentage = 100
     bpy.context.view_layer.update()
     pns = [o for o in S.objects if o.name.startswith("panel") and o.type == "MESH"]
     pts = [world_to_camera_view(S, cam, pn.matrix_world @ Vector(q)) for pn in pns for q in pn.bound_box] or [Vector((0, 0, 0))]

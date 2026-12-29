@@ -294,7 +294,7 @@ def page():
 </div>''' for k, v in FACTS)
     rules = "\n".join(f'<li style="padding: 24px 26px 26px; font-size: 19px; line-height: 1.45; {CARD}; border-radius: {L.R["l"]}">{e(r)}</li>' for r in RULES)
     parts = "\n".join(part(i, *c) for i, c in enumerate(PARTS))
-    bar = L.bar("project", [(c[1], "#" + c[0]) for c in PARTS], [("All work", "#top", False), ("Next project", "#next", True)])
+    bar = L.bar("project", [(c[1], "#" + c[0]) for c in PARTS], [("grid", "All work", "#top"), ("go", "Next: Restaurant OS", "#next")])
     return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {L.PAGE}; color: {L.INK}; {L.SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: {", ".join(f"--c{i}" for i in range(len(PARTS)))}">
 {bar}
 <header class="hero" style="position: relative">
@@ -325,18 +325,15 @@ def page():
 <p style="margin: 32px 0 0; max-width: 900px; font-size: 16px; line-height: 1.5; color: {L.MUTED}">{e(SOURCES)}</p>
 </div>
 <footer id="next" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: clamp(48px, 6cqw, 88px)">
-<div class="next-grid">
-<div class="g-night" style="display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 3cqw, 40px); {CARD}; border-radius: {L.R["l"]}">
+<a class="next-grid g-night" href="#restaurant-os">
+<div style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 3cqw, 40px); {CARD}; border-radius: {L.R["l"]}">
 <p style="margin: 0; font-size: 17px; line-height: 1.3; color: var(--soft)">Next project</p>
 <p style="margin: 10px 0 0; {L.H["big"]}">Restaurant OS</p>
 <p style="margin: 14px 0 28px; font-size: 19px; line-height: 1.45">The kitchen screen of a restaurant system.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
-{L.button("night", "Open Restaurant OS", "#restaurant-os")}
-{L.button("night", "All work", "#top", False, "back")}
-</div>
+{L.sign("go")}
 </div>
 {frame("kitchen", "A kitchen order screen standing in a lit niche in a dark concrete wall", "47%", "16 / 10", "next")}
-</div>
+</a>
 </footer>
 </div>'''
 
@@ -350,7 +347,9 @@ STYLE = L.STYLE.replace("</style>", f"""
 .hero-in{{position:relative;height:100%}}
 .hero-h{{position:absolute;left:0;top:clamp(100px,8.4cqw,128px);width:min(92%,1100px)}}
 .facts{{position:absolute;left:0;right:0;bottom:clamp(16px,2cqw,28px);display:grid;grid-template-columns:1.25fr .8fr 1.5fr 1.4fr 1.2fr;gap:8px 28px}}
-.next-grid{{display:grid;grid-template-columns:5fr 7fr;gap:16px}}
+.next-grid{{display:grid;grid-template-columns:5fr 7fr;gap:16px;color:var(--on);text-decoration:none}}
+.next-grid:hover{{color:var(--on);text-decoration:none}}
+
 .rest .bar-at{{display:none !important}}
 .part{{scroll-margin-top:96px}}
 .part + .part{{padding-top:clamp(88px,11cqw,168px)}}

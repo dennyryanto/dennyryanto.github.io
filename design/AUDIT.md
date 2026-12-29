@@ -1694,6 +1694,42 @@ Sources in `design/mockups/worlds/`.
     on the canvas only, not in this repo).
   - **Open:** which layout, which set of buttons, whether More rooms stays a separate list, whether the sentence between the
     door and the first project stays.
+- **The landing rebuilt from the second look (2026-12-29):** the owner chose the cascade and asked for changes: "maybe we can round
+  the buttons more so it matches the circle buttons", "the cascade looks good, but maybe shorten it further and make it full
+  width, it's a bit weird since it doesn't have any text on the image", "build everything else according to your
+  recommendations", "add icons to relevant buttons such as get in touch could get an email icon", and on the kitchen picture,
+  "the kitchen galley you took was from a 3d render", "put the flat kitchen screen and 3d render it".
+  - **The door** is the only picture that fills the window. Its plate is gone: the sentence stands on the wall under the
+    headline, and one round arrow leads down (it says "Walk in" when pointed at).
+  - **The cascade** (`band()` in `moodboard/gen_landing.py`): each of the four projects is a band the full width of the page,
+    three times as wide as it is high (a third of the door at 1440 by 900), with its name, sentence and role on the wall. The
+    whole band is the link. The top 72 px hold the name and a round arrow; the next band slides over the rest and stops one line
+    lower, so the names pile up under the bar, and the pile leaves as one piece. Sticky only, no script; each band carries a
+    margin as high as the lines under it, taken back by the next, so the pile is not broken up as it leaves. In a window under
+    700 px high the bands simply follow one another.
+  - **Wide cuts of the rooms:** the bands needed the work right of the middle and the wall free on the left, which the 16:10
+    pictures did not give. `worlds.py` takes a new shot, `band-<room>` (3600 by 1200 at full size; the lens and how far the view
+    is moved are in `BANDS`), from the same rooms and lights: `renders/band-linkaja`, `band-komunal`, `band-kitchen`, `band-crew`.
+    On a phone a band is taller (128% of the width) and uses the 16:10 picture, cut at the work; night rooms get a veil at the
+    top so the words read over the niche.
+  - **The kitchen screen:** `screens/kitchen-pass.png` was itself a picture of an earlier 3D render of the screen, so the room
+    showed a render inside a render. It is now the flat pass screen taken from the lab's own page at 1366 by 1024, and
+    `room-kitchen` was rendered again with it.
+  - **Buttons:** two kinds, both 44 px high and fully round. `sign()` is a round button with a sign and no words; it only moves
+    you (down, on, to all work) and shows its name when pointed at. `word()` is the one button with words, Get in touch, filled,
+    with a letter before the words. The pieces of the bar are the same height and as round. Rows keep their chevron.
+  - **Project page:** All work and Next project in the bar became two round signs (four squares, and an arrow that says
+    "Next: Restaurant OS"); four squares and not a back arrow, because a back arrow beside a forward one reads as previous and
+    next. The card for the next project is one link with a round arrow. On a phone Get in touch is a round letter. The first
+    picture of the page is unchanged.
+  - **Checked** with `test_landing.js` and by eye at 1440 by 900 and 390 by 844: the pile sits at 76, 148 and 220 px (68, 128,
+    188 on a phone) when the last band arrives, the bands do not stick in a window 600 px high, and every button and piece of
+    the bar is 44 px high (the dock of links on a phone is 50). The words against the wall (`test_band_contrast.js`): the
+    role line on the Komunal band was 2.8:1 on its shaded wall, so the day bands now lift the wall under the words with a
+    pale veil (`VEIL`, .52 for Komunal, .2 for LinkAja; top down on a phone), and every line is 5.6:1 or better at both
+    widths. `shot_cascade.js` takes the window at several scroll stops. Not checked: a real phone, Safari, a screen reader.
+  - **Open:** whether the paragraph stays between the door and the first band; whether the six other projects get bands when
+    their rooms have work in them; the door on a phone still has its words under the picture and not on it.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.

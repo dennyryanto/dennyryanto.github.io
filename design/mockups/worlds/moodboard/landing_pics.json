@@ -2,7 +2,7 @@
  "door": "/_blob/fa60f3236fe03bb502bb4a83a3f21624",
  "linkaja": "/_blob/c23f48a35d5af33cf466ae9814473b2b",
  "komunal": "/_blob/4514294b919873fcbde366e68de38d8f",
- "kitchen": "/_blob/457e2fc7dd3e4d64f35894c88689a74a",
+ "kitchen": "/_blob/2360b319b9627d5ef8066382c9963bd2",
  "crew": "/_blob/5e7fe6685c4dcecb4a5d340a2439cc5d",
  "medic": "/_blob/0503d3f7971282117fde765cde4703b8",
  "suit": "/_blob/b3ad7fd95220ac08f16e3d8e58b0d020",
@@ -40,5 +40,9 @@
  "w-job": "/_blob/7d05280faeb78d357a42210c778bd184",
  "w-back": "/_blob/f632a25a6a2eb65cfca6a042d70a589e",
  "d-talk": "/_blob/4e82035700d486113f1f4a26dc1a58f3",
- "d-talk-count": "/_blob/2f0564e56452cff053703df747fc4454"
+ "d-talk-count": "/_blob/2f0564e56452cff053703df747fc4454",
+ "band-linkaja": "/_blob/87557a46d999f9633185d4eb7b8bed3b",
+ "band-komunal": "/_blob/5e16ee3eee90bd1d297eb6b831b6f365",
+ "band-kitchen": "/_blob/8957f3662b5c5aa4910d7f2dacdb605c",
+ "band-crew": "/_blob/2fa02aa8f3b7580b29dfe51d1dbc7a32"
 }
