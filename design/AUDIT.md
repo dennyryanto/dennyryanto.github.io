@@ -1592,9 +1592,15 @@ Sources in `design/mockups/worlds/`.
 - **Owner's seventh review (2026-12-29), one badge and buttons with arrows:** "don't stack the badges, just show a single badge,
   and the placement didn't show the fingerprint sensor nor the function of the badge with lights indicator", and for buttons:
   "i like the inline buttons with arrow like the one found on iOS UI or material UI".
-  - **One badge** (`badge()` in `gen_room.py`): the captain's badge alone, whole, 50% of the page wide and turned 7 degrees. It
-    no longer runs off the page, because that is what hid the key. Two small labels turn with it: the light, and the key with
-    its finger reader.
+  - **One badge** (`badge()` in `gen_room.py`): the captain's badge alone, 50% of the page wide. Two small labels name the
+    light, and the key with its finger reader.
+  - **At the edge, on its cord, captions level** (same day, the owner's next note: "move the badge and clip the corners to the
+    edge of the screen for a more natural placement or look, also include the lanyard, and don't tilt the captions"): the badge
+    lies against the left edge of the screen, turned 8 degrees, so the edge cuts its lower left corner; the light, the key and
+    the reader stay in view. The cord is the one on the lab's `Badge-cord` page, drawn flat by the page (`CORD`): a clip at each
+    end of the top edge and two loops that run off the screen. The three captions are anchored to the badge, so they follow
+    it, and each is turned back by the same angle, so its words stay level. The badge drifts with the scroll and no longer
+    turns.
   - **The light works:** the three parts of the light are drawn by the page over the cut-out, at the places measured in the
     lab's page (the light at 2.78% and 4.35% of the badge, the reader at 79.94% and 42.03%). Beside the badge the six states
     from the lab's `Badge-lights` page are a group of radio buttons: Ready, You talk, Someone talks, A voice waits, Alarm,
