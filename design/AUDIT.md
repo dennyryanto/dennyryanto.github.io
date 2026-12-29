@@ -1736,10 +1736,18 @@ Sources in `design/mockups/worlds/`.
   from `gen_landing.py` and only the faces, weights and heading sizes change, through variables on each sample.
   - A. Unbounded with Hanken Grotesk (on the pages now). B. Unbounded with Plus Jakarta Sans. C. Mona Sans, wide (wdth 125)
     for headings and regular for text (my pick). D. Funnel Display with Funnel Sans. E. Geist for everything. F. Archivo
-    wide and heavy with Hanken Grotesk (the heading face of the live site; Switzer, its text face, is not on Google Fonts and
-    is not shown).
-  - All eight faces load from Google Fonts. Nothing is decided: the pages still use A.
+    wide and heavy with Switzer, the pair of the live site (Switzer is not on Google Fonts: the board loads the site's own
+    variable file, `assets/fonts/2a46d02291560d57.woff2`, added to the canvas).
+  - The other eight faces load from Google Fonts. Nothing is decided: the pages still use A.
   - **Not checked:** phone widths, and how each face holds up in the long text of a project page.
+  - **References** (`moodboard/gen_typerefs.py`, credits in `type_refs.json`, second board on the same page): the owner asked
+    to "pull up references from ui-catalogue for typefaces pairings". 37 designs looked at, sixteen kept, in a lead and three
+    groups: one family for both jobs (six; backs C and E), a wide face for the name and a plain one for the rest (six; backs
+    F, C and the structure of A and B), and a second voice in mono, serif or handwriting (three; none of the six pairs).
+    Findings: of the four boards that name their faces three use one family; a wide face only ever sets a name or a headline;
+    on a full picture the heavy wide headline takes over and the medium one does not. No reference uses a light, soft, wide
+    face like Unbounded at 300, and none is a portfolio on dark room pictures. The catalogue is searched by its words and few
+    entries name their faces; site references are one frame of a video. The stills live only on the canvas.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.

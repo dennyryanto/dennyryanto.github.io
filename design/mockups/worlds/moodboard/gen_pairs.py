@@ -46,9 +46,9 @@ PAIRS = [
       what="One technical face for everything, with tight spacing in the headline. Size and weight do the work.",
       good="The quietest: the wall and the screens are all you notice. It is the face many software products use now, so the site reads as a product.",
       bad="It is the face many software products use now, so the site also reads like many others. Nothing in the type would be remembered."),
- dict(k="f", name="F. Archivo, wide and heavy", tag="Live site headings",
-      head=("'Archivo'", "125%", 800, 800, 800), text=("'Hanken Grotesk'", "100%"), h1=56, ls="-0.02em", h2=27, row=23, foot=46, lh="1.04",
-      what="The heading face the live site uses today, set in the room with Hanken Grotesk for the text. The live site pairs it with Switzer, which is not shown here.",
+ dict(k="f", name="F. Archivo, wide and heavy", tag="On the live site",
+      head=("'Archivo'", "125%", 800, 800, 800), text=("'Switzer'", "100%"), h1=56, ls="-0.02em", h2=27, row=23, foot=46, lh="1.04",
+      what="The pair the live site uses today, set in the room: Archivo wide and heavy for headings, Switzer for the text.",
       good="The loudest. A visitor who knows the current site would recognise it, and it holds its own against a full picture.",
       bad="Heavy type on a dark wall competes with the door and the screens, which is what the last rounds moved away from."),
 ]
@@ -119,7 +119,7 @@ def board():
     return f'''<div class="mock" style="width: 2400px; box-sizing: border-box; padding: 112px 96px 120px; background: {L.PAGE}; color: {L.INK}; {L.SANS}">
 <h1 style="margin: 0; {L.HEAD}; font-size: 116px; line-height: 1.02; letter-spacing: -0.025em">Typeface pairings</h1>
 <p style="margin: 40px 0 0; max-width: 1560px; font-size: 40px; line-height: 1.35">Six pairs of a heading face and a text face. Each is set on the same pieces of the landing: the bar, the door, the paragraph, one project, three rows and the foot.</p>
-<p style="{P}; max-width: 1560px; margin-top: 20px; color: {L.MUTED}">The pieces are the real ones at three quarters of their size. Only the faces, their weights and the heading sizes change, because a wide face must be set smaller than a narrow one to fill the same line. All eight faces are free to use on the site.</p>
+<p style="{P}; max-width: 1560px; margin-top: 20px; color: {L.MUTED}">The pieces are the real ones at three quarters of their size. Only the faces, their weights and the heading sizes change, because a wide face must be set smaller than a narrow one to fill the same line. All nine faces are free to use on the site.</p>
 <div style="display: grid; grid-template-columns: repeat(2, 1080px); justify-content: space-between; gap: 104px 48px; margin-top: 88px">
 {chr(10).join(pair(p) for p in PAIRS)}
 </div>
@@ -148,7 +148,9 @@ def scoped():
     return "\n".join(out)
 
 
-STYLE = L.STYLE.replace("</style>", scoped() + "\n</style>")
+SWITZER = "/_blob/6138ec1d5d5ed8a37d1c8fcaacbdc1c1"     # the variable file of the live site (assets/fonts), added to the canvas
+FACE = f"@font-face{{font-family:'Switzer';font-style:normal;font-weight:100 900;font-display:swap;src:url({SWITZER}) format('woff2')}}"
+STYLE = L.STYLE.replace("</style>", FACE + "\n" + scoped() + "\n</style>")
 
 if __name__ == "__main__":
     b = board()
@@ -178,5 +180,5 @@ renderVals() {{ return {{}}; }}
 ''')
     if len(sys.argv) > 1 and sys.argv[1] == "plain":
         plain = b.replace(chr(34) + "/_blob/", chr(34) + "blob/").replace("url(/_blob/", "url(blob/")
-        open(os.path.join(L.HERE, "_plain", "Pairs.html"), "w").write(f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{TITLE}</title>\n{LINKTAG}\n{STYLE}\n</head>\n<body>\n{plain}\n</body>\n</html>\n')
+        open(os.path.join(L.HERE, "_plain", "Pairs.html"), "w").write(f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{TITLE}</title>\n{LINKTAG}\n{STYLE.replace('url(/_blob/', 'url(blob/')}\n</head>\n<body>\n{plain}\n</body>\n</html>\n')
     print(KEY, L.SIZES.get(KEY))
