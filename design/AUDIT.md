@@ -1405,6 +1405,9 @@ sections, contact and footer are identical to the page before the change at 1440
 
 Nine pages built in `design/next/` from the landing and project page chosen below: the landing, seven project pages and About.
 The live site (`index.html`, `assets/`) is untouched. Open `design/next/site/index.html` through a local server to read it.
+Preview: the artifact "Portfolio, new site preview" (slug `fb0dea37-ea29-40f9-a101-f6698e433105`,
+https://claude.ai/artifact/Y15FFGKtVe6mZKSWfoTZ1N, private), which is `site/` as it is plus one search tag per page. Update
+it in place after a build. Whether its page-to-page links work inside the viewer has not been checked.
 
 - **How it is built:** `python3 build.py` writes `site/`. The landing comes from `moodboard/gen_landing.py`, the space station
   from `moodboard/gen_room.py`, and every other page from a `SPEC` in `pages/<name>.py` laid out by `kit.py` (hero, facts,
@@ -1433,8 +1436,9 @@ The live site (`index.html`, `assets/`) is untouched. Open `design/next/site/ind
 - **Checked** (Chromium only, `tools/`): `check.py` finds no broken link, anchor, missing picture, missing alt, duplicate id,
   second h1 or banned word on any page; `look.js` reports no sideways scroll and no console error on all nine pages at 1440,
   820 and 390, and every screen at 390 and 1440 was looked at; `still.js` finds nothing left invisible with reduced motion
-  asked for or with scripts off. **Not checked:** Safari and Firefox, a real phone, the demos' playback frame by frame, the
-  Lighthouse scores, and the link-preview image, which is still the live site's.
+  asked for or with scripts off; the four looping demos mount and change between two frames four seconds apart with no error,
+  and a screen opens in the dialog and closes on Escape. **Not checked:** Safari and Firefox, a real phone, the Lighthouse
+  scores, and the link-preview image, which is still the live site's.
 - **References** (ui-catalogue, looked at, not copied; thumbnails are not in this repo):
   diagrams: [Tuki](https://x.com/TukiFromKL/status/1989691748004573519), [Harsh Singh](https://x.com/haaarshsingh/status/2113295780450587049),
   [Ayush Soni](https://x.com/ayushsoni_io/status/1994736782857089119), [Ava Thiery](https://x.com/ava_thiery/status/1994453232211333521);
