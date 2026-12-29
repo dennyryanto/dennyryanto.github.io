@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Writes landing A, the doorway: an empty wall with the headline and a doorway of light, the only picture that fills the window.
+   The headline is wide, bold and made of smoked glass: real text that shows, inside its letters, the door picture as the glass
+   sees it (bake_glass.py makes that picture). Type is one family, Mona Sans: wide for headings and names, regular for the rest.
    The projects follow as short bands the full width of the page, each sliding over the one before so the names pile up.
    usage: gen_landing.py [plain]   (plain also writes _plain/Landing.html, with the handler hole removed, to look at locally)"""
 import json, sys, os, html
@@ -8,18 +10,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PICS = json.load(open(os.path.join(HERE, "landing_pics.json")))     # door, linkaja, komunal, kitchen, crew -> /_blob/<id>
 SIZES = json.load(open(os.path.join(HERE, "sizes.json")))
 e = html.escape
-LINKTAG = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700'
-           '&amp;family=Unbounded:wght@200..900&amp;display=swap">')
-SANS = "font-family: 'Hanken Grotesk', sans-serif"
-HEAD = "font-family: 'Unbounded', sans-serif; font-weight: 300"     # headings, names and the wordmark; wide, so sizes are smaller than a serif's
+# Mona Sans is the face of the site. Hanken Grotesk and Unbounded stay in the link for the boards made before it was chosen.
+LINKTAG = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900'
+           '&amp;family=Hanken+Grotesk:wght@300..700&amp;family=Unbounded:wght@200..900&amp;display=swap">')
+SANS = "font-family: 'Mona Sans', sans-serif"
+HEAD = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400"     # headings, names and the wordmark: the wide cut of the same family
 H = {  # the sizes the heading face is used at
- "hero": f"{HEAD}; font-size: clamp(30px, 4.1cqw, 62px); line-height: 1.08; letter-spacing: -0.02em",
- "big": f"{HEAD}; font-size: clamp(26px, 3.3cqw, 50px); line-height: 1.12; letter-spacing: -0.02em",
- "h2": f"{HEAD}; font-size: clamp(24px, 2.4cqw, 34px); line-height: 1.18; letter-spacing: -0.015em",
- "label": f"{HEAD}; font-weight: 400; font-size: 28px; line-height: 1.12; letter-spacing: -0.015em",
- "row": f"{HEAD}; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em",
- "name": f"{HEAD}; font-weight: 500; font-size: 16px",
+ "hero": f"{HEAD}; font-size: clamp(30px, 4.3cqw, 62px); line-height: 1.08; letter-spacing: -0.025em",
+ "big": f"{HEAD}; font-size: clamp(26px, 3.5cqw, 50px); line-height: 1.12; letter-spacing: -0.025em",
+ "h2": f"{HEAD}; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.02em",
+ "label": f"{HEAD}; font-weight: 500; font-size: 30px; line-height: 1.12; letter-spacing: -0.02em",
+ "row": f"{HEAD}; font-size: 25px; line-height: 1.2; letter-spacing: -0.015em",
+ "name": f"{HEAD}; font-weight: 600; font-size: 16px",
 }
+# the headline of the door: the bold weight of the wide cut, made of glass (class glass-h, on a wall with class on-wall)
+GLASS_H = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 700; line-height: 1.03; letter-spacing: -0.03em"
 PAGE, INK, MUTED, RULE = "#0D0D0E", "#F1E9DD", "#A69E93", "#2B2927"
 G = {  # the two plates of glass: smoked for night rooms and the bar, milky for day rooms
  "night": dict(tint="rgba(16, 15, 14, 0.58)", edge="rgba(255, 255, 255, 0.16)", lip="rgba(255, 255, 255, 0.22)", shade="rgba(0, 0, 0, 0.4)",
@@ -134,11 +139,29 @@ def bar(kind="home", links=None, signs=None):
 </div>'''
 
 
-def hero():     # the door: the one picture that fills the window. The words stand on the wall, and one round arrow leads down
-    return f'''<header class="door" style="position: relative">
-{stage("door", "An empty cast concrete wall at night. Warm light falls through a tall doorway on the right and across the floor", "80%")}
+DOOR_ALT = "An empty cast concrete wall at night. Warm light falls through a tall doorway on the right and across the floor"
+DOOR_X = "63%"     # on a narrow window the picture is cut tall; this keeps the wall on the left and the doorway on the right
+
+
+def hero(glass=True):
+    """The door: the one picture that fills the window. The words stand on the wall, and one round arrow leads down.
+       glass: the headline is wide, bold and made of smoked glass. The wall covers the whole picture and carries a second
+       picture, the door as the glass sees it, cut to the letters of the headline (background-clip: text). So the headline is
+       real text, wraps by itself, and stays exactly over the picture at any size. Without glass it is the plain headline
+       the boards before 2026-12-29 used."""
+    if not glass:
+        return f'''<header class="door plain" style="position: relative">
+{stage("door", DOOR_ALT, "80%")}
 <div class="on-wall g-night" style="--top: {at(.44)}">
 <h1 style="margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
+<p class="door-say">I lead product design and the transformations that make it stick.</p>
+{sign("down", "Walk in", "#work", "tip-side")}
+</div>
+</header>'''
+    return f'''<header class="door" style="position: relative">
+{stage("door", DOOR_ALT, DOOR_X)}
+<div data-glass class="on-wall glass-wall g-night" style="--top: {at(.33)}; --gx: {DOOR_X}; --glass: url({PICS["door-glass"]})">
+<h1 class="glass-h" style="margin: 0; {GLASS_H}"><span>Design leadership,</span> <span>measured in outcomes.</span></h1>
 <p class="door-say">I lead product design and the transformations that make it stick.</p>
 {sign("down", "Walk in", "#work", "tip-side")}
 </div>
@@ -233,13 +256,13 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .rb{{position:relative;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);text-decoration:none;transition:background .18s ease-out,color .18s ease-out}}
 a.rb:hover,.band:hover .rb,.next-grid:hover .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}
 .rb .ic-go{{margin-left:1px}}
-.rb::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;padding:7px 13px;border-radius:17px;background:rgba(16,15,14,.9);border:1px solid rgba(255,255,255,.16);color:#F4EEE4;font:500 14px/1.3 'Hanken Grotesk',sans-serif;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out;pointer-events:none}}
+.rb::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;padding:7px 13px;border-radius:17px;background:rgba(16,15,14,.9);border:1px solid rgba(255,255,255,.16);color:#F4EEE4;font:500 14px/1.3 'Mona Sans',sans-serif;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out;pointer-events:none}}
 span.rb::after{{content:none}}
 .rb.tip-side::after{{top:50%;right:auto;left:calc(100% + 10px);transform:translate(-4px,-50%)}}
 a.rb:hover::after,a.rb:focus-visible::after{{opacity:1;transform:none}}
 a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{{transform:translate(0,-50%)}}
-.wb{{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:22px;background:var(--solid);color:var(--solidInk);font:600 16px 'Hanken Grotesk',sans-serif;white-space:nowrap;text-decoration:none;transition:box-shadow .18s ease-out}}
-.wb:hover{{color:var(--solidInk);text-decoration:none;box-shadow:0 0 0 4px rgba(128,128,128,.34)}}
+.wb{{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:22px;background:var(--solid);color:var(--solidInk);font:600 16px 'Mona Sans',sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:box-shadow .18s ease-out}}
+.wb:hover{{color:var(--solidInk);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 0 4px rgba(128,128,128,.34)}}
 .wb .ic{{width:20px;height:20px}}
 .vh{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .bar-do{{box-sizing:border-box;display:flex;align-items:center;gap:6px;height:48px;padding:0 12px 0 18px;border-radius:{R["m"]};font-size:16px;font-weight:600;white-space:nowrap;background:var(--solid);color:var(--solidInk);border:1px solid var(--solid)}}
@@ -247,7 +270,7 @@ a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{{transform:transla
 .bar-do .ic{{width:18px;height:18px}}
 .ic{{flex:none;transition:transform .18s ease-out}}
 a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:translateX(-3px)}}a:hover > .ic-down{{transform:translateY(3px)}}a:hover > .ic-out{{transform:translate(2px,-2px)}}
-.btn,.lnk,.cell{{box-sizing:border-box;align-items:center;font:600 17px 'Hanken Grotesk',sans-serif;text-decoration:none}}
+.btn,.lnk,.cell{{box-sizing:border-box;align-items:center;font:600 17px 'Mona Sans',sans-serif;text-decoration:none}}
 .btn:hover,.lnk:hover,.cell:hover,.rest-row:hover{{text-decoration:none}}
 .btn{{display:inline-flex;gap:10px;min-height:48px;padding:0 14px 0 20px;border-radius:{R["m"]};background:var(--solid);color:var(--solidInk)}}
 .btn:hover{{color:var(--solidInk)}}
@@ -285,6 +308,18 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 }}
 .on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}}
 .door-say{{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}}
+.glass-wall{{left:0;top:0;right:0;bottom:0;width:auto;box-sizing:border-box;padding:var(--top) clamp(24px,6.7%,96px) 0;--ds:drop-shadow(0 clamp(5px,.62cqw,10px) clamp(5px,.62cqw,10px) rgba(0,0,0,.5));filter:var(--ds)}}
+.glass-h{{font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4}}
+.glass-h span{{display:block}}
+.glass-wall .door-say{{margin-top:clamp(18px,1.7cqw,26px)}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){{
+.glass-wall{{background:radial-gradient(340px circle at var(--lx,-999px) var(--ly,-999px),rgba(255,255,255,.26),rgba(255,255,255,0) 70%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass) 50% 100%/cover no-repeat;background-color:#B8B4AE;-webkit-background-clip:text;background-clip:text}}
+.glass-h{{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.3)}}
+}}
+@media (prefers-reduced-motion: no-preference){{
+.glass-wall{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s both}}
+}}
+@keyframes focus{{from{{opacity:0;filter:blur(22px) var(--ds)}}to{{opacity:1;filter:blur(0) var(--ds)}}}}
 .cascade{{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}}
 .band{{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}}
 .band:hover{{color:var(--on);text-decoration:none}}
@@ -306,14 +341,17 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 .label-left{{left:clamp(24px,6.7%,96px)}}.label-right{{right:clamp(24px,6.7%,96px)}}
 @container (max-width: 820px){{
 .pic{{object-position:var(--px) 100%}}
-.on-wall{{position:static;width:auto;padding:28px 24px 0}}
+.door.plain .on-wall{{position:static;width:auto;padding:28px 24px 0}}
+.door:not(.plain){{--H:max(480px,min(100vh,215cqw));--P:var(--H)}}
+.glass-wall{{background-position:0 0,0 0,var(--gx) 100%}}
+.glass-wall .door-say{{max-width:54cqw}}
 .cascade{{--S:60px;--T:68px;--B:128cqw}}
 .band > .band-wide{{display:none}}
 .band > .band-tall{{display:block;object-position:var(--px) 100%}}
 .band-text{{left:24px;right:64px;width:auto}}
 .band.g-day .band-veil{{background:linear-gradient(180deg,rgba(238,234,228,.62) 0,rgba(238,234,228,.5) 28%,rgba(238,234,228,0) 46%)}}
 .band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
-.door .stage{{height:112cqw !important}}
+.door.plain .stage{{height:112cqw !important}}
 .band-what{{font-size:16px}}.band-who{{font-size:14px;margin-top:4px}}
 .band > .rb{{right:12px}}
 }}
@@ -330,12 +368,12 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 </style>"""
 
 
-def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html"):
+def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html", width=1440):
     b = b or page()
     if plain:
         b = b.replace(' onPointerMove="{{ move }}"', "").replace('src="/_blob/', 'src="blob/').replace('url(/_blob/', 'url(blob/')
         return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title}</title>\n{LINKTAG}\n{STYLE}\n</head>\n<body>\n{b}\n</body>\n</html>\n'
-    props = json.dumps({"$preview": {"width": 1440, "height": SIZES.get(key, 6400)}})
+    props = json.dumps({"$preview": {"width": width, "height": SIZES.get(key, 6400)}})
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -361,5 +399,6 @@ def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html"):
 
 if __name__ == "__main__":
     open(os.path.join(HERE, "project", "Landing.dc.html"), "w").write(doc())
+    open(os.path.join(HERE, "project", "LandingPhone.dc.html"), "w").write(doc(title="The doorway on a phone", key="LandingPhone.dc.html", width=390))     # the same page in a narrow frame
     if len(sys.argv) > 1 and sys.argv[1] == "plain": open(os.path.join(HERE, "_plain", "Landing.html"), "w").write(doc(True))
     print("Landing.dc.html", SIZES.get("Landing.dc.html", 6400))

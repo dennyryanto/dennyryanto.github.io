@@ -55,10 +55,11 @@ PAIRS = [
 
 
 def swap(s):     # the faces of the landing pieces become variables that each sample sets
-    s = s.replace("font-family: 'Unbounded', sans-serif; font-weight: 300; font-weight: 400", "font-family: var(--fh); font-stretch: var(--sh); font-weight: var(--wl)")
-    s = s.replace("font-family: 'Unbounded', sans-serif; font-weight: 300; font-weight: 500", "font-family: var(--fh); font-stretch: var(--sh); font-weight: var(--wn)")
-    s = s.replace("font-family: 'Unbounded', sans-serif; font-weight: 300", "font-family: var(--fh); font-stretch: var(--sh); font-weight: var(--wh)")
-    assert "Unbounded" not in s and "Hanken" not in s
+    M = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400"
+    s = s.replace(M + "; font-weight: 500", "font-family: var(--fh); font-stretch: var(--sh); font-weight: var(--wl)")
+    s = s.replace(M + "; font-weight: 600", "font-family: var(--fh); font-stretch: var(--sh); font-weight: var(--wn)")
+    s = s.replace(M, "font-family: var(--fh); font-stretch: var(--sh); font-weight: var(--wh)")
+    assert "Mona Sans" not in s and "Unbounded" not in s and "Hanken" not in s
     return s.replace('class="pic arrive band-wide"', 'class="pic band-wide"')     # a still board: the picture has arrived
 
 
@@ -72,7 +73,7 @@ def pieces():     # the same pieces for every pair, as the landing draws them
 {L.icon("go")}
 </div>''' for n, what, who in L.REST[:3])
     return swap(f'''{L.bar()}
-{L.hero()}
+{L.hero(glass=False)}
 <div style="{PAD}; padding-top: 80px; padding-bottom: 80px">
 <p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: 42px; line-height: 1.25; letter-spacing: -0.01em">Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: lower cost to serve, higher conversion, and platforms used by tens of millions.</p>
 </div>

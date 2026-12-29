@@ -1,5 +1,5 @@
 // Shoots each hero of the glass board three ways: as drawn, without the headline, and the letters alone in white.
-// test_glass_contrast.py reads the three and reports the contrast of the letters against what they stand on.
+// test_glass_contrast.py glass <names> reads the three and reports the contrast of the letters against what they stand on.
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch();

@@ -1766,6 +1766,33 @@ Sources in `design/mockups/worlds/`.
     on the wall and 4.2:1 in the doorway, with about a tenth of the letter area in the doorway under 3:1 at the edge of the
     door; frosted 4.4:1; clear 2.8:1, under the level. **Not checked:** Safari, Firefox, a real phone, the headline while the
     page scrolls, and a responsive build (the board uses fixed sizes at 1440 and 390; line breaks are set by hand).
+- **The glass headline and Mona Sans, built into the landing (2026-12-29):** the owner answered the four questions of the
+  glass board with "cool, go with your recco". Decided: smoked glass, crossing the doorway; Mona Sans for the whole site
+  (wide and bold for the headline, wide for headings and names, regular for text; this closes the typeface round, pair C);
+  on a phone the headline stands on the picture, not under it; build it into the landing.
+  - **How it is made now** (`moodboard/gen_landing.py`, `hero()`): the headline is real text. The wall (`.glass-wall`) covers
+    the whole door picture and carries a second picture, `renders/door-glass.jpg`, cut to the letters with
+    `background-clip: text`; the letters are transparent with a thin light stroke, a sheen and a drop shadow. Because the
+    wall is the same box as the picture and uses the same `cover` and position, the two always lie exactly over each other.
+    `moodboard/bake_glass.py` makes the second picture from the door render (blur, then the invert, hue, saturate and
+    contrast numbers of the board's smoked glass, at half size, 14 KB). This replaces the board's SVG clip path, which
+    needed hand-set lines and fixed sizes. The headline wraps by itself: two lines from about 700 px wide, four on a phone.
+  - **Fallbacks:** without `background-clip: text` the headline is plain pale text; before the glass picture loads the
+    letters are a flat pale grey; with reduced motion nothing moves.
+  - **Motion:** the words come into focus once when the page opens (blur 22 px to 0 and fade, 1.1 s). Under the pointer the
+    letters catch a light, through the same `data-glass` handler as the bar.
+  - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
+    its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
+  - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
+    pair C. The project page (`gen_room.py`) takes the same faces and was put on the canvas again. Boards made before this
+    date keep Unbounded and Hanken Grotesk on the canvas; run again they would take the new faces (`gen_pairs.py` asks for
+    the plain headline with `hero(glass=False)`).
+  - **Checked** in Chromium (`shot_landing.js`, `test_landing.js`, `test_glass_landing.js`, then
+    `test_glass_contrast.py land`): no sideways scroll at 1440, 820 and 390; the letters' picture sits at the same position
+    as the door's at four windows; contrast of the letters against 3:1 for large type: on the wall 4.5 to 5.1 (98% or more
+    of the letter area passes), in the doorway 4.4 to 5.1 with 92% passing at 1440 and 1920, and on a phone only the word
+    "in" stands at the door's edge, where 69% passes. **Not checked:** Safari and Firefox (not installed here), a real
+    phone, the light under the pointer, and the live site, which is untouched.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.
