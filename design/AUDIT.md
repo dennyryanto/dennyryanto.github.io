@@ -1797,6 +1797,16 @@ Sources in `design/mockups/worlds/`.
     (`contrast(.6) brightness(.8)`), which pulls what is behind towards a dark grey: a dark wall comes out a little
     lighter, a pale floor much darker. Words on the phone dock over a pale room: contrast 5.6 (lowest 5%: 4.5), measured.
     It applies to every smoked plate in `gen_landing.py` and `gen_room.py`.
+  - **The black button was a stuck hover (same day):** a screenshot from the owner's phone showed the round button of
+    the LinkAja room solid black beside a glass one. On a phone a tap leaves `:hover` on what was tapped, and the hover
+    style fills the button with `--solid`. The hover rule now sits in `@media (hover: hover)`, and `:active` gives the
+    press its answer. A headless tap does not leave `:hover`, so `test_touch_hover.js` forces it: in a phone context the
+    button stays glass, in a desktop context it turns solid. Not checked on a real phone.
+  - **Role line (same day):** the owner, on the same screenshot: "The role typeface is too similar to the title typeface".
+    The line with the role and years was the text face a size down, in a softer colour. It is now the narrow cut of
+    Mona Sans (`FACT`: wdth 80, weight 500, 14 px, 13 on a phone; 15 in the list of more rooms), so the page uses three
+    widths of one family: wide for names, regular for text, narrow for facts. Open: whether "title" meant the sentence
+    above it or the project's name, and whether the fact labels of the project page should take the narrow cut too.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of

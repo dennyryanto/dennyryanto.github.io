@@ -24,6 +24,8 @@ H = {  # the sizes the heading face is used at
  "name": f"{HEAD}; font-weight: 600; font-size: 16px",
 }
 # the headline of the door: the bold weight of the wide cut, made of glass (class glass-h, on a wall with class on-wall)
+# a line of facts under a text (role and years): the narrow cut, medium, smaller, so it does not read as more of the text above it
+FACT = "font-stretch: 80%; font-weight: 500; letter-spacing: 0.012em"
 GLASS_H = "font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 700; line-height: 1.03; letter-spacing: -0.03em"
 PAGE, INK, MUTED, RULE = "#0D0D0E", "#F1E9DD", "#A69E93", "#2B2927"
 # The smoked plate is a grey a little lighter than a dark wall, not a black: black glass on a dark wall drew as a black disc,
@@ -204,7 +206,7 @@ def page():
     rest = "\n".join(f'''<a class="rest-row" href="#{n.lower().replace(" ", "-")}" style="position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 44px 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
 <span style="flex: 1 1 260px; {H["row"]}">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
-<span style="flex: 1 1 240px; font-size: 18px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
+<span style="flex: 1 1 240px; font-size: 15px; line-height: 1.4; color: {MUTED}; {FACT}">{e(who)}</span>
 {icon("go")}
 </a>''' for n, what, who in REST)
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
@@ -286,7 +288,8 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar-links a:hover{{background:rgba(255,255,255,.1)}}
 .bar-right{{justify-self:end;display:flex;gap:8px}}
 .rb{{position:relative;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:{SHEEN},var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);text-decoration:none;transition:background .18s ease-out,color .18s ease-out}}
-a.rb:hover,.band:hover .rb,.next-grid:hover .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}
+a.rb:active,.band:active .rb,.next-grid:active .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}
+@media (hover: hover){{a.rb:hover,.band:hover .rb,.next-grid:hover .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}}}
 .rb .ic-go{{margin-left:1px}}
 .rb::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;padding:7px 13px;border-radius:17px;background:rgba(16,15,14,.9);border:1px solid rgba(255,255,255,.16);color:#F4EEE4;font:500 14px/1.3 'Mona Sans',sans-serif;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out;pointer-events:none}}
 span.rb::after{{content:none}}
@@ -373,7 +376,7 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .band-text{{position:absolute;left:clamp(24px,6.7%,96px);top:0;width:var(--tw)}}
 .band-text h2{{margin:0;height:var(--S);display:flex;align-items:center;white-space:nowrap}}
 .band-what{{margin:2px 0 0;font-size:clamp(17px,1.35cqw,20px);line-height:1.45}}
-.band-who{{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--soft)}}
+.band-who{{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--soft);{FACT}}}
 .band > .rb{{position:absolute;right:24px;top:calc((var(--S) - 44px) / 2)}}
 @media (min-height: 700px) and (max-height: 2400px){{
 .band{{position:sticky;top:calc(var(--T) + var(--i) * var(--S));margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--S))}}
@@ -394,7 +397,7 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .band.g-day .band-veil{{background:linear-gradient(180deg,rgba(238,234,228,.62) 0,rgba(238,234,228,.5) 28%,rgba(238,234,228,0) 46%)}}
 .band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
 .door.plain .stage{{height:112cqw !important}}
-.band-what{{font-size:16px}}.band-who{{font-size:14px;margin-top:4px}}
+.band-what{{font-size:16px}}.band-who{{font-size:13px;margin-top:8px}}
 .band > .rb{{right:12px}}
 }}
 @container (max-width: 600px){{
