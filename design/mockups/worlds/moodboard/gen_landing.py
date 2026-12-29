@@ -39,20 +39,22 @@ G = {  # the two plates of glass: smoked for night rooms and the bar, milky for 
              glow="rgba(255, 255, 255, 0.5)", on="#141312", soft="#34312D", solid="#141312", solidInk="#F4EEE4", sheen=".5", back="brightness(1)"),
 }
 # name, picture, light, where the label sits, where the work is in the picture (for the crop on a phone), what, who and when, alt
-ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "Self-service flows cut customer-service cost by up to 80%. I co-led the home screen for 70M+ users.",
+ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "Self-service flows cut customer-service cost by up to 80%, for 70M+ users.",
           "Product Design Lead, 2021 to 2023", "The LinkAja home screen on a phone, leaning on a concrete wall above a ledge, in daylight"),
-         ("Komunal", "komunal", "day", "left", "64%", "One design system and one sprint. Deposit completion rose from about 43% to 55%.",
+         ("Komunal", "komunal", "day", "left", "64%", "Three teams on one design system and one sprint. Deposit completion rose from about 43% to 55%.",
           "Senior Manager, Product Design, 2024 to 2025", "The Komunal deposit screen on a phone, standing in the corner of two concrete walls, in daylight"),
          ("Restaurant OS", "kitchen", "night", "left", "47%", "One restaurant on three screens. The AI proposes, and a person decides.",
           "Lab", "A kitchen order screen standing in a lit niche in a dark concrete wall"),
          ("Space station", "crew", "night", "right", "29%", "Screens for a crew of seven. Each person chooses what the others see.",
           "Lab", "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall")]
-REST = [("Dash", "A restaurant ordering platform, live across 30+ chains with about 200,000 diners a month.", "Founder and director, 2016 to 2024. On the board since 2021."),
-        ("Lumio", "A cloud platform that turns signage screens into revenue, across 150+ locations.", "VP of Design"),
+REST = [("Dash and Lumio", "The product company I founded. Dash is a restaurant ordering platform, live across 30+ chains with about 200,000 diners a month. Lumio turns signage screens into revenue across 150+ locations.",
+         "Founder and director, VP of Design, 2016 to 2024. On its board as commissioner since 2021."),
         ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "Independent consultant, 2025 to now"),
         ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Independent consultant, 2025 to now"),
-        ("Lab hardware", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Personal work"),
-        ("Appsindo", "Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX, 2011 to 2016")]
+        ("Hardware builds", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Lab"),
+        ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
+SAY = "Product design leader in Jakarta, open to Head or AVP roles. Fifteen years across fintech, enterprise and consumer platforms."
+MAIL, LINKEDIN, RESUME = "denny.ryanto@gmail.com", "https://linkedin.com/in/denny-ryanto", "https://dennyryanto.github.io/denny-ryanto-resume.pdf"
 
 
 R = {"s": "8px", "m": "12px", "l": "16px"}     # corners: small parts and pictures, rows and choosers, cards and frames
@@ -112,6 +114,11 @@ def word(label, href, ic="mail"):
     return f'<a class="wb" href="{href}" aria-label="{e(label)}">{icon(ic)}<span>{label}</span></a>'
 
 
+def quiet(label, href, ic="down", cls=""):
+    """A second button with words, for the bar: a glass pill as high as the others, so it does not compete with the filled one."""
+    return f'<a class="qb {cls}" href="{href}"><span>{label}</span>{icon(ic)}</a>'
+
+
 def button(t, label, href, solid=True, ic="go"):
     """Two of the three kinds of button. solid: the one main action of a screen, filled, with its arrow after the label.
        Otherwise an inline action: the words and an arrow, with no box. A back arrow goes before the words."""
@@ -129,10 +136,11 @@ def bar(kind="home", links=None, signs=None):
        are round signs (signs: icon, name, href) and then Get in touch, the one button with words. kind is home or project;
        when the window is too narrow for all three, the links drop to the foot of the window as a dock.
        links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
-    links = links or [("Work", "#work"), ("Lab", "#lab"), ("About", "#about"), ("Contact", "#contact")]
+    links = links or [("Work", "#work"), ("More work", "#more"), ("Contact", "#contact")]
     a = "\n".join(f'<a class="s{i}" href="{h}">{x}</a>' for i, (x, h) in enumerate(links))
-    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + [word("Get in touch", "#contact")])
-    return f'''<div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
+    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + ([quiet("Resume", RESUME, "down", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
+    return f'''<a class="skip" href="#{"work" if kind == "home" else "main"}">Skip to the work</a>
+<div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
 <div class="bar bar-{kind}">
 <a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, PILL)}; {H["name"]}">Denny Ryanto</a>
 <nav data-glass class="g-night bar-links" aria-label="{"Main" if kind == "home" else "Parts of this project"}" style="{glass("night", 22, PILL)}">
@@ -169,7 +177,7 @@ def hero(glass=True):
 {stage("door", DOOR_ALT, "80%")}
 <div class="on-wall g-night" style="--top: {at(.44)}">
 <h1 style="margin: 0; {H["hero"]}; color: #F4EEE4">Design leadership, measured in outcomes.</h1>
-<p class="door-say">I lead product design and the transformations that make it stick.</p>
+<p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
 </div>
 </header>'''
@@ -177,7 +185,7 @@ def hero(glass=True):
 {stage("door", DOOR_ALT, DOOR_X)}
 <div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
 <h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS["door-glass"]})"><span>Design leadership,</span> <span>measured in outcomes.</span></h1>
-<p class="door-say">I lead product design and the transformations that make it stick.</p>
+<p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
 </div>
 </header>'''
@@ -192,9 +200,8 @@ def band(i, n, name, pic, t, side, px, what, who, alt):
 <img class="pic band-tall" src="{PICS[pic]}" alt="" loading="lazy" style="--px: {px}">
 <span class="band-veil"></span>
 <div class="band-text">
-<h2 style="{H["label"]}">{name}</h2>
+<h2 class="band-name"><span style="{HEAD}; font-weight: 600">{name}</span> <span class="band-who">{e(who)}</span></h2>
 <p class="band-what">{e(what)}</p>
-<p class="band-who">{e(who)}</p>
 <span class="vh">Read the case study</span>
 </div>
 {sign("go")}
@@ -206,31 +213,43 @@ def page():
     rest = "\n".join(f'''<a class="rest-row" href="#{n.lower().replace(" ", "-")}" style="position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 44px 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
 <span style="flex: 1 1 260px; {H["row"]}">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
-<span style="flex: 1 1 240px; font-size: 15px; line-height: 1.4; color: {MUTED}; {FACT}">{e(who)}</span>
+<span style="flex: 1 1 240px; font-size: 16px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
 {icon("go")}
 </a>''' for n, what, who in REST)
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
-    return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2, --c3">
+    return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2">
 {bar()}
 {hero()}
-<div id="about" class="c2" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
-<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Fifteen years across four companies. I have turned design strategy into P&amp;L results: lower cost to serve, higher conversion and platforms used by tens of millions. I have also rebuilt how teams design, plan and ship.</p>
+<main id="main">
+<div id="about" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
+<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Fifteen years across four companies: a software house, the product company I founded, an e-wallet used by 70M+ people and a regulated fintech. I sit on the board of the company I founded, and since 2025 I consult on product and AI design.</p>
 </div>
 <div id="work" class="c0 cascade">
 {rooms}
 </div>
-<div id="lab" class="c1" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
+<div id="more" class="c1" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: 40px">
 <h2 style="margin: 0 0 28px; {H["h2"]}">More work</h2>
 {rest}
 </div>
-<footer id="contact" class="c3" style="{PAD}; min-height: min(60vh, 640px); padding-top: clamp(64px, 8cqw, 120px); padding-bottom: clamp(64px, 8cqw, 120px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+</main>
+{closing("c2")}
+</div>'''
+
+
+def closing(cls=""):
+    """The foot of every page: what he is open to, and three ways to reach him, each a row with its sign at the far end."""
+    PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
+    return f'''<footer id="contact" class="{cls} closing g-night" style="{PAD}">
 <div style="max-width: 860px">
 <p style="margin: 0; {H["big"]}">Open to a Head or AVP of Product Design role in Jakarta.</p>
 <p style="margin: 20px 0 0; max-width: 620px; font-size: clamp(17px, 1.35cqw, 20px); line-height: 1.45; color: {MUTED}">A role where design owns outcomes, across fintech, platform or consumer products.</p>
 </div>
-<div class="g-night">{word("Get in touch", "#contact")}</div>
-</footer>
-</div>'''
+<div class="reach">
+{cell("Email", "mailto:" + MAIL, "mail", MAIL)}
+{cell("LinkedIn", LINKEDIN, "out", "denny-ryanto")}
+{cell("Resume", RESUME, "down", "PDF")}
+</div>
+</footer>'''
 
 
 # how far the door has left the window, as --sc on the door; S holds the state (the component on the canvas, a plain object elsewhere)
@@ -280,6 +299,16 @@ body{{margin:0}}
 .g-day{{{gvars("day")}}}
 a{{color:inherit}}a:hover{{color:inherit;text-decoration:underline}}
 a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+.wb:focus-visible{{outline-color:var(--solid)}}
+.skip{{position:absolute;left:12px;top:-80px;z-index:9;padding:12px 18px;border-radius:22px;background:#F1E9DD;color:#141312;font:600 16px 'Mona Sans',sans-serif;text-decoration:none}}
+.skip:focus{{top:12px}}
+.qb{{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 18px;border-radius:22px;color:var(--on);background:{SHEEN},var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);font:600 16px 'Mona Sans',sans-serif;white-space:nowrap;text-decoration:none}}
+.qb:hover{{color:var(--on);text-decoration:none}}
+.qb .ic{{width:18px;height:18px}}
+.closing{{min-height:min(60vh,640px);padding-top:clamp(64px,8cqw,120px);padding-bottom:clamp(64px,8cqw,120px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px 48px}}
+.reach{{flex:1 1 340px;max-width:460px}}
+.reach .cell{{padding:0 4px}}.reach .cell:last-child{{border-bottom:1px solid var(--edge)}}
+.reach .cell-note{{font-size:16px}}
 .pic{{object-position:50% 100%}}
 .bar{{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}}
 .bar > *{{pointer-events:auto}}
@@ -325,7 +354,7 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 @media (hover: hover){{.rest-row:hover{{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}}}
 .bar-do:hover{{color:var(--solidInk)}}.bar-quiet:hover{{color:var(--on)}}
 .c0{{view-timeline-name:--c0}}.c1{{view-timeline-name:--c1}}.c2{{view-timeline-name:--c2}}.c3{{view-timeline-name:--c3}}.c4{{view-timeline-name:--c4}}
-.c0,.c1,.c2,.c3,.c4{{view-timeline-axis:block;view-timeline-inset:46% 46%}}
+.c0,.c1,.c2,.c3,.c4{{view-timeline-axis:block;view-timeline-inset:50% 50%}}
 @supports (animation-timeline: view()){{
 @media (max-height: 2400px){{
 .bar-links .s0{{animation:spy linear;animation-timeline:--c0}}.bar-links .s1{{animation:spy linear;animation-timeline:--c1}}.bar-links .s2{{animation:spy linear;animation-timeline:--c2}}.bar-links .s3{{animation:spy linear;animation-timeline:--c3}}.bar-links .s4{{animation:spy linear;animation-timeline:--c4}}
@@ -334,17 +363,23 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 @keyframes spy{{from,to{{background:var(--solid);color:var(--solidInk)}}}}
 @container (max-width: 720px){{
 .bar-home{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
-.bar-home .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 84px);max-width:calc(100cqw - 24px)}}
-.bar-home .bar-links a{{height:40px;border-radius:20px}}
+.bar-home .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 88px);top:calc(min(100dvh, 215cqw) - 88px - env(safe-area-inset-bottom, 0px));max-width:calc(100cqw - 24px)}}
+.bar-home .bar-links a{{height:44px;border-radius:22px}}
+.closing{{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}}
 }}
+@container (max-width: 980px){{.bar-cv{{display:none}}}}
 @container (max-width: 1120px){{
 .bar-project{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
-.bar-project .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 84px);max-width:calc(100cqw - 24px)}}
-.bar-project .bar-links a{{height:40px;border-radius:20px}}
+.bar-project .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 88px);top:calc(min(100dvh, 215cqw) - 88px - env(safe-area-inset-bottom, 0px));max-width:calc(100cqw - 24px)}}
+.bar-project .bar-links a{{height:44px;border-radius:22px}}
+.closing.in-project{{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}}
 }}
 @container (max-width: 520px){{
-.bar-project .wb{{width:44px;padding:0;justify-content:center}}.bar-project .wb span{{display:none}}
-.bar-project .bar-links a{{padding:0 8px;font-size:14px}}
+.bar-project .bar-right > .rb{{display:none}}
+.bar-project .bar-links{{gap:0}}.bar-project .bar-links a{{padding:0 6px;font-size:14px}}
+}}
+@container (max-width: 380px){{
+.bar-project .bar-links{{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
 }}
 .on-wall{{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}}
 .door-say{{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}}
@@ -379,11 +414,12 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .band > .band-tall,.band-veil{{display:none}}
 .band.g-day .band-veil{{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(238,234,228,var(--veil,0)) 0,rgba(238,234,228,var(--veil,0)) calc(var(--tw) + 6%),rgba(238,234,228,0) calc(var(--tw) + 26%))}}
 .band-text{{position:absolute;left:clamp(24px,6.7%,96px);top:0;width:var(--tw)}}
-.band-text h2{{margin:0;height:var(--S);display:flex;align-items:center;white-space:nowrap}}
-.band-what{{margin:2px 0 0;font-size:clamp(17px,1.35cqw,20px);line-height:1.45}}
-.band-who{{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--soft);{FACT}}}
+.band-name{{margin:0;height:var(--S);display:flex;align-items:baseline;gap:4px 16px;padding-top:25px;box-sizing:border-box;white-space:nowrap;font-size:20px;line-height:24px}}
+.band-name > span:first-child{{font-size:20px}}
+.band-who{{font-size:16px;font-weight:400;line-height:24px;color:var(--soft)}}
+.band-what{{margin:6px 0 0;font-size:clamp(22px,2.1cqw,30px);font-weight:500;line-height:1.2;letter-spacing:-0.012em;text-wrap:balance}}
 .band > .rb{{position:absolute;right:24px;top:calc((var(--S) - 44px) / 2)}}
-@media (min-height: 700px) and (max-height: 2400px){{
+@media (min-height: 520px) and (max-height: 2400px){{
 .band{{position:sticky;top:calc(var(--T) + var(--i) * var(--S));margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--S))}}
 .band + .band{{margin-top:calc((var(--i) - var(--n)) * var(--S))}}
 }}
@@ -395,14 +431,20 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 .door.plain .on-wall{{position:static;width:auto;padding:28px 24px 0}}
 .door:not(.plain){{--H:max(480px,min(100vh,215cqw));--P:max(var(--H),62.5cqw);--f:var(--fx)}}
 .glass-wall .door-say{{max-width:54cqw}}
-.cascade{{--S:60px;--T:68px;--B:128cqw}}
+.door.plain .stage{{height:112cqw !important}}
+.cascade{{--B:max(33.3333cqw,300px)}}
+}}
+@container (max-width: 640px){{
+.cascade{{--S:64px;--T:68px;--B:128cqw}}
 .band > .band-wide{{display:none}}
 .band > .band-tall{{display:block;object-position:var(--px) 100%}}
 .band-text{{left:24px;right:64px;width:auto}}
 .band.g-day .band-veil{{background:linear-gradient(180deg,rgba(238,234,228,.62) 0,rgba(238,234,228,.5) 28%,rgba(238,234,228,0) 46%)}}
 .band.g-night .band-veil{{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.86) 0,rgba(18,17,16,.62) 26%,rgba(18,17,16,0) 44%)}}
-.door.plain .stage{{height:112cqw !important}}
-.band-what{{font-size:16px;margin-right:-40px}}.band-who{{font-size:13px;margin-top:8px}}
+.band-name{{display:block;padding-top:11px;white-space:normal}}
+.band-name > span{{display:block}}.band-name > span:first-child{{font-size:18px;line-height:23px}}
+.band-who{{font-size:13px;line-height:18px}}
+.band-what{{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}}
 .band > .rb{{right:12px}}
 }}
 @container (max-width: 600px){{
@@ -421,6 +463,7 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html", width=1440):
     b = b or page()
     if plain:
+        if title == "The doorway": title = "Denny Ryanto, product design leader in Jakarta"
         body = LOGIC[LOGIC.index("move: (e) => {") + len("move: (e) => {"):LOGIC.index("} };")].replace("this.raf", "S.raf")
         b = b.replace(' onPointerMove="{{ move }}"', "") + "\n<script>\n(() => { const S = { raf: 0 };\n" + SCROLL_JS + "\ndocument.getElementById('top').addEventListener('pointermove', (e) => {" + body + "}); })();\n</script>"
         b = b.replace('src="/_blob/', 'src="blob/').replace('url(/_blob/', 'url(blob/')

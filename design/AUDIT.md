@@ -1855,6 +1855,40 @@ Sources in `design/mockups/worlds/`.
     challenged two settled decisions: the door hero carries no information about the person, and the phones are too
     small in the LinkAja and Komunal pictures to tell shipped work from lab work. Not acted on yet: it waits for the
     owner. The agent's measurements are its own; (6), (10) and the title are confirmed in the generator.
+  - **Acting on the critique (same day):** five questions, the owner: "yes to all". Built in `gen_landing.py` and
+    `gen_room.py`, on the canvas as version 1798553182.
+    - *Plain fixes (findings 5, 6, 7, 10, 12).* Contact: the foot of both pages is one block, `closing()`: the "open to"
+      line and three rows, Email with the address, LinkedIn, Resume (PDF); the home bar gets a glass "Resume" pill beside
+      "Get in touch" from 980 wide. Bar: Work, More work, Contact, in page order; the lit link follows one line across
+      the middle of the window (inset 50% 50%), so one is lit at a time, and Contact is lit at the end. Phone: the dock
+      uses `100dvh` and the safe area, its links are 44 high, and the closing has room under it (dock top 704, last row
+      ends 668 at 390 by 780); the project bar on a phone shows the name and "Get in touch" with its words and no bare
+      icons; its dock fits at 390 (355 of 364) and fades at the edge under 380, where it scrolls. Stack: on from 520 px of
+      window height (was 700), so 1366 by 650 and 375 by 553 stack; the phone layout of the bands starts at 640 wide
+      (was 820), so 820 wide gets the wide bands (page 4,340 tall, was 7,322). Access: the ring on "Get in touch" is pale
+      on the dark page, a skip link, a main landmark, a real page title; on the project page the fact labels are paler
+      and the badge's three notes sit on small dark plates.
+    - *Hero.* Under the headline: "Product design leader in Jakarta, open to Head or AVP roles. Fifteen years across
+      fintech, enterprise and consumer platforms." (the live site's first screen says the same things).
+    - *Bands.* The name is a label with the role beside it (20 px wide cut, role 16 px regular; on a phone the role is
+      the second line of the strip, 13 px), and the outcome is the large line (30 px at 1440, 19 px on a phone).
+      LinkAja: "Self-service flows cut customer-service cost by up to 80%, for 70M+ users." Komunal: "Three teams on one
+      design system and one sprint. Deposit completion rose from about 43% to 55%." The role is no longer in the narrow
+      cut, in the bands or in the list. Measured on the pictures: role 5.4:1 to 10.5:1, outcome 8.5:1 to 11.1:1 (means).
+    - *Timeline.* The live site counts Dash and Lumio as one company, so the list has one row, "Dash and Lumio" ("The
+      product company I founded...", "Founder and director, VP of Design, 2016 to 2024. On its board as commissioner
+      since 2021."); the paragraph after the door names the four ("a software house, the product company I founded, an
+      e-wallet used by 70M+ people and a regulated fintech") and adds the board seat and the consulting. Personal work
+      is "Lab" everywhere; "Lab hardware" is "Hardware builds"; Appsindo has its title in full.
+    - *Kept as it was:* the two lab bands (Dash and Lumio move up when their renders exist); finding 11 (letters over the
+      doorway); findings 8 and 9 (the project page's order, and its screens on a phone) wait for the rebuild; the hero's
+      arrow has no word beside it; the project page's dock still lies over the facts on the first screen of a phone.
+      The board "The role line" was not redrawn: `gen_sub.py` now draws its five ways with the new band styles.
+    - *Open:* the site says founder and director to 2024 and LinkAja from 2021; the page does not explain the overlap.
+      Whose products Chrona and the decision desk are. "and PM oversight" in the Komunal role.
+    - *Checked:* Chromium at 1440 by 900, 1366 by 650, 820 by 1100, 390 by 780, 375 by 553, 360 by 640; the tests
+      `test_touch_hover`, `test_glass_landing`, `test_landing`, `test_glass_parallax`, `test_room` pass; the canvas draws
+      both pages. Not checked: Safari, Firefox, a real phone (so `dvh`, the safe area and the 520 line are untried there).
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of

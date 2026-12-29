@@ -289,8 +289,8 @@ def part(i, cid, name, why, rows):
 
 def page():
     facts = "\n".join(f'''<div style="padding: 4px 0">
-<dt style="font-size: 15px; line-height: 1.3; color: var(--soft)">{k}</dt>
-<dd style="margin: 4px 0 0; font-size: 17px; line-height: 1.35">{e(v)}</dd>
+<dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">{k}</dt>
+<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">{e(v)}</dd>
 </div>''' for k, v in FACTS)
     rules = "\n".join(f'<li style="padding: 24px 26px 26px; font-size: 19px; line-height: 1.45; {CARD}; border-radius: {L.R["l"]}">{e(r)}</li>' for r in RULES)
     parts = "\n".join(part(i, *c) for i, c in enumerate(PARTS))
@@ -311,6 +311,7 @@ def page():
 </div>
 </div>
 </header>
+<main id="main">
 <div style="{PAD}; padding-top: clamp(56px, 7cqw, 104px)">
 <p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(24px, 2.6cqw, 38px); line-height: 1.28; letter-spacing: -0.01em">Screens for a crew of seven: a wall in the galley, a screen for the medic, a fire alarm, a display for spacewalks and a badge to talk with. They grew out of the kitchen screen, because both are read from a distance by people with busy hands.</p>
 </div>
@@ -324,17 +325,19 @@ def page():
 </ul>
 <p style="margin: 32px 0 0; max-width: 900px; font-size: 16px; line-height: 1.5; color: {L.MUTED}">{e(SOURCES)}</p>
 </div>
+</main>
 <footer id="next" style="{PAD}; padding-top: clamp(72px, 9cqw, 136px); padding-bottom: clamp(48px, 6cqw, 88px)">
 <a class="next-grid g-night" href="#restaurant-os">
 <div style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 3cqw, 40px); {CARD}; border-radius: {L.R["l"]}">
 <p style="margin: 0; font-size: 17px; line-height: 1.3; color: var(--soft)">Next project</p>
 <p style="margin: 10px 0 0; {L.H["big"]}">Restaurant OS</p>
-<p style="margin: 14px 0 28px; font-size: 19px; line-height: 1.45">The kitchen screen of a restaurant system.</p>
+<p style="margin: 14px 0 28px; font-size: 19px; line-height: 1.45">One restaurant on three screens. The AI proposes, and a person decides.</p>
 {L.sign("go")}
 </div>
 {frame("kitchen", "A kitchen order screen standing in a lit niche in a dark concrete wall", "47%", "16 / 10", "next")}
 </a>
 </footer>
+{L.closing("in-project")}
 </div>'''
 
 
@@ -422,7 +425,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .bdg-tag{{position:absolute;width:0;height:0;font-size:clamp(13px,1.1cqw,16px);line-height:1.3;white-space:nowrap;color:#CFC7BB;--len:calc(var(--bw) * .1)}}
 .bdg-tag::before{{content:"";position:absolute;left:0;width:1px;height:var(--len);background:currentColor;opacity:.6}}
 .bdg-tag::after{{content:"";position:absolute;left:-2px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:currentColor}}
-.bdg-tag > span{{position:absolute;text-shadow:0 0 8px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.8)}}
+.bdg-tag > span{{position:absolute;padding:3px 9px;border-radius:9px;background:rgba(14,13,12,.74);color:#F4EEE4}}
 .tg-light{{--len:calc(var(--bw) * .052)}}
 .tg-light::before{{bottom:0}}
 .tg-light > span{{left:0;bottom:calc(var(--len) + 6px)}}
