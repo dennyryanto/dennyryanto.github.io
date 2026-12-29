@@ -1596,11 +1596,21 @@ Sources in `design/mockups/worlds/`.
     light, and the key with its finger reader.
   - **At the edge, on its cord, captions level** (same day, the owner's next note: "move the badge and clip the corners to the
     edge of the screen for a more natural placement or look, also include the lanyard, and don't tilt the captions"): the badge
-    lies against the left edge of the screen, turned 8 degrees, so the edge cuts its lower left corner; the light, the key and
-    the reader stay in view. The cord is the one on the lab's `Badge-cord` page, drawn flat by the page (`CORD`): a clip at each
-    end of the top edge and two loops that run off the screen. The three captions are anchored to the badge, so they follow
-    it, and each is turned back by the same angle, so its words stay level. The badge drifts with the scroll and no longer
-    turns.
+    lies against the left edge of the screen, turned 8 degrees (`RZ`), so the edge cuts its lower left corner; the light, the
+    key and the reader stay in view. The cord is the one on the lab's `Badge-cord` page, drawn by the page (`CORD`): a clip at
+    each end of the top edge and two loops that run off the screen. The captions are no longer inside the turned badge: they
+    stand level on the page at the point `proj()` works out for the part they name, with a dot and an upright line. The badge
+    drifts with the scroll and no longer turns.
+  - **A realistic look, without a render and without an angle** (three notes in a row: "The badge needs to have realistic 3D
+    look to it", then "Don't use 3d render", then "Lay flat, don't shoot from an angle"): the badge is still the flat cut-out,
+    seen from straight above. Its depth is drawn by the page with what a thing on a table has. A bevelled edge is bright where
+    the light comes from (upper left) and dark opposite (`.bdg-edge`). Glass lies over the face with a hard-edged glare that
+    slides as the page scrolls (`.bdg-glass`), and the face has a fine grain. The key is set into the face (`.bdg-cap`). Three
+    shadows under the badge say how thick it is: a tight one, a short one and a wide soft one, all falling down and right
+    (`.bdg-sh`). The light glows onto the name plate below it and onto the table above the top edge, in the colour of the
+    state (`.bdg-sp`). The cord is shaded as a round braided cord with its own shadow, and the table has a soft pool of light
+    under the badge so the shadows can be seen. A version turned in space with CSS 3D (38 degrees, with stacked slabs for the
+    side) was built first and dropped on the third note; it is not in the code.
   - **The light works:** the three parts of the light are drawn by the page over the cut-out, at the places measured in the
     lab's page (the light at 2.78% and 4.35% of the badge, the reader at 79.94% and 42.03%). Beside the badge the six states
     from the lab's `Badge-lights` page are a group of radio buttons: Ready, You talk, Someone talks, A voice waits, Alarm,

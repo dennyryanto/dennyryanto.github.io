@@ -5,6 +5,7 @@
    moves sideways while the page scrolls. The Badge part opens with one badge cut out of the lab page, with its light drawn live. The parts of the project are the links in the bar and mark where you are.
    The first one is the space station. The text and the pictures are the site's own (design/tools/build_hifi.py, design/images/lab).
    usage: gen_room.py [plain]"""
+import math
 import os, sys, html
 import gen_landing as L
 
@@ -55,12 +56,33 @@ SHOWN = 1     # the state on show before anyone chooses
 BADGE = ("b-ryanto", "The captain's badge, seen from above: D. Ryanto, captain, Indonesia, blood type O pos, badge number 1. A light in three parts runs along the top edge and one square key with a finger reader sits on the right",
          "One badge each, the size of an ID card. It has one key, and a light along the top edge that says what is happening.",
          "While you hold the key it reads your finger, so an order given by badge needs no spoken code.")
-# the cord of the lab's "on a cord" page, drawn flat: a holder with two clips above the top edge and two loops that run off the
-# page. It is drawn in the badge's own units (648 by 414), so it turns with the badge.
-def _cord(d): return f'<path d="{d}" stroke="rgba(0,0,0,.5)" stroke-width="26" transform="translate(5 12)" filter="url(#cordblur)"/><path d="{d}" stroke="#75777f" stroke-width="15"/><path d="{d}" stroke="#17181b" stroke-width="10"/>'
-def _clip(x): return f'<rect x="{x - 23}" y="-30" width="46" height="44" rx="5" fill="#26282d" stroke="#75777f" stroke-width="3"/><rect x="{x - 9}" y="-18" width="18" height="16" fill="#0b0c0e" stroke="#75777f" stroke-width="2.5"/>'
-CORD = ('<svg class="bdg-cord" viewBox="-700 -330 1348 744" fill="none" stroke-linecap="round" aria-hidden="true"><defs><filter id="cordblur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>'
-        + _cord("M100 -20C98 -60 60 -92 -40 -104S-470 -120 -700 -104") + _cord("M548 -20C552 -100 470 -142 300 -150S-250 -168 -700 -150") + _clip(100) + _clip(548) + "</svg>")
+# The badge is not a render and is not shot from an angle: it lies flat and is seen from straight above, turned a little on the
+# table. The page gives the flat cut-out its depth with what a thing on a table has: a bevelled edge that catches the light, glass
+# over the face, a key set into it, a light that glows onto the table, and three shadows that say how thick it is.
+RZ = 8                             # turned on the table by this many degrees
+BH = 1666 / 2600                   # the cut-out's height over its width
+
+def proj(u, v):
+    """where a point of the badge lands on the screen, in percent of the box the badge was laid out in: u, v across and down the
+    face from 0 to 1. The same sum as the CSS transform in .bdg-obj."""
+    a = math.radians(RZ)
+    x, y = u - .5, (v - .5) * BH
+    return (.5 + x * math.cos(a) - y * math.sin(a)) * 100, (BH / 2 + x * math.sin(a) + y * math.cos(a)) / BH * 100
+
+# the cord of the lab's "on a cord" page: a holder with two clips above the top edge and two loops that run off the page. It is
+# drawn in the badge's own units (648 by 414) and turns with the badge.
+_LOOPS = ("M100 -16C98 -60 60 -92 -40 -104S-470 -120 -700 -104", "M548 -16C552 -100 470 -142 300 -150S-250 -168 -700 -150")
+def _tube(d): return (f'<path d="{d}" stroke="#08090a" stroke-width="16"/><path d="{d}" stroke="#26282d" stroke-width="12.5"/>'
+                      f'<path d="{d}" stroke="#3b3d44" stroke-width="7" transform="translate(-1.2 -2)"/>'
+                      f'<path d="{d}" stroke="rgba(0,0,0,.34)" stroke-width="11.5" stroke-dasharray="2.4 4.2" stroke-linecap="butt"/>'
+                      f'<path d="{d}" stroke="rgba(255,255,255,.34)" stroke-width="1.8" transform="translate(-2.4 -4)"/>')
+def _clip(x): return (f'<rect x="{x - 24}" y="-34" width="48" height="50" rx="6" fill="url(#clipface)" stroke="#0a0a0b" stroke-width="2"/>'
+                      f'<rect x="{x - 22}" y="-32.5" width="44" height="3" rx="1.5" fill="rgba(255,255,255,.5)"/>'
+                      f'<rect x="{x - 11}" y="-23" width="22" height="15" rx="2" fill="#050506" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>')
+_SVG = '<svg class="bdg-cord {c}" viewBox="-700 -330 1348 744" fill="none" stroke-linecap="round" aria-hidden="true">{b}</svg>'
+CORD = (_SVG.format(c="shade", b="".join(f'<path d="{d}" stroke="#000" stroke-width="19"/>' for d in _LOOPS))
+        + _SVG.format(c="", b='<defs><linearGradient id="clipface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74767e"/><stop offset=".3" stop-color="#3d3f45"/><stop offset="1" stop-color="#1d1e22"/></linearGradient></defs>'
+                      + "".join(_tube(d) for d in _LOOPS) + _clip(100) + _clip(548)))
 GLYPH = '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><path d="M48 44V64M48 71V84M39 84V46A9 9 0 0 1 57 46V60M57 68V84M30 66V46A18 18 0 0 1 66 46V84M30 73V80M21 74V46A27 27 0 0 1 75 46V54M75 61V76M12 52V46A36 36 0 0 1 84 46V68M12 59V68"/></svg>'
 RULES = ["Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.",
          "Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.",
@@ -104,18 +126,29 @@ def lit(code):
 def badge():     # the badge on a table, seen from above, and beside it the states of its light, which can be chosen
     key, alt, say, note = BADGE
     layers = "\n".join(f'<span class="bdg-lt l{k}" aria-hidden="true">{lit(code)}</span>' for k, (_, _, code) in enumerate(LIGHTS) if code.strip())
+    spill = "\n".join(f'<span class="bdg-sp l{k}" aria-hidden="true">{lit(code)}</span>' for k, (_, _, code) in enumerate(LIGHTS) if code.strip())
+    tl, tk, tc = proj(.36, .0677), proj(.8797, .546), proj(.2, -.2)     # the middle of the light, the middle of the key, between the loops
     states = "\n".join(f'''<label class="st st{k}"><input type="radio" name="bdg-light" value="{k}"><span class="mini" aria-hidden="true">{lit(code)}</span><span class="st-n">{n}</span><span class="st-d">{e(d)}</span></label>''' for k, (n, d, code) in enumerate(LIGHTS))
     return f'''<figure class="ex bdg" style="margin: 0">
 <div class="bdg-in" style="{PAD}">
 <div class="bdg-stage">
+<div class="bdg-box">
 <div class="bdg-obj">
+<i class="bdg-sh far" aria-hidden="true"></i><i class="bdg-sh mid" aria-hidden="true"></i><i class="bdg-sh near" aria-hidden="true"></i>
+{spill}
 {CORD}
-<img src="{L.PICS[key]}" alt="{e(alt)}" style="display: block; width: 100%; height: auto">
+<div class="bdg-face">
+<img src="{L.PICS[key]}" alt="{e(alt)}" style="display: block; width: 100%; height: 100%">
+<i class="bdg-cap" aria-hidden="true"></i>
 {layers}
 <span class="bdg-rd" aria-hidden="true">{GLYPH}</span>
-<span class="bdg-tag tg-light"><span>The light, in three parts</span></span>
-<span class="bdg-tag tg-key"><span>One key, with a finger reader in it</span></span>
-<span class="bdg-tag tg-cord"><span>Two loops, so it can't spin</span></span>
+<i class="bdg-glass" aria-hidden="true"></i>
+<i class="bdg-edge" aria-hidden="true"></i>
+</div>
+</div>
+<span class="bdg-tag tg-light" style="left: {tl[0]:.2f}%; top: {tl[1]:.2f}%"><span>The light, in three parts</span></span>
+<span class="bdg-tag tg-key" style="left: {tk[0]:.2f}%; top: {tk[1]:.2f}%"><span>One key, with a finger reader in it</span></span>
+<span class="bdg-tag tg-cord" style="left: {tc[0]:.2f}%; top: {tc[1]:.2f}%"><span>Two loops, so it can't spin</span></span>
 </div>
 </div>
 <figcaption class="bdg-side">
@@ -256,34 +289,48 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .bleed{{padding:0;background:#D82A23}}
 .bleed img{{height:min(48cqw,80vh)}}
 .bleed figcaption{{position:absolute;left:0;right:0;bottom:clamp(16px,2cqw,28px);font-size:19px;line-height:1.4;color:#fff}}
-.bdg{{background:radial-gradient(60% 80% at 30% 20%,rgba(255,224,188,.1),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
-.bdg{{position:relative;padding:0;--bw:min(50cqw,calc(58vh * 1.565))}}
+.bdg{{background:radial-gradient(46% 70% at 26% 48%,rgba(255,232,204,.13),rgba(255,232,204,0) 72%),radial-gradient(60% 80% at 30% 20%,rgba(255,224,188,.1),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
+.bdg{{position:relative;padding:0;--bw:min(50cqw,calc(58vh * 1.565));--rad:calc(var(--bw) * .0277)}}
 .bdg-in{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:center;min-height:calc(var(--bw) * 1.2);padding-top:48px;padding-bottom:48px}}
 .bdg-stage{{position:absolute;left:calc(var(--bw) * -.018);top:calc(var(--bw) * .37);width:var(--bw)}}
-.bdg-obj{{position:relative;--rot:8deg;--dy:2.4cqw;transform:rotate(var(--rot))}}
-.bdg-cord{{position:absolute;left:-108.02%;top:-79.71%;width:208.02%;height:179.71%;overflow:visible;pointer-events:none}}
-.bdg-obj img{{filter:drop-shadow(0 calc(var(--bw) * .03) calc(var(--bw) * .04) rgba(0,0,0,.65))}}
+.bdg-box{{position:relative;aspect-ratio:2600 / 1666;--dy:2.4cqw}}
+.bdg-obj{{position:absolute;inset:0;transform:rotate({RZ}deg)}}
+.bdg-obj > *{{position:absolute;inset:0}}
+.bdg-sh{{border-radius:var(--rad);background:#000}}
+.bdg-sh.near{{inset:-.25%;opacity:.95;filter:blur(calc(var(--bw) * .005))}}
+.bdg-sh.mid{{inset:1.6% -2% -4.4% 2%;opacity:.88;filter:blur(calc(var(--bw) * .012))}}
+.bdg-sh.far{{inset:4% -6% -13% 5%;opacity:.7;filter:blur(calc(var(--bw) * .05))}}
+.bdg-obj > .bdg-cord{{inset:auto;left:-108.02%;top:-79.71%;width:208.02%;height:179.71%;overflow:visible;pointer-events:none}}
+.bdg-obj > .bdg-cord.shade{{transform:translate(1%,2.6%);opacity:.62;filter:blur(calc(var(--bw) * .011))}}
+.bdg-obj > .bdg-sp{{inset:auto;left:2.78%;top:-11%;width:94.44%;height:20%;display:flex;gap:.98%;opacity:0;filter:blur(calc(var(--bw) * .034))}}
+.bdg-sp i{{flex:1}}.bdg-sp i[class]{{opacity:.5}}
+.bdg-face{{border-radius:var(--rad);overflow:hidden}}
+.bdg-face::before{{content:"";position:absolute;inset:0;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:calc(var(--bw) * .22);opacity:.07;mix-blend-mode:overlay;pointer-events:none}}
+.bdg-edge{{position:absolute;inset:0;z-index:2;border-radius:var(--rad);padding:calc(var(--bw) * .0085);background:linear-gradient(128deg,rgba(255,255,255,.95),rgba(255,255,255,.34) 20%,rgba(255,255,255,.04) 44%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.88));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}}
+.bdg-glass{{position:absolute;inset:0;z-index:2;background:linear-gradient(128deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 24%,rgba(255,255,255,0) 42%),linear-gradient(112deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.035) 40.2%,rgba(255,255,255,.1) 49%,rgba(255,255,255,0) 49.2%,rgba(255,255,255,0) 53%,rgba(255,255,255,.05) 53.2%,rgba(255,255,255,.06) 56%,rgba(255,255,255,0) 56.2%),radial-gradient(90% 120% at 100% 100%,rgba(0,0,0,.34),rgba(0,0,0,0) 60%);background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,38% 0,0 0;background-repeat:no-repeat;pointer-events:none}}
+.bdg-cap{{position:absolute;left:79.94%;top:42.03%;width:16.05%;height:25.12%;box-shadow:inset calc(var(--bw) * .003) calc(var(--bw) * .006) calc(var(--bw) * .008) rgba(0,0,0,.85),inset calc(var(--bw) * -.001) calc(var(--bw) * -.002) calc(var(--bw) * .003) rgba(255,255,255,.16),calc(var(--bw) * .001) calc(var(--bw) * .002) 0 rgba(255,255,255,.22),calc(var(--bw) * -.001) calc(var(--bw) * -.002) 0 rgba(0,0,0,.6);background:radial-gradient(120% 120% at 30% 0%,rgba(0,0,0,.4),rgba(0,0,0,0) 60%)}}
 .bdg-lt{{position:absolute;left:2.78%;top:4.35%;width:94.44%;height:4.83%;display:flex;gap:.98%;opacity:0}}
-.bdg-lt i{{flex:1}}
+.bdg-lt i{{position:relative;flex:1}}
 .bdg-lt i:first-child{{border-top-left-radius:calc(var(--bw) * .0123)}}.bdg-lt i:last-child{{border-top-right-radius:calc(var(--bw) * .0123)}}
 .bdg i.w{{background:#fff;color:#fff}}.bdg i.b{{background:#7fd3e6;color:#7fd3e6}}.bdg i.r{{background:#ff4b44;color:#ff4b44}}.bdg i.a{{background:#ffb938;color:#ffb938}}
-.bdg-lt i[class]{{box-shadow:0 0 calc(var(--bw) * .035) calc(var(--bw) * -.004) currentColor}}
+.bdg-lt i[class]{{background-image:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 45%,rgba(0,0,0,.12));box-shadow:0 0 calc(var(--bw) * .012) currentColor,0 0 calc(var(--bw) * .05) calc(var(--bw) * -.004) currentColor}}
+.bdg-lt i[class]::after{{content:"";position:absolute;left:-4%;right:-4%;top:100%;height:420%;background:linear-gradient(180deg,currentColor,rgba(0,0,0,0));opacity:.2;filter:blur(calc(var(--bw) * .008))}}
 .bdg-rd{{position:absolute;left:79.94%;top:42.03%;width:16.05%;height:25.12%;display:flex;align-items:center;justify-content:center;color:#5fd08a;opacity:0}}
 .bdg-rd svg{{width:75%;height:75%;filter:drop-shadow(0 0 calc(var(--bw) * .012) rgba(95,208,138,.7))}}
 .bdg:not(:has(input:checked)) .l{SHOWN}, .bdg:has(input[value="1"]:checked) .l1, .bdg:has(input[value="2"]:checked) .l2, .bdg:has(input[value="3"]:checked) .l3, .bdg:has(input[value="4"]:checked) .l4, .bdg:has(input[value="5"]:checked) .l5{{opacity:1}}
 .bdg:not(:has(input:checked)) .bdg-rd, .bdg:has(input[value="1"]:checked) .bdg-rd{{opacity:1}}
-.bdg-tag{{position:absolute;font-size:clamp(13px,1.1cqw,16px);line-height:1.3;white-space:nowrap;color:#CFC7BB}}
-.bdg-tag::before{{content:"";position:absolute;width:1px;background:currentColor;opacity:.55}}
-.bdg-tag > span{{display:block;transform:rotate(calc(0deg - var(--rot)))}}
-.tg-light{{left:50%;bottom:calc(100% + var(--bw) * .035)}}
-.tg-light > span{{transform-origin:0 100%}}
-.tg-light::before{{left:0;top:calc(100% + 5px);height:calc(var(--bw) * .055)}}
-.tg-key{{right:11.5%;top:calc(100% + var(--bw) * .035)}}
-.tg-key > span{{transform-origin:100% 0}}
-.tg-key::before{{right:0;bottom:calc(100% + 5px);height:calc(var(--bw) * .215)}}
-.tg-cord{{left:21.5%;bottom:calc(100% + var(--bw) * .12)}}
-.tg-cord > span{{transform-origin:0 100%}}
-.tg-cord::before{{display:none}}
+.bdg-tag{{position:absolute;width:0;height:0;font-size:clamp(13px,1.1cqw,16px);line-height:1.3;white-space:nowrap;color:#CFC7BB;--len:calc(var(--bw) * .1)}}
+.bdg-tag::before{{content:"";position:absolute;left:0;width:1px;height:var(--len);background:currentColor;opacity:.6}}
+.bdg-tag::after{{content:"";position:absolute;left:-2px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:currentColor}}
+.bdg-tag > span{{position:absolute;text-shadow:0 0 8px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.8)}}
+.tg-light{{--len:calc(var(--bw) * .052)}}
+.tg-light::before{{bottom:0}}
+.tg-light > span{{left:0;bottom:calc(var(--len) + 6px)}}
+.tg-key{{--len:calc(var(--bw) * .34)}}
+.tg-key::before{{top:0}}
+.tg-key > span{{right:0;top:calc(var(--len) + 6px)}}
+.tg-cord::before, .tg-cord::after{{display:none}}
+.tg-cord > span{{left:0;top:0}}
 .bdg-side{{position:relative;grid-column:9 / span 4;display:flex;flex-direction:column;gap:22px}}
 .bdg-say{{font-weight:300;font-size:clamp(21px,2.05cqw,29px);line-height:1.3;letter-spacing:-.005em}}
 .bdg-states{{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:{L.R["l"]};background:rgba(255,255,255,.045)}}
@@ -300,8 +347,8 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .st-d{{grid-column:2;font-size:15px;line-height:1.35;color:#CFC7BB}}
 .bdg-note{{font-size:16px;line-height:1.45;color:#CFC7BB}}
 @media (prefers-reduced-motion: no-preference){{
-.bdg-lt.l2 i{{animation:bdvoice 1.4s steps(1) infinite}}
-.bdg-lt.l4 i{{animation:bdflash 1.2s steps(1) infinite}}
+.bdg-lt.l2 i, .bdg-sp.l2 i{{animation:bdvoice 1.4s steps(1) infinite}}
+.bdg-lt.l4 i, .bdg-sp.l4 i{{animation:bdflash 1.2s steps(1) infinite}}
 }}
 @keyframes bdvoice{{0%{{opacity:1}}30%{{opacity:.55}}50%{{opacity:.9}}80%{{opacity:.65}}}}
 @keyframes bdflash{{0%{{opacity:1}}50%{{opacity:.35}}}}
@@ -312,7 +359,8 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .par-far{{animation:far linear both;animation-timeline:view()}}
 .par-near{{animation:near linear both;animation-timeline:view()}}
 .par-cap{{animation:cap linear both;animation-timeline:view()}}
-.bdg-obj{{animation:bdgmove linear both;animation-timeline:view()}}
+.bdg-box{{animation:bdgmove linear both;animation-timeline:view()}}
+.bdg-glass{{animation:bdgglare linear both;animation-timeline:view()}}
 .hero{{view-timeline-name:--hero;view-timeline-axis:block}}
 .hero .pic{{animation:heropic linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}}
 .hero .hero-h{{animation:herotext linear both;animation-timeline:--hero;animation-range:exit 0% exit 70%}}
@@ -321,7 +369,8 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 @keyframes far{{from{{transform:translateY(-8%)}}to{{transform:translateY(8%)}}}}
 @keyframes near{{from{{transform:translateY(2.6cqw)}}to{{transform:translateY(-2.6cqw)}}}}
 @keyframes cap{{from{{transform:translateY(5.5cqw)}}to{{transform:translateY(-5.5cqw)}}}}
-@keyframes bdgmove{{from{{transform:translateY(var(--dy)) rotate(var(--rot))}}to{{transform:translateY(calc(0cqw - var(--dy))) rotate(var(--rot))}}}}
+@keyframes bdgmove{{from{{transform:translateY(var(--dy))}}to{{transform:translateY(calc(0cqw - var(--dy)))}}}}
+@keyframes bdgglare{{from{{background-position:0 0,4% 0,0 0}}to{{background-position:0 0,78% 0,0 0}}}}
 @keyframes heropic{{to{{transform:translateY(16%) scale(1.05)}}}}
 @keyframes herotext{{to{{transform:translateY(-7cqw);opacity:0}}}}
 @container (max-width: 1180px){{

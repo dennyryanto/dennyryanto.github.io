@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
     const top = await p.evaluate(() => document.querySelector('#medic .ex').getBoundingClientRect().top + scrollY);
     for (const d of [-h + 60, -h / 2, 0, h / 2]) {
       await p.evaluate((v) => scrollTo(0, v), top + d); await p.waitForTimeout(150);
-      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.bdg-obj'));
+      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.bdg-box'));
     }
     const r = await p.evaluate(() => { const e = document.querySelector('.reel').getBoundingClientRect(); return [e.top + scrollY, e.height]; });
     for (const f of [0, 0.5, 1]) {
