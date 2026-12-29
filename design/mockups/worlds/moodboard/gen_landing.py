@@ -48,9 +48,9 @@ ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "Self-service flows cut cu
          ("Space station", "crew", "night", "right", "29%", "Screens for a crew of seven. Each person chooses what the others see.",
           "Lab", "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall")]
 REST = [("Dash and Lumio", "The product company I founded. Dash is a restaurant ordering platform, live across 30+ chains with about 200,000 diners a month. Lumio turns signage screens into revenue across 150+ locations.",
-         "Founder and director, VP of Design, 2016 to 2024. From 2021 I stepped back to an advisory role, as commissioner on its board."),
+         "Founder and director, VP of Design, 2016 to 2024. From 2021 I switched to advisory roles, as commissioner on its board."),
         ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "My own product, 2025 to now"),
-        ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Independent consultant, 2025 to now"),
+        ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Client work as an independent consultant, 2025 to now"),
         ("Hardware builds", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Lab"),
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
 SAY = "Product design leader in Jakarta, open to Head or AVP roles. Fifteen years across fintech, enterprise and consumer platforms."
@@ -160,7 +160,10 @@ DOOR_EDGE = .65     # where the doorway starts, as a part of the picture's width
 DOOR_X = "63%"     # on a narrow window the picture is cut tall; this keeps the wall on the left and the doorway on the right
 
 
-def hero(glass=True):
+HEADLINE = ("Design leadership,", "measured in outcomes.")
+
+
+def hero(glass=True, lines=None):
     """The door: the one picture that fills the window. The words stand on the wall, and one round arrow leads down.
        glass: the headline is wide, bold and made of smoked glass. It carries a second picture, the door as the glass sees
        it, cut to its letters (background-clip: text) and laid by calc exactly over the door picture, so the headline is real
@@ -184,7 +187,7 @@ def hero(glass=True):
     return f'''<header class="door" style="position: relative; --fx: {int(DOOR_X[:-1]) / 100}">
 {stage("door", DOOR_ALT, DOOR_X)}
 <div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
-<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS["door-glass"]})"><span>Design leadership,</span> <span>measured in outcomes.</span></h1>
+<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS["door-glass"]})">{" ".join(f"<span>{e(x)}</span>" for x in (lines or HEADLINE))}</h1>
 <p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
 </div>
@@ -393,9 +396,9 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 --bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
 --sx:calc(var(--gx) + var(--pad) + var(--PW)*{DOOR_EDGE} - 33cqw + var(--mx,0)*-7cqw);
 background-color:#B8B4AE;
-background-image:radial-gradient(22cqw circle at var(--lx,-99cqw) var(--ly,-99cqw),rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),linear-gradient(90deg,rgba(26,22,18,0) {DOOR_EDGE * 100 - .5:.1f}%,rgba(26,22,18,var(--dk,.6)) {DOOR_EDGE * 100 + .3:.1f}%,rgba(26,22,18,var(--dk,.6)) 82.9%,rgba(26,22,18,0) 83.7%),var(--glass);
-background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P),var(--PW) var(--P);
-background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--gx) + var(--pad)) calc(var(--gy) + var(--pad) + var(--H)*{WALL_DRIFT}*var(--sc,0)),calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
+background-image:radial-gradient(22cqw circle at var(--lx,-99cqw) var(--ly,-99cqw),rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
+background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P);
+background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
 -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.3);filter:var(--ds)}}
 }}
 @media (prefers-reduced-motion: reduce){{.glass-h{{--mx:0;--my:0}}}}

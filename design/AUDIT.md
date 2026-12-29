@@ -1909,6 +1909,19 @@ Sources in `design/mockups/worlds/`.
     - *Widths in between.* Under 1100 wide the role sits under the name in the strip; the phone layout of the bands
       starts at 720 (640 for an hour), so the longer Komunal role never reaches the phone in the picture.
     - *Checked:* the same five tests pass, Chromium only. Not on a real phone, Safari or Firefox.
+  - **Headline wordings, and the glass not darkened after all (same day):** the owner: "Decision desk is client work,
+    and for advisory role, don't say step back, just say I switched to advisory roles. Check the headline wording again,
+    it's still the same, is it on purpose?" and then "On second thought, don't darken the glass text on the door".
+    - *Copy.* Decision desk: "Client work as an independent consultant, 2025 to now". Dash and Lumio: "... From 2021 I
+      switched to advisory roles, as commissioner on its board."
+    - *Glass.* The dark tint over the doorway is taken out again (`--dk` and its layer are gone). The looser tracking
+      stays. In the doorway the letters are back at a median of 4.6:1 at 1440, with 3:1 or more for 95% of the letter
+      pixels at 1440, 94% at 1920, 86% at 820 and 83% at 390.
+    - *Headline.* It was kept on purpose, from the live site, and the question about it was never answered. New board
+      "The headline: five wordings" (`gen_headline.py`, `shot_headline.js`), each set in the glass headline at 1440 and
+      on a phone: A "Design leadership, measured in outcomes." (now), B "I lead design that moves the numbers." (my
+      pick), C "Design strategy, turned into results.", D "I build design teams that deliver results.", E "Lower cost,
+      higher conversion." All fit in two lines at 1440. The landing keeps A until the owner picks.
   - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
     its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
   - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
