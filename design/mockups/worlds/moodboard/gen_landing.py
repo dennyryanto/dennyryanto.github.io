@@ -29,7 +29,10 @@ ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "The home screen, redesign
           "Lab", "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall")]
 REST = [("Dash", "Table, captain and back office apps for 30+ chains.", "Founder and director, 2016 to 2024"),
         ("Lumio", "A signage CMS for 150+ locations.", "VP of Design"),
-        ("Lab", "An e-ink panel, shoe labels and a Garmin cockpit concept.", "Personal work")]
+        ("Chrona", "An AI-first social-planning app.", "Independent consultant, 2025 to now"),
+        ("Decision desk", "A data-to-decision workflow for the people running a business.", "Independent consultant, 2025 to now"),
+        ("Lab hardware", "An e-ink panel, shoe labels and a Garmin cockpit concept.", "Personal work"),
+        ("Appsindo", "Apps for retail, F&B and entertainment brands.", "Lead UI/UX, 2011 to 2016")]
 
 
 def glass(t, blur=22):     # goes with class g-<t>, which sets the colours
@@ -51,8 +54,11 @@ FLUTE = ("flex: 1 1 0; -webkit-backdrop-filter: blur(8px) brightness(1.05); back
 SWEEP = '<div class="sweep" aria-hidden="true">\n' + "\n".join(f'<div style="{FLUTE}"></div>' for _ in range(10)) + "\n</div>"
 
 
+WIDEWORK = {"kitchen", "crew", "medic", "suit"}     # landscape screens: on a phone their picture is kept low and wide, so the screen is not cut
+
+
 def stage(name, alt, px="50%", sweep=False):     # sweep: a band of fluted glass crosses the room once as it scrolls into view
-    return f'''<div class="stage" style="position: relative; width: 100%; height: var(--H); overflow: clip; background: #1A1918">
+    return f'''<div class="stage{" wide" if name in WIDEWORK else ""}" style="position: relative; width: 100%; height: var(--H); overflow: clip; background: #1A1918">
 <img class="pic" src="{PICS[name]}" alt="{e(alt)}" style="--px: {px}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 {SWEEP if sweep else ""}
 </div>'''
@@ -109,7 +115,7 @@ def room(name, pic, t, side, px, what, who, alt):
 
 def page():
     rooms = "\n".join(room(*r) for r in ROOMS)
-    rest = "\n".join(f'''<a href="#{n.lower()}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
+    rest = "\n".join(f'''<a href="#{n.lower().replace(" ", "-")}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
 <span style="flex: 1 1 220px; {SERIF}; font-size: 36px; line-height: 1.1">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
 <span style="flex: 1 1 240px; font-size: 18px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
@@ -174,6 +180,9 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .hero-plate,.label{{position:static;width:auto;padding:20px 24px 0}}
 .label .g-day{{{gvars("night")}}}
 }}
+@container (max-width: 600px){{
+.stage.wide{{height:80cqw !important}}
+}}
 .sweep{{display:none}}
 @supports (animation-timeline: view()){{
 @media (prefers-reduced-motion: no-preference){{
@@ -185,17 +194,17 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 </style>"""
 
 
-def doc(plain=False):
-    b = page()
+def doc(plain=False, b=None, title="The doorway", key="Landing.dc.html"):
+    b = b or page()
     if plain:
         b = b.replace(' onPointerMove="{{ move }}"', "").replace('src="/_blob/', 'src="blob/')
-        return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>The doorway</title>\n{LINKTAG}\n{STYLE}\n</head>\n<body>\n{b}\n</body>\n</html>\n'
-    props = json.dumps({"$preview": {"width": 1440, "height": SIZES.get("Landing.dc.html", 6400)}})
+        return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title}</title>\n{LINKTAG}\n{STYLE}\n</head>\n<body>\n{b}\n</body>\n</html>\n'
+    props = json.dumps({"$preview": {"width": 1440, "height": SIZES.get(key, 6400)}})
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The doorway</title>
+<title>{title}</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -214,6 +223,7 @@ def doc(plain=False):
 '''
 
 
-open(os.path.join(HERE, "project", "Landing.dc.html"), "w").write(doc())
-if len(sys.argv) > 1 and sys.argv[1] == "plain": open(os.path.join(HERE, "_plain", "Landing.html"), "w").write(doc(True))
-print("Landing.dc.html", SIZES.get("Landing.dc.html", 6400))
+if __name__ == "__main__":
+    open(os.path.join(HERE, "project", "Landing.dc.html"), "w").write(doc())
+    if len(sys.argv) > 1 and sys.argv[1] == "plain": open(os.path.join(HERE, "_plain", "Landing.html"), "w").write(doc(True))
+    print("Landing.dc.html", SIZES.get("Landing.dc.html", 6400))

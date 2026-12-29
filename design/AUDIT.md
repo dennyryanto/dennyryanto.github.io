@@ -1498,8 +1498,26 @@ Sources in `design/mockups/worlds/`.
   the headline and labels sit below the pictures and day labels turn smoked, since they are then on the dark page. Checked on
   plain copies at 1440, 820 and 390 wide (`shot_landing.js`, no sideways scroll), the sweep by scroll position
   (`test_landing.js`) and the pointer light (`test_landing_light.js`), both also under reduced motion.
-- **Open:** places for the remaining projects, what "Enter this room" opens, and whether the page keeps any accent colour. After
-  that, fresh sharp captures of every screen and the final scenes.
+- **Owner's second answers (2026-12-29), "yes to all":** places for the rest (Dash on a long bench cast out of the floor, Lumio
+  at a free-standing pier, Chrona on a flight of steps, the decision desk on a concrete table, the Lab hardware in a row of small
+  recesses, Appsindo at the threshold of the doorway; Restaurant OS keeps the niche and the space station the long wall); four
+  full rooms on the landing (LinkAja, Komunal, Restaurant OS, space station) and the others listed under "More rooms"; "Enter
+  this room" opens the project's own page, where the camera moves to a new spot in the same place for each screen, with the case
+  text between the pictures; no accent colour in this direction, colour comes from the screens and the warm light; the gallery
+  wording stays ("Walk in", "Enter this room", "More rooms").
+- **Later, not now:** the owner expects to rebuild some projects to fit the new direction, and wants that kept until the design
+  is final. Do not start rebuilding a project before they say so.
+- **Ten places** (`room-bench`, `room-pier`, `room-steps`, `room-table`, `room-recesses`, `room-doorstep` are empty drafts by
+  day; `moodboard/gen_places.py` writes the board). Each will take the light that suits its screens once those exist.
+- **First project page** (`moodboard/gen_room.py`): the space station on the long wall. `room-medic` (from the right and above)
+  and `room-suit` (close, square on, the panel right of centre so the label goes left) join `room-crew`; screens are
+  `screens/station-medic.png` and `station-suit.png`, converted from `design/images/lab`. The text is the site's own, from
+  `build_hifi.py`. The fire alarm, wrist computer and badge are named on the page as still to come. `gen_room.py` imports
+  `gen_landing.py` for the glass, the stage and the sweep, and both read `landing_pics.json`.
+- **Wide screens on phones:** under 600 wide a stage holding a landscape screen is 80% of the page width high, not a full
+  screen, so the screen is not cut (`WIDEWORK` in `gen_landing.py`); each scene gives the horizontal position to hold.
+- **Open:** the page for a shipped product (LinkAja or Komunal), which needs more screens captured; fresh sharp captures of every
+  screen; then the final scenes.
 
 ## Site revamp, round three: three complete routes (2026-12-28, open)
 

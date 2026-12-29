@@ -26,7 +26,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 SIZE = (2400, 1500)
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
-          "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.178, 1.654, .0)}
+          "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.178, 1.654, .0),
+          "medic": ("station-medic", 2.4, 1.654, .0), "suit": ("station-suit", 2.4, 1.654, .0)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -394,12 +395,22 @@ def window(d, patch, far=90):
 
 ROOMS = {  # scene: the screen it shows, and whether it is day
     "linkaja": ("phone", True), "komunal": ("komunal", True), "kitchen": ("kitchen", False), "crew": ("wide", False),
-    "door": (None, False), "doorday": (None, True)}
+    "medic": ("medic", False), "suit": ("suit", False),                           # the same long wall as crew, the camera moves
+    "door": (None, False), "doorday": (None, True),
+    # places with no work in them yet, to show the set: where each remaining project will stand
+    "bench": (None, True), "pier": (None, True), "steps": (None, True), "table": (None, True), "recesses": (None, True),
+    "doorstep": (None, True)}
+PLACES = {  # an empty place: what the camera looks at, where it stands from there, and its lens
+    "bench": ((-.4, -3.4, .5), (8.5, -13.5, 3.4), 50), "pier": ((.2, -3.6, 2.0), (-3.6, -13, -.2), 62),
+    "steps": ((1.0, -1.3, 1.5), (-6.0, -11, 1.0), 62), "table": ((0, -1.0, 1.25), (3.4, -12, 1.2), 70),
+    "recesses": ((.3, 0, 2.05), (5.5, -10, .3), 70), "doorstep": ((3.9, -1.5, 1.7), (-6.0, -13, .2), 62)}
 
 def room(kind):
     """the same cast concrete for every project, but each one gets its own place in it and its own camera:
     linkaja = on a ledge, seen from the right and a little from below; komunal = in a corner, seen from the left and above;
     kitchen = in a niche with its own light, seen square on; crew = on the floor, seen low along the wall;
+    medic, suit = the same long wall as crew, from the right and above, and close and square on;
+    bench, pier, steps, table, recesses, doorstep = places with no work in them yet;
     door, doorday = no work at all: the wall and a doorway of light, for a landing page"""
     global GLASSBLACK
     k, lit = ROOMS[kind]
@@ -411,16 +422,18 @@ def room(kind):
     door = kind.startswith("door")
     box(-80, 80, -80, 30 if door else 1.7, -4, 0, FLOOR, 0, name="floor")
     seam, D, pitch = .93, 1.7, 4.4
-    shift = {"kitchen": -2.2, "door": -1.2, "doorday": -1.2}.get(kind, 1.3)      # where the joints fall
-    tools = []
-    if kind == "kitchen": tools = [box(-1.7, 1.7, -.2, 1.1, 1.0, 3.3, WALL, 0, name="niche")]          # a niche: sill, back and head
-    if door: tools = [box(3.2, 5.6, -.2, D + .2, -.1, 7.0, WALL, 0, name="doorway")]
+    shift = -1.2 if door else {"kitchen": -2.2, "recesses": -2.2, "pier": 2.6}.get(kind, 1.3)      # where the joints fall
+    tools = []                                                                    # holes in the wall: the tool, its x range, its top
+    if kind == "kitchen": tools = [(box(-1.7, 1.7, -.2, 1.1, 1.0, 3.3, WALL, 0, name="niche"), -1.7, 1.7, 3.3)]   # a niche: sill, back and head
+    if door: tools = [(box(3.2, 5.6, -.2, D + .2, -.1, 7.0, WALL, 0, name="doorway"), 3.2, 5.6, 7.0)]
+    if kind == "recesses":                                                        # a row of small recesses, one for each small thing
+        tools = [(box(c - .5, c + .5, -.2, .7, 1.55, 2.55, WALL, 0, name="recess"), c - .5, c + .5, 2.55) for c in (-3.2, -1.6, 0, 1.6, 3.2)]
     for i in range(-16, 16):
         x0 = i * pitch + shift; x1 = x0 + pitch
         for z0, z1 in ((0, seam), (seam, 4.3), (4.3, 10.3)):
             pc = box(x0, x1, 0, D, z0, z1, WALL, .012, 2, "cast")
             ties = [cylinder((x, 0, 3.7), .09, .4, WALL, "Y", 0, 32) for x in (x0 + 1.1, x1 - 1.1) if abs(x) < 24 and z0 == seam]
-            hit = [t for t in tools if x0 < 5.6 and x1 > -1.7 and (door or z0 < 3.3)]
+            hit = [t for t, xa, xb, top in tools if x0 < xb and x1 > xa and z0 < top and z1 > .95]
             if ties or hit: cut(pc, ties + hit)
     rest, up, x = 0.0, 0.0, 0.0
     if kind == "linkaja":                                                         # a ledge runs along the wall
@@ -433,16 +446,28 @@ def room(kind):
                 if z0 == seam: cut(pc, [cylinder((1.35, -j * pitch - y, 3.7), .09, .4, WALL, "X", 0, 32) for y in (1.1, 3.3)])
         x = .1
     if kind == "kitchen": rest, up = 1.1, 1.0
+    if kind == "bench":                                                           # a long bench with a back, cast out of the floor
+        box(-4.6, 4.6, -4.6, -2.6, 0, .5, WALL, .012, 2, "seat"); box(-4.6, 4.6, -2.95, -2.6, .5, 1.15, WALL, .012, 2, "back")
+    if kind == "pier": box(-.6, .8, -4.4, -3.0, 0, 10.3, WALL, .012, 2, "pier")   # a pier standing free of the wall
+    if kind == "steps":                                                           # a flight of steps climbing along the wall
+        for i in range(12): box(-2.2 + i * .78, 40, -2.6, 0, i * .26, (i + 1) * .26, WALL, .008, 2, "step")
+    if kind == "table":                                                           # a table: a slab on two blades
+        box(-2.3, 2.3, -2.0, -.12, .98, 1.12, WALL, .012, 2, "top")
+        for a in (-1.95, 1.8): box(a, a + .15, -1.9, -.25, 0, .98, WALL, .008, 2, "leg")
     root = mid = None; w = 2.4
     if k:
         root, mid, H = panel(k, GRAPHITE, 7, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
-    cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62)}
+    cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62),
+            "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84)}
     if k:
         off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
         if kind == "crew": target = mid + Vector((1.2, 0, .55))                   # the wall runs away to the right
         if kind == "komunal": target = mid + Vector((-.5, 0, .1))
         if kind == "linkaja": target = mid + Vector((-.6, 0, .25))
+        if kind == "suit": target = mid + Vector((-1.1, 0, .2))                   # the panel sits right of centre, the label goes left
         cam = dict(cam=target + Vector(off), to=target, lens=lens, focus=mid, f=40)
+    elif kind in PLACES:
+        to, off, lens = PLACES[kind]; target = Vector(to); cam = dict(cam=target + Vector(off), to=target, lens=lens, focus=target, f=56)
     else:
         target = Vector((1.2, -.2, 3.0)); cam = dict(cam=target + Vector((-2.4, -22, -.8)), to=target, lens=62, focus=Vector((3, 0, 2)), f=56)
     bg = S.world.node_tree.nodes["Background"]
@@ -467,8 +492,9 @@ def room(kind):
     area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
     if kind == "kitchen":
         area((0, .12, 3.24), (0, .75, 1.0), 3.0, .16, 300, warm, 150)             # the niche has its own light, hidden behind its head
-    if kind == "crew":
-        R = w / 2 + 1.5; rake = area((R, -.5, 2.6), (R - 9, -.05, 1.8), .3, 5.6, 700, warm, 120); rake.visible_glossy = False
+    if kind in ("crew", "medic", "suit"):
+        R, way = {"crew": (w / 2 + 1.5, -1), "medic": (-w / 2 - 5.0, 1), "suit": (w / 2 + 5.2, -1)}[kind]       # where the warm light stands, and which way it rakes
+        rake = area((R, -.5, 2.6), (R + 9 * way, -.05, 1.8), .3, 5.6, 700, warm, 120); rake.visible_glossy = False
     if door:
         GLOW = light("glow", warm, 1.1); box(1.2, 7.6, 9.0, 9.1, 0, 9.0, GLOW, 0, name="beyond")   # a lit wall in the next room
         area((4.4, 2.6, 5.2), (4.4, -7, 0), 2.0, 3.0, 1100, warm, 100)                              # and its light, falling through the doorway
