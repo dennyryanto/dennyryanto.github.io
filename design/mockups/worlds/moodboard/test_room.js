@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
     const top = await p.evaluate(() => document.querySelector('#medic .ex').getBoundingClientRect().top + scrollY);
     for (const d of [-h + 60, -h / 2, 0, h / 2]) {
       await p.evaluate((v) => scrollTo(0, v), top + d); await p.waitForTimeout(150);
-      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.thing:last-of-type'));
+      out.push('medic row at ' + Math.round(d) + ': wall ' + await y('#medic .par-far') + ', shell ' + await y('#medic .par-near') + ', sentence ' + await y('#medic .par-cap') + ', badge ' + await y('.bdg-obj'));
     }
     const r = await p.evaluate(() => { const e = document.querySelector('.reel').getBoundingClientRect(); return [e.top + scrollY, e.height]; });
     for (const f of [0, 0.5, 1]) {
@@ -29,6 +29,14 @@ const { chromium } = require('playwright');
     }
     await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(150);
     out.push('first picture after 500 px: ' + await y('.hero .pic'));
+    // the badge: which parts of the light are lit, and the finger reader, before a choice and after each one
+    const lit = () => p.evaluate(() => { const on = [...document.querySelectorAll('.bdg-lt')].filter((e) => getComputedStyle(e).opacity === '1');
+      return (on.length ? [...on[0].children].map((i) => i.className || '-').join('') : '---') + (on.length > 1 ? ' (' + on.length + ' layers)' : '') + ', reader ' + (getComputedStyle(document.querySelector('.bdg-rd')).opacity === '1' ? 'green' : 'off'); });
+    await p.evaluate(() => document.querySelector('.bdg').scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
+    const states = ['no choice: ' + await lit()];
+    for (let k = 0; k < 6; k++) { await p.locator('.st' + k).click(); states.push(k + ': ' + await lit()); }
+    out.push('badge light. ' + states.join('; '));
+    await p.keyboard.press('ArrowUp'); out.push('badge, arrow up on the keyboard: ' + await lit());
     console.log(w, rm, '\n  ' + out.join('\n  '));
     await p.close();
   }

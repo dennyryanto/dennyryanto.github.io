@@ -69,10 +69,24 @@ def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture co
 </div>'''
 
 
-def button(t, label, href, solid=True):
-    B = "display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; font: 600 17px 'Hanken Grotesk', sans-serif; text-decoration: none; border-radius: " + R["m"]
-    if solid: return f'<a href="{href}" style="{B}; background: var(--solid); color: var(--solidInk); border: 1px solid var(--solid)">{label}</a>'
-    return f'<a data-glass class="g-{t}" href="{href}" style="{B}; {glass(t, 22, R["m"])}">{label}</a>'
+# an arrow says where a press leads: go, further into the site; back, to where you came from; down, further down this page; out, away from the site
+IC = {"go": "M7.5 4.5 13 10l-5.5 5.5", "back": "M12.5 4.5 7 10l5.5 5.5", "down": "M10 4v12M5 11l5 5 5-5", "out": "M6 14 14 6M7.5 6H14v6.5"}
+
+
+def icon(k):
+    return f'<svg class="ic ic-{k}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IC[k]}"/></svg>'
+
+
+def button(t, label, href, solid=True, ic="go"):
+    """Two of the three kinds of button. solid: the one main action of a screen, filled, with its arrow after the label.
+       Otherwise an inline action: the words and an arrow, with no box. A back arrow goes before the words."""
+    inner = f"{icon(ic)}<span>{label}</span>" if ic == "back" else f"<span>{label}</span>{icon(ic)}"
+    return f'<a class="{"btn" if solid else "lnk"}{" lead" if ic == "back" else ""}" href="{href}">{inner}</a>'
+
+
+def cell(label, href, ic="go", note=""):     # the third kind: a row with its arrow at the far end, alone or in a list
+    n = f'<span class="cell-note">{note}</span>' if note else ""
+    return f'<a class="cell" href="{href}"><span>{label}</span>{n}{icon(ic)}</a>'
 
 
 def bar(kind="home", links=None, right=None):
@@ -82,7 +96,7 @@ def bar(kind="home", links=None, right=None):
     links = links or [("Work", "#work"), ("Lab", "#lab"), ("About", "#about"), ("Contact", "#contact")]
     right = right or [("Get in touch", "#contact", True)]
     a = "\n".join(f'<a class="s{i}" href="{h}">{x}</a>' for i, (x, h) in enumerate(links))
-    r = "\n".join(f'<a class="bar-do{"" if solid else " bar-quiet g-night"}"{"" if solid else " data-glass"} href="{h}" style="{"" if solid else glass("night", 22, R["m"])}">{x}</a>' for x, h, solid in right)
+    r = "\n".join(f'<a class="bar-do{"" if solid else " bar-quiet g-night"}"{"" if solid else " data-glass"} href="{h}" style="{"" if solid else glass("night", 22, R["m"])}">{"" if solid else icon("back")}<span>{x}</span>{icon("go") if solid else ""}</a>' for x, h, solid in right)
     return f'''<div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
 <div class="bar bar-{kind}">
 <a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, R["m"])}; {H["name"]}">Denny Ryanto</a>
@@ -103,8 +117,8 @@ def hero():
 <div class="hero-plate">
 <div data-glass class="g-night" style="box-sizing: border-box; padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 18px; {glass("night")}">
 <p style="margin: 0; font-size: 19px; line-height: 1.45">I lead product design and the transformations that make it stick.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-{button("night", "Walk in", "#work")}
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
+{button("night", "Walk in", "#work", True, "down")}
 {button("night", "Get in touch", "#contact", False)}
 </div>
 </div>
@@ -116,11 +130,11 @@ def room(name, pic, t, side, px, what, who, alt):
     return f'''<section id="{name.lower().replace(" ", "-")}" style="position: relative; margin-top: clamp(48px, 8cqw, 120px)">
 {stage(pic, alt, px, True)}
 <div class="label label-{side}">
-<div data-glass class="g-{t}" style="box-sizing: border-box; padding: 24px 26px 26px; {glass(t)}">
+<div data-glass class="g-{t} card-foot" style="box-sizing: border-box; padding: 24px 26px 0; {glass(t)}">
 <h2 style="margin: 0; {H["label"]}">{name}</h2>
 <p style="margin: 12px 0 0; font-size: 19px; line-height: 1.45">{e(what)}</p>
-<p style="margin: 8px 0 18px; font-size: 16px; line-height: 1.4; color: var(--soft)">{e(who)}</p>
-{button(t, "Enter this room", "#" + pic)}
+<p style="margin: 8px 0 20px; font-size: 16px; line-height: 1.4; color: var(--soft)">{e(who)}</p>
+{cell("Enter this room", "#" + pic)}
 </div>
 </div>
 </section>'''
@@ -128,10 +142,11 @@ def room(name, pic, t, side, px, what, who, alt):
 
 def page():
     rooms = "\n".join(room(*r) for r in ROOMS)
-    rest = "\n".join(f'''<a href="#{n.lower().replace(" ", "-")}" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
+    rest = "\n".join(f'''<a class="rest-row" href="#{n.lower().replace(" ", "-")}" style="position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 44px 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
 <span style="flex: 1 1 260px; {H["row"]}">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
 <span style="flex: 1 1 240px; font-size: 18px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
+{icon("go")}
 </a>''' for n, what, who in REST)
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
     return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2, --c3">
@@ -192,7 +207,24 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar-links a{{flex:none;display:flex;align-items:center;height:38px;padding:0 14px;border-radius:{R["s"]};font-size:16px;font-weight:500;white-space:nowrap}}
 .bar-links a:hover{{background:rgba(255,255,255,.1)}}
 .bar-right{{justify-self:end;display:flex;gap:8px}}
-.bar-do{{box-sizing:border-box;display:flex;align-items:center;height:48px;padding:0 20px;border-radius:{R["m"]};font-size:16px;font-weight:600;white-space:nowrap;background:var(--solid);color:var(--solidInk);border:1px solid var(--solid)}}
+.bar-do{{box-sizing:border-box;display:flex;align-items:center;gap:6px;height:48px;padding:0 12px 0 18px;border-radius:{R["m"]};font-size:16px;font-weight:600;white-space:nowrap;background:var(--solid);color:var(--solidInk);border:1px solid var(--solid)}}
+.bar-do.bar-quiet{{padding:0 18px 0 10px}}
+.bar-do .ic{{width:18px;height:18px}}
+.ic{{flex:none;transition:transform .18s ease-out}}
+a:hover > .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:translateX(-3px)}}a:hover > .ic-down{{transform:translateY(3px)}}a:hover > .ic-out{{transform:translate(2px,-2px)}}
+.btn,.lnk,.cell{{box-sizing:border-box;align-items:center;font:600 17px 'Hanken Grotesk',sans-serif;text-decoration:none}}
+.btn:hover,.lnk:hover,.cell:hover,.rest-row:hover{{text-decoration:none}}
+.btn{{display:inline-flex;gap:10px;min-height:48px;padding:0 14px 0 20px;border-radius:{R["m"]};background:var(--solid);color:var(--solidInk)}}
+.btn:hover{{color:var(--solidInk)}}
+.lnk{{display:inline-flex;gap:6px;min-height:44px;padding:0 8px 0 12px;margin:0 -8px 0 -12px;border-radius:{R["s"]}}}
+.lnk.lead{{padding:0 12px 0 6px;margin:0 -12px 0 -6px}}
+.lnk:hover,.cell:hover{{background:rgba(128,128,128,.16)}}
+.cell{{display:flex;gap:12px;min-height:56px;border-top:1px solid var(--edge, rgba(255,255,255,.14))}}
+.cell .ic{{margin-left:auto}}
+.cell-note{{margin-left:auto;font-weight:400;color:var(--soft)}}.cell-note + .ic{{margin-left:0}}
+.card-foot > .cell{{margin:0 -26px;padding:0 20px 0 26px;border-radius:0 0 15px 15px}}
+.rest-row > .ic{{position:absolute;right:4px;top:26px;color:{MUTED}}}
+.rest-row:hover{{background:rgba(255,255,255,.04)}}
 .bar-do:hover{{color:var(--solidInk)}}.bar-quiet:hover{{color:var(--on)}}
 .c0{{view-timeline-name:--c0}}.c1{{view-timeline-name:--c1}}.c2{{view-timeline-name:--c2}}.c3{{view-timeline-name:--c3}}.c4{{view-timeline-name:--c4}}
 .c0,.c1,.c2,.c3,.c4{{view-timeline-axis:block;view-timeline-inset:46% 46%}}

@@ -1580,8 +1580,8 @@ Sources in `design/mockups/worlds/`.
     This is also the horizontal reading of "a single line", shown beside the vertical one so the owner can choose.
   - **Things cut out of the screens:** `moodboard/grab_parts.js` opens a page of `experiments-lab/crew-health` with the lab's
     own stand-in viewer and saves one element with nothing behind it; the five badges it made are in `worlds/parts/`. The Badge
-    part opens with four of them on a dark table, the captain's badge 60% of the page wide, turned 8 degrees and cut by the
-    right edge (`SPREAD` in `gen_room.py`). Each one drifts and turns a little with the scroll.
+    part opened with four of them on a dark table, the captain's badge cut by the right edge. The seventh review replaced
+    that with one badge.
   - **Canvas:** the page is about 17,200 px in a tall frame, so it is three boards at desktop width and two at phone width,
     cut where a row begins and of about equal height (`shot_room.js` writes the cuts, and measures in a tall frame because the
     row sizes depend on the window's height).
@@ -1589,11 +1589,39 @@ Sources in `design/mockups/worlds/`.
     different offsets as it crosses the window; the fire alarm line holds at the top and moves 0, half and all of the way;
     with reduced motion every offset is 0 and the line is four rows. No sideways scroll at 1440, 1920, 1024, 820 and 390.
     Scrolling was tested in a local copy, not inside the canvas.
+- **Owner's seventh review (2026-12-29), one badge and buttons with arrows:** "don't stack the badges, just show a single badge,
+  and the placement didn't show the fingerprint sensor nor the function of the badge with lights indicator", and for buttons:
+  "i like the inline buttons with arrow like the one found on iOS UI or material UI".
+  - **One badge** (`badge()` in `gen_room.py`): the captain's badge alone, whole, 50% of the page wide and turned 7 degrees. It
+    no longer runs off the page, because that is what hid the key. Two small labels turn with it: the light, and the key with
+    its finger reader.
+  - **The light works:** the three parts of the light are drawn by the page over the cut-out, at the places measured in the
+    lab's page (the light at 2.78% and 4.35% of the badge, the reader at 79.94% and 42.03%). Beside the badge the six states
+    from the lab's `Badge-lights` page are a group of radio buttons: Ready, You talk, Someone talks, A voice waits, Alarm,
+    Charge it. Choosing one lights the badge (`:has(:checked)`, no script). Blue moves and red flashes, as in the lab, and both
+    hold still with reduced motion. Before anyone chooses, "You talk" is on show. The reader's print turns green in that state
+    only, because the key reads the finger while it is held. On a phone the states are a grid of two columns under the badge,
+    so the badge stays in view while one is chosen.
+  - **Sharper pictures:** the lab's pages can be drawn again at any size, so `grab_parts.js` now also takes whole pages at
+    twice their size: the four fire alarm screens and the three badge drawings, among them a new one for the finger reader
+    (`worlds/parts/d-*.png`). Only `badge-ryanto.png` of the five cut-outs is in use.
+  - **Buttons** (`button()`, `cell()` and `icon()` in `gen_landing.py`): three kinds. The main action is filled, one to a
+    screen, with its arrow after the words. An inline action is the words and an arrow with no box. A row is a whole line
+    with the arrow at its far end, alone under a card or in a list. The arrow says where the press leads: a chevron for
+    further in, a chevron before the words for back, an arrow down for further down the page, and an arrow up and to the
+    right for leaving the site (drawn, not used yet). On the landing: "Walk in" with an arrow down and "Get in touch" inline
+    beside it, each room label ends in the row "Enter this room", and every line of More rooms has a chevron. In the bar:
+    "All work" with a back chevron and "Next project" with a chevron. The arrow moves 3 px on hover.
+  - **Checked:** `test_room.js` chooses each state and reads which parts are lit (none, www, bbb, -w-, rrr, a--), the reader
+    (green only for "You talk"), and the arrow keys. The earlier checks still pass. No sideways scroll at five widths.
+  - **Board** (`moodboard/gen_buttons.py`, "Buttons with arrows, and one badge"): the three kinds, the four arrows, before
+    and now, what changed in the Badge part, and twelve references with credits (`btn_refs.json`): eight designs and four app
+    screens.
 - **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
   before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
   fourth review, with its eight references (`walk_refs.json`), is in the history.
 - **Open:** which of the three bars; whether "a single line" means a row each or the sideways line for every part; which other
-  elements to cut out of the screens; which arrival and which face; the page for
+  elements to cut out of the screens; whether the one main action should stay filled or become inline too; which arrival and which face; the page for
   a shipped product (LinkAja or Komunal), which needs more screens captured and would put results after the facts; fresh sharp
   captures of every screen; then the final scenes.
 

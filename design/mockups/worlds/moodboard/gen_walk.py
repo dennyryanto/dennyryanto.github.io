@@ -20,7 +20,7 @@ CHANGES = [("One screen to a row", "Each screenshot has a row of its own, at a s
            ("A drawn shell on a drawn wall", "A screen sits in a thin frame or a tablet, on a concrete wall with its seams and one warm light. All of it is drawn by the page. Nothing below the first picture is a 3D render."),
            ("Parallax", "The wall, the shell and the sentence move at different speeds as you scroll, and the first picture falls back behind its headline. It is off for people who ask for less motion."),
            ("The fire alarm on one line", "Its four moments stand side by side. The page holds still and the line moves sideways while you scroll, so the alarm reads from start to all clear."),
-           ("Things cut out of the screens", "The badges are taken from the lab's own page with nothing behind them, laid at an angle, and cut by the edge of the page."),
+           ("Things cut out of the screens", "A badge is taken from the lab's own page with nothing behind it and laid at an angle. The round after this one made it a single badge with a working light, shown on the board beside this one."),
            ("The parts live in the bar", "The list of parts moved from the foot of the window into the bar, and still marks the part you are in.")]
 
 

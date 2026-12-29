@@ -2,7 +2,7 @@
 """Writes a project's own page as a walkthrough. The room, the rendered scene, is used once, as the picture that fills the top of
    the page. Inside the page nothing is rendered: each screenshot has a row of its own, in a drawn shell on a drawn wall, and the
    wall, the shell and the sentence move at different speeds as the page scrolls. The fire alarm is one line of four moments that
-   moves sideways while the page scrolls. The parts of the project are the links in the bar and mark where you are.
+   moves sideways while the page scrolls. The Badge part opens with one badge cut out of the lab page, with its light drawn live. The parts of the project are the links in the bar and mark where you are.
    The first one is the space station. The text and the pictures are the site's own (design/tools/build_hifi.py, design/images/lab).
    usage: gen_room.py [plain]"""
 import os, sys, html
@@ -28,27 +28,34 @@ PARTS = [
   ("d-blood", "Vance is bleeding. Who can give, and how far away they are.", "A list of who can give blood, with blood type, place and minutes away, and the steps to follow", 900, 1359, "tab", "side", COOL),
   ("d-blood-stop", "The test disagrees with the badge, so it stops and offers the next person.", "The test shows that Okafor is A pos and the badge was wrong, so the screen stops and moves to Ryanto", 900, 1359, "tab", "side", COOL)]),
  ("fire-alarm", "Fire alarm", "The same wall, taken over by the alarm. People come first, then the problem.", [
-  ("d-fire1", "The first three seconds say one thing.", "The whole wall in red: fire in the gym", 2400, 1654, "bleed", "lead", RED),
-  ("d-fire2", "One order, and who is still missing.", "The alarm gives one order, stay here and mask on, lists four people not yet safe, and shows the fire on a map of the station", 1000, 689, "wall", "lead", RED),
-  ("d-fire3", "All seven are safe, so one person fights the fire.", "All seven are safe, and the wall tells Okafor to put the fire out", 1000, 689, "wall", "lead", RED),
-  ("d-fire4", "All clear, with what happened and when.", "All clear, with the times of each step from the alarm to its end", 1000, 689, "wall", "lead", GREEN)]),
+  ("d-fire1", "The first three seconds say one thing.", "The whole wall in red: fire in the gym", 2420, 1668, "bleed", "lead", RED),
+  ("d-fire2", "One order, and who is still missing.", "The alarm gives one order, stay here and mask on, lists four people not yet safe, and shows the fire on a map of the station", 2420, 1668, "wall", "lead", RED),
+  ("d-fire3", "All seven are safe, so one person fights the fire.", "All seven are safe, and the wall tells Okafor to put the fire out", 2420, 1668, "wall", "lead", RED),
+  ("d-fire4", "All clear, with what happened and when.", "All clear, with the times of each step from the alarm to its end", 2420, 1668, "wall", "lead", GREEN)]),
  ("spacewalk", "Spacewalk", "Both ends of the radio read the same numbers. What runs out first decides when to turn back.", [
   ("s-suit", "Inside: whoever watches sees the whole suit.",
    "The suit display inside the station: Vance has 3 hours 6 minutes before turning back, with air, heart rate and supplies around a drawing of the suit", 1820, 1254, "wall", "lead", COOL),
   ("d-wrist", "Outside: the computer on the wrist, with keys and a dial for a gloved hand.", "The computer on the arm of the space suit, showing the same 3 hours 6 minutes", 1600, 742, "sheet", "side", COOL)]),
  ("badge", "Badge", "For talking inside the station. The ship knows where everyone is, so you call a person and not a room.", [
-  ("d-badge", "Hold the key and say a name. Three presses raise the alarm.", "The crew badge, the size of an ID card, with a name, a role, blood type and one key with a finger reader", 1000, 673, "sheet", "side", COOL),
-  ("d-ways", "Four ways to wear it.", "Four ways to wear the badge: on a cord, with a magnet, with a clip or on a belt", 1000, 673, "sheet", "side", COOL)]),
+  ("d-badge", "Hold the key and say a name. Three presses raise the alarm.", "The crew badge drawn from the front and the side, the size of an ID card, with the light, the key, the speaker and the switch for Quiet marked", 2480, 1668, "sheet", "side", COOL),
+  ("d-finger", "Your finger gives your orders. If it is damp, dry or in a glove, an order needs the code at a wall.", "Three cases for the finger reader, your finger, not read and someone else's, with what each may do: talk, ask the ship, give an order, raise the alarm", 2480, 1668, "sheet", "side", COOL),
+  ("d-ways", "Four ways to wear it.", "Four ways to wear the badge: on a cord, with a magnet, with a clip or on a belt", 2480, 1668, "sheet", "side", COOL)]),
 ]
 REEL = "fire-alarm"
-# single things cut out of the lab's own pages (grab_parts.js) and laid flat at an angle, running off the edge of the page.
-# part id: sentence, then for each thing: picture, alt, width, left, top (all in hundredths of the page width), turn in degrees,
-# how far it moves with the scroll
-SPREAD = {"badge": ("Every badge says who to call. The name comes first and largest, because it is what people say to reach you.", [
-    ("b-okafor", "Okafor's badge: pilot, Nigeria, blood type O neg, number 2", 27, 33, -9, -21, 1.6),
-    ("b-selin", "Selin's badge: robotics, Turkey, blood type A neg, number 4", 29, 40, 39, 13, 2.4),
-    ("b-vance", "Vance's badge: engineer, United States, blood type B pos, number 3", 25, 84, 41, -31, 2),
-    ("b-ryanto", "The captain's badge: D. Ryanto, Indonesia, blood type O pos, number 1, with the key and its finger reader on the right", 60, 50, 6, -8, 4.2)])}
+# one thing cut out of the lab's own page (grab_parts.js) and laid flat at an angle: the captain's badge, whole, so its key, its
+# finger reader and its light can be seen. The light is drawn over the picture by the page and follows the state chosen beside it.
+# a state: name, what happens, the three parts of the light (w white, b blue, r red, a amber, a space for off)
+LIGHTS = [("Ready", "Nothing to hear.", "   "),
+          ("You talk", "Hold the key. All three are white.", "www"),
+          ("Someone talks", "Let go to listen. All three are blue and move.", "bbb"),
+          ("A voice waits", "The middle one.", " w "),
+          ("Alarm", "Three presses. All three flash red.", "rrr"),
+          ("Charge it", "The first one, amber.", "a  ")]
+SHOWN = 1     # the state on show before anyone chooses
+BADGE = ("b-ryanto", "The captain's badge, seen from above: D. Ryanto, captain, Indonesia, blood type O pos, badge number 1. A light in three parts runs along the top edge and one square key with a finger reader sits on the right",
+         "One badge each, the size of an ID card. It has one key, and a light along the top edge that says what is happening.",
+         "While you hold the key it reads your finger, so an order given by badge needs no spoken code.")
+GLYPH = '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><path d="M48 44V64M48 71V84M39 84V46A9 9 0 0 1 57 46V60M57 68V84M30 66V46A18 18 0 0 1 66 46V84M30 73V80M21 74V46A27 27 0 0 1 75 46V54M75 61V76M12 52V46A36 36 0 0 1 84 46V68M12 59V68"/></svg>'
 RULES = ["Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.",
          "Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.",
          "In an alarm, each state gives one order in the largest words on the wall, and everyone is counted before anyone fights the fire.",
@@ -84,17 +91,40 @@ def row(k, flip, key, text, alt, w, h, shell, place, glow):     # one screenshot
 </figure>'''
 
 
-def spread(text, things):     # a table seen from above
-    t = "\n".join(f'''<img class="thing" src="{L.PICS[k]}" alt="{e(alt)}" style="width: {w}cqw; left: {x}cqw; top: {y}cqw; --rot: {rot}deg; --dy: {dy}cqw">''' for k, alt, w, x, y, rot, dy in things)
-    return f'''<figure class="ex spread" style="margin: 0">
-{t}
-<figcaption class="par-cap" style="{PAD}"><span>{e(text)}</span></figcaption>
+def lit(code):
+    return "".join(f'<i class="{c}"></i>' if c != " " else "<i></i>" for c in code)
+
+
+def badge():     # the badge on a table, seen from above, and beside it the states of its light, which can be chosen
+    key, alt, say, note = BADGE
+    layers = "\n".join(f'<span class="bdg-lt l{k}" aria-hidden="true">{lit(code)}</span>' for k, (_, _, code) in enumerate(LIGHTS) if code.strip())
+    states = "\n".join(f'''<label class="st st{k}"><input type="radio" name="bdg-light" value="{k}"><span class="mini" aria-hidden="true">{lit(code)}</span><span class="st-n">{n}</span><span class="st-d">{e(d)}</span></label>''' for k, (n, d, code) in enumerate(LIGHTS))
+    return f'''<figure class="ex bdg" style="margin: 0">
+<div class="bdg-in" style="{PAD}">
+<div class="bdg-stage">
+<div class="bdg-obj">
+<img src="{L.PICS[key]}" alt="{e(alt)}" style="display: block; width: 100%; height: auto">
+{layers}
+<span class="bdg-rd" aria-hidden="true">{GLYPH}</span>
+<span class="bdg-tag tg-light">The light, in three parts</span>
+<span class="bdg-tag tg-key">One key, with a finger reader in it</span>
+</div>
+</div>
+<figcaption class="bdg-side">
+<p class="bdg-say" style="margin: 0">{e(say)}</p>
+<fieldset class="bdg-states" style="margin: 0; min-width: 0">
+<legend>Choose a state to see the light</legend>
+{states}
+</fieldset>
+<p class="bdg-note" style="margin: 0">{e(note)}</p>
+</figcaption>
+</div>
 </figure>'''
 
 
 def part(i, cid, name, why, rows):
     out, flip = [], False
-    if cid in SPREAD: out.append(spread(*SPREAD[cid]))
+    if cid == "badge": out.append(badge())
     for k, r in enumerate(rows):
         out.append(row(k, flip, *r))
         if r[6] == "side": flip = not flip
@@ -163,9 +193,9 @@ def page():
 <p style="margin: 0; font-size: 17px; line-height: 1.3; color: var(--soft)">Next project</p>
 <p style="margin: 10px 0 0; {L.H["big"]}">Restaurant OS</p>
 <p style="margin: 14px 0 28px; font-size: 19px; line-height: 1.45">The kitchen screen of a restaurant system.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
 {L.button("night", "Open Restaurant OS", "#restaurant-os")}
-{L.button("night", "All work", "#top", False)}
+{L.button("night", "All work", "#top", False, "back")}
 </div>
 </div>
 {frame("kitchen", "A kitchen order screen standing in a lit niche in a dark concrete wall", "47%", "16 / 10", "next")}
@@ -218,10 +248,47 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .bleed{{padding:0;background:#D82A23}}
 .bleed img{{height:min(48cqw,80vh)}}
 .bleed figcaption{{position:absolute;left:0;right:0;bottom:clamp(16px,2cqw,28px);font-size:19px;line-height:1.4;color:#fff}}
-.spread{{padding:0;height:min(56cqw,96vh);background:radial-gradient(60% 80% at 70% 30%,rgba(255,224,188,.1),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
-.thing{{position:absolute;height:auto;transform:rotate(var(--rot));filter:drop-shadow(0 1.2cqw 1.6cqw rgba(0,0,0,.6))}}
-.spread figcaption{{position:absolute;left:0;right:0;bottom:clamp(20px,3cqw,44px)}}
-.spread figcaption span{{display:block;width:min(100%,30ch);font-weight:300;font-size:clamp(21px,2.05cqw,29px);line-height:1.3;letter-spacing:-.005em;text-shadow:0 0 24px #111110}}
+.bdg{{background:radial-gradient(60% 80% at 30% 20%,rgba(255,224,188,.1),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
+.bdg-in{{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}}
+.bdg-stage{{grid-column:1 / span 7;--bw:min(50cqw,calc(60vh * 1.565));width:var(--bw);padding:calc(var(--bw) * .13) 0 calc(var(--bw) * .16)}}
+.bdg-obj{{position:relative;--rot:-7deg;--dy:2.4cqw;transform:rotate(var(--rot))}}
+.bdg-obj img{{filter:drop-shadow(0 calc(var(--bw) * .03) calc(var(--bw) * .04) rgba(0,0,0,.65))}}
+.bdg-lt{{position:absolute;left:2.78%;top:4.35%;width:94.44%;height:4.83%;display:flex;gap:.98%;opacity:0}}
+.bdg-lt i{{flex:1}}
+.bdg-lt i:first-child{{border-top-left-radius:calc(var(--bw) * .0123)}}.bdg-lt i:last-child{{border-top-right-radius:calc(var(--bw) * .0123)}}
+.bdg i.w{{background:#fff;color:#fff}}.bdg i.b{{background:#7fd3e6;color:#7fd3e6}}.bdg i.r{{background:#ff4b44;color:#ff4b44}}.bdg i.a{{background:#ffb938;color:#ffb938}}
+.bdg-lt i[class]{{box-shadow:0 0 calc(var(--bw) * .035) calc(var(--bw) * -.004) currentColor}}
+.bdg-rd{{position:absolute;left:79.94%;top:42.03%;width:16.05%;height:25.12%;display:flex;align-items:center;justify-content:center;color:#5fd08a;opacity:0}}
+.bdg-rd svg{{width:75%;height:75%;filter:drop-shadow(0 0 calc(var(--bw) * .012) rgba(95,208,138,.7))}}
+.bdg:not(:has(input:checked)) .l{SHOWN}, .bdg:has(input[value="1"]:checked) .l1, .bdg:has(input[value="2"]:checked) .l2, .bdg:has(input[value="3"]:checked) .l3, .bdg:has(input[value="4"]:checked) .l4, .bdg:has(input[value="5"]:checked) .l5{{opacity:1}}
+.bdg:not(:has(input:checked)) .bdg-rd, .bdg:has(input[value="1"]:checked) .bdg-rd{{opacity:1}}
+.bdg-tag{{position:absolute;font-size:clamp(13px,1.1cqw,16px);line-height:1.3;white-space:nowrap;color:#CFC7BB}}
+.bdg-tag::before{{content:"";position:absolute;width:1px;background:currentColor;opacity:.55}}
+.tg-light{{left:70%;bottom:calc(100% + var(--bw) * .03)}}
+.tg-light::before{{left:0;top:calc(100% + 5px);height:calc(var(--bw) * .05)}}
+.tg-key{{right:11.5%;top:calc(100% + var(--bw) * .035)}}
+.tg-key::before{{right:0;bottom:calc(100% + 5px);height:calc(var(--bw) * .215)}}
+.bdg-side{{grid-column:9 / span 4;display:flex;flex-direction:column;gap:22px}}
+.bdg-say{{font-weight:300;font-size:clamp(21px,2.05cqw,29px);line-height:1.3;letter-spacing:-.005em}}
+.bdg-states{{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:{L.R["l"]};background:rgba(255,255,255,.045)}}
+.bdg-states legend{{padding:0 8px;font-size:15px;line-height:1.3;color:#CFC7BB}}
+.st{{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:1px;align-items:center;min-height:44px;padding:8px 12px;border-radius:{L.R["s"]};cursor:pointer}}
+.st input{{position:absolute;opacity:0;width:1px;height:1px;margin:0}}
+.st:hover{{background:rgba(255,255,255,.06)}}
+.st:has(:checked), .bdg:not(:has(input:checked)) .st{SHOWN}{{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}
+.st:has(:focus-visible){{outline:2px solid currentColor;outline-offset:2px}}
+.mini{{grid-row:1 / span 2;display:flex;gap:2px;height:9px}}
+.mini i{{flex:1;box-sizing:border-box;border:1px solid rgba(255,255,255,.4)}}
+.mini i[class]{{border-color:transparent}}
+.st-n{{font-size:17px;line-height:1.3;font-weight:600}}
+.st-d{{grid-column:2;font-size:15px;line-height:1.35;color:#CFC7BB}}
+.bdg-note{{font-size:16px;line-height:1.45;color:#CFC7BB}}
+@media (prefers-reduced-motion: no-preference){{
+.bdg-lt.l2 i{{animation:bdvoice 1.4s steps(1) infinite}}
+.bdg-lt.l4 i{{animation:bdflash 1.2s steps(1) infinite}}
+}}
+@keyframes bdvoice{{0%{{opacity:1}}30%{{opacity:.55}}50%{{opacity:.9}}80%{{opacity:.65}}}}
+@keyframes bdflash{{0%{{opacity:1}}50%{{opacity:.35}}}}
 .reel-wall,.reel-line{{display:none}}
 .rules{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @supports (animation-timeline: view()){{
@@ -229,7 +296,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .par-far{{animation:far linear both;animation-timeline:view()}}
 .par-near{{animation:near linear both;animation-timeline:view()}}
 .par-cap{{animation:cap linear both;animation-timeline:view()}}
-.thing{{animation:thing linear both;animation-timeline:view()}}
+.bdg-obj{{animation:thing linear both;animation-timeline:view()}}
 .hero{{view-timeline-name:--hero;view-timeline-axis:block}}
 .hero .pic{{animation:heropic linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}}
 .hero .hero-h{{animation:herotext linear both;animation-timeline:--hero;animation-range:exit 0% exit 70%}}
@@ -251,6 +318,16 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .next-grid{{grid-template-columns:minmax(0,1fr)}}
 }}
 @container (max-width: 900px){{
+.bdg-in{{display:block}}
+.bdg-stage{{--bw:min(84cqw,560px);margin:0 auto}}
+.bdg-obj{{--rot:-5deg}}
+.bdg-stage{{padding-bottom:calc(var(--bw) * .13)}}
+.bdg-side{{margin-top:0;gap:20px}}
+.bdg-states{{order:-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}}
+.st{{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 10px 11px}}
+.mini{{width:44px;margin-bottom:3px}}
+.st-n{{font-size:16px}}.st-d{{font-size:14px;line-height:1.3}}
+.bdg-say{{font-size:21px;font-weight:400;line-height:1.35;letter-spacing:0}}
 .ex-in.side{{display:block}}
 .side figcaption,.lead figcaption{{width:auto;margin:22px 0 0;font-size:19px;font-weight:400;line-height:1.4;letter-spacing:0}}
 .side.tallshot .ex-col{{width:min(100%,calc(78vh * var(--r)),420px)}}
@@ -260,9 +337,6 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 header .stage.wide{{height:125cqw !important}}
 .rules{{grid-template-columns:minmax(0,1fr)}}
 .bleed img{{height:68.9cqw}}
-.spread{{height:auto;padding-top:96cqw}}
-.spread figcaption{{position:static;padding-top:0;padding-bottom:28px}}
-.thing{{scale:1.55;translate:8cqw 16cqw}}
 .bleed figcaption{{position:static;padding-top:14px;padding-bottom:16px}}
 }}
 @supports (animation-timeline: view()){{
