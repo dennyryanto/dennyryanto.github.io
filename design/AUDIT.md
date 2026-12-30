@@ -1508,6 +1508,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *Badge from the side (2026-12-30, owner).* The lanyard no longer hangs from above and fades out: it lies flat and runs
     off the right edge of the page, and the badge slides in from that side and settles. `#about` clips sideways, so the
     strap adds no sideways scroll (`look.js` lists the strap's parts under "over"; that is the clipped strap).
+  - *Badge tilt and detail (2026-12-30, owner).* The badge rests 3.5 degrees off upright, turned about its clasp. It now
+    sits in a clear sleeve with a lit lip, a visible thickness and two shadows; the card has a bevel, a second glare band
+    and a fine print grain; the slot has a reinforced rim; the crimp has a rivet and the clasp a highlight.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

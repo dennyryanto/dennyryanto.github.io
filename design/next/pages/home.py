@@ -56,9 +56,9 @@ def card(glass=""):
              '<pattern id="ms-w" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#77716A"/><rect width="2" height="4" fill="#5F5A54"/></pattern>'
              '<linearGradient id="ms-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F2EC"/><stop offset=".45" stop-color="#A9A39A"/><stop offset=".6" stop-color="#E4DED5"/><stop offset="1" stop-color="#8D877E"/></linearGradient></defs>'
              '<path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="#57524C" stroke-width="21"/><path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="16.5" stroke-dasharray="3 3"/><path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="#57524C" stroke-width="14.6"/><path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="url(#ms-w)" stroke-width="14.6" opacity=".5"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="#716C65" stroke-width="21"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="16.5" stroke-dasharray="3 3"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="#716C65" stroke-width="14.6"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="url(#ms-w)" stroke-width="14.6" opacity=".5"/>'
-             '<rect x="-14" y="-52" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M-14 -44.5h28M-14 -37.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/>'
+             '<rect x="-14" y="-52" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M-14 -44.5h28M-14 -37.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/><path d="M-12 -50.5h24" stroke="rgba(255,255,255,.7)" stroke-width="1"/><circle cx="0" cy="-41" r="1.8" fill="#6E6860"/><circle cx="-.5" cy="-41.5" r=".8" fill="#F6F2EC"/>'
              '<circle cx="0" cy="-22" r="6.5" fill="none" stroke="url(#ms-m)" stroke-width="3"/>'
-             '<path d="M-5 -13 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M-3.5 -7 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/></svg>')
+             '<path d="M-5 -13 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M-3.5 -7 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/><path d="M-6.4 -9.5 v13.5 a6.4 6.4 0 0 0 3 5.4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1" stroke-linecap="round"/><path d="M-5 -8.5 h10" stroke="rgba(0,0,0,.3)" stroke-width="1"/></svg>')
     return (f'<div class="me-badge see">{strap}<aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-slot" aria-hidden="true"></i><i class="me-glare" aria-hidden="true"></i>'
             '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="116" height="116">'
             '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
@@ -83,12 +83,12 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
        "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
        ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,348px);gap:clamp(32px,6cqw,104px);align-items:start}"
-       ".me-badge{position:relative;padding-top:120px;margin-top:-60px}"
+       ".me-badge{--pt:120px;position:relative;padding-top:var(--pt);margin-top:-60px;rotate:-3.5deg;transform-origin:50% calc(var(--pt) - 20px)}.me-badge::before{content:\"\";position:absolute;left:-7px;right:-7px;top:calc(var(--pt) - 7px);bottom:-7px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%,rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.4),1px 2px 0 rgba(255,255,255,.08),2px 4px 0 rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.45),0 34px 70px rgba(0,0,0,.6)}"
        ".me-strap{position:absolute;left:calc(50% - 40px);top:-56px;width:800px;height:200px;max-width:none;overflow:visible;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}#about{overflow-x:clip}"
        ".me-card{position:relative;box-sizing:border-box;padding:50px 24px 20px;border-radius:18px !important;overflow:hidden}"
-       ".me-slot{position:absolute;left:50%;top:13px;width:58px;height:13px;margin-left:-29px;border-radius:7px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
-       ".me-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 43%,rgba(255,255,255,.015) 52%,rgba(255,255,255,0) 60%)}"
-       ".me-top{display:grid;justify-items:center;text-align:center;gap:16px;margin:0 0 20px}.me-top img{width:116px;height:116px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 0 6px rgba(255,255,255,.06)}"
+       ".me-slot{position:absolute;left:50%;top:13px;width:58px;height:13px;margin-left:-29px;border-radius:7px;background:#0D0D0E;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.2),0 0 0 2.5px rgba(255,255,255,.07),0 0 0 3.5px rgba(0,0,0,.3)}"
+       ".me-glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.5);background:linear-gradient(112deg,rgba(255,255,255,0) 24%,rgba(255,255,255,.09) 36%,rgba(255,255,255,.02) 45%,rgba(255,255,255,0) 52%,rgba(255,255,255,0) 66%,rgba(255,255,255,.045) 72%,rgba(255,255,255,0) 79%),repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,rgba(255,255,255,0) 1px 3px)}"
+       ".me-top{display:grid;justify-items:center;text-align:center;gap:16px;margin:0 0 20px}.me-top img{width:116px;height:116px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.34),0 0 0 6px rgba(255,255,255,.06),0 0 0 7px rgba(255,255,255,.1),0 6px 14px rgba(0,0,0,.45)}"
        ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:25px;line-height:1.1}"
        ".me-top span{font-size:15px;line-height:1.3;color:#E8E0D4}"
        ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)}"
@@ -109,10 +109,10 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
        # the badge is slid in from the side of the page it is tied to when it first comes into view, and settles
        "@media (prefers-reduced-motion: no-preference){html.js .me-badge.see:not(.in){opacity:0}"
-       "html.js .me-badge.see.in{transform-origin:50% 100px;animation:badge-in 1.5s cubic-bezier(.2,.75,.25,1) both}}"
+       "html.js .me-badge.see.in{animation:badge-in 1.5s cubic-bezier(.2,.75,.25,1) both}}"
        "@keyframes badge-in{0%{opacity:0;transform:translateX(70%) rotate(9deg)}20%{opacity:1}"
        "58%{transform:translateX(-2.5%) rotate(-2.4deg)}80%{transform:translateX(.6%) rotate(.9deg)}100%{opacity:1;transform:none}}"
-       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;padding-top:150px;margin:0 auto}.me-strap{top:-26px}}"
+       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{--pt:150px;max-width:334px;margin:0 auto}.me-strap{top:-26px}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")
