@@ -50,17 +50,15 @@ def card(glass=""):
     rows = [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"),
             ("Board", "Commissioner, Dash and Lumio")]
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
-    # the lanyard: two woven ribbons meet in a crimp, a swivel ring hangs from it and a clasp goes through the badge's slot
-    strap = ('<svg class="me-strap" viewBox="0 0 200 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>'
-             '<pattern id="ms-w" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#77716A"/><rect width="2" height="4" fill="#6A655E"/></pattern>'
-             '<linearGradient id="ms-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.2)"/><stop offset=".3" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.34)"/></linearGradient>'
+    # the lanyard lies flat and runs off the side of the page: two woven ribbons leave a crimp, a swivel ring hangs from it
+    # and a clasp goes through the badge's slot
+    strap = ('<svg class="me-strap" viewBox="-40 -190 800 200" width="800" height="200" aria-hidden="true"><defs>'
+             '<pattern id="ms-w" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#77716A"/><rect width="2" height="4" fill="#5F5A54"/></pattern>'
              '<linearGradient id="ms-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F2EC"/><stop offset=".45" stop-color="#A9A39A"/><stop offset=".6" stop-color="#E4DED5"/><stop offset="1" stop-color="#8D877E"/></linearGradient></defs>'
-             '<g><path id="ms-b" d="M150 0 L172 0 L111 172 L91 164 Z" fill="url(#ms-w)"/><path d="M150 0 L172 0 L111 172 L91 164 Z" fill="rgba(0,0,0,.3)"/>'
-             '<path d="M28 0 L50 0 L109 164 L89 172 Z" fill="url(#ms-w)"/><path d="M28 0 L50 0 L109 164 L89 172 Z" fill="url(#ms-s)"/>'
-             '<path d="M31 0 L92 170 M47 0 L107 165" stroke="rgba(255,255,255,.22)" stroke-width=".8" stroke-dasharray="2.5 2.5" fill="none"/></g>'
-             '<rect x="86" y="158" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M86 165.5h28M86 172.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/>'
-             '<circle cx="100" cy="188" r="6.5" fill="none" stroke="url(#ms-m)" stroke-width="3"/>'
-             '<path d="M95 197 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M96.5 203 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/></svg>')
+             '<path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="#57524C" stroke-width="21"/><path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="16.5" stroke-dasharray="3 3"/><path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="#57524C" stroke-width="14.6"/><path d="M0 -34 C-8 -112 86 -150 205 -138 S 450 -96 760 -152" fill="none" stroke="url(#ms-w)" stroke-width="14.6" opacity=".5"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="#716C65" stroke-width="21"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="16.5" stroke-dasharray="3 3"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="#716C65" stroke-width="14.6"/><path d="M0 -34 C0 -92 58 -118 170 -108 S 430 -40 760 -96" fill="none" stroke="url(#ms-w)" stroke-width="14.6" opacity=".5"/>'
+             '<rect x="-14" y="-52" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M-14 -44.5h28M-14 -37.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/>'
+             '<circle cx="0" cy="-22" r="6.5" fill="none" stroke="url(#ms-m)" stroke-width="3"/>'
+             '<path d="M-5 -13 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M-3.5 -7 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/></svg>')
     return (f'<div class="me-badge see">{strap}<aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-slot" aria-hidden="true"></i><i class="me-glare" aria-hidden="true"></i>'
             '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="116" height="116">'
             '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
@@ -85,8 +83,8 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
        "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
        ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,348px);gap:clamp(32px,6cqw,104px);align-items:start}"
-       ".me-badge{position:relative;padding-top:204px;margin-top:-132px}"
-       ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:230px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:1;pointer-events:none}"
+       ".me-badge{position:relative;padding-top:120px;margin-top:-60px}"
+       ".me-strap{position:absolute;left:calc(50% - 40px);top:-56px;width:800px;height:200px;max-width:none;overflow:visible;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}#about{overflow-x:clip}"
        ".me-card{position:relative;box-sizing:border-box;padding:50px 24px 20px;border-radius:18px !important;overflow:hidden}"
        ".me-slot{position:absolute;left:50%;top:13px;width:58px;height:13px;margin-left:-29px;border-radius:7px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
        ".me-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 43%,rgba(255,255,255,.015) 52%,rgba(255,255,255,0) 60%)}"
@@ -109,15 +107,12 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"
        "@keyframes gold-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}"
        "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
-       # the badge is let go when it first comes into view: it drops on its lanyard, swings from the top of the strap and comes to rest
+       # the badge is slid in from the side of the page it is tied to when it first comes into view, and settles
        "@media (prefers-reduced-motion: no-preference){html.js .me-badge.see:not(.in){opacity:0}"
-       "html.js .me-badge.see.in{transform-origin:50% 0;animation:badge-drop 2.6s both}}"
-       "@keyframes badge-drop{0%{opacity:0;transform:translateY(-70%) rotate(-9deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}"
-       "8%{opacity:1}22%{transform:translateY(3%) rotate(7deg);animation-timing-function:cubic-bezier(.3,.5,.4,1)}"
-       "36%{transform:translateY(0) rotate(-5deg);animation-timing-function:ease-in-out}52%{transform:rotate(3.2deg);animation-timing-function:ease-in-out}"
-       "68%{transform:rotate(-1.8deg);animation-timing-function:ease-in-out}82%{transform:rotate(.8deg);animation-timing-function:ease-in-out}"
-       "92%{transform:rotate(-.3deg)}100%{opacity:1;transform:none}}"
-       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;margin:-84px auto 0}}"
+       "html.js .me-badge.see.in{transform-origin:50% 100px;animation:badge-in 1.5s cubic-bezier(.2,.75,.25,1) both}}"
+       "@keyframes badge-in{0%{opacity:0;transform:translateX(70%) rotate(9deg)}20%{opacity:1}"
+       "58%{transform:translateX(-2.5%) rotate(-2.4deg)}80%{transform:translateX(.6%) rotate(.9deg)}100%{opacity:1;transform:none}}"
+       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;padding-top:150px;margin:0 auto}.me-strap{top:-26px}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")

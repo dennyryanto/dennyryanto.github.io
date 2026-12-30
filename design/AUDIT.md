@@ -1505,6 +1505,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     behind it, since a canvas cannot read the page. On load the bar's three pieces open from their middle and drop in,
     then the links come up one by one. The badge drops on its lanyard when it first comes into view, swings and settles.
     References, from ui-catalogue (pictures not kept here): Liquid Glass Expandable Tab Bar, rit3zh (https://x.com/rit3zh/status/2125675990101930074); Liquid Glass Tab Bar and Search Morph, Justin.md (https://x.com/JustinPerea/status/2117371349517681069); Liquid Gold Navigation Dock Dark Light Mode, Rafał Staromłyński (https://x.com/staromlynski/status/2016076600987541804); Liquid Metal Menu Navigation Bar, Ali Grids (https://x.com/AliGrids/status/2030554653335986409); Gooey Liquid Tab Bar Micro-Interaction, Sebastiano Guerriero (https://x.com/guerriero_se/status/2092622489784316265); Liquid Metal Chrome Navbar Interaction, Matt (https://x.com/Matthias_Oel/status/2101657149726404774).
+  - *Badge from the side (2026-12-30, owner).* The lanyard no longer hangs from above and fades out: it lies flat and runs
+    off the right edge of the page, and the badge slides in from that side and settles. `#about` clips sideways, so the
+    strap adds no sideways scroll (`look.js` lists the strap's parts under "over"; that is the clipped strap).
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
