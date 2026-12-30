@@ -1,18 +1,18 @@
 {
  "door": {
   "file": "img/door.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "linkaja": {
   "file": "img/linkaja.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "komunal": {
   "file": "img/komunal.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "kitchen": {
   "file": "img/kitchen.jpg",
@@ -359,21 +359,6 @@
   "w": 1536,
   "h": 1024
  },
- "ck-ready": {
-  "file": "img/ck-ready.webp",
-  "w": 1170,
-  "h": 1800
- },
- "ck-status": {
-  "file": "img/ck-status.webp",
-  "w": 1170,
-  "h": 1800
- },
- "ck-load": {
-  "file": "img/ck-load.webp",
-  "w": 1170,
-  "h": 1800
- },
  "ap-genki": {
   "file": "img/ap-genki.jpg",
   "w": 924,
@@ -466,8 +451,8 @@
  },
  "desk": {
   "file": "img/desk.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "cockpit": {
   "file": "img/cockpit.jpg",
@@ -491,8 +476,8 @@
  },
  "desk-hero": {
   "file": "img/desk-hero.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "cockpit-hero": {
   "file": "img/cockpit-hero.jpg",
@@ -501,22 +486,37 @@
  },
  "ck-home": {
   "file": "img/ck-home.webp",
-  "w": 780,
-  "h": 1688
+  "w": 1170,
+  "h": 2532
  },
  "ck-dense": {
   "file": "img/ck-dense.webp",
-  "w": 780,
-  "h": 1688
+  "w": 1170,
+  "h": 2532
  },
  "ck-hard": {
   "file": "img/ck-hard.webp",
-  "w": 780,
-  "h": 1688
+  "w": 1170,
+  "h": 2532
  },
  "ck-plan": {
   "file": "img/ck-plan.webp",
-  "w": 780,
-  "h": 1688
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-ready": {
+  "file": "img/ck-ready.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-status": {
+  "file": "img/ck-status.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-load": {
+  "file": "img/ck-load.webp",
+  "w": 1170,
+  "h": 2532
  }
 }

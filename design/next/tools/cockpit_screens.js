@@ -2,11 +2,13 @@
 //   node tools/cockpit_screens.js <path to the garmin-connect-mono checkout>
 // The screens are that repo's 3x viewport renders and the tab bar is the markup of its mockup/screens/R2-Home.html, with the
 // tab of the screen marked. The design never drew a status bar (phone chrome was left for a later round), so the one here is
-// a plain one in the design's own type and ink. Writes shots/cockpit/ck-*.png at 780 by 1688; then run pics.py with any argument.
+// a plain one in the design's own type and ink. Writes shots/cockpit/ck-*.png at 1170 by 2532; then run pics.py with any argument.
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const SRC = process.argv[2], OUT = path.join(__dirname, '..', 'shots', 'cockpit');
 const A = path.join(SRC, 'showcase', 'linkedin', 'assets');
-const SCREENS = { 'ck-home': ['r2-home-viewport@3x.png', 0], 'ck-dense': ['r2-dense-viewport@3x.png', 0], 'ck-hard': ['r2-hardday-viewport@3x.png', 0], 'ck-plan': ['r3-training-viewport@3x.png', 1] };
+const SCREENS = { 'ck-home': ['r2-home-viewport@3x.png', 0], 'ck-dense': ['r2-dense-viewport@3x.png', 0], 'ck-hard': ['r2-hardday-viewport@3x.png', 0], 'ck-plan': ['r3-training-viewport@3x.png', 1],
+  // the same screens further down: a third value is how far the screen is scrolled, in its own pixels
+  'ck-ready': ['r2-home-full@3x.png', 0, 414], 'ck-status': ['r2-home-full@3x.png', 0, 1067], 'ck-load': ['r3-trainingload-full@3x.png', 1, 0] };
 const home = fs.readFileSync(path.join(SRC, 'mockup', 'screens', 'R2-Home.html'), 'utf8');
 const nav = home.slice(home.lastIndexOf('<nav'), home.lastIndexOf('</nav>') + 6);
 const head = (home.match(/<link[^>]+>/g) || []).join('');
@@ -20,12 +22,12 @@ const bar = `<div style="position:absolute;left:0;right:0;top:0;height:47px;back
 </span></div>`;
 (async () => {
   const b = await chromium.launch();
-  for (const [key, [file, tab]] of Object.entries(SCREENS)) {
-    const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  for (const [key, [file, tab, down = 0]] of Object.entries(SCREENS)) {
+    const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
     const img = 'data:image/png;base64,' + fs.readFileSync(path.join(A, file)).toString('base64');
     await p.setContent(`<!doctype html><html><head>${head}<style>html,body{margin:0;background:${BG}}</style></head><body>
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:${BG};color:${INK}">
-<img src="${img}" style="position:absolute;left:0;top:47px;width:390px;display:block">${bar}
+<img src="${img}" style="position:absolute;left:0;top:${47 - down}px;width:390px;display:block">${bar}
 <div id="tabs" style="position:absolute;left:0;right:0;bottom:0;background:${BG};padding-bottom:20px">${nav}
 <i style="position:absolute;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:${INK};opacity:.9"></i></div></div></body></html>`, { waitUntil: 'networkidle' });
     await p.evaluate((tab) => { const as = [...document.querySelectorAll('#tabs nav a')]; const on = as[0], mark = on.querySelector('span'); const quiet = as[1].style.color, lit = on.style.color;

@@ -40,7 +40,7 @@ COCKPIT = [
     K.strip([("ck-ready", "Readiness, read off one strip", "Training readiness 86 on a graduated strip from poor to prime, with Body Battery and sleep below"),
              ("ck-status", "Training status, on one map", "A map of training status, with load from low to high across and the VO2 trend down the side. Productive is outlined"),
              ("ck-load", "Training load, week by week", "This week's training load of 720, inside the optimal range across nine weekly values")],
-            "Personal concept, not affiliated with Garmin.", K.BLUE, "sheet"),
+            "Personal concept, not affiliated with Garmin.", K.BLUE),
 ]
 
 SPEC = {

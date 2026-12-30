@@ -1577,6 +1577,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     and the list: "Lab", one sentence, a button to the lab page and three picture cards (daily brief, shoe tracker,
     cockpit), each opening its part of `lab.html`. The "Lab builds" row left the list of more work (`LAB`, `lab()` in
     `pages/home.py`). The sentence is the owner's own statement; nothing else is claimed.
+  - *Every cockpit screen is a whole phone, and the heroes are sharper (2026-12-30, owner).* The three close-ups are now the
+    same screens scrolled, with status bar and tab bar, in phone shells (`next/tools/cockpit_screens.js`). The render's
+    screen (`worlds/screens/cockpit-home.png`) is the same composed picture. Room renders are redone at 3200 by 2000
+    (`worlds.py OUT 1.33334 64 room-…`) and taken in with `python3 next/tools/hires.py OUT`.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
