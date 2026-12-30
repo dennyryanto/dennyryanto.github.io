@@ -659,11 +659,6 @@
   "w": 3000,
   "h": 1680
  },
- "acme-hero": {
-  "file": "img/acme-hero.jpg",
-  "w": 720,
-  "h": 450
- },
  "band-acme-hero": {
   "file": "img/band-acme-hero.jpg",
   "w": 900,
@@ -798,5 +793,10 @@
   "file": "img/ad-duo-laptop.webp",
   "w": 1339,
   "h": 1902
+ },
+ "acme-hero": {
+  "file": "img/acme-hero.jpg",
+  "w": 3200,
+  "h": 2000
  }
 }

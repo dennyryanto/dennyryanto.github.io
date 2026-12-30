@@ -195,5 +195,5 @@ SPEC = {
               ("options", "Tried and chosen", "Claude Code drew the directions side by side, with the same data in each. I picked.", TRIED),
               ("folding", "Six ways to hold it", "Pick one. The layout only looks at the width it is given.", DUO),
               ("claude-code", "Working with Claude Code", "It drafts the screens. The decisions are dated and stay with me.", CLAUDE)],
-    "after": f'<div class="prose" style="{K.PAD}"><div><p>Acme Bank is fictional, and the deposits are made up. This is a concept, not affiliated with Apple or any bank. iPhone Duo is a product of Apple. The folding phone on this page is my own drawing.</p></div></div>',
+    "after": f'<div class="prose" style="{K.PAD}"><div><p>Acme Bank is fictional, and the deposits are made up. This is a concept, not affiliated with Apple or any bank. iPhone Duo is a product of Apple. The folding phone here was drawn for this page and uses none of Apple’s artwork.</p></div></div>',
 }
