@@ -1515,6 +1515,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     slides or drops in; it comes up with the section like everything else. Each ribbon is now drawn in layers: its
     shadow, a darker cut edge, the weave, two rows of stitching, ribs across it and light along its middle. A bar tack
     sews the two down above the crimp, and the lower ribbon carries a breakaway buckle.
+  - *Badge back to the hanging one, slides in with the scroll (2026-12-30, owner).* The side lanyard, the tilt, the sleeve
+    and the detailed ribbons are dropped: the badge is the upright one hanging from above again (as of the "lanyard
+    redrawn after references" note). It slides in from the right as the page is scrolled, tied to the scroll with a view
+    timeline, and is home once most of it shows. Browsers without view timelines, and reduced motion, show it in place.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
