@@ -4,12 +4,11 @@ DASH = ("Dash and Lumio", "dash", "night", "left", "58%", "The product company I
         "Founder and director, VP of Design, 2016 to 2024", "The Dash table menu on a tablet, leaning on a concrete wall above a bench, in warm evening light")
 REST = [("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "My own product, 2025 to now"),
         ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Client work as an independent consultant, 2025 to now"),
-        ("Lab builds", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Personal, 2025 to now"),
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
 
 
 PICS = {"Chrona": ("stageshow/posters/ai-chrona-compact.webp", "50% 22%"), "Decision desk": ("img/desk.jpg", "45% 62%"),
-        "Lab builds": ("img/cockpit.jpg", "62% 55%"), "Appsindo": ("img/ap-genki.jpg", "50% 50%")}
+        "Appsindo": ("img/ap-genki.jpg", "50% 50%")}
 
 
 def apply(L):
@@ -28,6 +27,31 @@ def apply(L):
         L.REST[:] = REST
     else:
         L.REST[:] = [r for r in L.REST if r[0] == "Dash and Lumio"] + REST
+
+
+# the lab has a part of its own on the landing, between the work and the list: three builds with their pictures
+LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-face1.jpg", "50% 50%", "lab.html#daily-brief",
+        "The e-ink panel on a nightstand, showing training readiness and today's suggested run"),
+       ("Shoe tracker", "One e-ink shelf label per running shoe: mileage, life used and last run.", "img/lab-shoe.jpg", "50% 50%", "lab.html#shoe-tracker",
+        "A small e-ink shelf label on a shoe rack"),
+       ("Cockpit", "A concept in four screens. What if Garmin Connect read like a cockpit?", "img/cockpit.jpg", "66% 55%", "lab.html#cockpit",
+        "The cockpit concept's home screen on a phone, leaning on a concrete pier")]
+
+
+def lab(K, body):
+    cards = "\n".join(f'''<a class="lab-card see" href="{h}" style="--d: {i}"><span class="lab-pic"><img src="{src}" alt="{alt}" loading="lazy" style="object-position: {pos}"></span>
+<strong>{n}</strong><span class="lab-line">{line}</span></a>''' for i, (n, line, src, pos, h, alt) in enumerate(LAB))
+    sec = f'''<section id="lab" class="c0 home-lab" aria-labelledby="lab-h">
+<div class="lab-head see"><h2 id="lab-h">Lab</h2>
+<div><p>Where I experiment with AI. Concepts and R&amp;D, built with Claude Code, that can turn into real products.</p>
+<p class="home-more"><a href="lab.html"><span>All lab builds</span>{K.icon("go")}</a></p></div></div>
+<div class="lab-cards">
+{cards}
+</div>
+</section>
+'''
+    a = body.index('<div id="more"')
+    return body[:a] + sec + body[a:]
 
 
 CAREER = [("2011-07", "2016-09", 0, "Appsindo", "Lead UI/UX Designer", "about.html#earlier-work"),
@@ -89,6 +113,17 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        # Komunal's phone stands taller in its render than the others: its picture starts lower and the wall is carried up behind the words
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
        "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
+       ".home-lab{box-sizing:border-box;max-width:1440px;margin:0 auto;padding:clamp(72px,9cqw,136px) clamp(20px,6.7cqw,96px) 0}"
+       ".lab-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:24px;align-items:start;margin-bottom:clamp(32px,4cqw,56px)}"
+       ".lab-head h2{margin:0;font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(30px,3.6cqw,52px);line-height:1.08;letter-spacing:-.012em}"
+       ".lab-head p{margin:0;max-width:22em;font-weight:300;font-size:clamp(22px,2.5cqw,36px);line-height:1.22;letter-spacing:-.008em}.lab-head p.home-more{margin-top:clamp(20px,2.2cqw,30px);font-size:17px;line-height:1;font-weight:400;letter-spacing:0;max-width:none}"
+       ".lab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}"
+       ".lab-card{display:flex;flex-direction:column;color:inherit;text-decoration:none}.lab-card:hover{text-decoration:none}"
+       ".lab-pic{display:block;aspect-ratio:4 / 3;border-radius:14px;overflow:clip;background:#1B1B1C;margin-bottom:16px}"
+       ".lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}"
+       ".lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}"
+       ".lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}"
+       "@container (max-width: 860px){.lab-head{grid-template-columns:minmax(0,1fr);row-gap:16px}.lab-cards{grid-template-columns:minmax(0,1fr);gap:36px}.lab-pic{aspect-ratio:3 / 2}}"
        ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,392px);gap:clamp(32px,6cqw,104px);align-items:start}"
        ".me-badge{position:relative}"
        ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:230px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:1;pointer-events:none}"

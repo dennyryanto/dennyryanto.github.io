@@ -1572,6 +1572,11 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     design never drew a status bar, so that one is plain, in the design's type and ink. While a picture downloads, a
     screen in a shell shows a slow sweep of light in its place, and every picture fades in on arrival (`ld-wait`,
     `ld-hold`, `ld-in` in `kit.py`). Dates on the years chart sit above a bar when they do not fit beside it.
+  - *The lab has a part of its own on the landing (2026-12-30, owner: "we need to emphasize this section more, since
+    i'm into experimenting with AI developing concepts and RnD that can turn into a real product").* Between the work
+    and the list: "Lab", one sentence, a button to the lab page and three picture cards (daily brief, shoe tracker,
+    cockpit), each opening its part of `lab.html`. The "Lab builds" row left the list of more work (`LAB`, `lab()` in
+    `pages/home.py`). The sentence is the owner's own statement; nothing else is claimed.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
