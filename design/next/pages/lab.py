@@ -2,7 +2,7 @@ import kit as K
 
 BRIEF = [
     K.shot("lab-face1", "Face 1: readiness, vitals and today's suggestion.",
-           "The e-ink panel on a nightstand, showing training readiness, body battery, VO2 max, endurance and today's suggested run", "photo", "lead", K.WARM),
+           "The e-ink panel on a nightstand, showing training readiness, body battery, VO2 max, endurance and today's suggested run", "photo", "side", K.WARM),
     K.shot("lab-face2", "Face 2: weekly volume, the activity calendar and sleep.",
            "The e-ink panel at night, showing weekly kilometres, an activity calendar and sleep", "photo", "side", K.WARM),
     K.fig("The data pipeline",
