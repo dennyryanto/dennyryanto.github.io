@@ -92,11 +92,13 @@ def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture co
 IC = {"go": "M7.5 4.5 13 10l-5.5 5.5", "back": "M12.5 4.5 7 10l5.5 5.5", "down": "M10 4v12M5 11l5 5 5-5", "save": "M10 3.5v9M6.2 8.8 10 12.5l3.8-3.7M4 13.5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2", "out": "M6 14 14 6M7.5 6H14v6.5",
       # signs that say what a thing is: a letter for getting in touch, four squares for all the work
       "mail": "M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3",
+      "up": "M10 16V4M5 9l5-5 5 5", "check": "M4.5 10.5l3.6 3.6L15.5 6.2",
+      "copy": "M8.5 7h6A1.5 1.5 0 0 1 16 8.5v6a1.5 1.5 0 0 1-1.500 1.500h-6A1.5 1.5 0 0 1 7 14.500v-6A1.5 1.5 0 0 1 8.500 7ZM4 12.500v-7A1.5 1.5 0 0 1 5.500 4h7",
       "grid": "M4 4h4.5v4.5H4zM11.5 4H16v4.5h-4.5zM4 11.5h4.5V16H4zM11.5 11.5H16V16h-4.5z"}
 
 
 def icon(k):
-    return f'<svg class="ic ic-{k}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="{1.7 if k in ("mail", "grid") else 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IC[k]}"/></svg>'
+    return f'<svg class="ic ic-{k}" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="{1.7 if k in ("mail", "grid", "copy") else 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IC[k]}"/></svg>'
 
 
 def sign(ic, label="", href=None, cls=""):
@@ -217,7 +219,7 @@ def hero(glass=True, lines=None):
     return f'''<header class="door" style="position: relative; --fx: {int(DOOR_X[:-1]) / 100}">
 {stage("door", DOOR_ALT, DOOR_X)}
 <div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
-<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS.get("door-clear", PICS["door-glass"])})">{words}<span class="gh-edge" aria-hidden="true">{words}</span></h1>
+<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS.get("door-clear", PICS["door-glass"])})">{words}<span class="gh-edge" aria-hidden="true"><b>{words}</b></span></h1>
 {EDGE}
 <p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
@@ -273,20 +275,28 @@ def page():
 </div>'''
 
 
+FOOT = [("Work", [("LinkAja", "linkaja.html"), ("Komunal", "komunal.html"), ("Dash and Lumio", "dash-lumio.html"), ("Decision desk and Chrona", "ai.html")]),
+        ("Lab", [("Restaurant OS", "restaurant-os.html"), ("Space station", "space-station.html"), ("All builds", "lab.html")]),
+        ("About", [("Timeline", "about.html#timeline"), ("Earlier work", "about.html#earlier-work"), ("Capabilities", "about.html#capabilities"), ("Clients", "about.html#clients")])]
+
+
 def closing(cls=""):
-    """The foot of every page: what he is open to, and three ways to reach him, each a row with its sign at the far end."""
+    """The foot of every page, one plate of glass in parts (option C of the footer board, gen_foot.py): what he is open to, every page of
+       the site, and three wide cells to reach him. The address can also be copied, because a mail link does nothing for many people."""
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
-    return f'''<footer id="contact" class="{cls} closing g-night" style="{PAD}">
-<div style="max-width: 860px">
-<p style="margin: 0; {H["big"]}">Open to a Head or AVP of Product Design role in Jakarta.</p>
-<p style="margin: 20px 0 0; max-width: 620px; font-size: clamp(17px, 1.35cqw, 20px); line-height: 1.45; color: {MUTED}">A role where design owns outcomes, across fintech, platform or consumer products.</p>
+    cols = "".join(f'<li><p>{h}</p><ul>' + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in ls) + "</ul></li>" for h, ls in FOOT)
+    way = lambda ic, n, note, u: f'<a class="fc-way" href="{u}"><span class="fc-n">{n}</span><span class="fc-note">{note}</span>{icon(ic)}</a>'
+    copy = f'''<button type="button" class="rb ft-copy" data-copy="{MAIL}" aria-label="Copy the address" data-tip="Copy the address">{icon("copy")}{icon("check")}</button>'''
+    return f'''<footer id="contact" class="{cls} closing g-night"><div class="ft" style="{PAD}">
+<div class="fc-plate see">
+<div class="fc-say"><p style="margin: 0; {H["big"]}; text-wrap: balance">Open to a Head or AVP of Product Design role in Jakarta.</p><p class="fc-why">A role where design owns outcomes, across fintech, platform or consumer products.</p></div>
+<nav aria-label="All pages" class="fc-nav"><ul class="ft-cols">
+{cols}
+</ul></nav>
+<div class="fc-ways"><div class="fc-mail">{way("mail", "Email", MAIL, "mailto:" + MAIL)}{copy}</div>{way("out", "LinkedIn", "denny-ryanto", LINKEDIN)}{way("save", "Resume", "PDF", RESUME)}</div>
 </div>
-<div class="reach">
-{cell("Email", "mailto:" + MAIL, "mail", MAIL)}
-{cell("LinkedIn", LINKEDIN, "out", "denny-ryanto")}
-{cell("Resume", RESUME, "save", "PDF")}
-</div>
-</footer>'''
+<div class="ft-end"><span>Jakarta, Indonesia</span>{quiet("Back to top", "#top", "up")}</div>
+</div></footer>'''
 
 
 # how far the door has left the window, as --sc on the door; S holds the state (the component on the canvas, a plain object elsewhere)
@@ -373,10 +383,25 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .qb{{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 18px;border-radius:22px;color:var(--on);background:{SHEEN},var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);font:600 16px 'Mona Sans',sans-serif;white-space:nowrap;text-decoration:none}}
 .qb:hover{{color:var(--on);text-decoration:none}}
 .qb .ic{{width:18px;height:18px}}
-.closing{{min-height:min(60vh,640px);padding-top:clamp(64px,8cqw,120px);padding-bottom:clamp(64px,8cqw,120px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px 48px}}
-.reach{{flex:1 1 340px;max-width:460px}}
-.reach .cell{{padding:0 4px}}.reach .cell:last-child{{border-bottom:1px solid var(--edge)}}
-.reach .cell-note{{font-size:16px}}
+.closing{{position:relative;overflow:clip;padding-top:clamp(56px,7cqw,112px);padding-bottom:clamp(20px,2cqw,32px)}}
+.closing::before{{content:"";position:absolute;inset:auto -10% -30cqw;height:60cqw;background:radial-gradient(50% 50% at 60% 50%,rgba(255,214,160,.17),rgba(214,150,92,0) 72%);pointer-events:none}}
+.ft{{position:relative}}
+.ft-copy{{padding:0;cursor:pointer;font:inherit}}.ft-copy .ic-check,.ft-copy.done .ic-copy{{display:none}}.ft-copy.done .ic-check{{display:block}}
+.ft-cols{{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:32px 24px;margin:0;padding:0;list-style:none}}.ft-cols ul{{margin:0;padding:0;list-style:none}}
+.ft-cols p{{margin:0 0 8px;padding:6px 0;font-size:16px;line-height:24px;color:{MUTED}}}
+.ft-cols a{{display:block;padding:6px 0;font-size:17px;line-height:24px;color:{INK};text-decoration:none;transition:opacity .2s ease}}.ft-cols a:hover{{text-decoration:underline;text-underline-offset:4px}}
+.ft-end{{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(20px,2cqw,32px);font-size:16px;line-height:24px;color:{MUTED}}}
+.fc-plate{{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);border:1px solid rgba(255,255,255,.16);border-radius:{R["l"]};overflow:clip;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 45%,rgba(255,226,184,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}}
+.fc-say,.fc-nav{{padding:clamp(24px,3cqw,44px)}}.fc-nav{{border-left:1px solid rgba(255,255,255,.12)}}
+.fc-why{{margin:18px 0 0;max-width:32em;font-size:clamp(17px,1.35cqw,20px);line-height:1.45;color:#B5ADA1}}
+.fc-ways{{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12)}}
+.fc-way{{position:relative;display:grid;gap:4px;padding:24px 60px 26px clamp(24px,3cqw,44px);color:{INK};text-decoration:none;transition:background .2s ease}}
+.fc-way:hover{{background:rgba(255,255,255,.07);color:{INK};text-decoration:none}}.fc-way .ic{{position:absolute;right:24px;top:26px}}.fc-n{{font-size:19px;line-height:26px;font-weight:600}}.fc-note{{font-size:16px;line-height:22px;color:#B5ADA1}}
+.fc-ways > * + *{{border-left:1px solid rgba(255,255,255,.12)}}.fc-mail{{position:relative}}.fc-mail .fc-way{{height:100%;box-sizing:border-box;padding-right:118px}}.fc-mail .fc-way .ic{{right:80px}}.fc-mail .ft-copy{{position:absolute;right:16px;top:16px}}
+@media (prefers-reduced-motion: no-preference){{html.js .fc-plate{{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}}html.js .fc-plate:not(.in){{opacity:0;transform:translateY(36px)}}}}
+@container (max-width: 1000px){{.fc-plate{{grid-template-columns:minmax(0,1fr)}}.fc-nav{{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}}}
+@container (max-width: 760px){{.fc-ways{{grid-template-columns:minmax(0,1fr)}}.fc-ways > * + *{{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}.fc-way{{padding-top:16px;padding-bottom:16px}}.fc-way .ic,.fc-mail .fc-way .ic{{top:18px}}.fc-mail .ft-copy{{top:16px}}}}
+@container (max-width: 560px){{.ft-cols{{grid-template-columns:1fr 1fr}}.ft-cols > li:last-child{{grid-column:1 / -1}}.ft-cols > li:last-child ul{{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}.ft-cols a{{padding:10px 0}}}}
 .pic{{object-position:50% 100%}}
 /* the page blurs little by little as it slides under the bar: layers of growing blur, each masked to end higher than the last,
    and a dark tint over them. --v is how far it has come in, 0 at the top of the page (script in kit.py). The opacity sits on the
@@ -507,8 +532,8 @@ background-image:linear-gradient(104deg,rgba(255,240,214,0) 22%,rgba(255,244,224
 background-repeat:no-repeat;background-size:32cqw 100%,auto,var(--PW) var(--P);
 background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
 -webkit-background-clip:text;background-clip:text;color:transparent}}
-.gh-edge{{position:absolute;inset:0;padding:var(--pad);color:#fff;filter:url(#gh-l);pointer-events:none;-webkit-user-select:none;user-select:none;will-change:transform}}
-@container (max-width: 900px){{.gh-edge{{filter:url(#gh-s)}}}}
+.gh-edge{{position:absolute;inset:0;--sc:0;pointer-events:none;-webkit-user-select:none;user-select:none;will-change:transform}}.gh-edge b{{display:block;box-sizing:border-box;height:100%;padding:var(--pad);font-weight:inherit;color:#fff;filter:url(#gh-l)}}
+@container (max-width: 900px){{.gh-edge b{{filter:url(#gh-s)}}}}
 }}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){{.gh-edge{{display:none}}}}
 @media (prefers-reduced-motion: reduce){{.glass-h{{--mx:0;--my:0}}}}

@@ -57,7 +57,7 @@ for f, p in pages.items():
     for w in WORDS:
         if w.lower() in words.lower() and w not in ALLOW.get(f, []):
             k = words.lower().index(w.lower()); out.append(f"word not used on this site: {w!r} in ...{' '.join(words[max(0, k - 40):k + 40].split())}...")
-    if re.search(r"\bDash\b", words) and f == "restaurant-os.html": out.append("Restaurant OS names Dash")
+    if re.search(r"\bDash\b", words.replace("Dash and Lumio", "")) and f == "restaurant-os.html": out.append("Restaurant OS names Dash")     # the company by its full name, in the links of the foot, is fine
     print(f"{f:22} {len(p.links):3} links, {len(p.imgs):3} pictures, title: {p.title.strip()}")
     for o in out: print("   !", o)
     bad += len(out)

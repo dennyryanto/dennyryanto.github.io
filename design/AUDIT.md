@@ -1624,6 +1624,13 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     blurred and inverted, which read as brushed metal. Now they show the wall itself, a little out of line as glass bends it
     (`moodboard/bake_clear.py`), and light on their bevelled edges gives the shape (an SVG filter on a second, hidden copy of the words, worked out
     once). On a phone the ground shows through and the sweep of light stays.
+  - *The years on the landing are a ruler (2026-12-30, owner: "put the year on the left side, style it like a ruler").* Years run down the left edge
+    with a tick for every quarter; each job is a glass block beside them, as long as it lasted, so jobs held at the same time stand side by side.
+    A needle rests on this month, follows the pointer and reads out the month. Under 1120px of content width the jobs are a list with the ruler
+    down its side. `d_career()` in `kit.py`. References from the ui-catalogue: macOS Folder Timeline, Raul (https://x.com/raul_dronca/status/2102715944938418349); Minimalist Personal Portfolio with Hover Previews, bobby giangeruso (https://x.com/_bgian/status/2105434285205541183); Interactive Timezone Converter Widget, diip3sh (https://x.com/diip3sh/status/2069821861836558612); Timer on a ruler, Apple (https://x.com/apple); Playful Onboarding Height and Weight Picker, Aurelien (https://x.com/Aurelien_Gz/status/2017567141847851102); Timeline Version History Rewind Interaction, erik (https://x.com/flowstated/status/2019882228512354729).
+  - *The foot of every page is one glass panel (2026-12-30, owner picked option C of the footer board).* The role he is open to, links to every page,
+    and three wide cells: email (with a copy button), LinkedIn and resume. `closing()` in `gen_landing.py`; board and credits in
+    `moodboard/gen_foot.py` and `foot_refs.json`.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
