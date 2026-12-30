@@ -1631,6 +1631,11 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *The foot of every page is one glass panel (2026-12-30, owner picked option C of the footer board).* The role he is open to, links to every page,
     and three wide cells: email (with a copy button), LinkedIn and resume. `closing()` in `gen_landing.py`; board and credits in
     `moodboard/gen_foot.py` and `foot_refs.json`.
+  - *Flat glass letters, and the rows of the years again (2026-12-30, owner: "too embossed", "I like the previous design, just make the year ruler
+    more compact").* The bevel is gone: the headline has one hairline of light, a fainter one opposite and a soft shadow. The hidden copy that draws
+    the edges now stands beside the headline, not inside it, because one browser cut the background to both and drew the words twice. The jobs are
+    rows with bars again, with their dates written out, and a small ruler of years on the left that lights up for the row under the pointer.
+    References from the ui-catalogue: Liquid Glass Sphere Typography Motion, James Labi (https://x.com/JameslabiQ/status/2097989273635197268); Moody Dark Botanical Website Footer, Marcel (https://x.com/miltovi777/status/2098526397207654752); Glass you can drag, Janum Trivedi (https://x.com/jmtrivedi/status/1986572630292631861); Refracted Type Motion, Studio Dumbar (https://x.com/studiodumbar); Liquid Glass Edge Vertical Carousel, Marcelo Design X (https://x.com/MarceloDesignX/status/2115889661293822244).
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

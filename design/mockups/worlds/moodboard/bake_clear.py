@@ -9,7 +9,7 @@ from PIL import Image, ImageFilter
 
 im = Image.open(sys.argv[1]).convert("RGB"); im = im.resize((1920, round(1920 * im.height / im.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6))
 a = np.asarray(im).astype(float) / 255; l = a @ np.array([.213, .715, .072])
-to = np.interp(l, [0, .12, .24, .32, .5, .84, 1], [.09, .25, .40, .47, .50, .49, .60])
+to = np.interp(l, [0, .12, .24, .32, .5, .84, 1], [.22, .29, .40, .47, .50, .49, .60])
 sat = np.interp(l, [.3, .8], [1, 1.35])[..., None]
 b = to[..., None] * (1 + (a / np.maximum(l, .02)[..., None] - 1) * sat)
 Image.fromarray((np.clip(b, 0, 1) * 255 + .5).astype("uint8")).save(sys.argv[2], quality=84, optimize=True)

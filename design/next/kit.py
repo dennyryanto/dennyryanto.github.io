@@ -328,24 +328,23 @@ def d_ruler(lanes, marks=(0, 4, 8, 12, 16, 20, 24)):
 
 
 def d_career(rows, first, last, cls=""):
-    """jobs on a ruler: the years run down the left edge with a tick for every quarter, and each job is a block beside them, as
-    long as it lasted, so jobs held at the same time stand side by side. A needle rests on this month and follows the pointer; it reads
-    out the month, the ticks near it stretch, and the jobs of that month light up. On a narrow window the same jobs are a list with the
-    ruler down its side. A row: (from, to or None for now, lane, name, role, link, and for a long job a line about it)"""
+    """jobs on one line of years: a row for each job, its name and role, its bar and its dates, in the order they began. The years stand on
+    a small ruler down the left side; a row under the pointer lights the years it covers there. On a narrow window the same jobs are a list
+    with the ruler down its side. A row: (from, to or None for now, lane, name, role, link)"""
     span = last - first
     at = lambda x: f"{(x - first) / span * 100:.3f}%"
-    blocks, items = [], []
-    for i, (a, b, lane, name, role, href, *note) in enumerate(sorted(rows, key=lambda r: when(r[0])[0])):
+    bars, items = [], []
+    for i, (a, b, lane, name, role, href) in enumerate(sorted(rows, key=lambda r: when(r[0])[0])):
         (a, an), (end, bn) = when(a), when(b) if b else (last, "now")
-        if b: end += 1 / 12     # the last month is worked in full
         say = f"{an} to {bn}"
-        blocks.append(f'<a class="cr-job{" open" if b is None else ""}{" long" if end - a > 2.4 else ""}" href="{href}" data-a="{a:.4f}" data-b="{end:.4f}" style="--y: {at(a)}; --h: {(end - a) / span * 100:.3f}%; --l: {lane + 1}; --d: {i}">'
-                      f'<span class="cr-t"><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}{f"<em>{e(note[0])}</em>" if note else ""}</a>')
+        bars.append(f'<a class="cr-row" href="{href}" data-a="{a:.3f}" data-b="{end:.3f}" style="--a: {at(a)}; --w: {(end - a) / span * 100:.3f}%; --d: {i}">'
+                    f'<span class="cr-name"><strong>{e(name)}</strong><span>{e(role)}</span></span>'
+                    f'<span class="cr-track"><i class="cr-bar{" open" if b is None else ""}"></i></span><time>{say}</time>{icon("go")}</a>')
         items.append(f'<li><i class="cr-yr">{int(a)}</i><a href="{href}"><span><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}</a></li>')
-    ticks = "".join(f'<i class="{"y" if q % 4 == 0 else ""}" style="top: {at(first + q / 4)}"></i>' for q in range(int(span * 4) + 1))
-    years = "".join(f'<b style="top: {at(y)}">{y}</b>' for y in range(first, int(last) + 1))
-    return (f'<div class="cr {cls}"><div class="cr-wide" data-first="{first}" data-span="{span}" style="--years: {span}"><div class="cr-ruler" aria-hidden="true">{ticks}{years}</div>'
-            f'<div class="cr-jobs">{"".join(blocks)}</div><div class="cr-needle" aria-hidden="true"><span></span></div></div><ol class="cr-list">{"".join(items)}</ol></div>')
+    ticks = "".join(f'<i class="{"y" if q % 2 == 0 else ""}" style="top: {at(first + q / 2)}"></i>' for q in range(int(span * 2) + 1))
+    years = "".join(f'<b class="{"" if (y - first) % 4 == 0 else "q"}" style="top: {at(y)}">{y}</b>' for y in range(first, int(last) + 1))
+    return (f'<div class="cr {cls}" style="--step: {4 / span * 100:.4f}%"><div class="cr-wide" data-first="{first}"><div class="cr-ruler" aria-hidden="true">{ticks}{years}<u></u></div>'
+            f'<div class="cr-rows">{"".join(bars)}</div></div><ol class="cr-list">{"".join(items)}</ol></div>')
 
 
 def d_share(parts):
@@ -796,22 +795,27 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-line{{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}}
 .lab-cards.two{{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}}.lab-cards.two .lab-pic{{aspect-ratio:16 / 10}}
 @container (max-width: 860px){{.lab-cards,.lab-cards.two{{grid-template-columns:minmax(0,1fr);gap:36px}}.lab-cards .lab-pic,.lab-cards.two .lab-pic{{aspect-ratio:3 / 2}}}}
-.cr-wide{{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);height:calc(var(--years) * 43px)}}
-.cr-ruler{{position:relative}}
-.cr-ruler i{{position:absolute;right:0;width:12px;height:1px;background:rgba(255,255,255,.34);transform:scaleX(calc(1 + var(--k,0) * 1.3));transform-origin:100% 50%;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s ease}}
-.cr-ruler i.y{{width:26px;background:rgba(255,255,255,.62)}}.cr-ruler i.on{{background:#fff}}
-.cr-ruler b{{position:absolute;left:0;margin-top:-10px;font-size:15px;line-height:20px;font-weight:500;color:{SOFT};transition:opacity .2s ease,color .2s ease}}.cr-ruler b.on{{color:#fff}}
-.cr-jobs{{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr) minmax(0,1fr);gap:0 12px;margin-left:20px}}
-.cr-job{{grid-column:var(--l);grid-row:1;position:relative;box-sizing:border-box;top:calc(var(--y) + 1px);height:calc(var(--h) - 2px);display:flex;justify-content:space-between;gap:10px;padding:9px 12px 8px 16px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05)) #131313;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:inherit;text-decoration:none;transition:opacity .25s ease,background-color .25s ease,border-color .25s ease}}
-.cr-job.open{{border-bottom-color:transparent;border-radius:12px 12px 0 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}}
-.cr-t{{display:flex;flex-direction:column;min-width:0;transition:opacity .25s ease}}.cr-t strong{{transform-origin:0 50%;transition:scale .3s cubic-bezier(.2,.7,.2,1);font-stretch:125%;font-size:17px;line-height:22px;font-weight:600}}.cr-t > span{{font-size:14.5px;line-height:19px;color:{SOFT}}}
-.cr-t time{{position:absolute;right:42px;top:11px;font-size:14px;line-height:19px;color:#A69E93}}.cr-job.long time{{position:static;margin-top:6px}}.cr-job em{{position:absolute;left:16px;right:16px;bottom:14px;font-style:normal;font-size:14.5px;line-height:20px;color:#A69E93;max-width:25em}}.cr-job.lit em{{color:#D9D2C7}}
-.cr-job > *{{transition:opacity .25s ease}}.cr-job > .ic{{flex:none;margin-top:1px;color:{SOFT};transition:opacity .25s ease,color .2s ease,transform .2s ease}}.cr-job:is(:hover,:focus-visible) > .ic{{color:#fff;transform:translateX(3px)}}
-.cr-job:hover{{color:inherit;text-decoration:none}}.cr-wide.on .cr-job > *{{opacity:.5}}.cr-wide.on .cr-job.lit > *{{opacity:1}}.cr-wide.on .cr-job.lit{{opacity:1;background-color:#2A2928;border-color:rgba(255,255,255,.36)}}.cr-wide.on .cr-job.lit .cr-t strong{{scale:1.05}}.cr-job.lit .cr-t > span{{color:#F4EEE4}}
-.cr-needle{{position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;translate:0 var(--ny,0);z-index:0;background:linear-gradient(90deg,rgba(255,255,255,0) 92px,#fff 92px,#fff 146px,rgba(255,255,255,.3) 160px,rgba(255,255,255,.3)) no-repeat 0 0 / 150px 100%;transition:background-size .4s ease}}.cr-wide.on .cr-needle{{background-size:100% 100%}}.cr-jobs{{z-index:1}}
-.cr-needle::before{{content:"";position:absolute;left:140px;top:-5px;border:5.5px solid transparent;border-right:9px solid #fff;border-left:0}}
-.cr-needle span{{position:absolute;left:-12px;top:-15px;box-sizing:border-box;height:30px;min-width:92px;padding:0 12px;border-radius:15px;background:#F1E9DD;color:#141312;font-size:15px;line-height:30px;font-weight:600;text-align:center;white-space:nowrap}}
-.cr-wide:not(.live) .cr-needle{{display:none}}
+.cr-wide{{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:28px}}.cr-rows{{border-bottom:1px solid {L.RULE}}}
+.cr-ruler{{position:relative;margin:8px 0}}
+.cr-ruler i{{position:absolute;right:0;width:7px;height:1px;background:rgba(255,255,255,.28);transition:background .25s ease,width .35s cubic-bezier(.2,.7,.2,1)}}.cr-ruler i.y{{width:12px;background:rgba(255,255,255,.5)}}
+.cr-ruler i.in{{background:#fff;width:11px}}.cr-ruler i.y.in{{width:18px}}
+.cr-ruler b{{position:absolute;left:0;margin-top:-9px;font-size:13.5px;line-height:18px;font-weight:500;color:{SOFT};transition:opacity .25s ease,color .25s ease}}.cr-ruler b.q{{opacity:0}}
+.cr-ruler.on b{{opacity:0}}.cr-ruler.on b.in{{opacity:1;color:#fff}}
+.cr-ruler u{{position:absolute;right:-8px;width:2px;border-radius:1px;background:#fff;top:var(--a,0%);height:var(--w,0%);opacity:0;transition:top .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .25s ease}}.cr-ruler.on u{{opacity:1}}
+.cr-row{{display:grid;grid-template-columns:clamp(250px,27cqw,360px) minmax(0,1fr) 178px 24px;align-items:stretch;min-height:62px;border-top:1px solid {L.RULE};color:inherit;text-decoration:none}}
+.cr-name{{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 20px 10px 0}}
+.cr-name strong{{font-stretch:125%;font-size:17px;line-height:1.2;font-weight:600}}.cr-name span{{font-size:14.5px;line-height:1.3;color:{SOFT}}}
+.cr-track{{position:relative;background:linear-gradient(90deg,rgba(255,255,255,.1) 1px,rgba(255,255,255,0) 1px) 0 0 / var(--step) 100%}}
+.cr-bar{{position:absolute;left:var(--a);width:var(--w);top:50%;height:12px;margin-top:-6px;border-radius:6px;background:#CFC7BB;transition:background .2s ease}}
+.cr-bar.open{{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#CFC7BB 30%,rgba(207,199,187,.12))}}
+.cr-row time{{align-self:center;padding-left:20px;font-size:14.5px;line-height:19px;color:{SOFT};transition:color .25s ease}}.cr-row:is(:hover,:focus-visible) time{{color:#F4EEE4}}
+.cr-row > .ic{{align-self:center;justify-self:end;color:{SOFT};transition:color .2s ease,transform .2s ease}}
+.cr-row:hover .cr-bar,.cr-row:focus-visible .cr-bar{{background:#fff}}.cr-row:hover .cr-bar.open,.cr-row:focus-visible .cr-bar.open{{background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,.14))}}
+.cr-row:hover > .ic,.cr-row:focus-visible > .ic{{color:#fff;transform:translateX(3px)}}
+/* the row under the pointer comes forward and the others step back; the years it covers do the same on the scale below (script) */
+.cr-row{{transition:opacity .25s ease}}.cr-name{{transform-origin:0 50%;transition:scale .3s cubic-bezier(.2,.7,.2,1)}}
+.cr-rows:has(.cr-row:is(:hover,:focus-visible)) .cr-row:not(:hover,:focus-visible){{opacity:.55}}.cr-row:hover{{text-decoration:none}}
+.cr-row:is(:hover,:focus-visible) .cr-name{{scale:1.06}}.cr-row:is(:hover,:focus-visible) .cr-name span{{color:#F4EEE4}}.cr-row:is(:hover,:focus-visible) .cr-bar{{scale:1 1.3}}
 @media (prefers-reduced-motion: reduce){{.cr-wide *{{transition:none !important}}}}
 .cr-list{{display:none;margin:0;padding:0;list-style:none}}
 .cr-list li{{position:relative;padding-left:84px}}.cr-list li::before{{content:"";position:absolute;left:46px;top:0;bottom:0;width:22px;background:linear-gradient(rgba(255,255,255,.34) 1px,transparent 1px) 100% 0 / 10px 9px repeat-y}}
@@ -821,7 +825,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .cr-list a > span{{display:flex;flex-direction:column;gap:2px}}.cr-list strong{{font-stretch:125%;font-size:18px;line-height:1.3;font-weight:600}}.cr-list a > span span{{font-size:15px;line-height:1.35;color:{SOFT}}}
 .cr-list time{{margin-top:2px;font-size:14px;line-height:1.3;color:{SOFT};opacity:.8}}
 .cr-list .ic{{color:{SOFT}}}
-@container (max-width: 1120px){{.cr-wide{{display:none}}.cr-list{{display:block}}}}
+@container (max-width: 980px){{.cr-wide{{display:none}}.cr-list{{display:block}}}}
 @container (max-width: 600px){{
 .rl-lane{{grid-template-columns:minmax(0,1fr);row-gap:10px}}.rl-lane.scale p{{display:none}}.rl-lane.scale span:nth-child(2),.rl-lane.scale span:nth-last-child(2){{display:none}}
 .lg li{{grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px}}.lg li::before{{left:73.5px}}.lg .lg-gap{{left:96px}}.lg time,.lg strong{{font-size:17px}}
@@ -852,7 +856,7 @@ img.ld-hold{{opacity:0}}img.ld-in{{animation:ld-in .55s ease both}}
 @media (prefers-reduced-motion: reduce){{img.ld-wait,img.ld-in{{animation:none}}}}
 html.js .see:not(.in) .lg li{{opacity:0;transform:translateY(10px)}}html.js .see .lg li{{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s {EASE} calc(var(--d) * 160ms + 100ms)}}
 html.js .see:not(.in) .rl-lane.ticks i.on{{transform:scaleY(.2);opacity:.3}}html.js .see .rl-lane.ticks i.on{{transform-origin:50% 100%;transition:transform .5s {EASE} calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}}
-html.js .see:not(.in) .cr-job{{clip-path:inset(0 0 100% 0)}}html.js .see .cr-job{{transition:clip-path .9s {EASE} calc(var(--d) * 130ms + 150ms),opacity .25s ease,background-color .25s ease,border-color .25s ease}}html.js .see.in .cr-job{{clip-path:inset(0)}}
+html.js .see:not(.in) .cr-bar{{clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:clip-path .9s {EASE} calc(var(--d) * 110ms + 100ms),background .2s ease,scale .3s ease}}html.js .see.in .cr-bar{{clip-path:inset(0)}}
 html.js .see:not(.in) .cl li svg{{clip-path:inset(0 100% 0 0)}}html.js .see.in .cl li svg{{clip-path:inset(0 0 0 0)}}
 html.js .see .cl li svg{{transition:clip-path .3s linear calc(var(--d) * 300ms + 150ms)}}
 html.js .see:not(.in) :is(.cl-top,.cl-between li,.ck li){{opacity:0}}
@@ -941,29 +945,15 @@ JS = r"""
   addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(set); }, { passive: true }); set();
 })();
 
-// the ruler of years: a needle that rests on this month and follows the pointer, reads out the month and lights the jobs of that month
+// the ruler of years: the years a job covers light up on it while its row is under the pointer or in focus, and its first and last year show
 document.querySelectorAll('.cr-wide').forEach((w) => {
-  const first = +w.dataset.first, span = +w.dataset.span, needle = w.querySelector('.cr-needle'), out = needle.firstElementChild;
-  const jobs = [...w.querySelectorAll('.cr-job')], ticks = [...w.querySelectorAll('.cr-ruler i')], years = [...w.querySelectorAll('.cr-ruler b')];
-  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], d = new Date();
-  const now = Math.min(d.getFullYear() + d.getMonth() / 12, first + span - 1 / 12), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let to = now, cur = first, raf = 0, last = 0, job = null;
-  const draw = () => {
-    const m = Math.round((cur - first) * 12), t = first + m / 12;
-    needle.style.setProperty('--ny', ((cur - first) / span * w.offsetHeight).toFixed(1) + 'px'); out.textContent = M[m % 12] + ' ' + (first + Math.floor(m / 12));
-    ticks.forEach((n, i) => { const g = Math.abs(first + i / 4 - cur); n.style.setProperty('--k', Math.max(0, 1 - g / 1.1).toFixed(2)); n.classList.toggle('on', job ? first + i / 4 >= +job.dataset.a - .01 && first + i / 4 <= +job.dataset.b + .01 : g < .3); });
-    years.forEach((n, i) => { n.style.opacity = Math.abs(first + i - cur) < .62 ? 0 : 1; n.classList.toggle('on', !!job && first + i >= +job.dataset.a && first + i <= +job.dataset.b); });
-    jobs.forEach((n) => n.classList.toggle('lit', job ? n === job : t >= +n.dataset.a - .01 && t < +n.dataset.b - .01));
-  };
-  const step = (ts) => { const k = 1 - Math.exp(-Math.min(50, ts - (last || ts - 16)) / 90); last = ts; cur += (to - cur) * k; const end = Math.abs(to - cur) < .004; if (end) cur = to; draw(); raf = end ? 0 : requestAnimationFrame(step); };
-  const go = (t, j) => { to = Math.min(first + span - 1 / 12, Math.max(first, t)); job = j || null; if (still) { cur = to; draw(); } else if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
-  const rest = () => { w.classList.remove('on'); go(now); };
-  w.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; w.classList.add('on'); go(first + (e.clientY - w.getBoundingClientRect().top) / w.offsetHeight * span, e.target.closest('.cr-job')); });
-  w.addEventListener('pointerleave', rest);
-  w.addEventListener('focusin', (e) => { const j = e.target.closest('.cr-job'); if (j && j.matches(':focus-visible')) { w.classList.add('on'); go(+j.dataset.a, j); } });
-  w.addEventListener('focusout', rest);
-  // the first time it comes into view the needle runs from the first year to this month
-  new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); w.classList.add('live'); draw(); setTimeout(() => { if (!w.classList.contains('on')) rest(); }, 350); } }, { threshold: .1 }).observe(w);
+  const r = w.querySelector('.cr-ruler'), rows = w.querySelector('.cr-rows'), first = +w.dataset.first, ticks = [...r.querySelectorAll('i')], years = [...r.querySelectorAll('b')], band = r.querySelector('u');
+  const on = (j) => { r.classList.toggle('on', !!j); if (!j) { ticks.forEach((t) => t.classList.remove('in')); return; }
+    const a = +j.dataset.a, b = +j.dataset.b; band.style.setProperty('--a', j.style.getPropertyValue('--a')); band.style.setProperty('--w', j.style.getPropertyValue('--w'));
+    ticks.forEach((t, i) => t.classList.toggle('in', first + i / 2 >= a - .01 && first + i / 2 <= b + .01));
+    const ends = [Math.floor(a), Math.max(Math.floor(b), Math.floor(a) + 1)]; years.forEach((y, i) => y.classList.toggle('in', ends.includes(first + i))); };
+  rows.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') on(e.target.closest('.cr-row')); }); rows.addEventListener('pointerleave', () => on(null));
+  rows.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) on(e.target.closest('.cr-row')); }); rows.addEventListener('focusout', () => on(null));
 });
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages

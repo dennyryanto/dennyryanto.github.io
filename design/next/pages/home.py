@@ -63,8 +63,8 @@ def lab(K, body):
     return body[:a] + sec + body[a:].replace('<div id="more" class="c1"', '<div id="more" class="c0"', 1)
 
 
-CAREER = [("2011-07", "2016-09", 0, "Appsindo", "Lead UI/UX Designer", "about.html#earlier-work", "Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2."),
-          ("2016-11", "2024-10", 0, "Dash and Lumio", "Founder and director, VP of Design", "dash-lumio.html", "Restaurant ordering across 30+ chains, and signage screens across 150+ locations."),
+CAREER = [("2011-07", "2016-09", 0, "Appsindo", "Lead UI/UX Designer", "about.html#earlier-work"),
+          ("2016-11", "2024-10", 0, "Dash and Lumio", "Founder and director, VP of Design", "dash-lumio.html"),
           ("2021-09", "2023-06", 1, "LinkAja", "Product Design Lead", "linkaja.html"),
           ("2024-06", "2025-11", 1, "Komunal", "Senior Manager, Product Design and PM oversight", "komunal.html"),
           ("2025-11", None, 0, "Independent", "Product and AI Design Consultant", "ai.html"),
@@ -107,7 +107,7 @@ def card(glass=""):
 
 def career(K, body, glass=""):
     """the paragraph that sums up fifteen years with the profile card beside it, then the years as one line; every bar opens its page"""
-    strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027.5)}</div>'
+    strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}</div>'
     a = body.index('<div id="about"'); p = body.index("<p", a); z = body.index("</p>", a) + len("</p>")
     return body[:p] + '<div class="home-top"><div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:]
 
@@ -179,7 +179,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".door:not(.plain) .stage{background:#0D0D0D !important}"
        ".door:not(.plain) .stage .pic{inset:var(--T) auto auto 0 !important;height:var(--P) !important;object-position:95% 0 !important;"
        "-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 7%,#000 80%,rgba(0,0,0,0));mask-image:linear-gradient(rgba(0,0,0,0),#000 7%,#000 80%,rgba(0,0,0,0))}"
-       ".door:not(.plain) .glass-wall{top:calc(var(--H)*.52) !important}.glass-wall .door-say{max-width:none !important}.door:not(.plain) .stage .pic{translate:none !important}.glass-h{background-image:linear-gradient(104deg,rgba(255,238,208,0) 22%,rgba(255,238,208,.38) 42%,rgba(255,252,245,.8) 50%,rgba(255,238,208,.38) 58%,rgba(255,238,208,0) 78%),linear-gradient(180deg,rgba(255,250,240,.38),rgba(255,250,240,.22)) !important;background-size:90cqw 100%,auto !important;background-position:calc(-38cqw + 330cqw*var(--sc,0)) 0,0 0 !important}.glass-h{font-size:min(44px,10.6cqw) !important}}"
+       ".door:not(.plain) .glass-wall{top:calc(var(--H)*.52) !important}.glass-wall .door-say{max-width:none !important}.door:not(.plain) .stage .pic{translate:none !important}.glass-h{background-image:linear-gradient(104deg,rgba(255,238,208,0) 22%,rgba(255,238,208,.38) 42%,rgba(255,252,245,.8) 50%,rgba(255,238,208,.38) 58%,rgba(255,238,208,0) 78%),linear-gradient(180deg,rgba(255,250,240,.38),rgba(255,250,240,.22)) !important;background-size:90cqw 100%,auto !important;background-position:calc(-38cqw + 330cqw*var(--sc,0)) 0,0 0 !important}.gh{font-size:min(44px,10.6cqw) !important}}"
        "@media (prefers-reduced-motion: reduce){@container (max-width: 560px){.glass-h{background-position:-10cqw 0,0 0 !important}}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-more{margin:clamp(24px,2.6cqw,36px) 0 0;font-size:17px;line-height:1}.home-more a{box-sizing:border-box;height:48px;padding:0 20px 0 22px;border:1px solid rgba(255,255,255,.3);border-radius:24px;transition:background .2s ease,color .2s ease;display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"

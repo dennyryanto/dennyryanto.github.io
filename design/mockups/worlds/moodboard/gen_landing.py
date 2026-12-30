@@ -175,23 +175,15 @@ HEADLINE = ("I lead design that", "moves the numbers.")     # chosen by the owne
 # the letter darker, a thin rim and a soft shadow on the wall. The second is the same for the smaller letters of a phone.
 EDGE = """<svg width="0" height="0" style="position: absolute" aria-hidden="true">
 <filter id="gh-l" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
-<feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/>
-<feSpecularLighting in="b" surfaceScale="4.6" specularConstant="1.15" specularExponent="17" lighting-color="#FFF1D8" result="s1"><feDistantLight azimuth="318" elevation="34"/></feSpecularLighting>
-<feSpecularLighting in="b" surfaceScale="4" specularConstant=".62" specularExponent="22" lighting-color="#DCE6EA" result="s2"><feDistantLight azimuth="140" elevation="30"/></feSpecularLighting>
-<feComposite in="s1" in2="SourceAlpha" operator="in" result="l1"/><feComposite in="s2" in2="SourceAlpha" operator="in" result="l2"/>
-<feOffset in="b" dx="-3" dy="-5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="i"/><feGaussianBlur in="i" stdDeviation="1.6" result="i2"/><feComposite in="i2" in2="SourceAlpha" operator="in" result="i3"/><feColorMatrix in="i3" values="0 0 0 0 .05  0 0 0 0 .045  0 0 0 0 .04  0 0 0 .5 0" result="dark"/>
-<feMorphology in="SourceAlpha" operator="erode" radius="1.1" result="e"/><feComposite in="SourceAlpha" in2="e" operator="out" result="r"/><feColorMatrix in="r" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .94  0 0 0 .5 0" result="rim"/>
-<feOffset in="SourceAlpha" dx="-3" dy="9" result="d"/><feGaussianBlur in="d" stdDeviation="8" result="d2"/><feComposite in="d2" in2="SourceAlpha" operator="out" result="d3"/><feColorMatrix in="d3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0" result="shade"/>
-<feMerge><feMergeNode in="shade"/><feMergeNode in="dark"/><feMergeNode in="rim"/><feMergeNode in="l2"/><feMergeNode in="l1"/></feMerge></filter>
+<feOffset in="SourceAlpha" dx="1.10" dy="1.30" result="ao"/><feComposite in="SourceAlpha" in2="ao" operator="out" result="ac"/><feColorMatrix in="ac" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.9  0 0 0 0.78 0" result="a"/>
+<feOffset in="SourceAlpha" dx="-0.90" dy="-1.00" result="zo"/><feComposite in="SourceAlpha" in2="zo" operator="out" result="zc"/><feColorMatrix in="zc" values="0 0 0 0 0.93  0 0 0 0 0.96  0 0 0 0 1  0 0 0 0.3 0" result="z"/>
+<feOffset in="SourceAlpha" dx="0" dy="5.0" result="d"/><feGaussianBlur in="d" stdDeviation="9.0" result="d2"/><feComposite in="d2" in2="SourceAlpha" operator="out" result="d3"/><feColorMatrix in="d3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0" result="shade"/>
+<feMerge><feMergeNode in="shade"/><feMergeNode in="z"/><feMergeNode in="a"/></feMerge></filter>
 <filter id="gh-s" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
-<feGaussianBlur in="SourceAlpha" stdDeviation="1.05" result="b"/>
-<feSpecularLighting in="b" surfaceScale="2.3" specularConstant="1.15" specularExponent="17" lighting-color="#FFF1D8" result="s1"><feDistantLight azimuth="318" elevation="34"/></feSpecularLighting>
-<feSpecularLighting in="b" surfaceScale="2" specularConstant=".62" specularExponent="22" lighting-color="#DCE6EA" result="s2"><feDistantLight azimuth="140" elevation="30"/></feSpecularLighting>
-<feComposite in="s1" in2="SourceAlpha" operator="in" result="l1"/><feComposite in="s2" in2="SourceAlpha" operator="in" result="l2"/>
-<feOffset in="b" dx="-1.44" dy="-2.4" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="i"/><feGaussianBlur in="i" stdDeviation="0.77" result="i2"/><feComposite in="i2" in2="SourceAlpha" operator="in" result="i3"/><feColorMatrix in="i3" values="0 0 0 0 .05  0 0 0 0 .045  0 0 0 0 .04  0 0 0 .5 0" result="dark"/>
-<feMorphology in="SourceAlpha" operator="erode" radius="0.6" result="e"/><feComposite in="SourceAlpha" in2="e" operator="out" result="r"/><feColorMatrix in="r" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .94  0 0 0 .5 0" result="rim"/>
-<feOffset in="SourceAlpha" dx="-1.44" dy="4.32" result="d"/><feGaussianBlur in="d" stdDeviation="3.84" result="d2"/><feComposite in="d2" in2="SourceAlpha" operator="out" result="d3"/><feColorMatrix in="d3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0" result="shade"/>
-<feMerge><feMergeNode in="shade"/><feMergeNode in="dark"/><feMergeNode in="rim"/><feMergeNode in="l2"/><feMergeNode in="l1"/></feMerge></filter></svg>"""
+<feOffset in="SourceAlpha" dx="0.77" dy="0.91" result="ao"/><feComposite in="SourceAlpha" in2="ao" operator="out" result="ac"/><feColorMatrix in="ac" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.9  0 0 0 0.78 0" result="a"/>
+<feOffset in="SourceAlpha" dx="-0.63" dy="-0.70" result="zo"/><feComposite in="SourceAlpha" in2="zo" operator="out" result="zc"/><feColorMatrix in="zc" values="0 0 0 0 0.93  0 0 0 0 0.96  0 0 0 0 1  0 0 0 0.3 0" result="z"/>
+<feOffset in="SourceAlpha" dx="0" dy="3.5" result="d"/><feGaussianBlur in="d" stdDeviation="6.3" result="d2"/><feComposite in="d2" in2="SourceAlpha" operator="out" result="d3"/><feColorMatrix in="d3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0" result="shade"/>
+<feMerge><feMergeNode in="shade"/><feMergeNode in="z"/><feMergeNode in="a"/></feMerge></filter></svg>"""
 
 
 def hero(glass=True, lines=None):
@@ -219,7 +211,7 @@ def hero(glass=True, lines=None):
     return f'''<header class="door" style="position: relative; --fx: {int(DOOR_X[:-1]) / 100}">
 {stage("door", DOOR_ALT, DOOR_X)}
 <div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
-<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS.get("door-clear", PICS["door-glass"])})">{words}<span class="gh-edge" aria-hidden="true"><b>{words}</b></span></h1>
+<div class="gh" style="{GLASS_H}"><h1 data-glass class="glass-h" style="--glass: url({PICS.get("door-clear", PICS["door-glass"])})">{words}</h1><div class="gh-edge" aria-hidden="true">{words}</div></div>
 {EDGE}
 <p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
@@ -519,10 +511,13 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 .door-say{{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}}
 .door{{--f:.5;--L:clamp(24px,6.7cqw,96px);--PW:calc(var(--P)*1.6);--gx:calc((100cqw - var(--PW))*var(--f) - var(--L));--gy:calc(var(--P)*-{GLASS_TOP})}}
 .glass-wall{{left:var(--L);right:var(--L);width:auto}}
-.glass-h{{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;--mx:0;--my:0}}
-.glass-h span{{display:block}}
+/* the words twice, side by side in one box: the headline, whose background is cut to its letters, and a hidden copy that draws the edges.
+   The copy must stay outside the headline: a browser cuts the background to every word inside it, and drew the headline twice */
+.gh{{--pad:.25em;position:relative;margin:calc(var(--pad)*-1);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4}}
+.gh > *{{margin:0;padding:var(--pad);font:inherit;font-stretch:inherit;letter-spacing:inherit}}.glass-h{{--mx:0;--my:0}}
+.gh span{{display:block}}
 /* on a phone the two halves run on, so no word is left alone on a line */
-@container (max-width: 560px){{.glass-h span:not(.gh-edge){{display:inline}}}}
+@container (max-width: 560px){{.gh span{{display:inline}}}}
 .glass-wall .door-say{{margin-top:clamp(18px,1.7cqw,26px)}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){{
 .glass-h{{position:relative;
@@ -532,14 +527,14 @@ background-image:linear-gradient(104deg,rgba(255,240,214,0) 22%,rgba(255,244,224
 background-repeat:no-repeat;background-size:32cqw 100%,auto,var(--PW) var(--P);
 background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
 -webkit-background-clip:text;background-clip:text;color:transparent}}
-.gh-edge{{position:absolute;inset:0;--sc:0;pointer-events:none;-webkit-user-select:none;user-select:none;will-change:transform}}.gh-edge b{{display:block;box-sizing:border-box;height:100%;padding:var(--pad);font-weight:inherit;color:#fff;filter:url(#gh-l)}}
-@container (max-width: 900px){{.gh-edge b{{filter:url(#gh-s)}}}}
+.gh-edge{{position:absolute;inset:0;pointer-events:none;-webkit-user-select:none;user-select:none;color:#fff;filter:url(#gh-l)}}
+@container (max-width: 900px){{.gh-edge{{filter:url(#gh-s)}}}}
 }}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){{.gh-edge{{display:none}}}}
 @media (prefers-reduced-motion: reduce){{.glass-h{{--mx:0;--my:0}}}}
 @media (prefers-reduced-motion: no-preference){{
-.glass-h{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s backwards}}
-.glass-wall > :not(h1){{animation:fade 1.1s ease-out .3s both}}
+.gh{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s backwards}}
+.glass-wall > :not(.gh){{animation:fade 1.1s ease-out .3s both}}
 .door .stage .pic{{translate:0 calc(var(--H)*{WALL_DRIFT}*var(--sc,0))}}
 }}
 @keyframes focus{{from{{opacity:0;filter:blur(22px)}}to{{opacity:1;filter:blur(0)}}}}
