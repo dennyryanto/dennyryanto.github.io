@@ -865,6 +865,39 @@ html.js li.see{{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s 
 """
 
 JS = r"""
+// the way back: the landing remembers where it was left, and "All work" returns there instead of to the top of the list
+(() => {
+  const home = document.querySelector('.bar-home'), back = document.querySelector('.bar-back');
+  try {
+    if (home) {
+      const y = sessionStorage.getItem('home-y');
+      if (sessionStorage.getItem('back') && y !== null) { const to = () => scrollTo({ top: +y, behavior: 'instant' }); to(); addEventListener('load', to, { once: true }); }
+      sessionStorage.removeItem('back');
+      addEventListener('pagehide', () => sessionStorage.setItem('home-y', String(scrollY)));
+    }
+    if (back) back.addEventListener('click', (e) => { if (sessionStorage.getItem('home-y') === null) return; sessionStorage.setItem('back', '1'); e.preventDefault(); location.href = 'index.html'; });
+  } catch (e) {}
+})();
+
+// the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages
+(() => {
+  const dial = document.querySelector('.wst-dial'), ins = [...document.querySelectorAll('.wst input[name="wst-page"]')];
+  if (!dial || !ins.length) return;
+  const STEP = 30; let turn = 0, from = null, moved = 0, acc = 0, roll = 0;
+  const at = () => Math.max(0, ins.findIndex((i) => i.checked));
+  const show = () => dial.style.setProperty('--t', turn + 'px');
+  const go = (d) => { const n = ins.length, k = ((at() + d) % n + n) % n; ins[k].checked = true; ins[k].dispatchEvent(new Event('change', { bubbles: true })); };
+  const step = (d) => { turn += d * STEP; show(); go(d); };
+  dial.addEventListener('pointerdown', (e) => { from = e.clientX + e.clientY; moved = 0; acc = 0; dial.classList.add('on'); dial.setPointerCapture(e.pointerId); });
+  dial.addEventListener('pointermove', (e) => { if (from === null) return; const p = e.clientX + e.clientY, d = p - from; from = p; moved += Math.abs(d); turn += d; acc += d; show();
+    while (Math.abs(acc) >= STEP) { const s = Math.sign(acc); acc -= s * STEP; go(s); } });
+  const up = () => { if (from === null) return; from = null; dial.classList.remove('on'); turn = Math.round(turn / STEP) * STEP; show(); };
+  dial.addEventListener('pointerup', up); dial.addEventListener('pointercancel', up);
+  dial.addEventListener('click', (e) => { if (moved > 6) { moved = 0; return; } step(1); });
+  dial.addEventListener('wheel', (e) => { e.preventDefault(); roll += e.deltaY + e.deltaX; while (Math.abs(roll) >= 50) { const s = Math.sign(roll); roll -= s * 50; step(s); } }, { passive: false });
+  dial.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+})();
+
 document.documentElement.classList.add('js');
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
 document.querySelectorAll('.see').forEach((el) => io.observe(el));

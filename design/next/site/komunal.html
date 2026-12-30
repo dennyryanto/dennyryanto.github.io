@@ -35,6 +35,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .bar{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}
 .bar > *{pointer-events:auto}
 .bar a{text-decoration:none}.bar a:hover{text-decoration:none}
+.bar-back{gap:6px;padding:0 20px 0 12px !important;font-size:16px;font-weight:600;text-decoration:none;color:inherit}.bar-back .ic{transition:translate .2s ease}.bar-back:hover .ic{translate:-3px 0}
 .bar-name{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 20px;white-space:nowrap}
 .bar-links{position:relative;box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 /* the current link, once the script runs: one lens of clear glass that travels between the links (NAV_JS). Without the script the
@@ -348,9 +349,13 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}
 .wst-face::before{content:"";position:absolute;inset:0;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:calc(var(--aw) * .14);opacity:.06;mix-blend-mode:overlay;pointer-events:none}
 .wst-glass{left:1.855%;top:4.228%;width:76.774%;height:91.176%;z-index:2;box-shadow:inset calc(var(--aw) * .0016) calc(var(--aw) * .0032) calc(var(--aw) * .005) rgba(0,0,0,.9),inset calc(var(--aw) * -.0006) calc(var(--aw) * -.0012) calc(var(--aw) * .002) rgba(255,255,255,.14);background:linear-gradient(128deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 22%,rgba(255,255,255,0) 40%),linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.03) 38%,rgba(255,255,255,.07) 46%,rgba(255,255,255,.03) 54%,rgba(255,255,255,0) 62%),radial-gradient(90% 120% at 100% 100%,rgba(0,0,0,.26),rgba(0,0,0,0) 60%);background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,38% 0,0 0;background-repeat:no-repeat;pointer-events:none}
 .wst-key, .wst-dial{left:79.919%;width:18.065%;z-index:2;pointer-events:none}
+.wst-dial{pointer-events:auto;appearance:none;margin:0;padding:0;border:0;color:inherit;font:inherit;cursor:grab;touch-action:none;overflow:hidden;--t:0px}.wst-dial.on{cursor:grabbing}
+.wst-dial i{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#C9C9CD 0 34%,#8D8E93 34% 44%,#17181B 44% 100%) var(--t) 0 / calc(var(--aw) * .0105) 100%;transition:background-position .32s cubic-bezier(.2,.8,.2,1)}.wst-dial.on i{transition:none}
+.wst-dial::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0);transition:box-shadow .2s ease}.wst-dial:hover::after,.wst-dial.on::after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.wst-dial:focus-visible{outline:2px solid #F4EEE4;outline-offset:3px}
 .wst-key{height:26.471%;background:linear-gradient(158deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 38%,rgba(0,0,0,.2));box-shadow:calc(var(--aw) * .0016) calc(var(--aw) * .0034) calc(var(--aw) * .004) rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.3),inset -1px calc(var(--aw) * -.0018) 0 rgba(0,0,0,.5)}
 .wst-key.k1{top:4.228%}.wst-key.k2{top:68.934%}
-.wst-dial{top:33.64%;height:32.353%;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,0) 26%,rgba(255,255,255,.13) 50%,rgba(0,0,0,0) 74%,rgba(0,0,0,.62));box-shadow:inset 0 calc(var(--aw) * .003) calc(var(--aw) * .005) rgba(0,0,0,.9),inset 0 calc(var(--aw) * -.002) calc(var(--aw) * .003) rgba(0,0,0,.6)}
+.wst-dial{isolation:isolate;top:33.64%;height:32.353%;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,0) 26%,rgba(255,255,255,.13) 50%,rgba(0,0,0,0) 74%,rgba(0,0,0,.62));box-shadow:inset 0 calc(var(--aw) * .003) calc(var(--aw) * .005) rgba(0,0,0,.9),inset 0 calc(var(--aw) * -.002) calc(var(--aw) * .003) rgba(0,0,0,.6)}
 .wst-edge{inset:0;z-index:3;border-radius:var(--ur);padding:calc(var(--aw) * .0036);background:linear-gradient(128deg,rgba(255,255,255,.9),rgba(255,255,255,.3) 20%,rgba(255,255,255,.04) 44%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.88));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 .wst:not(:has(input:checked)) .wst-face .p0, .wst:has(input[value="0"]:checked) .wst-face .p0, .wst:has(input[value="1"]:checked) .wst-face .p1, .wst:has(input[value="2"]:checked) .wst-face .p2, .wst:has(input[value="3"]:checked) .wst-face .p3, .wst:has(input[value="4"]:checked) .wst-face .p4{opacity:1}
 .wst:not(:has(input:checked)) .d0, .wst:has(input[value="0"]:checked) .d0, .wst:has(input[value="1"]:checked) .d1, .wst:has(input[value="2"]:checked) .d2, .wst:has(input[value="3"]:checked) .d3, .wst:has(input[value="4"]:checked) .d4{display:block}
@@ -917,7 +922,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <a class="skip" href="#main">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
 <div class="bar bar-project">
-<a data-glass class="g-night bar-name" href="index.html" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on); font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600; font-size: 16px">Denny Ryanto</a>
+<a data-glass class="g-night bar-name bar-back" href="index.html#work" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)"><svg class="ic ic-back" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>All work</span></a>
 <nav data-glass class="g-night bar-links" aria-label="Parts of this project" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)">
 <a class="s0" href="#shifts" style="--k: 0">Shifts</a>
 <a class="s1" href="#funding" style="--k: 1">Funding</a>
@@ -925,7 +930,6 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <a class="s3" href="#delivery" style="--k: 3">Delivery</a>
 </nav>
 <div class="bar-right g-night">
-<a class="rb " href="index.html#work" aria-label="All work" data-tip="All work"><svg class="ic ic-grid" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4.5v4.5H4zM11.5 4H16v4.5h-4.5zM4 11.5h4.5V16H4zM11.5 11.5H16V16h-4.5z"/></svg></a>
 <a class="rb " href="#next" aria-label="Next: Dash and Lumio" data-tip="Next: Dash and Lumio"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a>
 <a class="wb" href="#contact" aria-label="Get in touch"><svg class="ic ic-mail" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3"/></svg><span>Get in touch</span></a>
 </div>
@@ -1276,6 +1280,39 @@ el.style.setProperty('--ly', Math.round((y - r.top) * k) + 'px');
 });
 });
 });
+
+// the way back: the landing remembers where it was left, and "All work" returns there instead of to the top of the list
+(() => {
+  const home = document.querySelector('.bar-home'), back = document.querySelector('.bar-back');
+  try {
+    if (home) {
+      const y = sessionStorage.getItem('home-y');
+      if (sessionStorage.getItem('back') && y !== null) { const to = () => scrollTo({ top: +y, behavior: 'instant' }); to(); addEventListener('load', to, { once: true }); }
+      sessionStorage.removeItem('back');
+      addEventListener('pagehide', () => sessionStorage.setItem('home-y', String(scrollY)));
+    }
+    if (back) back.addEventListener('click', (e) => { if (sessionStorage.getItem('home-y') === null) return; sessionStorage.setItem('back', '1'); e.preventDefault(); location.href = 'index.html'; });
+  } catch (e) {}
+})();
+
+// the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages
+(() => {
+  const dial = document.querySelector('.wst-dial'), ins = [...document.querySelectorAll('.wst input[name="wst-page"]')];
+  if (!dial || !ins.length) return;
+  const STEP = 30; let turn = 0, from = null, moved = 0, acc = 0, roll = 0;
+  const at = () => Math.max(0, ins.findIndex((i) => i.checked));
+  const show = () => dial.style.setProperty('--t', turn + 'px');
+  const go = (d) => { const n = ins.length, k = ((at() + d) % n + n) % n; ins[k].checked = true; ins[k].dispatchEvent(new Event('change', { bubbles: true })); };
+  const step = (d) => { turn += d * STEP; show(); go(d); };
+  dial.addEventListener('pointerdown', (e) => { from = e.clientX + e.clientY; moved = 0; acc = 0; dial.classList.add('on'); dial.setPointerCapture(e.pointerId); });
+  dial.addEventListener('pointermove', (e) => { if (from === null) return; const p = e.clientX + e.clientY, d = p - from; from = p; moved += Math.abs(d); turn += d; acc += d; show();
+    while (Math.abs(acc) >= STEP) { const s = Math.sign(acc); acc -= s * STEP; go(s); } });
+  const up = () => { if (from === null) return; from = null; dial.classList.remove('on'); turn = Math.round(turn / STEP) * STEP; show(); };
+  dial.addEventListener('pointerup', up); dial.addEventListener('pointercancel', up);
+  dial.addEventListener('click', (e) => { if (moved > 6) { moved = 0; return; } step(1); });
+  dial.addEventListener('wheel', (e) => { e.preventDefault(); roll += e.deltaY + e.deltaX; while (Math.abs(roll) >= 50) { const s = Math.sign(roll); roll -= s * 50; step(s); } }, { passive: false });
+  dial.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+})();
 
 document.documentElement.classList.add('js');
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });

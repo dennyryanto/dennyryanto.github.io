@@ -268,7 +268,7 @@ def wrist():     # the computer on the arm of the suit, with no frame: the arm c
 <div class="wst-face">
 {pics}
 <i class="wst-glass" aria-hidden="true"></i>
-<i class="wst-key k1" aria-hidden="true"></i><i class="wst-dial" aria-hidden="true"></i><i class="wst-key k2" aria-hidden="true"></i>
+<i class="wst-key k1" aria-hidden="true"></i><button type="button" class="wst-dial" aria-label="Turn the dial to the next page"><i aria-hidden="true"></i></button><i class="wst-key k2" aria-hidden="true"></i>
 <i class="wst-edge" aria-hidden="true"></i>
 </div>
 </div>
@@ -279,7 +279,7 @@ def wrist():     # the computer on the arm of the suit, with no frame: the arm c
 <figcaption class="wst-side" style="{PAD}">
 <p class="wst-say" style="margin: 0">{e(say)}</p>
 <fieldset class="wst-pages" style="margin: 0; min-width: 0">
-<legend>Turn the dial to see a page</legend>
+<legend>Drag the dial on the wrist, or pick a page</legend>
 <div class="wst-row">
 {pages}
 </div>
@@ -491,9 +491,13 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .wst-face::before{{content:"";position:absolute;inset:0;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:calc(var(--aw) * .14);opacity:.06;mix-blend-mode:overlay;pointer-events:none}}
 .wst-glass{{left:1.855%;top:4.228%;width:76.774%;height:91.176%;z-index:2;box-shadow:inset calc(var(--aw) * .0016) calc(var(--aw) * .0032) calc(var(--aw) * .005) rgba(0,0,0,.9),inset calc(var(--aw) * -.0006) calc(var(--aw) * -.0012) calc(var(--aw) * .002) rgba(255,255,255,.14);background:linear-gradient(128deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 22%,rgba(255,255,255,0) 40%),linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.03) 38%,rgba(255,255,255,.07) 46%,rgba(255,255,255,.03) 54%,rgba(255,255,255,0) 62%),radial-gradient(90% 120% at 100% 100%,rgba(0,0,0,.26),rgba(0,0,0,0) 60%);background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,38% 0,0 0;background-repeat:no-repeat;pointer-events:none}}
 .wst-key, .wst-dial{{left:79.919%;width:18.065%;z-index:2;pointer-events:none}}
+.wst-dial{{pointer-events:auto;appearance:none;margin:0;padding:0;border:0;color:inherit;font:inherit;cursor:grab;touch-action:none;overflow:hidden;--t:0px}}.wst-dial.on{{cursor:grabbing}}
+.wst-dial i{{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,#C9C9CD 0 34%,#8D8E93 34% 44%,#17181B 44% 100%) var(--t) 0 / calc(var(--aw) * .0105) 100%;transition:background-position .32s cubic-bezier(.2,.8,.2,1)}}.wst-dial.on i{{transition:none}}
+.wst-dial::after{{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0);transition:box-shadow .2s ease}}.wst-dial:hover::after,.wst-dial.on::after{{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}}
+.wst-dial:focus-visible{{outline:2px solid #F4EEE4;outline-offset:3px}}
 .wst-key{{height:26.471%;background:linear-gradient(158deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 38%,rgba(0,0,0,.2));box-shadow:calc(var(--aw) * .0016) calc(var(--aw) * .0034) calc(var(--aw) * .004) rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.3),inset -1px calc(var(--aw) * -.0018) 0 rgba(0,0,0,.5)}}
 .wst-key.k1{{top:4.228%}}.wst-key.k2{{top:68.934%}}
-.wst-dial{{top:33.64%;height:32.353%;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,0) 26%,rgba(255,255,255,.13) 50%,rgba(0,0,0,0) 74%,rgba(0,0,0,.62));box-shadow:inset 0 calc(var(--aw) * .003) calc(var(--aw) * .005) rgba(0,0,0,.9),inset 0 calc(var(--aw) * -.002) calc(var(--aw) * .003) rgba(0,0,0,.6)}}
+.wst-dial{{isolation:isolate;top:33.64%;height:32.353%;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,0) 26%,rgba(255,255,255,.13) 50%,rgba(0,0,0,0) 74%,rgba(0,0,0,.62));box-shadow:inset 0 calc(var(--aw) * .003) calc(var(--aw) * .005) rgba(0,0,0,.9),inset 0 calc(var(--aw) * -.002) calc(var(--aw) * .003) rgba(0,0,0,.6)}}
 .wst-edge{{inset:0;z-index:3;border-radius:var(--ur);padding:calc(var(--aw) * .0036);background:linear-gradient(128deg,rgba(255,255,255,.9),rgba(255,255,255,.3) 20%,rgba(255,255,255,.04) 44%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.88));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}}
 .wst:not(:has(input:checked)) .wst-face .p0, .wst:has(input[value="0"]:checked) .wst-face .p0, .wst:has(input[value="1"]:checked) .wst-face .p1, .wst:has(input[value="2"]:checked) .wst-face .p2, .wst:has(input[value="3"]:checked) .wst-face .p3, .wst:has(input[value="4"]:checked) .wst-face .p4{{opacity:1}}
 .wst:not(:has(input:checked)) .d0, .wst:has(input[value="0"]:checked) .d0, .wst:has(input[value="1"]:checked) .d1, .wst:has(input[value="2"]:checked) .d2, .wst:has(input[value="3"]:checked) .d3, .wst:has(input[value="4"]:checked) .d4{{display:block}}

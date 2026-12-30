@@ -138,11 +138,14 @@ def bar(kind="home", links=None, signs=None):
        links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
     links = links or [("Work", "#work"), ("More work", "#more"), ("Contact", "#contact")]
     a = "\n".join(f'<a class="s{i}" href="{h}" style="--k: {i}">{x}</a>' for i, (x, h) in enumerate(links))
-    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + ([quiet("Resume", RESUME, "save", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
+    name = (f'<a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, PILL)}; {H["name"]}">Denny Ryanto</a>' if kind == "home" else
+            # inside a project the first piece of the bar is the way back: to the list of work, at the place the reader left it
+            f'<a data-glass class="g-night bar-name bar-back" href="index.html#work" style="{glass("night", 22, PILL)}">{icon("back")}<span>All work</span></a>')
+    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or []) if kind == "home" or ic != "grid"] + ([quiet("Resume", RESUME, "save", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
     return f'''<a class="skip" href="#{"work" if kind == "home" else "main"}">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
 <div class="bar bar-{kind}">
-<a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, PILL)}; {H["name"]}">Denny Ryanto</a>
+{name}
 <nav data-glass class="g-night bar-links" aria-label="{"Main" if kind == "home" else "Parts of this project"}" style="{glass("night", 22, PILL)}">
 {a}
 </nav>
@@ -348,6 +351,7 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar{{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}}
 .bar > *{{pointer-events:auto}}
 .bar a{{text-decoration:none}}.bar a:hover{{text-decoration:none}}
+.bar-back{{gap:6px;padding:0 20px 0 12px !important;font-size:16px;font-weight:600;text-decoration:none;color:inherit}}.bar-back .ic{{transition:translate .2s ease}}.bar-back:hover .ic{{translate:-3px 0}}
 .bar-name{{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 20px;white-space:nowrap}}
 .bar-links{{position:relative;box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}}
 /* the current link, once the script runs: one lens of clear glass that travels between the links (NAV_JS). Without the script the

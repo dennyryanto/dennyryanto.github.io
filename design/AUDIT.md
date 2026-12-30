@@ -1555,6 +1555,11 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     inside the letters read as letters cut in pieces. "About me" moved from under the years chart to a button under the
     opening paragraph. About page: thinner bars on the timeline, no drop shadow on the earlier-work pictures (it fell on
     the words under them), and the twelve brands build in one by one, then a slow wave of light passes over them.
+  - *The way back, and the wrist dial (2026-12-30, owner).* Inside a project the first piece of the bar is "All work"
+    with a back sign, in place of the name (and of the grid sign on the right). The landing remembers where it was
+    left, so the button returns to that place in the list; arriving from elsewhere it opens the list at its top. The
+    dial on the wrist computer is a real control now: drag it, roll the wheel over it, press it or use the arrow keys,
+    and its ridges run past as the pages change. The row of page names stays under it as the labelled way in.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
