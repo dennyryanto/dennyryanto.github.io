@@ -4,8 +4,9 @@ It replaces a soft 924 pixel picture of eight screens. Kept from those screens: 
 (97), Anggrek XXI and its hearts, seats E17 and E18, the sums of the ticket. The film, its synopsis and its cast are made up and its poster is painted by poster.py,
 because the old picture showed real film posters and faces.
 
-    python3 tools/mata2.py FONT_DIR      # the "files" folder of @fontsource/montserrat; writes shots/mata2.jpg, then: python3 pics.py"""
-import base64, pathlib, subprocess, sys, tempfile
+    python3 tools/mata2.py FONT_DIR      # the "files" folder of @fontsource/montserrat; writes shots/mata2.jpg, then: python3 pics.py
+    A second word, leader, draws the other calendar (option B) into shots/mata2-leader.jpg"""
+import base64, math, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent.parent
 b64 = lambda p: base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 fonts = "".join(f"@font-face{{font-family:M;font-weight:{w};src:url(data:font/woff2;base64,{b64(pathlib.Path(sys.argv[1]) / f'montserrat-latin-{w}-normal.woff2')})}}" for w in (400, 500, 600, 700, 800))
@@ -22,6 +23,44 @@ strip = '<div class="fs">' + frame("Thu", 13, 0, "old") + frame("Fri", 14, 22, "
 at = lambda t: (int(t[:2]) + int(t[3:]) / 60 - 12.6) * 25.9          # the evening on 280 pixels: 12:36 to 23:25
 RUN, NOW = 112 / 60 * 25.9, "19:21"
 hall = lambda name, fav, times, sel=None: f'<section><h3>{name}<em class="{"on" if fav else ""}">{ic(HEART, 20, "currentColor" if fav else "none")}</em></h3><p>{"".join(f"""<u class="{"on" if t == sel else "old" if t < NOW else ""}" style="left:{at(t):.1f}px;width:{RUN:.1f}px">{t}</u>""" for t in times)}</p></section>'
+STRIP = f'''{strip}
+<div class="tl"><div class="ru">{"".join(f"<span style='left:{at(f"{h}:00"):.0f}px'>{h}</span>" for h in (13, 15, 17, 21, 23))}</div><i class="nw" style="left:{at(NOW):.0f}px"><b>Now</b></i>{hall("Anggrek XXI", 1, ["13:00", "15:30", "18:15", "21:05"], "21:05")}{hall("Plaza Indonesia XXI", 0, ["12:45", "15:15", "18:15", "21:05"])}{hall("Senayan City XXI", 0, ["13:30", "16:00", "18:30", "21:15"])}</div>
+<p class="pk"><b>21:05</b>Ends at 22:57</p>'''
+
+
+# option B, the leader: the countdown circle at the start of a reel, read as a clock face from noon to midnight. One ring per cinema, one arc per showing
+def pol(r, t, c=150):
+    """the point at radius r and hour t; noon is up"""
+    a = math.radians((t - 12) * 30 - 90); return f"{c + r * math.cos(a):.2f} {c + r * math.sin(a):.2f}"
+
+
+hr = lambda t: int(t[:2]) + int(t[3:]) / 60
+HALLS = [("Anggrek XXI", 1, ["13:00", "15:30", "18:15", "21:05"]), ("Plaza Indonesia XXI", 0, ["12:45", "15:15", "18:15", "21:05"]), ("Senayan City XXI", 0, ["13:30", "16:00", "18:30", "21:15"])]
+
+
+def leader():
+    o = f'<path d="M150 150L{pol(134, 12)}A134 134 0 1 1 {pol(134, hr(NOW))}Z" fill="#fff" opacity=".07"/>'
+    o += "".join(f'<path d="M{pol(136 if h % 3 else 133, h)}L{pol(140, h)}" stroke="#8d8a87" stroke-width="1.500"/>' for h in range(12, 24))
+    for n, (name, _, times) in enumerate(HALLS):
+        r = 120 - 25 * n; o += f'<circle cx="150" cy="150" r="{r}" fill="none" stroke="#29292D" stroke-width="22"/>'
+        for m, t in enumerate(times):
+            h, on, old = hr(t), (n, m) == (0, 3), t < NOW; e = h + 112 / 60; pad = 11 / r * 180 / math.pi / 30; low = 90 < (h + .93 - 12) * 30 < 270
+            o += f'<path d="M{pol(r, h + pad)}A{r} {r} 0 0 1 {pol(r, e - pad)}" fill="none" stroke="{SAND if on else "#3A3A3F" if old else "#F1EADF"}" stroke-width="22" stroke-linecap="round"/>'
+            if h < hr(NOW) < e: continue          # already running: the hand goes through it, no label under the hand
+            q = r + (4.6 if low else -4.6)
+            o += f'<path id="t{n}{m}" fill="none" d="' + (f'M{pol(q, e)}A{q} {q} 0 0 0 {pol(q, h)}' if low else f'M{pol(q, h)}A{q} {q} 0 0 1 {pol(q, e)}') + f'"/><text fill="{"#8f8c88" if old else "#1B1510"}"><textPath href="#t{n}{m}" startOffset="50%">{t}</textPath></text>'
+    o += f'<path d="M{pol(58, hr(NOW))}L{pol(137, hr(NOW))}" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>'
+    o += '<g fill="#9A9793" style="font-size:12px;font-weight:600"><text x="161" y="7">12</text><text x="300" y="143">15</text><text x="161" y="302">18</text><text x="0" y="143">21</text></g>'
+    return f"""<svg class="ld" viewBox="0 0 300 300" width="300" height="300"><g stroke="#3B3B40" stroke-width="1.500"><path d="M-20 150H320M150 -8V318"/></g>{o}<circle cx="150" cy="150" r="55" fill="#F4EFE8"/><circle cx="150" cy="150" r="50" fill="none" stroke="#1B1510" stroke-width="1.500" opacity=".25"/><text class="bg" x="150" y="170">15</text><text class="td" x="150" y="128">Today</text></svg>"""
+
+
+ring = lambda n: '<svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke-width="2.600">' + "".join(f'<circle cx="13" cy="13" r="{r}" stroke="{"#F1EADF" if k == n else "#4a4a4f"}"/>' for k, r in enumerate((11.5, 7.5, 3.5))) + "</svg>"
+LEADER = f"""<style>.ld{{position:absolute;left:10px;top:104px;overflow:visible;text-anchor:middle;font-size:12.500px;font-weight:700}}.bg{{font-size:52px;font-weight:800;letter-spacing:-.03em;fill:#17130F}}.td{{font-size:13px;font-weight:600;fill:#5d554b}}
+.dn{{position:absolute;top:112px;text-align:center;font-size:21px;line-height:24px;font-weight:700;color:#BDBAB6}}.dn small{{display:block;font-size:12.500px;line-height:16px;font-weight:600;color:#8d8a87}}
+.cn{{position:absolute;left:20px;right:20px;top:421px}}.cn p{{display:flex;align-items:center;gap:11px;height:50px;font-size:15px;font-weight:600;border-top:1px solid #2C2C30}}.cn p:first-child{{border:0}}.cn svg{{flex:none}}.cn b{{margin-left:auto;font-size:15px;font-weight:700;color:#F1EADF}}.cn p.on b{{padding:0 11px;border-radius:15px;line-height:30px;background:{SAND};color:#1B1510}}
+</style><p class="dn" style="left:22px"><small>Fri</small>14</p><p class="dn" style="right:22px"><small>Sun</small>16</p>{leader()}
+<div class="cn">{"".join(f'<p class="{"on" if n == 0 else ""}">{ring(n)}{name}<b>{t[3] + " to 22:57" if n == 0 else t[3]}</b></p>' for n, (name, _, t) in enumerate(HALLS))}</div>"""
+OPTION = sys.argv[2] if len(sys.argv) > 2 else "strip"; SCHEDULE = LEADER if OPTION == "leader" else STRIP
 page = f"""<!doctype html><meta charset="utf-8"><style>{fonts}
 *,*::before,*::after{{box-sizing:border-box;margin:0;padding:0}}body{{width:1500px;height:840px;overflow:hidden;position:relative;font-family:M;color:#fff;background:linear-gradient(180deg,#ebebeb 0,#e3e3e3 35%,#c6c6c6 88%,#cdcdcd)}}
 .ci{{position:absolute;left:-157px;top:167px;width:826px;height:826px;border-radius:50%;background:linear-gradient(170deg,#c4c4c4,#dcdcdc 45%,#f6f6f6 85%);box-shadow:0 10px 40px rgba(0,0,0,.12)}}
@@ -49,13 +88,11 @@ section p{{position:relative;height:42px;margin-top:8px;border-radius:12px;backg
 .p2 .bt,.p3 .bt{{position:absolute;left:20px;right:20px;bottom:34px}}
 </style><div class="ci"></div>
 <div class="p p1"><div class="s s1">{POSTER}{bar("19:20")}<div class="nv">{BACK}{SHARE}</div><div class="in"><h1>Night Train</h1><div class="me"><b class="v">{ic(UP, 16)}97</b><b>Drama</b><b>1 h 52 min</b><b>13+</b></div><p class="sy">A night guard finds a sleeping child on the last train over the mountains, four stops from dawn.</p><h4>Cast</h4><div class="ca"><i data-i="N">Nadia P.</i><i data-i="B">Bram S.</i><i data-i="T">Tio L.</i><i data-i="A">Ayu K.</i></div></div><i class="th"></i><div class="ft"><div class="bt">Buy ticket</div></div><i class="hm" style="z-index:4"></i></div></div>
-<div class="p p2"><div class="s">{bar("19:21")}<div class="nv">{BACK}Schedule{SHARE}</div>{strip}
-<div class="tl"><div class="ru">{"".join(f'<span style="left:{at(f"{h}:00"):.0f}px">{h}</span>' for h in (13, 15, 17, 21, 23))}</div><i class="nw" style="left:{at(NOW):.0f}px"><b>Now</b></i>{hall("Anggrek XXI", 1, ["13:00", "15:30", "18:15", "21:05"], "21:05")}{hall("Plaza Indonesia XXI", 0, ["12:45", "15:15", "18:15", "21:05"])}{hall("Senayan City XXI", 0, ["13:30", "16:00", "18:30", "21:15"])}</div>
-<p class="pk"><b>21:05</b>Ends at 22:57</p><div class="bt">Choose seats</div><i class="hm"></i></div></div>
+<div class="p p2"><div class="s">{bar("19:21")}<div class="nv">{BACK}Schedule{SHARE}</div>{SCHEDULE}<div class="bt">Choose seats</div><i class="hm"></i></div></div>
 <div class="p p3"><div class="s">{bar("19:23")}<div class="ok"><span>{ic('<path d="M5 12.500l4.800 4.800L19.500 7.500"/>', 44)}</span>Ticket paid</div>
 <div class="tk"><h2>Night Train</h2><p class="at">Anggrek XXI</p><dl><div><dt>Date</dt><dd>Sat 15 Oct</dd></div><div><dt>Time</dt><dd>21:05</dd></div><div><dt>Seats</dt><dd>E17, E18</dd></div><div><dt>Tickets</dt><dd>2</dd></div></dl><hr><div class="su"><p><span>2 × 75.000</span><span>150.000</span></p><p><span>Fees</span><span>4.000</span></p><p class="t"><span>Paid</span><span>154.000</span></p></div></div>
 <div class="bt">My tickets</div><i class="hm"></i></div></div>"""
 with tempfile.TemporaryDirectory() as d:
     f = pathlib.Path(d) / "g.html"; f.write_text(page)
-    js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:840},deviceScaleFactor:2});await p.goto('file://" + str(f) + "');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:'" + str(HERE / "shots/mata2.jpg") + "',quality:88,type:'jpeg'});await b.close()})()"
+    js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:840},deviceScaleFactor:2});await p.goto('file://" + str(f) + "');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:'" + str(HERE / (f"shots/mata2-{OPTION}.jpg" if OPTION != "strip" else "shots/mata2.jpg")) + "',quality:88,type:'jpeg'});await b.close()})()"
     subprocess.run(["node", "-e", js], check=True)

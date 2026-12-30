@@ -61,7 +61,7 @@ ADD.update({
     **{f"rule-{i}": f"shots/rules/rule-{i}.png" for i in (1, 2, 3, 4)},      # cut by tools/rules.py
     "ck-ready": "shots/cockpit/ck-ready.png", "ck-status": "shots/cockpit/ck-status.png", "ck-load": "shots/cockpit/ck-load.png",
     # about: the four Appsindo boards, the portrait and the client marks
-    "ap-genki": "shots/genki.jpg", "ap-genki-guest": "shots/genki-guest.jpg", "ap-genki-staff": "shots/genki-staff.jpg", "ap-foodhall": "shots/foodhall.jpg", "ap-summarecon": A + "9b420c6a527d3f47.jpg", "ap-mata2": "shots/mata2.jpg",
+    "ap-genki": "shots/genki.jpg", "ap-genki-guest": "shots/genki-guest.jpg", "ap-genki-staff": "shots/genki-staff.jpg", "ap-foodhall": "shots/foodhall.jpg", "ap-summarecon": "shots/summarecon.jpg", "ap-mata2": "shots/mata2.jpg",
     "me": A + "660d758f46bb1e92.webp",
     "lg-ismaya": A + "ac2ac290fea1c806.webp", "lg-sogo": A + "25879fcf2fd2097c.webp", "lg-map": A + "79fa8c4231d018b4.webp", "lg-philips": A + "90d223dadf0d14f9.webp",
     "lg-dana": A + "36a2550cb92e35db.webp", "lg-tokopedia": A + "6359421b4fb15eeb.webp", "lg-netflix": A + "83e6f557c41a3ea6.webp", "lg-jasamarga": A + "879f2fe89a77bae8.webp",

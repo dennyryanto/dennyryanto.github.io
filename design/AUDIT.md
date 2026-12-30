@@ -2429,3 +2429,11 @@ for the idea of building a calendar from an object and for showing a state on ea
 (https://x.com/RasmusNielsen/status/2025671278196138151), Interactive Date Picker Stamp by Solutionb (https://x.com/SolutionB2u/status/2099695046178083303),
 Interactive Monthly Moments Calendar by Aleks (https://x.com/aleksliving/status/2094603807615258784), Strain App Calendar by Dominik Tyka
 (https://x.com/tyka_dominik/status/2125900361022230637), and the table booking screen of Swiggy.
+
+Option B for MATA2, not on the site until Denny picks it: the countdown circle at the start of a reel, read as a clock face from noon to midnight, one ring per
+cinema and one arc per showing (`tools/mata2.py FONT_DIR leader`, `shots/mata2-leader.jpg`).
+
+### Summarecon Malls redrawn
+
+`tools/summarecon.py` draws a new reading of the rewards app: the member card is a printed receipt, the camera reads a shop receipt, and the receipts sent are a
+timeline. The shops are made up; the logo is the site's copy.

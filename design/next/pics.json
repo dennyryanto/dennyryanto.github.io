@@ -359,11 +359,6 @@
   "w": 1170,
   "h": 2532
  },
- "ap-summarecon": {
-  "file": "img/ap-summarecon.jpg",
-  "w": 924,
-  "h": 518
- },
  "me": {
   "file": "img/me.webp",
   "w": 208,
@@ -656,6 +651,11 @@
  },
  "ap-mata2": {
   "file": "img/ap-mata2.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-summarecon": {
+  "file": "img/ap-summarecon.jpg",
   "w": 3000,
   "h": 1680
  }
