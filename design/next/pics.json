@@ -359,26 +359,6 @@
   "w": 1536,
   "h": 1024
  },
- "ck-home": {
-  "file": "img/ck-home.webp",
-  "w": 780,
-  "h": 1688
- },
- "ck-dense": {
-  "file": "img/ck-dense.webp",
-  "w": 780,
-  "h": 1688
- },
- "ck-hard": {
-  "file": "img/ck-hard.webp",
-  "w": 780,
-  "h": 1688
- },
- "ck-plan": {
-  "file": "img/ck-plan.webp",
-  "w": 780,
-  "h": 1688
- },
  "ck-ready": {
   "file": "img/ck-ready.webp",
   "w": 1170,
@@ -518,5 +498,25 @@
   "file": "img/cockpit-hero.jpg",
   "w": 1920,
   "h": 1200
+ },
+ "ck-home": {
+  "file": "img/ck-home.webp",
+  "w": 780,
+  "h": 1688
+ },
+ "ck-dense": {
+  "file": "img/ck-dense.webp",
+  "w": 780,
+  "h": 1688
+ },
+ "ck-hard": {
+  "file": "img/ck-hard.webp",
+  "w": 780,
+  "h": 1688
+ },
+ "ck-plan": {
+  "file": "img/ck-plan.webp",
+  "w": 780,
+  "h": 1688
  }
 }

@@ -1566,6 +1566,12 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     from that source; the live site's `assets/stageshow` was left alone and picks the change up at its next build.
     In the bar, the row of links is clipped rather than scrollable whenever every link fits (`.fit`), so the lens
     overshooting the last link can no longer scroll the words out of the pill.
+  - *Cockpit screens with phone chrome, pictures that fade in (2026-12-30, owner).* The four cockpit phone screens now
+    carry a status bar and the design's own five-tab bar (`next/tools/cockpit_screens.js`, from the private
+    `garmin-connect-mono` repo: its 3x viewport renders and the tab bar markup of `mockup/screens/R2-Home.html`). The
+    design never drew a status bar, so that one is plain, in the design's type and ink. While a picture downloads, a
+    screen in a shell shows a slow sweep of light in its place, and every picture fades in on arrival (`ld-wait`,
+    `ld-hold`, `ld-in` in `kit.py`). Dates on the years chart sit above a bar when they do not fit beside it.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

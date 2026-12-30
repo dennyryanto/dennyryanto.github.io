@@ -52,7 +52,8 @@ ADD.update({
     "ro-pass": S + "kitchen-pass.png", "ro-times": S + "kitchen-times.png", "ro-allergy": S + "kitchen-allergy.png", "ro-station": S + "kitchen-station.png",
     # the lab: photographs of the builds, and the cockpit concept's screens
     "lab-face1": A + "e20d5c7218229fb6.jpg", "lab-face2": A + "aae2b3c3eb2d9d40.jpg", "lab-shoe": A + "8cdceca927fd91cb.jpg",
-    "ck-home": A + "3f70b3f31ada682f.webp", "ck-dense": A + "d3cc19609238a8bc.webp", "ck-hard": A + "668b175521f00b32.webp", "ck-plan": A + "851336f1b2e9a8f2.webp",
+    # the four phone screens carry a status bar and the design's tab bar: tools/cockpit_screens.js
+    "ck-home": "shots/cockpit/ck-home.png", "ck-dense": "shots/cockpit/ck-dense.png", "ck-hard": "shots/cockpit/ck-hard.png", "ck-plan": "shots/cockpit/ck-plan.png",
     "ck-ready": A + "34b41746aae15a17.webp", "ck-status": A + "59bb916adbcd61e3.webp", "ck-load": A + "e987bf20b1d9f289.webp",
     # about: the four Appsindo boards, the portrait and the client marks
     "ap-genki": A + "51c929f21eab0379.jpg", "ap-foodhall": A + "5f10f6c71bd08ce2.jpg", "ap-summarecon": A + "9b420c6a527d3f47.jpg", "ap-mata2": A + "8d90194bc713bb22.jpg",
