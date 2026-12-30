@@ -32,6 +32,20 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .reach .cell{padding:0 4px}.reach .cell:last-child{border-bottom:1px solid var(--edge)}
 .reach .cell-note{font-size:16px}
 .pic{object-position:50% 100%}
+/* the page blurs little by little as it slides under the bar: layers of growing blur, each masked to end higher than the last,
+   and a dark tint over them. --v is how far it has come in, 0 at the top of the page (script in kit.py). The opacity sits on the
+   layers, because on their parent it would cut them off from the page behind. foot = the same under the links at a phone's foot */
+.bar-veil{position:absolute;left:0;right:0;top:0;height:116px;pointer-events:none}
+.bar-veil i{position:absolute;inset:0;opacity:var(--v,1)}
+.bar-veil i:nth-child(1){-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.bar-veil i:nth-child(2){-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent 80%);mask-image:linear-gradient(#000 45%,transparent 80%)}
+.bar-veil i:nth-child(3){-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(#000 20%,transparent 60%);mask-image:linear-gradient(#000 20%,transparent 60%)}
+.bar-veil i:last-child{background:linear-gradient(rgba(13,13,13,.62),rgba(13,13,13,.36) 45%,rgba(13,13,13,0))}
+.bar-veil.foot{display:none;top:calc(100vh - 124px);top:calc(100dvh - 124px);height:124px;transform:scaleY(-1)}
+.bar-veil.foot i:nth-child(3){-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-reduced-transparency: reduce){.bar-veil i{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}.bar-veil i:last-child{background:linear-gradient(#0D0D0D 55%,rgba(13,13,13,0))}}
+@container (max-width: 720px){.bar-veil.veil-home{display:block}.bar-veil{height:96px}.bar-veil.foot{height:124px}}
+@container (max-width: 1120px){.bar-veil.veil-project{display:block}}
 .bar{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}
 .bar > *{pointer-events:auto}
 .bar a{text-decoration:none}.bar a:hover{text-decoration:none}
@@ -697,7 +711,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 .cl-between li:last-child{border-color:#F1E9DD;color:#F1E9DD}
 
 .bar-project .bar-links{transition:opacity .3s ease,translate .4s cubic-bezier(.2,.7,.2,1)}
-@container (max-width: 1120px){html.js #top:not(.past) .bar-project .bar-links{opacity:0;pointer-events:none;translate:0 16px}}
+@container (max-width: 1120px){html.js #top:not(.past) .bar-project .bar-links{opacity:0;pointer-events:none;translate:0 16px}.bar-veil.foot i{transition:opacity .3s ease}html.js #top:not(.past) .veil-project i{opacity:0}}
 .shell.photo{padding:0;border-radius:12px;overflow:clip}.shell.photo img{border-radius:0}
 .lp-back{position:relative;height:44px;margin:0 8%}
 .lp-back i{position:absolute;inset:0 0 18px;border:1px solid rgba(255,255,255,.3);border-top:0;border-radius:0 0 14px 14px}
@@ -935,6 +949,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div id="top" class="proj proj-komunal" style="width: 100%; background: #0D0D0E; color: #F1E9DD; font-family: 'Mona Sans', sans-serif; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2, --c3, --c4">
 <a class="skip" href="#main">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
+<div class="bar-veil" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bar-veil foot veil-project" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="bar bar-project">
 <a data-glass class="g-night bar-name bar-back" href="index.html#work" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)"><svg class="ic ic-back" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>All work</span></a>
 <nav data-glass class="g-night bar-links" aria-label="Parts of this project" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)">
@@ -1317,6 +1333,13 @@ el.style.setProperty('--ly', Math.round((y - r.top) * k) + 'px');
     }
     if (back) back.addEventListener('click', (e) => { if (sessionStorage.getItem('home-y') === null) return; sessionStorage.setItem('back', '1'); e.preventDefault(); location.href = 'index.html'; });
   } catch (e) {}
+})();
+
+// the blur under the bar comes in over the first stretch of the page
+(() => {
+  const vs = document.querySelectorAll('.bar-veil'); let q = 0;
+  const set = () => { q = 0; const v = Math.min(1, Math.max(0, (scrollY - 8) / 90)).toFixed(3); vs.forEach((e) => { if (e.style.getPropertyValue('--v') !== v) e.style.setProperty('--v', v); }); };
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(set); }, { passive: true }); set();
 })();
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages

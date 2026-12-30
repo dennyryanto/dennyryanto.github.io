@@ -719,7 +719,7 @@ CSS = f"""
 .cl-between li:last-child{{border-color:#F1E9DD;color:#F1E9DD}}
 
 .bar-project .bar-links{{transition:opacity .3s ease,translate .4s {EASE}}}
-@container (max-width: 1120px){{html.js #top:not(.past) .bar-project .bar-links{{opacity:0;pointer-events:none;translate:0 16px}}}}
+@container (max-width: 1120px){{html.js #top:not(.past) .bar-project .bar-links{{opacity:0;pointer-events:none;translate:0 16px}}.bar-veil.foot i{{transition:opacity .3s ease}}html.js #top:not(.past) .veil-project i{{opacity:0}}}}
 .shell.photo{{padding:0;border-radius:{L.R["m"]};overflow:clip}}.shell.photo img{{border-radius:0}}
 .lp-back{{position:relative;height:44px;margin:0 8%}}
 .lp-back i{{position:absolute;inset:0 0 18px;border:1px solid rgba(255,255,255,.3);border-top:0;border-radius:0 0 14px 14px}}
@@ -897,6 +897,13 @@ JS = r"""
     }
     if (back) back.addEventListener('click', (e) => { if (sessionStorage.getItem('home-y') === null) return; sessionStorage.setItem('back', '1'); e.preventDefault(); location.href = 'index.html'; });
   } catch (e) {}
+})();
+
+// the blur under the bar comes in over the first stretch of the page
+(() => {
+  const vs = document.querySelectorAll('.bar-veil'); let q = 0;
+  const set = () => { q = 0; const v = Math.min(1, Math.max(0, (scrollY - 8) / 90)).toFixed(3); vs.forEach((e) => { if (e.style.getPropertyValue('--v') !== v) e.style.setProperty('--v', v); }); };
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(set); }, { passive: true }); set();
 })();
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages

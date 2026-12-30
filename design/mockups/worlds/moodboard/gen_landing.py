@@ -144,6 +144,8 @@ def bar(kind="home", links=None, signs=None):
     r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or []) if kind == "home" or ic != "grid"] + ([quiet("Resume", RESUME, "save", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
     return f'''<a class="skip" href="#{"work" if kind == "home" else "main"}">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
+<div class="bar-veil" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bar-veil foot veil-{kind}" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="bar bar-{kind}">
 {name}
 <nav data-glass class="g-night bar-links" aria-label="{"Main" if kind == "home" else "Parts of this project"}" style="{glass("night", 22, PILL)}">
@@ -350,6 +352,20 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .reach .cell{{padding:0 4px}}.reach .cell:last-child{{border-bottom:1px solid var(--edge)}}
 .reach .cell-note{{font-size:16px}}
 .pic{{object-position:50% 100%}}
+/* the page blurs little by little as it slides under the bar: layers of growing blur, each masked to end higher than the last,
+   and a dark tint over them. --v is how far it has come in, 0 at the top of the page (script in kit.py). The opacity sits on the
+   layers, because on their parent it would cut them off from the page behind. foot = the same under the links at a phone's foot */
+.bar-veil{{position:absolute;left:0;right:0;top:0;height:116px;pointer-events:none}}
+.bar-veil i{{position:absolute;inset:0;opacity:var(--v,1)}}
+.bar-veil i:nth-child(1){{-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}
+.bar-veil i:nth-child(2){{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 45%,transparent 80%);mask-image:linear-gradient(#000 45%,transparent 80%)}}
+.bar-veil i:nth-child(3){{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(#000 20%,transparent 60%);mask-image:linear-gradient(#000 20%,transparent 60%)}}
+.bar-veil i:last-child{{background:linear-gradient(rgba(13,13,13,.62),rgba(13,13,13,.36) 45%,rgba(13,13,13,0))}}
+.bar-veil.foot{{display:none;top:calc(100vh - 124px);top:calc(100dvh - 124px);height:124px;transform:scaleY(-1)}}
+.bar-veil.foot i:nth-child(3){{-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency: reduce){{.bar-veil i{{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}.bar-veil i:last-child{{background:linear-gradient(#0D0D0D 55%,rgba(13,13,13,0))}}}}
+@container (max-width: 720px){{.bar-veil.veil-home{{display:block}}.bar-veil{{height:96px}}.bar-veil.foot{{height:124px}}}}
+@container (max-width: 1120px){{.bar-veil.veil-project{{display:block}}}}
 .bar{{position:absolute;left:24px;right:24px;top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;pointer-events:none}}
 .bar > *{{pointer-events:auto}}
 .bar a{{text-decoration:none}}.bar a:hover{{text-decoration:none}}

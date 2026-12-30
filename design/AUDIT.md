@@ -1589,6 +1589,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *The wrist roller is a drum (2026-12-30, owner: "doesn't look like a roller, maybe darken the edges").* Ridges are placed
     by the sine of their angle and lit by how far they face the light, so both sides crowd and go dark; dragging turns
     the drum (`kit.py`, the resting state is in `gen_room.py`).
+  - *A graduated blur under the bar (2026-12-30, owner: "a graduated blur like in ios when the user scrolls down").* Three
+    layers of growing blur and a dark tint (`.bar-veil` in `gen_landing.py`), in over the first 90 px of scroll, on every
+    page. On a phone the links at the foot have the same, turned over. A plain tint when the reader asks for less transparency.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
