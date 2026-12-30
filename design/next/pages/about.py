@@ -14,9 +14,9 @@ OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue d
        ("ap-foodhall", "Foodhall", "Self-service grocery: customer app, kiosk, runner and pickup modules for checkout without queues.",
         "An upright self-checkout kiosk with three products in the basket and the total to pay. A phone on its left shows the shop, and a phone on its right shows the order being prepared"),
        ("ap-summarecon", "Summarecon Malls", "A receipt-to-points rewards app, removing on-site queues and adding spend insights for the malls.",
-        "Three phone screens of a mall rewards app: the home screen with a member card printed like a receipt, offers and shops, a shop receipt read by the camera, and a timeline of the receipts sent"),
+        "Three phone screens of a mall rewards app: the home screen with a membership card, points, stamps and an offer from a bakery, a shop receipt read by the camera, and a timeline of the receipts sent"),
        ("ap-mata2", "MATA2", "Cinema schedules, reviews and ticketing in one app, praised by local tech press.",
-        "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, the showtimes of three cinemas as rings on a clock, like the countdown circle at the start of a film, and a paid ticket")]
+        "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, the showtimes of three cinemas as rings on a clock, like the countdown circle at the start of a film, with the sky turning from day to night and a small train at the time now, and a paid ticket")]
 
 
 MORE = {"ap-genki": [("ap-genki-staff", "The queue display on a wall screen: A27 goes to table 12, two more numbers with their tables, and the next four. Beside it the queue manager on a tablet, with the waiting groups sorted by size"),

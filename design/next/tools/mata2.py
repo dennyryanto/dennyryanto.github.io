@@ -1,12 +1,14 @@
 """MATA2, the cinema app, redrawn for the About page as three phones that read in order: the film (scrolled a little, so its details show), its showtimes, the paid ticket. The day and its showings are the
 countdown circle at the start of a reel, read as a clock from noon to midnight: one ring per cinema, one arc per showing, as long as the film.
+The sky runs round the dial with the hours, the moon of the poster is the middle, and the night train on its track is the time now.
 It replaces a soft 924 pixel picture of eight screens. Kept from those screens: the dark ground and the sand colour, the votes
 (97), Anggrek XXI and its hearts, seats E17 and E18, the sums of the ticket. The film, its synopsis and its cast are made up and its poster is painted by poster.py,
 because the old picture showed real film posters and faces.
 
     python3 tools/mata2.py FONT_DIR      # the "files" folder of @fontsource/montserrat; writes shots/mata2.jpg, then: python3 pics.py
     A second word, strip, draws the calendar that was not chosen (days on a strip of film) into shots/mata2-strip.jpg"""
-import base64, math, pathlib, subprocess, sys, tempfile
+import base64, io, math, pathlib, random, subprocess, sys, tempfile
+from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent.parent
 b64 = lambda p: base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 fonts = "".join(f"@font-face{{font-family:M;font-weight:{w};src:url(data:font/woff2;base64,{b64(pathlib.Path(sys.argv[1]) / f'montserrat-latin-{w}-normal.woff2')})}}" for w in (400, 500, 600, 700, 800))
@@ -38,28 +40,64 @@ hr = lambda t: int(t[:2]) + int(t[3:]) / 60
 HALLS = [("Anggrek XXI", 1, ["13:00", "15:30", "18:15", "21:05"]), ("Plaza Indonesia XXI", 0, ["12:45", "15:15", "18:15", "21:05"]), ("Senayan City XXI", 0, ["13:30", "16:00", "18:30", "21:15"])]
 
 
+TRACK, SKY, MOON = 142, 131, 54
+random.seed(15)
+
+
+def moon():      # the moon of the poster, cut out
+    im = Image.open(HERE / "shots/night-train.jpg").convert("RGB").crop((598, 406, 1068, 876)); b = io.BytesIO(); im.save(b, "JPEG", quality=92); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+on_track = lambda h, body, r=TRACK, k=1: f"<g transform='translate({pol(r, h)}) rotate({(h - 12) * 30:.2f}) scale({k} {-k})'>{body}</g>"      # rides on the rim, roof to the middle of the dial, so it is upright at the foot of the dial
+WHEEL = lambda x, r=2.3: f"<circle cx='{x}' cy='-{r + .6}' r='{r}' fill='#2a1216' stroke='#E3B469' stroke-width='.8'/><circle cx='{x}' cy='-{r + .6}' r='.6' fill='#E3B469'/>"
+CAR = "<rect x='-12.500' y='-14' width='25' height='10' rx='1.500' fill='#6E2433'/><path d='M-13-14.500c0-2 1.500-3 3.500-3h19c2 0 3.500 1 3.500 3z' fill='#33343F'/><path d='M-12.500-6.500h25' stroke='#E3B469' stroke-width='.7'/>" + "".join(f"<rect x='{-10.8 + n * 4.5:.1f}' y='-12.800' width='3.300' height='4.600' rx='.7' fill='#FFD27A'/>" for n in range(5)) + WHEEL(-8.5) + WHEEL(-3.8, 1.9) + WHEEL(3.8, 1.9) + WHEEL(8.5)
+TENDER = "<path d='M-7-12h14v8H-7z' fill='#5B1D2A'/><path d='M-6-12c1-3 3-2 4-3 2-1 3 1 4 1 2 0 3 1 4 2z' fill='#17171C'/><path d='M-7-6.500H7' stroke='#E3B469' stroke-width='.7'/>" + WHEEL(-4) + WHEEL(4)
+LOCO = "<path d='M16-9L52-20V6z' fill='url(#bm)'/><path d='M-14-17h9v13h-9z' fill='#6E2433'/><path d='M-15.500-18.500h12v2h-12z' fill='#33343F'/><rect x='-12' y='-14.500' width='5' height='5' rx='.6' fill='#FFD27A'/><rect x='-5' y='-14' width='18.500' height='8.500' rx='2.500' fill='#2B3240'/><rect x='-5' y='-13' width='18.500' height='2' fill='#5A667C'/><path d='M-1-14v8.500M4-14v8.500M9-14v8.500' stroke='#E3B469' stroke-width='.8'/><path d='M8-14l-.800-5h5.600l-.8 5z' fill='#1b2029'/><path d='M6.700-20h6.600v1.500H6.700z' fill='#E3B469'/><path d='M-1-14c0-3 4-3 4 0z' fill='#E3B469'/><circle cx='14' cy='-10' r='1.700' fill='#FFF3CF'/><path d='M13-5l5 4.500H9z' fill='#A93A2C'/><path d='M-5-5.500h18v2H-5z' fill='#17171C'/>" + WHEEL(-9.5, 2) + WHEEL(-2.5, 3) + WHEEL(4, 3) + WHEEL(10, 2) + "<path d='M-2.500-3.600H4' stroke='#E9E4DA' stroke-width='1'/>"
+cloud = lambda h, r, k, o: f"<g transform='translate({pol(r, h)}) scale({k})' fill='#fff' opacity='{o}'><ellipse rx='15' ry='3.600'/><ellipse cx='-4' cy='-3' rx='6.500' ry='4.500'/><ellipse cx='4' cy='-4' rx='7' ry='5.500'/></g>"
+
+
 def leader():
-    o = f'<path d="M150 150L{pol(134, 12)}A134 134 0 1 1 {pol(134, hr(NOW))}Z" fill="#fff" opacity=".07"/>'
-    o += "".join(f'<path d="M{pol(136 if h % 3 else 133, h)}L{pol(140, h)}" stroke="#8d8a87" stroke-width="1.500"/>' for h in range(12, 24))
+    now, gap = hr(NOW), 27.5 / TRACK * 180 / math.pi / 30
+    stars = "".join(f"<circle cx='{a.split()[0]}' cy='{a.split()[1]}' r='{random.choice((.5, .6, .8, 1.2))}' opacity='{random.uniform(.5, 1):.2f}'/>" for a in (pol(math.sqrt(random.uniform(58 ** 2, 129 ** 2)), 24 - 4.4 * random.random() ** 1.25) for _ in range(120)))
+    o = f"<g fill='#fff'>{stars}</g>{cloud(15.12, 119, .72, .8)}"
+    # the railway: ballast, sleepers, two rails
+    o = f"<circle cx='150' cy='150' r='{TRACK}' fill='none' stroke='#2A2326' stroke-width='11'/><circle cx='150' cy='150' r='{TRACK}' fill='none' stroke='#7A5A41' stroke-width='8' stroke-dasharray='2 3.948'/><g fill='none' stroke='#D8CFC4' stroke-width='1.100'><circle cx='150' cy='150' r='{TRACK - 2.4}'/><circle cx='150' cy='150' r='{TRACK + 2.4}'/></g>" + o
     for n, (name, _, times) in enumerate(HALLS):
-        r = 120 - 25 * n; o += f'<circle cx="150" cy="150" r="{r}" fill="none" stroke="#29292D" stroke-width="22"/>'
+        r = 117 - 24 * n; o += f'<circle cx="150" cy="150" r="{r}" fill="none" stroke="#0B0D18" stroke-opacity=".34" stroke-width="21"/>'
         for m, t in enumerate(times):
-            h, on, old = hr(t), (n, m) == (0, 3), t < NOW; e = h + 112 / 60; pad = 11 / r * 180 / math.pi / 30; low = 90 < (h + .93 - 12) * 30 < 270
-            o += f'<path d="M{pol(r, h + pad)}A{r} {r} 0 0 1 {pol(r, e - pad)}" fill="none" stroke="{SAND if on else "#3A3A3F" if old else "#F1EADF"}" stroke-width="22" stroke-linecap="round"/>'
-            if h < hr(NOW) < e: continue          # already running: the hand goes through it, no label under the hand
+            h, on, old = hr(t), (n, m) == (0, 3), t < NOW; e = h + 112 / 60; pad = 10.5 / r * 180 / math.pi / 30; low = 90 < (h + .93 - 12) * 30 < 270
+            o += f'<path d="M{pol(r, h + pad)}A{r} {r} 0 0 1 {pol(r, e - pad)}" fill="none" stroke="{SAND if on else "#fff" if old else "#F6F0E6"}" {"stroke-opacity='.24'" if old else ""} stroke-width="21" stroke-linecap="round" {"filter='url(#gw)'" if on else ""}/>'
+            if h < now < e: continue          # already running: the hand goes through it, no label under the hand
             q = r + (4.6 if low else -4.6)
-            o += f'<path id="t{n}{m}" fill="none" d="' + (f'M{pol(q, e)}A{q} {q} 0 0 0 {pol(q, h)}' if low else f'M{pol(q, h)}A{q} {q} 0 0 1 {pol(q, e)}') + f'"/><text fill="{"#8f8c88" if old else "#1B1510"}"><textPath href="#t{n}{m}" startOffset="50%">{t}</textPath></text>'
-    o += f'<path d="M{pol(58, hr(NOW))}L{pol(137, hr(NOW))}" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>'
-    o += '<g fill="#9A9793" style="font-size:12px;font-weight:600"><text x="161" y="7">12</text><text x="300" y="143">15</text><text x="161" y="302">18</text><text x="0" y="143">21</text></g>'
-    return f"""<svg class="ld" viewBox="0 0 300 300" width="300" height="300"><g stroke="#3B3B40" stroke-width="1.500"><path d="M-20 150H320M150 -8V318"/></g>{o}<circle cx="150" cy="150" r="55" fill="#F4EFE8"/><circle cx="150" cy="150" r="50" fill="none" stroke="#1B1510" stroke-width="1.500" opacity=".25"/><text class="bg" x="150" y="170">15</text><text class="td" x="150" y="128">Today</text></svg>"""
+            o += f'<path id="t{n}{m}" fill="none" d="' + (f'M{pol(q, e)}A{q} {q} 0 0 0 {pol(q, h)}' if low else f'M{pol(q, h)}A{q} {q} 0 0 1 {pol(q, e)}') + f'"/><text fill="{"#fff" if old else "#1B1510"}"><textPath href="#t{n}{m}" startOffset="50%">{t}</textPath></text>'
+    o += f"<circle cx='{pol(116, 12.5).split()[0]}' cy='{pol(116, 12.5).split()[1]}' r='20' fill='url(#sn)'/><circle cx='{pol(116, 12.5).split()[0]}' cy='{pol(116, 12.5).split()[1]}' r='7' fill='#FFF6D2'/>"
+    k = 1.12; step = lambda px: px * k / TRACK * 180 / math.pi / 30; front = now - step(15); rim = TRACK + 6.5
+    smoke = "".join(on_track(front + step(8 - n * 8), f"<circle cy='{-23 - n * 1.1:.1f}' r='{2.6 + n * .6:.1f}' fill='#F3E6DC' opacity='{.6 - n * .085:.2f}'/>", rim, k) for n in range(7))
+    o += smoke + on_track(front - step(53), CAR, rim, k) + on_track(front - step(25.5), TENDER, rim, k) + on_track(front, LOCO, rim, k)
+    o += f'<path d="M{pol(56, now)}L{pol(TRACK - 5, now)}" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/><circle cx="{pol(TRACK - 6, now).split()[0]}" cy="{pol(TRACK - 6, now).split()[1]}" r="3.500" fill="#fff"/>'
+    for h in (12, 15, 18, 21):
+        x, y = pol(TRACK, h).split(); o += f'<g transform="translate({x} {y})"><rect x="-13" y="-10" width="26" height="20" rx="7" fill="#F6F0E6" stroke="#131315" stroke-width="3"/><text y="4.500" fill="#1B1510" style="font-size:12.500px">{h}</text></g>'
+    return f"""<div class="sk"></div><svg class="ld" viewBox="0 0 300 300" width="300" height="300"><defs><radialGradient id="sn"><stop offset=".2" stop-color="#FFF1BD"/><stop offset="1" stop-color="#FFF1BD" stop-opacity="0"/></radialGradient><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="16" x2="50" y1="0" y2="0"><stop stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient><filter id="gw" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="{SAND}" flood-opacity=".75"/></filter><clipPath id="mn"><circle cx="150" cy="150" r="{MOON}"/></clipPath></defs>{o}
+<circle cx="150" cy="150" r="{MOON + 13}" fill="#FFE9B5" opacity=".13"/><g clip-path="url(#mn)"><image href="{moon()}" x="{150 - MOON - 1}" y="{150 - MOON - 1}" width="{MOON * 2 + 2}" height="{MOON * 2 + 2}"/><circle cx="150" cy="150" r="{MOON}" fill="#FFF3D2" opacity=".34"/></g><text class="bg" x="149" y="171">15</text><text class="td" x="150" y="129">Today</text></svg>"""
 
 
-ring = lambda n: '<svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke-width="2.600">' + "".join(f'<circle cx="13" cy="13" r="{r}" stroke="{"#F1EADF" if k == n else "#4a4a4f"}"/>' for k, r in enumerate((11.5, 7.5, 3.5))) + "</svg>"
-LEADER = f"""<style>.ld{{position:absolute;left:10px;top:104px;overflow:visible;text-anchor:middle;font-size:12.500px;font-weight:700}}.bg{{font-size:52px;font-weight:800;letter-spacing:-.03em;fill:#17130F}}.td{{font-size:13px;font-weight:600;fill:#5d554b}}
-.dn{{position:absolute;top:112px;text-align:center;font-size:21px;line-height:24px;font-weight:700;color:#BDBAB6}}.dn small{{display:block;font-size:12.500px;line-height:16px;font-weight:600;color:#8d8a87}}
-.cn{{position:absolute;left:20px;right:20px;top:421px}}.cn p{{display:flex;align-items:center;gap:11px;height:50px;font-size:15px;font-weight:600;border-top:1px solid #2C2C30}}.cn p:first-child{{border:0}}.cn svg{{flex:none}}.cn b{{margin-left:auto;font-size:15px;font-weight:700;color:#F1EADF}}.cn p.on b{{padding:0 11px;border-radius:15px;line-height:30px;background:{SAND};color:#1B1510}}
-</style><p class="dn" style="left:22px"><small>Fri</small>14</p><p class="dn" style="right:22px"><small>Sun</small>16</p>{leader()}
-<div class="cn">{"".join(f'<p class="{"on" if n == 0 else ""}">{ring(n)}{name}<b>{t[3] + " to 22:57" if n == 0 else t[3]}</b></p>' for n, (name, _, t) in enumerate(HALLS))}</div>"""
+ring = lambda n: '<svg viewBox="0 0 26 26" width="15" height="15" fill="none" stroke-width="3.400">' + "".join(f'<circle cx="13" cy="13" r="{r}" stroke="{"#F1EADF" if k == n else "#5b5b61"}"/>' for k, r in enumerate((11, 6.5, 2))) + "</svg>"
+
+
+def front(n):      # three small cinema fronts at night, made up
+    wall, lite, sky = (("#8E2F3D", "#C65563", "#2A2348"), ("#2F5D7C", "#5E93B5", "#1D2A46"), ("#6A4A86", "#9C78BC", "#2B1F42"))[n]
+    bulbs = "".join(f"<circle cx='{8.5 + k * 3.9:.1f}' cy='{y}' r='.9' fill='#FFE08A'/>" for y in (22.2, 29.8) for k in range(8))
+    top = ("<path d='M10 21V12l12-6 12 6v9z' fill='{0}'/><path d='M22 6l12 6v9H22z' fill='#000' opacity='.18'/><rect x='19' y='9' width='6' height='12' rx='1' fill='#FFD27A'/>", "<path d='M9 21v-8a13 9 0 0 1 26 0v8z' fill='{0}'/><path d='M22 4a13 9 0 0 1 13 9v8H22z' fill='#000' opacity='.18'/><path d='M14 21v-6a8 6 0 0 1 16 0v6z' fill='#FFD27A'/><path d='M19 10v11M25 10v11' stroke='{0}' stroke-width='1.300'/>", "<path d='M8 21v-9h7V8h14v4h7v9z' fill='{0}'/><path d='M22 8h7v4h7v9H22z' fill='#000' opacity='.18'/><path d='M12 15h3v4h-3zM29 15h3v4h-3zM18 11h3v4h-3zM23 11h3v4h-3z' fill='#FFD27A'/>")[n].replace("{0}", wall)
+    return f"<svg class='cf' viewBox='0 0 44 44' width='40' height='40'><rect width='44' height='44' fill='{sky}'/><g fill='#fff'><circle cx='6' cy='7' r='.7'/><circle cx='37' cy='5' r='.8'/><circle cx='40' cy='12' r='.6'/><circle cx='4' cy='15' r='.5'/></g>{top}<rect x='9' y='29' width='26' height='15' fill='{wall}'/><rect x='6' y='20.500' width='32' height='11' rx='1.500' fill='#1b1218'/><rect x='10' y='24' width='24' height='4' rx='.8' fill='#FFF6E3'/><path d='M12 26h9M23 26h8' stroke='{wall}' stroke-width='1.400'/>{bulbs}<rect x='11.500' y='33' width='5.500' height='8' rx='.6' fill='{lite}'/><rect x='27' y='33' width='5.500' height='8' rx='.6' fill='{lite}'/><path d='M18.500 33h7v11h-7z' fill='#FFD27A'/><path d='M22 33v11' stroke='#8a5a20' stroke-width='.8'/><path d='M0 42h44v2H0z' fill='#0f0c14'/><path d='M16 42h12l4 2H12z' fill='#C9432F'/></svg>"
+
+
+LEADER = f"""<style>.sk{{position:absolute;left:{160 - SKY}px;top:{250 - SKY}px;width:{SKY * 2}px;height:{SKY * 2}px;border-radius:50%;background:radial-gradient(circle,rgba(10,10,24,.42) 40%,rgba(10,10,24,0) 78%),conic-gradient(#6FB4E8 0,#4D97D6 22%,#7FA6C4 33%,#F2B45E 43%,#E8743F 51%,#A8456A 57%,#4B3576 64%,#1F2658 73%,#101638 86%,#0A0E26)}}
+.sy2{{position:absolute;inset:0 0 auto;height:440px;background:url({PO}) -165px 0/500px auto no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.72) 0,rgba(0,0,0,.8) 60%,rgba(0,0,0,.9) 76%,#0000 98%)}}
+.ld{{position:absolute;left:10px;top:100px;overflow:visible;text-anchor:middle;font-size:12.500px;font-weight:700}}.bg{{font-size:52px;font-weight:800;letter-spacing:-.03em;fill:#2A1C0C}}.td{{font-size:13.500px;font-weight:700;fill:#4A3518}}
+.dn{{position:absolute;top:104px;text-align:center;font-size:21px;line-height:24px;font-weight:700;color:#E4E1DD}}.dn small{{display:block;font-size:12.500px;line-height:16px;font-weight:600;color:#B9B5B0}}
+.cn{{position:absolute;left:20px;right:20px;top:418px}}.cn p{{display:flex;align-items:center;gap:11px;height:53px;font-size:15px;line-height:19px;font-weight:600;border-top:1px solid #2A2A2E}}.cn p:first-child{{border:0}}.cn svg{{flex:none}}.cf{{border-radius:11px}}.cn small{{display:flex;align-items:center;gap:6px;font-size:12.500px;line-height:17px;font-weight:500;color:#A5A19C}}.cn b{{margin-left:auto;font-size:15px;font-weight:700;color:#F1EADF}}.cn p.on b{{padding:0 11px;border-radius:15px;line-height:30px;background:{SAND};color:#1B1510}}
+</style><div class="sy2"></div><p class="dn" style="left:19px"><small>Fri</small>14</p><p class="dn" style="right:19px"><small>Sun</small>16</p>{leader()}
+<div class="cn">{"".join(f'<p class="{"on" if n == 0 else ""}">{front(n)}<span>{name}<small>{ring(n)}4 shows today</small></span><b>{t[3]}</b></p>' for n, (name, _, t) in enumerate(HALLS))}</div>"""
 OPTION = sys.argv[2] if len(sys.argv) > 2 else "leader"; SCHEDULE = LEADER if OPTION == "leader" else STRIP
 page = f"""<!doctype html><meta charset="utf-8"><style>{fonts}
 *,*::before,*::after{{box-sizing:border-box;margin:0;padding:0}}body{{width:1500px;height:840px;overflow:hidden;position:relative;font-family:M;color:#fff;background:linear-gradient(180deg,#ebebeb 0,#e3e3e3 35%,#c6c6c6 88%,#cdcdcd)}}

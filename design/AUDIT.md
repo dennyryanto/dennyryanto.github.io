@@ -2433,7 +2433,13 @@ Interactive Monthly Moments Calendar by Aleks (https://x.com/aleksliving/status/
 Denny then chose a second option for MATA2, and it is the one on the site: the countdown circle at the start of a reel, read as a clock face from noon to
 midnight, one ring per cinema and one arc per showing. The film strip can still be drawn with `tools/mata2.py FONT_DIR strip`.
 
+The circle was then drawn in full (owner: polished, with detailed illustrations): the sky turns with the hours, the moon of the film's poster is the middle, the
+night train on its track is the time now, and each cinema has a small front. Looked at in open-ui: Apple Watch Solar Dial (1626494941), Moonlitt (1960639940),
+Sunlitt (1739347842). Nothing was copied.
+
 ### Summarecon Malls redrawn
 
-`tools/summarecon.py` draws a new reading of the rewards app: a home screen whose member card is a printed receipt, the camera reads a shop receipt, and the receipts sent are a
-timeline. The shops are made up; the logo is the site's copy.
+`tools/summarecon.py` draws a new reading of the rewards app: a home screen with a membership card (owner: a card, not points on a receipt), the camera on a shop
+receipt, and the receipts sent as a timeline. Every picture in it is drawn in the script; the shops, the member and the mall front are made up; the logo is the
+site's copy. Looked at in ui-catalogue: Klarna, Grab, sweetgreen, Swiggy, Instacart and PayPal screens (each belongs to its company). In open-ui: Study Snacks shop
+(1955065080), Swiggy gourmet header (1008909684), Apple App Clips scan (1505364367).
