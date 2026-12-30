@@ -161,6 +161,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        # a teaser picture for each row of the list of more work. Where there is a pointer it slides in from the right as the row is
        # pointed at, across the whole width behind the row's words, coming out of a blur; the row keeps its height; on a touch screen or a narrow window it is a small picture beside the name
        ".rest-pic{flex:0 0 92px;order:-1;align-self:center;height:60px;border-radius:10px;overflow:hidden;background:#1B1A19;box-shadow:0 0 0 1px rgba(255,255,255,.12)}"
+       ".rest-row > span:nth-of-type(2){color:#ABA499;transition:color .3s ease}"
        ".rest-pic img{display:block;width:100%;height:100%;object-fit:cover}.rest-row > span:first-of-type{flex-basis:150px !important}"
        "@media (hover: hover) and (pointer: fine){@container (min-width: 981px){#more{overflow-x:clip}"
        ".rest-row{isolation:isolate}.rest-row:hover,.rest-row:focus-visible{clip-path:inset(0 -100vmax) !important}"
@@ -169,6 +170,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".rest-pic::after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.9) 38%,rgba(13,13,13,.7) 62%,rgba(13,13,13,.48) 84%,rgba(13,13,13,.55))}"
        ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1}"
        ".rest-row:hover .rest-pic img,.rest-row:focus-visible .rest-pic img{filter:blur(0);scale:1;translate:0 0}"
+       ".rest-pic img[src*=ap-genki]{opacity:.5}.rest-row:hover > span:nth-of-type(2),.rest-row:focus-visible > span:nth-of-type(2){color:#F4EEE4}"
        ".rest-row > span:nth-of-type(3){transition:color .3s ease}.rest-row:hover > span:nth-of-type(3),.rest-row:focus-visible > span:nth-of-type(3){color:#F4EEE4 !important;text-shadow:0 1px 10px rgba(0,0,0,.8)}.rest-row:hover > .ic{color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}}}"
        "@media (prefers-reduced-motion: reduce){.rest-pic img{transition:none !important;filter:none !important;scale:1 !important;translate:0 0 !important}}"
        # on a phone the door picture, cut tall, showed only one edge of the doorway. There the picture is shown smaller, in the

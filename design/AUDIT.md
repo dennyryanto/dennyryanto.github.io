@@ -1609,6 +1609,7 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *Genki Sushi and Foodhall in drawn shells (2026-12-30, owner).* The Genki screen sits on a tablet and its ticket comes out of
     a thermal printer (`next/tools/genki.py`). Foodhall is a redesigned self-checkout in a kiosk shell with the order on a phone
     (`next/tools/foodhall.py`); the kiosk layout is new, the products are plain drawings without brands, and the total adds up.
+  - *Descriptions in More work are dimmer than the names (2026-12-30, owner).* `#ABA499`; they brighten while the row is hovered.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
