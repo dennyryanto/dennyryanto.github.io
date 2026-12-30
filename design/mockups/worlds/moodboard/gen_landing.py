@@ -168,6 +168,30 @@ DOOR_X = "63%"     # on a narrow window the picture is cut tall; this keeps the 
 HEADLINE = ("I lead design that", "moves the numbers.")     # chosen by the owner from the headline board; the live site says "Design leadership, measured in outcomes."
 
 
+# the edges of the glass letters: what light does to a thick, clear letter. Drawn from the shape of the text alone, so it is worked out
+# once and stays put while the wall slides behind it. A bright edge toward the doorway, a fainter one on the far side, the far wall of
+# the letter darker, a thin rim and a soft shadow on the wall. The second is the same for the smaller letters of a phone.
+EDGE = """<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<filter id="gh-l" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/>
+<feSpecularLighting in="b" surfaceScale="4.6" specularConstant="1.15" specularExponent="17" lighting-color="#FFF1D8" result="s1"><feDistantLight azimuth="318" elevation="34"/></feSpecularLighting>
+<feSpecularLighting in="b" surfaceScale="4" specularConstant=".62" specularExponent="22" lighting-color="#DCE6EA" result="s2"><feDistantLight azimuth="140" elevation="30"/></feSpecularLighting>
+<feComposite in="s1" in2="SourceAlpha" operator="in" result="l1"/><feComposite in="s2" in2="SourceAlpha" operator="in" result="l2"/>
+<feOffset in="b" dx="-3" dy="-5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="i"/><feGaussianBlur in="i" stdDeviation="1.6" result="i2"/><feComposite in="i2" in2="SourceAlpha" operator="in" result="i3"/><feColorMatrix in="i3" values="0 0 0 0 .05  0 0 0 0 .045  0 0 0 0 .04  0 0 0 .5 0" result="dark"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="1.1" result="e"/><feComposite in="SourceAlpha" in2="e" operator="out" result="r"/><feColorMatrix in="r" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .94  0 0 0 .5 0" result="rim"/>
+<feOffset in="SourceAlpha" dx="-3" dy="9" result="d"/><feGaussianBlur in="d" stdDeviation="8" result="d2"/><feComposite in="d2" in2="SourceAlpha" operator="out" result="d3"/><feColorMatrix in="d3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0" result="shade"/>
+<feMerge><feMergeNode in="shade"/><feMergeNode in="dark"/><feMergeNode in="rim"/><feMergeNode in="l2"/><feMergeNode in="l1"/></feMerge></filter>
+<filter id="gh-s" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.05" result="b"/>
+<feSpecularLighting in="b" surfaceScale="2.3" specularConstant="1.15" specularExponent="17" lighting-color="#FFF1D8" result="s1"><feDistantLight azimuth="318" elevation="34"/></feSpecularLighting>
+<feSpecularLighting in="b" surfaceScale="2" specularConstant=".62" specularExponent="22" lighting-color="#DCE6EA" result="s2"><feDistantLight azimuth="140" elevation="30"/></feSpecularLighting>
+<feComposite in="s1" in2="SourceAlpha" operator="in" result="l1"/><feComposite in="s2" in2="SourceAlpha" operator="in" result="l2"/>
+<feOffset in="b" dx="-1.44" dy="-2.4" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="i"/><feGaussianBlur in="i" stdDeviation="0.77" result="i2"/><feComposite in="i2" in2="SourceAlpha" operator="in" result="i3"/><feColorMatrix in="i3" values="0 0 0 0 .05  0 0 0 0 .045  0 0 0 0 .04  0 0 0 .5 0" result="dark"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="0.6" result="e"/><feComposite in="SourceAlpha" in2="e" operator="out" result="r"/><feColorMatrix in="r" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .94  0 0 0 .5 0" result="rim"/>
+<feOffset in="SourceAlpha" dx="-1.44" dy="4.32" result="d"/><feGaussianBlur in="d" stdDeviation="3.84" result="d2"/><feComposite in="d2" in2="SourceAlpha" operator="out" result="d3"/><feColorMatrix in="d3" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0" result="shade"/>
+<feMerge><feMergeNode in="shade"/><feMergeNode in="dark"/><feMergeNode in="rim"/><feMergeNode in="l2"/><feMergeNode in="l1"/></feMerge></filter></svg>"""
+
+
 def hero(glass=True, lines=None):
     """The door: the one picture that fills the window. The words stand on the wall, and one round arrow leads down.
        glass: the headline is wide, bold and made of smoked glass. It carries a second picture, the door as the glass sees
@@ -189,10 +213,12 @@ def hero(glass=True, lines=None):
 {sign("down", "See the work", "#work", "tip-side")}
 </div>
 </header>'''
+    words = " ".join(f"<span>{e(x)}</span>" for x in (lines or HEADLINE))
     return f'''<header class="door" style="position: relative; --fx: {int(DOOR_X[:-1]) / 100}">
 {stage("door", DOOR_ALT, DOOR_X)}
 <div class="on-wall glass-wall g-night" style="--top: {at(GLASS_TOP)}">
-<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS["door-glass"]})">{" ".join(f"<span>{e(x)}</span>" for x in (lines or HEADLINE))}</h1>
+<h1 data-glass class="glass-h" style="{GLASS_H}; --glass: url({PICS.get("door-clear", PICS["door-glass"])})">{words}<span class="gh-edge" aria-hidden="true">{words}</span></h1>
+{EDGE}
 <p class="door-say">{SAY}</p>
 {sign("down", "See the work", "#work", "tip-side")}
 </div>
@@ -471,25 +497,27 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 .glass-h{{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;--mx:0;--my:0}}
 .glass-h span{{display:block}}
 /* on a phone the two halves run on, so no word is left alone on a line */
-@container (max-width: 560px){{.glass-h span{{display:inline}}}}
+@container (max-width: 560px){{.glass-h span:not(.gh-edge){{display:inline}}}}
 .glass-wall .door-say{{margin-top:clamp(18px,1.7cqw,26px)}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){{
-.glass-h{{--e:clamp(.7px,.085cqw,1.5px);--ds:drop-shadow(0 calc(var(--e)*-.6) 0 rgba(255,255,255,.34)) drop-shadow(0 var(--e) 0 #7E7972) drop-shadow(0 var(--e) 0 #66615B) drop-shadow(0 var(--e) 0 #4E4A45) drop-shadow(0 var(--e) 0 #383532) drop-shadow(0 clamp(6px,.7cqw,12px) clamp(6px,.7cqw,11px) rgba(0,0,0,.5));
---bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
---sx:calc(var(--gx) + var(--pad) + var(--PW)*{DOOR_EDGE} - 33cqw + var(--mx,0)*-7cqw);
-background-color:#B8B4AE;
-background-image:radial-gradient(22cqw circle at -99cqw -99cqw,rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
-background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P);
-background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
--webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);filter:var(--ds)}}
+.glass-h{{position:relative;
+--bx:calc(var(--gx) + var(--pad) + .10em);--by:calc(var(--gy) + var(--pad) - .13em);
+--sx:calc(var(--gx) + var(--pad) + var(--PW)*{DOOR_EDGE} - 33cqw);
+background-image:linear-gradient(104deg,rgba(255,240,214,0) 22%,rgba(255,244,224,.16) 40%,rgba(255,250,240,.5) 50%,rgba(255,244,224,.16) 60%,rgba(255,240,214,0) 78%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),var(--glass);
+background-repeat:no-repeat;background-size:32cqw 100%,auto,var(--PW) var(--P);
+background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*{GLASS_DRIFT}*var(--sc,0));
+-webkit-background-clip:text;background-clip:text;color:transparent}}
+.gh-edge{{position:absolute;inset:0;padding:var(--pad);color:#fff;filter:url(#gh-l);pointer-events:none;-webkit-user-select:none;user-select:none;will-change:transform}}
+@container (max-width: 900px){{.gh-edge{{filter:url(#gh-s)}}}}
 }}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){{.gh-edge{{display:none}}}}
 @media (prefers-reduced-motion: reduce){{.glass-h{{--mx:0;--my:0}}}}
 @media (prefers-reduced-motion: no-preference){{
-.glass-h{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s both}}
+.glass-h{{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s backwards}}
 .glass-wall > :not(h1){{animation:fade 1.1s ease-out .3s both}}
 .door .stage .pic{{translate:0 calc(var(--H)*{WALL_DRIFT}*var(--sc,0))}}
 }}
-@keyframes focus{{from{{opacity:0;filter:blur(22px) var(--ds)}}to{{opacity:1;filter:blur(0) var(--ds)}}}}
+@keyframes focus{{from{{opacity:0;filter:blur(22px)}}to{{opacity:1;filter:blur(0)}}}}
 @keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
 .cascade{{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}}
 .band{{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}}

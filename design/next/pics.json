@@ -538,5 +538,10 @@
   "file": "img/ap-mata2.jpg",
   "w": 3000,
   "h": 1680
+ },
+ "door-clear": {
+  "file": "img/door-clear.jpg",
+  "w": 1920,
+  "h": 1200
  }
 }

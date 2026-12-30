@@ -1620,6 +1620,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *Footer: four options on a board, nothing chosen (2026-12-30, owner: "give some options for the footer before building").*
     `mockups/worlds/moodboard/gen_foot.py`: A the name in glass, B one large address, C a glass panel, D the lit doorway. A is recommended.
     References and credits: `foot_refs.json`.
+  - *The headline of the door is clear glass (2026-12-30, owner: "a more transparent effect, like a glass").* The letters used to carry the wall
+    blurred and inverted, which read as brushed metal. Now they show the wall itself, a little out of line as glass bends it
+    (`moodboard/bake_clear.py`), and light on their bevelled edges gives the shape (an SVG filter on a second, hidden copy of the words, worked out
+    once). On a phone the ground shows through and the sweep of light stays.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

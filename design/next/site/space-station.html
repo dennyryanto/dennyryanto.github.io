@@ -151,25 +151,27 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:transl
 .glass-h{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;--mx:0;--my:0}
 .glass-h span{display:block}
 /* on a phone the two halves run on, so no word is left alone on a line */
-@container (max-width: 560px){.glass-h span{display:inline}}
+@container (max-width: 560px){.glass-h span:not(.gh-edge){display:inline}}
 .glass-wall .door-say{margin-top:clamp(18px,1.7cqw,26px)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-.glass-h{--e:clamp(.7px,.085cqw,1.5px);--ds:drop-shadow(0 calc(var(--e)*-.6) 0 rgba(255,255,255,.34)) drop-shadow(0 var(--e) 0 #7E7972) drop-shadow(0 var(--e) 0 #66615B) drop-shadow(0 var(--e) 0 #4E4A45) drop-shadow(0 var(--e) 0 #383532) drop-shadow(0 clamp(6px,.7cqw,12px) clamp(6px,.7cqw,11px) rgba(0,0,0,.5));
---bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
---sx:calc(var(--gx) + var(--pad) + var(--PW)*0.65 - 33cqw + var(--mx,0)*-7cqw);
-background-color:#B8B4AE;
-background-image:radial-gradient(22cqw circle at -99cqw -99cqw,rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
-background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P);
-background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*0.23*var(--sc,0));
--webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);filter:var(--ds)}
+.glass-h{position:relative;
+--bx:calc(var(--gx) + var(--pad) + .10em);--by:calc(var(--gy) + var(--pad) - .13em);
+--sx:calc(var(--gx) + var(--pad) + var(--PW)*0.65 - 33cqw);
+background-image:linear-gradient(104deg,rgba(255,240,214,0) 22%,rgba(255,244,224,.16) 40%,rgba(255,250,240,.5) 50%,rgba(255,244,224,.16) 60%,rgba(255,240,214,0) 78%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),var(--glass);
+background-repeat:no-repeat;background-size:32cqw 100%,auto,var(--PW) var(--P);
+background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*0.23*var(--sc,0));
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.gh-edge{position:absolute;inset:0;padding:var(--pad);color:#fff;filter:url(#gh-l);pointer-events:none;-webkit-user-select:none;user-select:none;will-change:transform}
+@container (max-width: 900px){.gh-edge{filter:url(#gh-s)}}
 }
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.gh-edge{display:none}}
 @media (prefers-reduced-motion: reduce){.glass-h{--mx:0;--my:0}}
 @media (prefers-reduced-motion: no-preference){
-.glass-h{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+.glass-h{animation:focus 1.1s cubic-bezier(.2,.7,.2,1) .15s backwards}
 .glass-wall > :not(h1){animation:fade 1.1s ease-out .3s both}
 .door .stage .pic{translate:0 calc(var(--H)*0.16*var(--sc,0))}
 }
-@keyframes focus{from{opacity:0;filter:blur(22px) var(--ds)}to{opacity:1;filter:blur(0) var(--ds)}}
+@keyframes focus{from{opacity:0;filter:blur(22px)}to{opacity:1;filter:blur(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .cascade{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}
 .band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
