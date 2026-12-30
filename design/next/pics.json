@@ -529,11 +529,6 @@
   "w": 3200,
   "h": 1920
  },
- "ap-mata2": {
-  "file": "img/ap-mata2.jpg",
-  "w": 3000,
-  "h": 1680
- },
  "lab-brief": {
   "file": "img/lab-brief.jpg",
   "w": 2400,
@@ -658,5 +653,10 @@
   "file": "img/ap-genki-staff.jpg",
   "w": 3000,
   "h": 1440
+ },
+ "ap-mata2": {
+  "file": "img/ap-mata2.jpg",
+  "w": 3000,
+  "h": 1680
  }
 }

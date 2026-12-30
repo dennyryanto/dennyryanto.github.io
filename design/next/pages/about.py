@@ -16,12 +16,12 @@ OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue d
        ("ap-summarecon", "Summarecon Malls", "A receipt-to-points rewards app, removing on-site queues and adding spend insights for the malls.",
         "Three phone screens of a mall rewards app: a member card, a list of receipts and one receipt"),
        ("ap-mata2", "MATA2", "Cinema schedules, reviews and ticketing in one app, praised by local tech press.",
-        "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, the showtimes at three cinemas, and a paid ticket")]
+        "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, a day picked on a strip of film with the showtimes of three cinemas on a timeline, and a paid ticket")]
 
 
 MORE = {"ap-genki": [("ap-genki-staff", "The queue display on a wall screen: A27 goes to table 12, two more numbers with their tables, and the next four. Beside it the queue manager on a tablet, with the waiting groups sorted by size"),
                      ("ap-genki", "A tablet with a yellow screen that asks how many people, beside a thermal printer with a ticket for number A27 coming out"),
-                     ("ap-genki-guest", "Three phone screens for the guest: booking a table, waiting in line as A27, and the table that is ready")]}     # several pictures: the project takes the full width, its first picture too
+                     ("ap-genki-guest", "Three phone screens for the guest: booking a table on a month drawn as a sushi belt, where each plate is a day with tables left, waiting in line as A27, and the table that is ready")]}     # several pictures: the project takes the full width, its first picture too
 
 
 def earlier():

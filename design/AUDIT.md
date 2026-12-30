@@ -2420,3 +2420,12 @@ Role is "Co-founder" everywhere (owner, 2026-12-30). One circle in the mockup ca
 The Genki part of About takes the full width with three pictures, all drawn by `tools/genki.py`: the queue display and queue manager, the kiosk with its ticket, and
 the guest's phone. Denny asked for a new reading of the UI (as with MATA2), not a copy of the 2016 screens with their old status bar. What each module does is kept
 from the original design file, which stays in Denny's Drive; the numbers and times agree across all the screens.
+
+### Calendars of Genki Sushi and MATA2
+
+Both had the same row of four day boxes. Each now has a calendar made from its own world: Genki's month is a sushi belt (a plate is a day with tables left) with
+busy hours as bars; MATA2 picks the day on a strip of film and lays the showings on the evening, each as long as the film. References from ui-catalogue, looked at
+for the idea of building a calendar from an object and for showing a state on each day: Minimalist Machined Metal Perpetual Calendar by Ras Maus
+(https://x.com/RasmusNielsen/status/2025671278196138151), Interactive Date Picker Stamp by Solutionb (https://x.com/SolutionB2u/status/2099695046178083303),
+Interactive Monthly Moments Calendar by Aleks (https://x.com/aleksliving/status/2094603807615258784), Strain App Calendar by Dominik Tyka
+(https://x.com/tyka_dominik/status/2125900361022230637), and the table booking screen of Swiggy.
