@@ -7,7 +7,7 @@ The landing and the space station page come from the moodboard generators (desig
 gen_room.py), which also draw the canvas boards. Every other page is a module in pages/ that describes one project with the
 parts in kit.py, and build.py lays it out with the same shell: bar, hero in its rendered room, outcomes, what I did, the
 walkthrough, the next project and the closing. Pictures are files in site/img/, listed in pics.json (key -> file, width, height).
-The live site (index.html and assets/ at the repo root) is not touched by this script.
+The live site at the repo root is not touched by this script: tools/golive.py copies site/ there.
 """
 import importlib, json, os, re, sys
 
@@ -38,6 +38,9 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
 # moving between the site's pages: the browser cross-fades the two pages where it can (a view transition), the name and the
 # buttons of the bar hold still through it, and the bar's own start-up is kept for a first load or a refresh. Every page then
 # starts the same way: its picture comes into focus, its headline comes out of a blur, the rest follows
+# the site before this one was a single page; links to its parts that are pages now go to those pages
+OLD_LINKS = """
+<script>{ const to = { "#ai": "ai.html", "#board": "dash-lumio.html", "#background": "about.html", "#lab-ui": "lab.html" }[location.hash]; if (to) location.replace(to); }</script>"""
 ARRIVE = """<script>try { var n = performance.getEntriesByType('navigation')[0]; if (sessionStorage.getItem('in') && n && n.type !== 'reload') document.documentElement.classList.add('came'); sessionStorage.setItem('in', '1'); } catch (e) {}</script>
 <style>
 @view-transition{navigation:auto}
@@ -74,7 +77,7 @@ def script():
             + 'window.LENS = "./js/lens.js";\n' + L.NAV_JS + "\n</script>")
 
 
-def head(title, desc, style, path, pic="img/door.jpg"):
+def head(title, desc, style, path, pic="img/share.jpg"):
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -87,11 +90,14 @@ def head(title, desc, style, path, pic="img/door.jpg"):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{K.e(title)}">
 <meta property="og:description" content="{K.e(desc)}">
+<meta property="og:url" content="{SITE_URL}{"" if path == "index.html" else path}">
+<meta property="og:site_name" content="Denny Ryanto">
 <meta property="og:image" content="{SITE_URL}{pic}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 {FONT}
 {style}
-{ARRIVE}
+{ARRIVE}{OLD_LINKS if path == "index.html" else ""}
 </head>
 <body>
 '''
@@ -108,7 +114,7 @@ def finish(html, path):
     return html
 
 
-def write(path, title, desc, style, body, pic="img/door.jpg"):
+def write(path, title, desc, style, body, pic="img/share.jpg"):
     html = finish(head(title, desc, style, path, pic) + body + "\n" + script() + "\n</body>\n</html>\n", path)
     open(os.path.join(SITE, path), "w").write(html)
     print(f"{path:22} {len(html) // 1024} KB")

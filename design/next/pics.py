@@ -3,7 +3,7 @@
     python3 design/next/pics.py
 
 ADD names the pictures the pages use beyond those taken over from the moodboard: captures of the live site's drawn screens
-(shots/, made by a capture pass over index.html), files from assets/img/, renders from design/mockups/worlds/renders/ and
+(shots/, made by a capture pass over index.html), files of the site before this one (shots/from-old-site/), renders from design/mockups/worlds/renders/ and
 crops of the demos' posters. A flat screen is stored without loss when that stays small, a photograph or render as WebP at 88.
 """
 import json, os, sys
@@ -33,7 +33,7 @@ def screen_of(poster):
     return im.crop((a, c, b + 1, d + 1))
 
 
-S, W, A, P = "shots/", "../mockups/worlds/renders/", "../../assets/img/", "site/stageshow/posters/"
+S, W, A, P = "shots/", "../mockups/worlds/renders/", "shots/from-old-site/", "site/stageshow/posters/"
 ADD = {
     "la-pay1": S + "linkaja-paylater-1-onboarding.png", "la-pay2": S + "linkaja-paylater-2-active-limit.png",
     "la-pay3": S + "linkaja-paylater-3-application-status.png", "la-pay4": S + "linkaja-paylater-4-faq.png",

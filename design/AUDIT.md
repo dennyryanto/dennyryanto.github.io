@@ -1659,7 +1659,7 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     dock in the same view.
   - *Widths.* After the chart rework all nine pages were run again at 820 and 390 as well as 1440: no sideways scroll, no
     console error.
-- **Open, for the owner only:** going live (the build would replace the root `index.html` and `assets/`); and the badge
+- **Open, for the owner only:** the badge
   reads "O pos" because the lab prototype's badge of the captain does (`build/badge-people.js`), so say if that should
   not be shown.
 
@@ -2458,3 +2458,14 @@ Owner, same day: Foodhall "looks bad", use real photos, polish everything; Summa
 looking at shipped apps in ui-catalogue (Instacart, Uber Eats, DoorDash, Swiggy, sweetgreen for the shop; 7-Eleven, Klarna, PayPal, Nike, Cash App, Gojek for the
 rewards; each screen belongs to its company). What was taken from them: screens drawn at true phone size and then scaled, white ground with one brand colour,
 products cut out onto one quiet ground, real photos, five plain tabs. The photos are from Unsplash under its free licence; their addresses are in the two scripts.
+
+## The new site is live (2026-12-30)
+
+Owner: "Let's ship it". `design/next/tools/golive.py` copies `design/next/site/` to the root of the repo: ten pages, `img/`, `js/`, `stageshow/`. The old
+`index.html` and `assets/` are removed; they are in git history (commit `0ab4804`) and their sources stay in `design/`.
+
+- Logos and the portrait the new build takes from the old site moved to `design/next/shots/from-old-site/`.
+- Easter eggs: owner, "must go sadly, I'll build it another day". They were in the old page only: ten taps on the profile card (`build_hifi.py`), the
+  terminal with the rabbit (`design/sections/egg-matrix.html`), the crab at the footer (`build_hifi.py`). The sources are kept to build from.
+- Old section links that are pages now go to them: `#ai`, `#board`, `#background`, `#lab-ui` (`OLD_LINKS` in `build.py`).
+- Shared links show `img/share.jpg`, 1200 by 630, taken from the landing by `tools/share.js`.
