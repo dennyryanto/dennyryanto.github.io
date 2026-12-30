@@ -1586,6 +1586,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *The highlighted step of a diagram is glass (2026-12-30, owner: "let's add glassmorphism to these highlight chips").*
     One shared rule in `kit.py` for every highlighted box, tag and result: clear glass, bright top edge, a warm light in
     its corner, light text. It replaces the solid cream fill. Bars and dots that carry data stay solid.
+  - *The wrist roller is a drum (2026-12-30, owner: "doesn't look like a roller, maybe darken the edges").* Ridges are placed
+    by the sine of their angle and lit by how far they face the light, so both sides crowd and go dark; dragging turns
+    the drum (`kit.py`, the resting state is in `gen_room.py`).
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

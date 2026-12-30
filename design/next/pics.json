@@ -21,8 +21,8 @@
  },
  "crew": {
   "file": "img/crew.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "wall": {
   "file": "img/wall.jpg",
@@ -481,8 +481,8 @@
  },
  "kitchen-hero": {
   "file": "img/kitchen-hero.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "dash-hero": {
   "file": "img/dash-hero.jpg",

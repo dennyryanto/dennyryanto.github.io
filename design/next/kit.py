@@ -905,7 +905,16 @@ JS = r"""
   if (!dial || !ins.length) return;
   const STEP = 30; let turn = 0, from = null, moved = 0, acc = 0, roll = 0;
   const at = () => Math.max(0, ins.findIndex((i) => i.checked));
-  const show = () => dial.style.setProperty('--t', turn + 'px');
+  // the ridges sit evenly around a drum: each is placed by the sine of its angle and lit by how far it faces the light
+  const face = dial.querySelector('i'), H = Math.PI / 2, D = Math.PI / 16, calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let seen = 0, raf = 0;
+  const RIDGE = [[0, 226, 226, 231], [.34, 168, 169, 176], [.5, 84, 85, 91], [.56, 13, 14, 16], [.98, 26, 27, 30]];
+  const draw = () => { const t = seen / (dial.offsetWidth / 2 || 1), out = [];
+    for (let k = Math.ceil((-H - t) / D) - 1; k * D + t < H; k++) for (const [o, r, g, b] of RIDGE) { const a = (k + o) * D + t; if (a < -H || a > H) continue;
+      const s = .05 + .95 * Math.pow(Math.max(0, Math.cos(a + .22)), 1.15) * Math.pow(Math.max(0, Math.cos(a)), .35);
+      out.push(`rgb(${Math.round(r * s)},${Math.round(g * s)},${Math.round(b * s)}) ${(50 + 50 * Math.sin(a)).toFixed(2)}%`); }
+    face.style.background = `linear-gradient(90deg,${out.join(',')})`; };
+  const run = () => { const d = turn - seen; seen = from !== null || calm || Math.abs(d) < .3 ? turn : seen + d * .22; draw(); raf = seen === turn ? 0 : requestAnimationFrame(run); };
+  const show = () => { if (!raf) raf = requestAnimationFrame(run); };
   const go = (d) => { const n = ins.length, k = ((at() + d) % n + n) % n; ins[k].checked = true; ins[k].dispatchEvent(new Event('change', { bubbles: true })); };
   const step = (d) => { turn += d * STEP; show(); go(d); };
   dial.addEventListener('pointerdown', (e) => { from = e.clientX + e.clientY; moved = 0; acc = 0; dial.classList.add('on'); dial.setPointerCapture(e.pointerId); });
