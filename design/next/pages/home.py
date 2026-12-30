@@ -3,12 +3,13 @@ import folds
 
 DASH = ("Dash and Lumio", "dash", "night", "left", "58%", "The product company I founded. Restaurant ordering across 30+ chains, and signage screens across 150+ locations.",
         "Founder and director, VP of Design, 2016 to 2024", "The Dash table menu on a tablet, leaning on a concrete wall above a bench, in warm evening light")
-REST = [("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "My own product, 2025 to now"),
-        ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Client work as an independent consultant, 2025 to now"),
+CHRONA = ("Chrona", "chrona-hero", "day", "left", "62%", "A social calendar that finds when your friends are free, and drafts the plan.",
+          "Co-founder, 2025 to now", "The Chrona day view on a phone, with a suggested birthday brunch at the top, leaning on a concrete wall above a block, in late sun")
+REST = [("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Client work as an independent consultant, 2025 to now"),
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
 
 
-PICS = {"Chrona": ("stageshow/posters/ai-chrona-compact.webp", "50% 22%"), "Decision desk": ("img/desk.jpg", "45% 62%"),
+PICS = {"Decision desk": ("img/desk.jpg", "45% 62%"),
         "Appsindo": ("img/ap-genki.jpg", "50% 50%")}
 
 
@@ -23,8 +24,8 @@ def apply(L):
     L.bar = site_bar
     # Dash and Lumio moves up from the list to a band of its own once its room is rendered
     if "band-dash" in L.PICS and not any(r[1] == "dash" for r in L.ROOMS):
-        L.ROOMS.insert(2, DASH)
-        L.BAND["dash"] = "34cqw"
+        L.ROOMS.insert(2, DASH); L.ROOMS.insert(3, CHRONA)
+        L.BAND["dash"], L.BAND["chrona-hero"], L.VEIL["chrona-hero"] = "34cqw", "40cqw", ".4"
         L.REST[:] = REST
     else:
         L.REST[:] = [r for r in L.REST if r[0] == "Dash and Lumio"] + REST

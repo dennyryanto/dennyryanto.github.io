@@ -49,7 +49,7 @@ ROOMS = [("LinkAja", "linkaja", "day", "left", "68%", "Self-service flows cut cu
           "Lab", "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall")]
 REST = [("Dash and Lumio", "The product company I founded. Dash is a restaurant ordering platform, live across 30+ chains with about 200,000 diners a month. Lumio turns signage screens into revenue across 150+ locations.",
          "Founder and director, VP of Design, 2016 to 2024. From 2021 I switched to advisory roles, as commissioner on its board."),
-        ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "My own product, 2025 to now"),
+        ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "Co-founder, 2025 to now"),
         ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Client work as an independent consultant, 2025 to now"),
         ("Hardware builds", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Lab"),
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
@@ -267,7 +267,7 @@ def page():
 </div>'''
 
 
-FOOT = [("Work", [("LinkAja", "linkaja.html"), ("Komunal", "komunal.html"), ("Dash and Lumio", "dash-lumio.html"), ("Decision desk and Chrona", "ai.html")]),
+FOOT = [("Work", [("LinkAja", "linkaja.html"), ("Komunal", "komunal.html"), ("Dash and Lumio", "dash-lumio.html"), ("Decision desk", "ai.html"), ("Chrona", "chrona.html")]),
         ("Lab", [("Restaurant OS", "restaurant-os.html"), ("Space station", "space-station.html"), ("All builds", "lab.html")]),
         ("About", [("Timeline", "about.html#timeline"), ("Earlier work", "about.html#earlier-work"), ("Capabilities", "about.html#capabilities"), ("Clients", "about.html#clients")])]
 

@@ -32,7 +32,8 @@ SIZE = (2400, 1500)
 # the wall on the left. shot band-<room>; each gives the lens, and how far the view is moved sideways and up (in frame widths)
 BAND = (3600, 1200)
 BANDS = {"kitchen": (56, -.17, 0), "crew": (60, -.22, -.05), "linkaja": (60, -.12, -.03), "komunal": (61, -.14, 0),
-         "dash": (45, -.16, .017), "brief": (58, -.255, -.02), "shoe": (74, -.185, -.02), "cockpit": (61, -.20, 0)}
+         "dash": (45, -.16, .017), "brief": (58, -.255, -.02), "shoe": (74, -.185, -.02), "cockpit": (61, -.20, 0),
+         "chrona": (61, -.20, 0)}
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
           "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.206, 1.654, .0),     # the flat pass screen, taken from the lab's own page at 1366 by 1024
@@ -43,6 +44,7 @@ SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4
           # e-ink: no light of its own, ink on paper that the room lights (paper below); drawn by design/next/tools/eink.py
           "brief": ("brief-1", 2.0, 1.2, .0), "shoe": ("shoe-label", 1.3, .78, .0)}
 PAPER = {"brief", "shoe"}
+SCREEN["cmagic"] = ("chrona-magic", .71, 1.581, .088)     # Chrona, its Today screen in a magic moment, from the mockup
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -433,13 +435,14 @@ def window(d, patch, far=90):
 # and up by that share of the frame without turning it (the kitchen's niche goes right, so a headline has the wall on the left);
 # "off", "to" and "lens" stand the camera somewhere else
 VIEWS = {"kitchenside": ("kitchen", dict(shift=(-.2, 0))), "dashside": ("dash", dict(shift=(-.12, 0))),
-         "deskside": ("desk", dict(shift=(-.2, 0))), "cockpitside": ("cockpit", dict(shift=(-.13, 0)))}
+         "deskside": ("desk", dict(shift=(-.2, 0))), "cockpitside": ("cockpit", dict(shift=(-.13, 0))),
+         "chronaside": ("chrona", dict(shift=(-.13, 0)))}
 ROOMS = {  # scene: the screen it shows, and whether it is day
     "linkaja": ("phone", True), "komunal": ("komunal", True), "kitchen": ("kitchen", False), "crew": ("wide", False),
     "medic": ("medic", False), "suit": ("suit", False),                           # the same long wall as crew, the camera moves
     "fire": ("fire", False),                                                      # the crew wall in an alarm: same spot, same camera, the warm light turned low
     "door": (None, False), "doorday": (None, True),
-    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False), "brief": ("brief", True), "shoe": ("shoe", False),   # on the table, on the bench, against the pier
+    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False), "brief": ("brief", True), "shoe": ("shoe", False), "chrona": ("cmagic", True),   # on the table, on the bench, against the pier
     # places with no work in them yet, to show the set: where each remaining project will stand
     "bench": (None, True), "pier": (None, True), "steps": (None, True), "table": (None, True), "recesses": (None, True),
     "doorstep": (None, True)}
@@ -510,13 +513,15 @@ def room(kind):
         box(-30, 30, -1.5, -.01, .5, .9, WALL, .014, 2, "ledge"); up, lean = .9, 9
     if kind == "brief":                                                           # a low block beside a bed that is not in the picture
         box(-1.75, 1.75, -1.9, -.03, 0, 1.3, WALL, .014, 2, "block"); up, lean = 1.3, 9
+    if kind == "chrona":                                                          # a free-standing block in front of the wall, the phone leaning on the wall behind it
+        box(-1.5, 1.5, -1.5, -.03, 0, .72, WALL, .014, 2, "block"); up, lean = .72, 9
     root = mid = None; w = 2.4
     if k:
         root, mid, H = panel(k, GRAPHITE, lean, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
     cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62),
             "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84),
             "dash": ((5.4, -10.6, 2.7), 70), "desk": ((-6.4, -12.0, 1.3), 62), "cockpit": ((4.0, -8.9, .55), 70),
-            "brief": ((-4.6, -9.4, 1.5), 90), "shoe": ((3.7, -8.4, 1.15), 104)}
+            "brief": ((-4.6, -9.4, 1.5), 90), "chrona": ((4.6, -8.8, 1.1), 80), "shoe": ((3.7, -8.4, 1.15), 104)}
     cams["fire"] = cams["crew"]
     if k:
         off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
@@ -524,6 +529,7 @@ def room(kind):
         if kind == "komunal": target = mid + Vector((-.5, 0, .1))
         if kind == "linkaja": target = mid + Vector((-.6, 0, .25))
         if kind == "brief": target = mid + Vector((.1, 0, .12))
+        if kind == "chrona": target = mid + Vector((0, 0, .1))
         if kind == "shoe": target = mid + Vector((-.12, 0, .10))
         if kind == "suit": target = mid + Vector((-1.1, 0, .2))                   # the panel sits right of centre, the label goes left
         cam = dict(cam=target + Vector(off), to=target, lens=lens, focus=mid, f=40)
@@ -547,6 +553,10 @@ def room(kind):
             window(d, [(-1.5, -40), (3.3, -40), (3.3, 3.25), (-1.5, 3.25)]); t = 9.0 / d.y
             unseen(box(1.62 - d.x * t, 1.78 - d.x * t, -9.02, -8.98, -9 - d.z * t, 9 - d.z * t, GRAPHITE, 0, name="bar"))
             area((-6, -9, 3), (0, 0, 1), 8, 6, 120, (.90, .94, 1))
+        elif kind == "chrona":                                                    # late sun, low from the left, so the phone throws a long shadow along the wall
+            d = Vector((.80, .44, -.33)).normalized(); sun(d, 5.4, (1, .80, .58), .7)
+            window(d, [(-1.2, -40), (2.6, -40), (2.6, 3.5), (-1.2, 3.5)])
+            area((-6, -9, 4), (0, 0, 1.4), 8, 6, 80, (.88, .93, 1))
         else:
             d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
             window(d, [(-1.9, -40), (40, -40), (40, 16), (-.7, 16)])

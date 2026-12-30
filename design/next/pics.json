@@ -524,11 +524,6 @@
   "w": 1920,
   "h": 1200
  },
- "lab-shoe": {
-  "file": "img/lab-shoe.jpg",
-  "w": 2400,
-  "h": 1500
- },
  "lab-face1": {
   "file": "img/lab-face1.webp",
   "w": 3200,
@@ -549,11 +544,6 @@
   "w": 3600,
   "h": 1200
  },
- "band-cockpit": {
-  "file": "img/band-cockpit.jpg",
-  "w": 3600,
-  "h": 1200
- },
  "ap-mata2": {
   "file": "img/ap-mata2.jpg",
   "w": 3000,
@@ -561,6 +551,101 @@
  },
  "lab-brief": {
   "file": "img/lab-brief.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "ch-replies": {
+  "file": "img/ch-replies.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-nlfield": {
+  "file": "img/ch-nlfield.webp",
+  "w": 1630,
+  "h": 341
+ },
+ "ch-nudge": {
+  "file": "img/ch-nudge.webp",
+  "w": 1440,
+  "h": 554
+ },
+ "ch-overlap": {
+  "file": "img/ch-overlap.webp",
+  "w": 1730,
+  "h": 841
+ },
+ "ch-birthday": {
+  "file": "img/ch-birthday.webp",
+  "w": 1520,
+  "h": 451
+ },
+ "ch-circlerow": {
+  "file": "img/ch-circlerow.webp",
+  "w": 1630,
+  "h": 321
+ },
+ "ch-planned": {
+  "file": "img/ch-planned.webp",
+  "w": 1490,
+  "h": 380
+ },
+ "lab-shoe": {
+  "file": "img/lab-shoe.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "band-chrona-hero": {
+  "file": "img/band-chrona-hero.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "band-cockpit": {
+  "file": "img/band-cockpit.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "ch-ask": {
+  "file": "img/ch-ask.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-today": {
+  "file": "img/ch-today.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-circle": {
+  "file": "img/ch-circle.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-invites": {
+  "file": "img/ch-invites.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-pulse": {
+  "file": "img/ch-pulse.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-week": {
+  "file": "img/ch-week.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-month": {
+  "file": "img/ch-month.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-compose": {
+  "file": "img/ch-compose.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "chrona-hero": {
+  "file": "img/chrona-hero.jpg",
   "w": 2400,
   "h": 1500
  }

@@ -24,11 +24,11 @@ L.PICS = K.Pics({k: v["file"] for k, v in PICS.items()})     # the generators no
 K.PICS, K.SIZES = L.PICS, {k: (v["w"], v["h"]) for k, v in PICS.items()}
 
 # the order of the projects: each page ends with a door to the next one, and the last leads back to the first
-ORDER = ["linkaja", "komunal", "dash-lumio", "ai", "restaurant-os", "space-station", "lab"]
+ORDER = ["linkaja", "komunal", "dash-lumio", "ai", "chrona", "restaurant-os", "space-station", "lab"]
 # what the landing and the generators' own links point at, as real pages
 LINKS = {"#linkaja-case": "linkaja.html", "#komunal-case": "komunal.html", "#dash-and-lumio-case": "dash-lumio.html",
-         "#restaurant-os-case": "restaurant-os.html", "#space-station-case": "space-station.html",
-         "#dash-and-lumio": "dash-lumio.html", "#chrona": "ai.html#chrona", "#decision-desk": "ai.html#decision-desk",
+         "#restaurant-os-case": "restaurant-os.html", "#space-station-case": "space-station.html", "#chrona-case": "chrona.html",
+         "#dash-and-lumio": "dash-lumio.html", "#chrona": "chrona.html", "#decision-desk": "ai.html#decision-desk",
          "#hardware-builds": "lab.html", "#lab-builds": "lab.html", "#appsindo": "about.html#earlier-work", "#about-page": "about.html"}
 SITE_URL = "https://dennyryanto.github.io/"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'

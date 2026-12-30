@@ -2407,3 +2407,10 @@ those before continuing. Resume from here.
     (`animation-timeline: view()`). Don't pause or override them.
   - The site CSS targets `[data-r~="stat-row"] > div`, so new index cells that
     are `<a>` need their own container-query rules.
+
+### Chrona has its own page (new site)
+Chrona moved off the Decision desk page to `pages/chrona.py`, and up from "More work" to a band of the landing. Screens come from the product's own
+(private) repository: the store screens and the single pieces of the landing page, copied into `worlds/screens/chrona-*.png` and `next/shots/chrona/`. Words come from its
+public landing page; strategy, research and team notes stay out. The 60% and 40% figures are targets and say so. The render is one phone on a block in late sun:
+a version with three phones on steps was dropped in review ("looks weird compared to the existing other apps"), so every app keeps one screen and one simple place to stand.
+Role is "Co-founder" everywhere (owner, 2026-12-30). One circle in the mockup carries a partner's name, so the site's screens say "Studio"; they were shot from the mockup with that word swapped at capture.
