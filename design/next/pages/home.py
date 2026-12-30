@@ -8,7 +8,12 @@ REST = [("Chrona", "A social calendar that drafts the plan for you, built with m
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
 
 
+PICS = {"Chrona": ("stageshow/posters/ai-chrona-compact.webp", "50% 16%"), "Decision desk": ("img/desk.jpg", "45% 62%"),
+        "Lab builds": ("img/cockpit.jpg", "62% 55%"), "Appsindo": ("img/ap-genki.jpg", "50% 50%")}
+
+
 def apply(L):
+    L.REST_PICS.update(PICS)
     bar = L.bar
     if getattr(bar, "site", False): return
 
@@ -115,6 +120,19 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){"
        "html.js .me-badge{opacity:1;transform:none;animation:badge-slide linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}"
        "@keyframes badge-slide{0%{opacity:0;translate:min(46cqw,420px) 0;rotate:5deg}35%{opacity:1}100%{opacity:1;translate:0 0;rotate:0deg}}"
+       # a teaser picture for each row of the list of more work. Where there is a pointer it slides in from the right as the row is
+       # pointed at, over the line of dates; on a touch screen or a narrow window it is a small picture beside the name
+       ".rest-pic{flex:0 0 92px;order:-1;align-self:center;height:60px;border-radius:10px;overflow:hidden;background:#1B1A19;box-shadow:0 0 0 1px rgba(255,255,255,.12)}"
+       ".rest-pic img{display:block;width:100%;height:100%;object-fit:cover}.rest-row > span:first-of-type{flex-basis:150px !important}"
+       "@media (hover: hover) and (pointer: fine){@container (min-width: 981px){#more{overflow-x:clip}.rest-row > span:first-of-type{flex-basis:260px !important}"
+       ".rest-row:hover,.rest-row:focus-visible{background:none !important;box-shadow:none !important;clip-path:none !important;z-index:2}"
+       ".rest-row::before{content:\"\";position:absolute;inset:0 -100vmax;background:rgba(255,255,255,.07);opacity:0;transition:opacity .2s ease;pointer-events:none}"
+       ".rest-row:hover::before,.rest-row:focus-visible::before{opacity:1}"
+       ".rest-row > span:nth-of-type(3){transition:opacity .25s ease}.rest-row:hover > span:nth-of-type(3),.rest-row:focus-visible > span:nth-of-type(3){opacity:0}"
+       ".rest-pic{position:absolute;right:60px;top:50%;width:312px;height:196px;border-radius:14px;opacity:0;translate:56px -50%;rotate:3deg;pointer-events:none;"
+       "box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.6);transition:opacity .25s ease,translate .5s cubic-bezier(.2,.8,.2,1),rotate .5s cubic-bezier(.2,.8,.2,1)}"
+       ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1;translate:0 -50%;rotate:-1.5deg}}}"
+       "@media (prefers-reduced-motion: reduce){.rest-pic{transition:opacity .2s ease !important;rotate:0deg !important}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")

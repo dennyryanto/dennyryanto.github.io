@@ -1529,6 +1529,11 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     years, a chevron at the end. Jobs still running fade out to the right. The phone list is unchanged. The bar's
     start-up lost its clip and blur, which made the shadow pop in: each piece now only fades in and settles 10px. The
     headline's depth is pushed straight down, with no sideways offset, so the letters are seen head on.
+  - *Teasers on the list of more work, download sign on the resume (2026-12-30, owner).* Each row of "More work" has a
+    picture (`PICS` in `pages/home.py`, taken from pictures already on the site). With a pointer on a wide window it
+    slides in from the right as the row is pointed at or focused, over the line of dates, which fades. On a touch screen
+    or a narrow window, where nothing can be pointed at, it is a small picture beside the name. The resume button shows
+    an arrow into a tray; the plain down arrow is kept for "See the work".
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

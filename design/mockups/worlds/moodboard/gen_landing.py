@@ -211,13 +211,16 @@ def band(i, n, name, pic, t, side, px, what, who, alt):
 </a>'''
 
 
+REST_PICS = {}      # a teaser picture for a row of the list: name -> (file, the part of it to show)
+
+
 def page():
     rooms = "\n".join(band(i, len(ROOMS), *r) for i, r in enumerate(ROOMS))
     rest = "\n".join(f'''<a class="rest-row" href="#{n.lower().replace(" ", "-")}" style="position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 44px 22px 0; border-top: 1px solid {RULE}; color: inherit; text-decoration: none">
 <span style="flex: 1 1 260px; {H["row"]}">{n}</span>
 <span style="flex: 2 1 320px; font-size: 20px; line-height: 1.4">{e(what)}</span>
 <span style="flex: 1 1 240px; font-size: 16px; line-height: 1.4; color: {MUTED}">{e(who)}</span>
-{icon("go")}
+{icon("go")}{f'<span class="rest-pic" aria-hidden="true"><img src="{REST_PICS[n][0]}" alt="" loading="lazy" decoding="async" style="object-position: {REST_PICS[n][1]}"></span>' if n in REST_PICS else ""}
 </a>''' for n, what, who in REST)
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
     return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2, --f0, --f1, --f2, --f3, --f4, --f5, --f6">
