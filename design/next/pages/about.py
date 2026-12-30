@@ -16,7 +16,7 @@ OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue d
        ("ap-summarecon", "Summarecon Malls", "A receipt-to-points rewards app, removing on-site queues and adding spend insights for the malls.",
         "Three phone screens of a mall rewards app: a member card, a list of receipts and one receipt"),
        ("ap-mata2", "MATA2", "Cinema schedules, reviews and ticketing in one app, praised by local tech press.",
-        "Three dark phone screens of a cinema app: a film with its poster, the showtimes at three cinemas, and a paid ticket")]
+        "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, the showtimes at three cinemas, and a paid ticket")]
 
 
 def earlier():
