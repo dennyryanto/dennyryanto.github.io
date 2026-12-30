@@ -10,9 +10,9 @@ YEARS = K.fig("Jul 2011 to now",
                          ("2025-11", None, "Independent", "Product and AI Design Consultant", "Product and AI design consulting for businesses and design teams.", "ai.html")], 2011, 2027), "")
 
 OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue display, manager and mobile reservations for peak-hour demand.",
-        "A yellow kiosk screen that asks for the number of customers, beside a printed queue ticket"),
+        "A tablet with a yellow screen that asks for the number of customers, beside a thermal printer with a queue ticket coming out"),
        ("ap-foodhall", "Foodhall", "Self-service grocery: customer app, kiosk, runner and pickup modules for checkout without queues.",
-        "Five phone screens of a grocery app: the shop, a basket, a barcode scan, feedback and an order"),
+        "A self-checkout kiosk with three products in the basket and the total to pay, beside a phone that shows the order being prepared"),
        ("ap-summarecon", "Summarecon Malls", "A receipt-to-points rewards app, removing on-site queues and adding spend insights for the malls.",
         "Three phone screens of a mall rewards app: a member card, a list of receipts and one receipt"),
        ("ap-mata2", "MATA2", "Cinema schedules, reviews and ticketing in one app, praised by local tech press.",

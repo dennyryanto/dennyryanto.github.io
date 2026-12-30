@@ -374,11 +374,6 @@
   "w": 1170,
   "h": 2532
  },
- "ap-foodhall": {
-  "file": "img/ap-foodhall.jpg",
-  "w": 924,
-  "h": 518
- },
  "ap-summarecon": {
   "file": "img/ap-summarecon.jpg",
   "w": 924,
@@ -451,8 +446,8 @@
  },
  "dash": {
   "file": "img/dash.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "lg-rainbow": {
   "file": "img/lg-rainbow.svg",
@@ -481,8 +476,8 @@
  },
  "dash-hero": {
   "file": "img/dash-hero.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "desk-hero": {
   "file": "img/desk-hero.jpg",
@@ -536,6 +531,11 @@
  },
  "ap-genki": {
   "file": "img/ap-genki.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-foodhall": {
+  "file": "img/ap-foodhall.jpg",
   "w": 3000,
   "h": 1680
  }
