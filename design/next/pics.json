@@ -1,8 +1,8 @@
 {
  "door": {
   "file": "img/door.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "linkaja": {
   "file": "img/linkaja.jpg",
@@ -16,8 +16,8 @@
  },
  "kitchen": {
   "file": "img/kitchen.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "crew": {
   "file": "img/crew.jpg",
