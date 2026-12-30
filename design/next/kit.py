@@ -111,11 +111,11 @@ DEMOS = {  # the looping demos (design/stageshow): design sizes, the width under
     "linkaja-home": ((358, 736), (358, 736), 0, "The LinkAja home screen as it ships today, from a screenshot of the live app"),
     "komunal-shipped-flow": ((820, 750), (358, 736), 620, "A deposit placed in the DepositoBPR app, from the product list to the success screen"),
     "ai-decision-desk": ((1064, 520), (358, 560), 640, "A workflow run, from four data sources to a reorder decision ready to approve"),
-    "ai-chrona": ((560, 790), (358, 570), 540, "Chrona drafts and sends a birthday brunch plan in two taps"),
+    "ai-chrona": ((560, 790), (358, 736), 540, "Chrona drafts and sends a birthday brunch plan in two taps"),
 }
 
 
-BARE = {"linkaja-routing": ("cut", "cut"), "komunal-shipped-flow": ("whole", "whole"), "ai-decision-desk": (None, "cut"), "ai-chrona": ("cut", "cut"),
+BARE = {"linkaja-routing": ("cut", "cut"), "komunal-shipped-flow": ("whole", "whole"), "ai-decision-desk": (None, "cut"), "ai-chrona": ("whole", "whole"),
         "linkaja-home": ("whole", "whole")}
 FADE = "linear-gradient(#000 calc(100% - 88px),rgba(0,0,0,0))"
 

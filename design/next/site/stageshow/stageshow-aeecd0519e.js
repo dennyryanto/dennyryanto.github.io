@@ -8209,14 +8209,14 @@ const jf = [
   { name: "Aulia", line: "turns 30", src: mf },
   { name: "Laurens", line: "free 11:00–13:00", src: vf },
   { name: "Putri", line: "free all day", src: yf }
-], Ar = { strokeWidth: 2 }, Bi = { wide: { x: 500, y: 560 }, compact: { x: 342, y: 330 } };
+], Ar = { strokeWidth: 2 }, Bi = { wide: { x: 500, y: 560 }, compact: { x: 342, y: 428 } };
 function Sf() {
   return /* @__PURE__ */ l.jsx(
     Nr,
     {
       width: 560,
       height: 790,
-      compact: { below: 540, width: 358, height: 570 },
+      compact: { below: 540, width: 358, height: 736 },
       initial: xf,
       poster: wf,
       script: kf,

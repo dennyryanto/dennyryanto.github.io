@@ -41,6 +41,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /* the current link, once the script runs: one lens of clear glass that travels between the links (NAV_JS). Without the script the
    links keep the filled mark of the scroll timeline below. bar-gl is the same lens drawn by lens/lens.js when it has loaded */
 .bar-lens{position:absolute;z-index:0;left:0;top:4px;bottom:4px;width:var(--w,0px);translate:var(--x,0px) 0;border-radius:999px;pointer-events:none;background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.3);transition:translate .6s cubic-bezier(.3,1.4,.5,1),width .6s cubic-bezier(.3,1.4,.5,1),opacity .3s ease}
+.bar-links.fit{overflow:clip}
 .bar-gl{position:absolute;z-index:0;left:0;top:0;pointer-events:none}
 .lens-gl .bar-lens{background:none;box-shadow:none}
 .bar-links.lens-on a{position:relative;z-index:1;animation:none;background:none;color:rgba(244,238,228,.74);transition:color .3s ease}
@@ -1234,7 +1235,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <dialog class="zoom" aria-label="The screen at full size"><form method="dialog"><button class="rb" aria-label="Close"><svg class="ic ic-x" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg></button></form><div class="zoom-pan"><img alt=""></div></dialog>
 </div>
 <script>
-window.SS = {"js": "stageshow/stageshow-fbf0704711.js", "css": "stageshow/stageshow-0f6519a600.css"};
+window.SS = {"js": "stageshow/stageshow-aeecd0519e.js", "css": "stageshow/stageshow-6dc00fef2f.css"};
 (() => { const S = { raf: 0 };
 const sc = () => {
 if (S.sraf || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
@@ -1386,18 +1387,20 @@ const lens = document.createElement('i'); lens.className = 'bar-lens'; lens.setA
 nav.classList.add('lens-on');
 const secs = links.map((a, i) => [...document.querySelectorAll('.c' + i)]);
 let cur = -2, gl = null, raf = 0;
+// when every link fits, the row cannot scroll at all: the moving lens overshoots the last link and must not be able to push the words aside
+const fits = () => { const z = links[links.length - 1]; return z.offsetLeft + z.offsetWidth <= nav.clientWidth + 1; };
 const place = (jump) => { const a = links[cur];
 if (!a) { lens.style.opacity = 0; if (gl) gl.to(null); return; }
 if (jump) lens.style.transition = 'none';
 lens.style.setProperty('--x', a.offsetLeft + 'px'); lens.style.setProperty('--w', a.offsetWidth + 'px'); lens.style.opacity = '';
 if (jump) { lens.getBoundingClientRect(); lens.style.transition = ''; }
 if (gl) gl.to(a.offsetLeft, a.offsetWidth, jump);
-if (nav.scrollWidth > nav.clientWidth + 2) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: still || jump ? 'auto' : 'smooth' }); };
+if (fits()) nav.scrollLeft = 0; else nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: still || jump ? 'auto' : 'smooth' }); };
 const pick = () => { const m = window.innerHeight / 2; let n = -1;
 secs.forEach((els, i) => els.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top <= m && r.bottom > m) n = i; }));
 if (n === cur) return;
 const first = cur === -2; cur = n; links.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); place(first); };
-const more = () => nav.classList.toggle('more', nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 6);
+const more = () => { nav.classList.toggle('fit', fits()); nav.classList.toggle('more', !fits() && nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 6); };
 nav.addEventListener('scroll', more, { passive: true }); window.addEventListener('resize', more); more(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { more(); place(true); });
 const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
 window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', () => { on(); place(true); });

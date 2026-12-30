@@ -1560,6 +1560,12 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     left, so the button returns to that place in the list; arriving from elsewhere it opens the list at its top. The
     dial on the wrist computer is a real control now: drag it, roll the wheel over it, press it or use the arrow keys,
     and its ridges run past as the pages change. The row of page names stays under it as the labelled way in.
+  - *Chrona shows the whole phone, and the bar's links cannot be pushed aside (2026-12-30, owner).* The narrow design
+    of the Chrona demo cut the phone above its first row and faded its foot; it is 358 by 736 now with the whole phone
+    in it (`design/stageshow/components/ai-chrona`, poster rebuilt). The bundle in `next/site/stageshow` was rebuilt
+    from that source; the live site's `assets/stageshow` was left alone and picks the change up at its next build.
+    In the bar, the row of links is clipped rather than scrollable whenever every link fits (`.fit`), so the lens
+    overshooting the last link can no longer scroll the words out of the pill.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
