@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lab, concepts and R&amp;D made with Claude Code. Denny Ryanto</title>
-<meta name="description" content="Concepts and R&amp;D made with Claude Code: a restaurant OS, screens for a space station, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.">
+<meta name="description" content="Concepts and R&amp;D made with Claude Code: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.">
 <meta name="theme-color" content="#0E0E0D">
 <link rel="canonical" href="https://dennyryanto.github.io/lab.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lab, concepts and R&amp;D made with Claude Code. Denny Ryanto">
-<meta property="og:description" content="Concepts and R&amp;D made with Claude Code: a restaurant OS, screens for a space station, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.">
+<meta property="og:description" content="Concepts and R&amp;D made with Claude Code: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.">
 <meta property="og:url" content="https://dennyryanto.github.io/lab.html">
 <meta property="og:site_name" content="Denny Ryanto">
 <meta property="og:image" content="https://dennyryanto.github.io/img/cockpit-hero.jpg">
@@ -793,6 +793,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}
 .lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}
 .lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}
+.lab-cards.six{row-gap:clamp(36px,4cqw,56px)}
 .lab-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}.lab-cards.two .lab-pic{aspect-ratio:16 / 10}
 @container (max-width: 860px){.lab-cards,.lab-cards.two{grid-template-columns:minmax(0,1fr);gap:36px}.lab-cards .lab-pic,.lab-cards.two .lab-pic{aspect-ratio:3 / 2}}
 .cr-wide{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:28px}.cr-rows{border-bottom:1px solid #2B2927}
@@ -974,7 +975,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </div>
 <div style="padding: 4px 0">
 <dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">Builds</dt>
-<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Five</dd>
+<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Six</dd>
 </div>
 <div style="padding: 4px 0">
 <dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">When</dt>
@@ -991,7 +992,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </header>
 <main id="main">
 <section class="lead-in" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)" aria-label="Summary">
-<p class="lead-p">Five builds so far. Restaurant OS and Space station have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.</p>
+<p class="lead-p">Six builds so far. Restaurant OS, Space station and Acme Deposito have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.</p>
 <div class="lead-grid">
 
 
@@ -999,18 +1000,18 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </section>
 <section id="builds" aria-labelledby="builds-h" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px); padding-bottom: clamp(72px, 9cqw, 136px)">
 <h2 id="builds-h" class="vh">All lab builds</h2>
-<div class="lab-cards two">
+<div class="lab-cards six">
 <a class="lab-card see" href="restaurant-os.html" style="--d: 0"><span class="lab-pic"><img src="img/kitchen.jpg" alt="A kitchen order screen standing in a lit niche in a dark concrete wall" loading="lazy" style="object-position: 50% 60%"></span>
 <strong>Restaurant OS</strong><span class="lab-line">One restaurant on three screens. The AI proposes, and a person decides.</span></a>
 <a class="lab-card see" href="space-station.html" style="--d: 1"><span class="lab-pic"><img src="img/crew.jpg" alt="A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall" loading="lazy" style="object-position: 20% 90%"></span>
 <strong>Space station</strong><span class="lab-line">Screens for a crew of seven. Each person chooses what the others see.</span></a>
-</div>
-<div class="lab-cards ">
-<a class="lab-card see" href="#daily-brief" style="--d: 0"><span class="lab-pic"><img src="img/lab-brief.jpg" alt="The daily brief on a white e-ink panel, standing on a concrete block in morning sun" loading="lazy" style="object-position: 46% 50%"></span>
+<a class="lab-card see" href="acme-deposito.html" style="--d: 2"><span class="lab-pic"><img src="img/acme-hero.jpg" alt="The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light" loading="lazy" style="object-position: 74% 60%"></span>
+<strong>Acme Deposito</strong><span class="lab-line">A time deposit concept for a folding phone. The layout follows the window, not the device.</span></a>
+<a class="lab-card see" href="#daily-brief" style="--d: 3"><span class="lab-pic"><img src="img/lab-brief.jpg" alt="The daily brief on a white e-ink panel, standing on a concrete block in morning sun" loading="lazy" style="object-position: 46% 50%"></span>
 <strong>Garmin daily brief</strong><span class="lab-line">A 7.5″ e-ink athlete panel on my nightstand, fed by my live Garmin data.</span></a>
-<a class="lab-card see" href="#shoe-tracker" style="--d: 1"><span class="lab-pic"><img src="img/lab-shoe.jpg" alt="A small white e-ink label standing on a concrete ledge, showing 342 km for one pair of shoes" loading="lazy" style="object-position: 56% 50%"></span>
+<a class="lab-card see" href="#shoe-tracker" style="--d: 4"><span class="lab-pic"><img src="img/lab-shoe.jpg" alt="A small white e-ink label standing on a concrete ledge, showing 342 km for one pair of shoes" loading="lazy" style="object-position: 56% 50%"></span>
 <strong>Shoe tracker</strong><span class="lab-line">One e-ink shelf label per running shoe: mileage, life used and last run.</span></a>
-<a class="lab-card see" href="#cockpit" style="--d: 2"><span class="lab-pic"><img src="img/cockpit.jpg" alt="The cockpit concept&#x27;s home screen on a phone, leaning on a concrete pier" loading="lazy" style="object-position: 66% 55%"></span>
+<a class="lab-card see" href="#cockpit" style="--d: 5"><span class="lab-pic"><img src="img/cockpit.jpg" alt="The cockpit concept&#x27;s home screen on a phone, leaning on a concrete pier" loading="lazy" style="object-position: 66% 55%"></span>
 <strong>Cockpit</strong><span class="lab-line">A concept in four screens. What if Garmin Connect read like a cockpit?</span></a>
 </div>
 </section>
@@ -1182,7 +1183,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="fc-plate see">
 <div class="fc-say"><p style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(26px, 3.5cqw, 50px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance">Open to a Head or AVP of Product Design role in Jakarta.</p><p class="fc-why">A role where design owns outcomes, across fintech, platform or consumer products.</p></div>
 <nav aria-label="All pages" class="fc-nav"><ul class="ft-cols">
-<li><p>Work</p><ul><li><a href="linkaja.html">LinkAja</a></li><li><a href="komunal.html">Komunal</a></li><li><a href="dash-lumio.html">Dash and Lumio</a></li><li><a href="ai.html">Decision desk</a></li><li><a href="chrona.html">Chrona</a></li></ul></li><li><p>Lab</p><ul><li><a href="restaurant-os.html">Restaurant OS</a></li><li><a href="space-station.html">Space station</a></li><li><a href="lab.html">All builds</a></li></ul></li><li><p>About</p><ul><li><a href="about.html#timeline">Timeline</a></li><li><a href="about.html#earlier-work">Earlier work</a></li><li><a href="about.html#capabilities">Capabilities</a></li><li><a href="about.html#clients">Clients</a></li></ul></li>
+<li><p>Work</p><ul><li><a href="linkaja.html">LinkAja</a></li><li><a href="komunal.html">Komunal</a></li><li><a href="dash-lumio.html">Dash and Lumio</a></li><li><a href="ai.html">Decision desk</a></li><li><a href="chrona.html">Chrona</a></li></ul></li><li><p>Lab</p><ul><li><a href="restaurant-os.html">Restaurant OS</a></li><li><a href="space-station.html">Space station</a></li><li><a href="acme-deposito.html">Acme Deposito</a></li><li><a href="lab.html">All builds</a></li></ul></li><li><p>About</p><ul><li><a href="about.html#timeline">Timeline</a></li><li><a href="about.html#earlier-work">Earlier work</a></li><li><a href="about.html#capabilities">Capabilities</a></li><li><a href="about.html#clients">Clients</a></li></ul></li>
 </ul></nav>
 <div class="fc-ways"><div class="fc-mail"><a class="fc-way" href="mailto:denny.ryanto@gmail.com"><span class="fc-n">Email</span><span class="fc-note">denny.ryanto@gmail.com</span><svg class="ic ic-mail" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3"/></svg></a><button type="button" class="rb ft-copy" data-copy="denny.ryanto@gmail.com" aria-label="Copy the address" data-tip="Copy the address"><svg class="ic ic-copy" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h6A1.5 1.5 0 0 1 16 8.5v6a1.5 1.5 0 0 1-1.500 1.500h-6A1.5 1.5 0 0 1 7 14.500v-6A1.5 1.5 0 0 1 8.500 7ZM4 12.500v-7A1.5 1.5 0 0 1 5.500 4h7"/></svg><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></button></div><a class="fc-way" href="https://linkedin.com/in/denny-ryanto"><span class="fc-n">LinkedIn</span><span class="fc-note">denny-ryanto</span><svg class="ic ic-out" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></a><a class="fc-way" href="https://dennyryanto.github.io/denny-ryanto-resume.pdf"><span class="fc-n">Resume</span><span class="fc-note">PDF</span><svg class="ic ic-save" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9M6.2 8.8 10 12.5l3.8-3.7M4 13.5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2"/></svg></a></div>
 </div>

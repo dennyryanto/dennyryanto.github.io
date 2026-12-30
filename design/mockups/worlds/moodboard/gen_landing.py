@@ -268,7 +268,7 @@ def page():
 
 
 FOOT = [("Work", [("LinkAja", "linkaja.html"), ("Komunal", "komunal.html"), ("Dash and Lumio", "dash-lumio.html"), ("Decision desk", "ai.html"), ("Chrona", "chrona.html")]),
-        ("Lab", [("Restaurant OS", "restaurant-os.html"), ("Space station", "space-station.html"), ("All builds", "lab.html")]),
+        ("Lab", [("Restaurant OS", "restaurant-os.html"), ("Space station", "space-station.html"), ("Acme Deposito", "acme-deposito.html"), ("All builds", "lab.html")]),
         ("About", [("Timeline", "about.html#timeline"), ("Earlier work", "about.html#earlier-work"), ("Capabilities", "about.html#capabilities"), ("Clients", "about.html#clients")])]
 
 

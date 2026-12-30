@@ -2469,3 +2469,23 @@ Owner: "Let's ship it". `design/next/tools/golive.py` copies `design/next/site/`
   terminal with the rabbit (`design/sections/egg-matrix.html`), the crab at the footer (`build_hifi.py`). The sources are kept to build from.
 - Old section links that are pages now go to them: `#ai`, `#board`, `#background`, `#lab-ui` (`OLD_LINKS` in `build.py`).
 - Shared links show `img/share.jpg`, 1200 by 630, taken from the landing by `tools/share.js`.
+
+## Acme Deposito in the Lab (2026-12-30)
+
+Built from the brief in pull request 39 (`design/lab-acme-deposito.md` on its own branch), in the new site's system. Page: `design/next/pages/acme_deposito.py`.
+
+- **Where it shows:** a page of its own (`acme-deposito.html`), a card on the Lab page, the third band of the landing's Lab cascade, the footer, and
+  the round of doors (after Space station, before Lab). The Lab now counts six builds; its cards are two rows of three.
+- **Story:** the layout follows the width of the window, never the device. Four parts: on a phone, the rounds of options with the chosen one lit, six ways
+  to hold a folding phone, and working with Claude Code (dated decisions and the rules it works under).
+- **Six ways to hold it** is one drawn device that changes shape, with radio buttons and no script. A ruler under it shows the width left beside the bars
+  (382, 594, 669 or 867 points) against the line at 713. Laptop is the exception to the rule and the page says so.
+- **Pictures:** screens only, never sources or documents. The phone screens and option tiles are captures of the mockups in `acme-deposito`; the status bar
+  above the phone screens is drawn here. The folding phone's screens come from the finished boards (`design/duo-carousel/screens`). Those carry slivers of
+  a device frame and a camera in their corners, so `python3 next/tools/acme.py <acme-deposito folder>` masks them out first. Run it before using a new one.
+- **Not used:** the 3D renders made with Apple's iPhone Duo model, Apple's frames and guideline pictures, and the cover with hands. The render on this page is
+  a plain folding phone modelled in `worlds.py` (`book()`, shots `room-acmeside` and `band-acme`): two leaves, a hinge, no logo and no camera.
+- **Claims:** it is called a concept. No design time is given, because the git history does not show it. "31 tests" is the number that `npm test` ran in that
+  repository on 2026-12-30. The certificate is cut above its bracketed placeholders.
+- **References (ui-catalogue):** the row of device positions under a folding phone by Davyd NRB (x.com/tell_me_mur/status/2101388475513631145), and a panel whose
+  layout follows its width by Alvish (x.com/alvishbaldha/status/2105538797970809133).

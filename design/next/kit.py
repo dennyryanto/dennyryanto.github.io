@@ -406,6 +406,8 @@ CARDS = {
                       "A kitchen order screen standing in a lit niche in a dark concrete wall", "47%"),
     "space-station": ("Space station", "Screens for a crew of seven. Each person chooses what the others see.", "crew",
                       "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall", "29%"),
+    "acme-deposito": ("Acme Deposito", "A time deposit concept for a folding phone. The layout follows the window, not the device.", "acme-hero",
+                      "The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light", "68%"),
     "lab": ("Lab", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "cockpit",
             "The Garmin cockpit concept on a phone, standing against a dark concrete pier, with warm light on the wall behind", "50%"),
 }
@@ -800,6 +802,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic img{{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{{scale:1.045}}
 .lab-card strong{{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}}
 .lab-line{{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}}
+.lab-cards.six{{row-gap:clamp(36px,4cqw,56px)}}
 .lab-cards.two{{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}}.lab-cards.two .lab-pic{{aspect-ratio:16 / 10}}
 @container (max-width: 860px){{.lab-cards,.lab-cards.two{{grid-template-columns:minmax(0,1fr);gap:36px}}.lab-cards .lab-pic,.lab-cards.two .lab-pic{{aspect-ratio:3 / 2}}}}
 .cr-wide{{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:28px}}.cr-rows{{border-bottom:1px solid {L.RULE}}}

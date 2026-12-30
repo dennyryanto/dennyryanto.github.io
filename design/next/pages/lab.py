@@ -2,11 +2,11 @@ import kit as K
 
 import pages.home as H
 
-# every build of the lab in one place: the two with pages of their own, then the three told on this page
+# every build of the lab in one place: the three with pages of their own, then the three told on this page
 INDEX = f'''<section id="builds" aria-labelledby="builds-h" style="{K.PAD}; padding-bottom: clamp(72px, 9cqw, 136px)">
 <h2 id="builds-h" class="vh">All lab builds</h2>
-{K.lab_cards([(K.CARDS[s][0], K.CARDS[s][1], f"img/{K.CARDS[s][2]}.jpg", pos, s + ".html", K.CARDS[s][3]) for s, pos in (("restaurant-os", "50% 60%"), ("space-station", "20% 90%"))], "two")}
-{K.lab_cards([r[:4] + (r[4].replace("lab.html", ""),) + r[5:] for r in H.LAB])}
+{K.lab_cards([(K.CARDS[s][0], K.CARDS[s][1], f"img/{K.CARDS[s][2]}.jpg", pos, s + ".html", K.CARDS[s][3]) for s, pos in (("restaurant-os", "50% 60%"), ("space-station", "20% 90%"))]
+             + [r[:4] + (r[4].replace("lab.html", ""),) + r[5:] for r in H.LAB], "six")}
 </section>'''
 
 NUMBERS = K.lead_grid("In numbers",
@@ -68,12 +68,12 @@ COCKPIT = [
 SPEC = {
     "slug": "lab", "name": "Lab",
     "title": "Lab, concepts and R&D made with Claude Code. Denny Ryanto",
-    "desc": "Concepts and R&D made with Claude Code: a restaurant OS, screens for a space station, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
+    "desc": "Concepts and R&D made with Claude Code: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
     "hero": ("cockpit-hero", K.CARDS["lab"][3], "75%"),
     "line": "Where I experiment with AI. Concepts and R&D that can turn into real products.",
     "hero_w": "42cqw",
-    "facts": [("What", "Concepts and R&D"), ("Builds", "Five"), ("When", "2025 to now"), ("Made with", "Claude Code")],
-    "intro": "Five builds so far. Restaurant OS and Space station have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
+    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2025 to now"), ("Made with", "Claude Code")],
+    "intro": "Six builds so far. Restaurant OS, Space station and Acme Deposito have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
     "index": INDEX,
     "nav": ["Daily brief", "Shoe tracker", "Cockpit"],
     "parts": [("daily-brief", "Garmin daily brief", "A 7.5″ e-ink athlete panel. Python, FastAPI, Pillow, Docker and GCP.", BRIEF),
