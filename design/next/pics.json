@@ -504,11 +504,6 @@
   "w": 1240,
   "h": 744
  },
- "ap-foodhall": {
-  "file": "img/ap-foodhall.jpg",
-  "w": 3000,
-  "h": 1680
- },
  "door-clear": {
   "file": "img/door-clear.jpg",
   "w": 1920,
@@ -648,6 +643,11 @@
   "file": "img/ap-genki-staff.jpg",
   "w": 3000,
   "h": 1440
+ },
+ "ap-foodhall": {
+  "file": "img/ap-foodhall.jpg",
+  "w": 3000,
+  "h": 1680
  },
  "ap-summarecon": {
   "file": "img/ap-summarecon.jpg",

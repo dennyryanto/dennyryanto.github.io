@@ -2443,3 +2443,14 @@ Sunlitt (1739347842). Nothing was copied.
 receipt, and the receipts sent as a timeline. Every picture in it is drawn in the script; the shops, the member and the mall front are made up; the logo is the
 site's copy. Looked at in ui-catalogue: Klarna, Grab, sweetgreen, Swiggy, Instacart and PayPal screens (each belongs to its company). In open-ui: Study Snacks shop
 (1955065080), Swiggy gourmet header (1008909684), Apple App Clips scan (1505364367).
+
+### Each redrawn app has its own shapes
+
+Owner (2026-12-30): the buttons, corners and elements of the redrawn apps were too much alike; Genki Sushi stays as it is.
+
+- *MATA2* keeps the buttons of the real app (owner): a slim sand pill with a small label in capitals, and small square time chips in sand and grey. The cast is
+  initials in circles (owner; drawn portraits were tried and dropped). The paid ticket carries the Night Train poster.
+- *Summarecon Malls* has corners of 10 to 14, a tab bar fixed to the edge with a raised square camera button, and a slide to send in place of a button. The slide
+  is a common payment pattern; its open-ui entries are CRED (1955483596) and Swiggy (1871810625).
+- *Foodhall* has square yellow price labels, black rules, photos edge to edge and a bar that fills the bottom of the screen. The food is real photos (owner), so the
+  basket is now fresh food in place of toothpaste, cleaner and snacks. The photos are from Unsplash under its free licence; their addresses are in `tools/foodhall.py`.
