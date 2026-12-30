@@ -659,11 +659,6 @@
   "w": 3000,
   "h": 1680
  },
- "band-acme-hero": {
-  "file": "img/band-acme-hero.jpg",
-  "w": 900,
-  "h": 300
- },
  "ad-list": {
   "file": "img/ad-list.webp",
   "w": 900,
@@ -798,5 +793,10 @@
   "file": "img/acme-hero.jpg",
   "w": 3200,
   "h": 2000
+ },
+ "band-acme-hero": {
+  "file": "img/band-acme-hero.jpg",
+  "w": 3600,
+  "h": 1200
  }
 }
