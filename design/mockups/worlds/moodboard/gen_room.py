@@ -233,9 +233,7 @@ def badge():     # the badge on a table, seen from above, and beside it the stat
 <i class="bdg-edge" aria-hidden="true"></i>
 </div>
 </div>
-<span class="bdg-tag tg-light" style="left: {tl[0]:.2f}%; top: {tl[1]:.2f}%"><span>One light, and a line that names it</span></span>
 <span class="bdg-tag tg-key" style="left: {tk[0]:.2f}%; top: {tk[1]:.2f}%"><span>The key talks and reads your finger</span></span>
-<span class="bdg-tag tg-cord" style="left: {tc[0]:.2f}%; top: {tc[1]:.2f}%"><span>Two loops, so it can't spin</span></span>
 </div>
 </div>
 <figcaption class="bdg-side">
