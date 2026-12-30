@@ -666,7 +666,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 .yr-track i.open{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#F1E9DD 70%,rgba(241,233,221,.35))}
 .yr-track span{position:absolute;left:calc(var(--a) + var(--w) + 10px);top:11px;font-size:14px;line-height:22px;white-space:nowrap;color:#CFC7BB}
 .yr li.late .yr-track span{left:auto;right:calc(100% - var(--a) + 10px)}
-.yr li.inside .yr-track span{right:calc(100% - var(--a) - var(--w) + 12px);color:#141312}
+.yr li.inside .yr-track span{right:calc(100% - var(--a) - var(--w));top:1px}.yr li.inside .yr-track i{top:27px}
 
 .ln-x span{display:block}.ln-x i{font-style:normal}.ln-x b{display:none;font-weight:600;color:#F1E9DD}
 .ln.up .ln-tag{transform:translate(14px,40%)}.ln.up .ln-tag.end{transform:translate(calc(-100% - 14px),-135%)}
@@ -818,7 +818,7 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sf li{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);row-gap:10px}.sf-area{grid-column:1 / -1}
 .yr li,.yr-scale{grid-template-columns:minmax(0,1fr)}.yr-scale > div{grid-column:1}.yr li{row-gap:12px}
-.yr-track{height:62px}.yr-track span,.yr li.inside .yr-track span{left:var(--a);right:auto;top:38px;color:#CFC7BB}.yr li.late .yr-track span{left:auto;right:calc(100% - var(--a) - var(--w))}
+.yr-track{height:62px}.yr li.inside .yr-track i{top:16px}.yr-track span,.yr li.inside .yr-track span{left:var(--a);right:auto;top:38px;color:#CFC7BB}.yr li.late .yr-track span{left:auto;right:calc(100% - var(--a) - var(--w))}
 .strip-row{display:flex;max-width:none;margin:0 calc(0px - clamp(20px,6.7cqw,96px));padding:28px clamp(20px,6.7cqw,96px) 28px;margin-top:-28px;margin-bottom:-20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px}
 .strip-row::-webkit-scrollbar{display:none}
 .strip-row li{flex:none;width:min(64cqw,280px);scroll-snap-align:center}
