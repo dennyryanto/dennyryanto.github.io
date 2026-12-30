@@ -121,18 +121,18 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "html.js .me-badge{opacity:1;transform:none;animation:badge-slide linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}"
        "@keyframes badge-slide{0%{opacity:0;translate:min(46cqw,420px) 0;rotate:5deg}35%{opacity:1}100%{opacity:1;translate:0 0;rotate:0deg}}"
        # a teaser picture for each row of the list of more work. Where there is a pointer it slides in from the right as the row is
-       # pointed at, over the line of dates; on a touch screen or a narrow window it is a small picture beside the name
+       # pointed at, under its name and inside the row, which opens to hold it; on a touch screen or a narrow window it is a small picture beside the name
        ".rest-pic{flex:0 0 92px;order:-1;align-self:center;height:60px;border-radius:10px;overflow:hidden;background:#1B1A19;box-shadow:0 0 0 1px rgba(255,255,255,.12)}"
        ".rest-pic img{display:block;width:100%;height:100%;object-fit:cover}.rest-row > span:first-of-type{flex-basis:150px !important}"
-       "@media (hover: hover) and (pointer: fine){@container (min-width: 981px){#more{overflow-x:clip}.rest-row > span:first-of-type{flex-basis:260px !important}"
-       ".rest-row:hover,.rest-row:focus-visible{background:none !important;box-shadow:none !important;clip-path:none !important;z-index:2}"
-       ".rest-row::before{content:\"\";position:absolute;inset:0 -100vmax;background:rgba(255,255,255,.07);opacity:0;transition:opacity .2s ease;pointer-events:none}"
-       ".rest-row:hover::before,.rest-row:focus-visible::before{opacity:1}"
-       ".rest-row > span:nth-of-type(3){transition:opacity .25s ease}.rest-row:hover > span:nth-of-type(3),.rest-row:focus-visible > span:nth-of-type(3){opacity:0}"
-       ".rest-pic{position:absolute;right:60px;top:50%;width:312px;height:196px;border-radius:14px;opacity:0;translate:56px -50%;rotate:3deg;pointer-events:none;"
-       "box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.6);transition:opacity .25s ease,translate .5s cubic-bezier(.2,.8,.2,1),rotate .5s cubic-bezier(.2,.8,.2,1)}"
-       ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1;translate:0 -50%;rotate:-1.5deg}}}"
-       "@media (prefers-reduced-motion: reduce){.rest-pic{transition:opacity .2s ease !important;rotate:0deg !important}}"
+       "@media (hover: hover) and (pointer: fine){@container (min-width: 981px){"
+       ".rest-row{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto 0fr;gap:0 32px !important;align-items:start !important;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}"
+       ".rest-row:hover,.rest-row:focus-visible{grid-template-rows:auto 1fr}"
+       ".rest-row > span:nth-of-type(1){grid-area:1 / 1}.rest-row > span:nth-of-type(2){grid-area:1 / 2}.rest-row > span:nth-of-type(3){grid-area:1 / 3}"
+       ".rest-pic{grid-area:2 / 1;align-self:stretch;min-height:0;height:auto;max-width:300px;border-radius:0;background:none;box-shadow:none;overflow:hidden;opacity:0;translate:-28px 0;"
+       "transition:opacity .3s ease,translate .5s cubic-bezier(.2,.8,.2,1)}"
+       ".rest-pic img{height:168px;margin-top:18px;border-radius:12px;box-sizing:border-box;border:1px solid rgba(255,255,255,.14)}"
+       ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1;translate:0 0}}}"
+       "@media (prefers-reduced-motion: reduce){.rest-row,.rest-pic{transition:none !important}.rest-pic{translate:0 0 !important}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")

@@ -1534,6 +1534,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     slides in from the right as the row is pointed at or focused, over the line of dates, which fades. On a touch screen
     or a narrow window, where nothing can be pointed at, it is a small picture beside the name. The resume button shows
     an arrow into a tray; the plain down arrow is kept for "See the work".
+  - *Teaser inside the row (2026-12-30, owner).* The teaser floating over the dates read as messy. On a wide window with a
+    pointer the row now opens when pointed at or focused, and the picture slides in under the name, inside the row. The
+    dates stay. The rows below move down while it is open. Touch and narrow windows keep the small picture by the name.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
