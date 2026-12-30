@@ -113,7 +113,7 @@ DELIVERY = [
 
 CSS = """
 .ds-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2cqw,28px);margin:0;padding:0;list-style:none}
-.ds-team{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:16px;line-height:1.3}.ds-team span{color:#CFC7BB}
+.ds-team{display:flex;justify-content:space-between;gap:8px;max-width:300px;margin:0 0 10px;font-size:16px;line-height:1.3}.ds-team span{color:#CFC7BB}
 .ds-card{box-sizing:border-box;max-width:300px;padding:16px;border-radius:16px;background:#fff;color:#14233F;font-size:13px;line-height:1.3}
 .ds-card p{margin:0}
 .ds-bank{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13.5px}.ds-bank .ic{width:16px;height:16px;color:#2B7BEE}
