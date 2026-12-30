@@ -115,6 +115,11 @@ DEMOS = {  # the looping demos (design/stageshow): design sizes, the width under
 }
 
 
+BARE = {"linkaja-routing": ("cut", "cut"), "komunal-shipped-flow": ("whole", "whole"), "ai-decision-desk": (None, "cut"), "ai-chrona": ("cut", "cut"),
+        "linkaja-home": ("whole", "whole")}
+FADE = "linear-gradient(#000 calc(100% - 88px),rgba(0,0,0,0))"
+
+
 def demo(id, text, place="lead", glow=COOL, note=""):
     wide, compact, below, alt = DEMOS[id]
     posters = "".join(f'<img class="ss-poster ss-poster-{k}" alt="" loading="lazy" src="stageshow/posters/{id}-{k}.webp">'
@@ -123,6 +128,15 @@ def demo(id, text, place="lead", glow=COOL, note=""):
     rule = (f'[data-ss="{id}"] .ss-frame{{max-width:{compact[0]}px;aspect-ratio:{compact[0]} / {compact[1]}}}[data-ss="{id}"] .ss-poster-compact{{display:block}}' if only else
             f'[data-ss="{id}"] .ss-frame{{max-width:{wide[0]}px;aspect-ratio:{wide[0]} / {wide[1]}}}'
             f'@container (max-width: {below - .02:.2f}px){{[data-ss="{id}"] .ss-frame{{max-width:{compact[0]}px;aspect-ratio:{compact[0]} / {compact[1]}}}[data-ss="{id}"] .ss-poster-wide{{display:none}}[data-ss="{id}"] .ss-poster-compact{{display:block}}}}')
+    # a demo whose stage is a phone and nothing else stands on the wall like every other phone: no dark panel behind it,
+    # no plate, and where the stage cuts the phone short its foot fades out. BARE: (wide, compact) -> None, "whole" or "cut"
+    bw, bc = BARE.get(id, (None, None))
+    def bare(kind): return (f'[data-ss="{id}"] .ss-stage{{background:transparent !important}}'
+                            + (f'[data-ss="{id}"] > *{{-webkit-mask-image:{FADE};mask-image:{FADE}}}' if kind == "cut" else ""))
+    off = f'.demo-plate:has(> [data-ss="{id}"]){{box-shadow:none}}'
+    if only or bw: rule += bare(bc if only else bw) + off
+    elif bc: rule += f'@container (max-width: {below - .02:.2f}px){{{bare(bc)}}}@container (max-width: {below / .866:.0f}px){{{off}}}'
+    if bw and bc and not only and bw != bc: rule += f'@container (max-width: {below - .02:.2f}px){{[data-ss="{id}"] > *{{-webkit-mask-image:{FADE if bc == "cut" else "none"};mask-image:{FADE if bc == "cut" else "none"}}}}}'
     r = (compact if only else wide)
     n = f'<span class="demo-note">{e(note)}</span>' if note else ""
     return f'''<figure class="ex demo" style="margin: 0; --glow: {glow}">

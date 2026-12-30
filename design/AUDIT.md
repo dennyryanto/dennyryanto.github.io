@@ -1471,6 +1471,11 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     in one row under the picture, so nothing lies over it. `openZoom()` and `setZoom()` in `kit.py`.
     *Checked* in Chromium at 390 and 1440: opens inside the window, every corner can be reached when enlarged, double
     click returns to fitted, Escape closes, no errors. The pinch itself was not tried on a real phone.
+  - *A dark panel stood behind the phone in a demo.* It was the demo's own stage. Where a stage holds a phone and no
+    window, the stage is now clear, the plate has no shadow, and a phone the stage cuts short fades out at its foot
+    (`BARE` and `FADE` in `kit.py`). The posters had the panel baked in; `tools/posters.py` takes it out of the eight
+    phone posters. The decision desk keeps its plate where it shows the wide window. Looked at live and as posters
+    (scripts off) at 390, and live at 700 and 1440.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
