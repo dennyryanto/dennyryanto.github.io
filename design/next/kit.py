@@ -441,6 +441,22 @@ def door(slug):
 </footer>'''
 
 
+def lab_cards(rows, cls=""):
+    """picture cards that each open a build: (name, line, picture, its focus, link, what the picture shows)"""
+    return f'<div class="lab-cards {cls}">\n' + "\n".join(f'''<a class="lab-card see" href="{h}" style="--d: {i}"><span class="lab-pic"><img src="{src}" alt="{e(alt)}" loading="lazy" style="object-position: {pos}"></span>
+<strong>{e(n)}</strong><span class="lab-line">{e(line)}</span></a>''' for i, (n, line, src, pos, h, alt) in enumerate(rows)) + "\n</div>"
+
+
+def lead_grid(changed_h, changed, did_h, did):
+    """two columns: numbers with a line each, and a checked list"""
+    c = "\n".join(f'<li class="see" style="--d: {i}"><strong>{e(n)}</strong><span>{e(t)}</span></li>' for i, (n, t) in enumerate(changed))
+    d = "\n".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in did)
+    return f'''<div style="{PAD}"><div class="lead-grid">
+<div class="lead-col"><h3>{e(changed_h)}</h3><ul class="changed">{c}</ul></div>
+<div class="lead-col"><h3>{e(did_h)}</h3><ul class="did">{d}</ul></div>
+</div></div>'''
+
+
 def page(S):
     slug = S["slug"]
     facts = "\n".join(f'''<div style="padding: 4px 0">
@@ -497,6 +513,7 @@ def page(S):
 {top}
 <main id="main">
 {lead}
+{S.get("index", "")}
 {parts}
 {S.get("after", "")}
 </main>
@@ -524,10 +541,10 @@ CSS = f"""
 .hp-facts dd{{margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.35}}
 @container (max-width:820px){{.hp-facts{{grid-template-columns:repeat(2,minmax(0,1fr))}}.hp-facts > div{{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}}.hp-facts{{border-top-color:rgba(255,255,255,.12)}}}}
 .lead-in{{padding-top:clamp(56px,7cqw,104px);padding-bottom:clamp(72px,9cqw,136px)}}
-.lead-p{{margin:0;max-width:1040px;font-weight:300;font-size:clamp(24px,2.6cqw,38px);line-height:1.26;letter-spacing:-.01em}}
+.lead-in:has(+ #builds){{padding-bottom:clamp(8px,1cqw,16px)}}.lead-p{{margin:0;max-width:1040px;font-weight:300;font-size:clamp(24px,2.6cqw,38px);line-height:1.26;letter-spacing:-.01em}}
 .lead-grid{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:48px;margin-top:clamp(48px,6cqw,88px)}}
 .lead-col:first-child{{grid-column:1 / span 6}}.lead-col:last-child{{grid-column:8 / span 5}}.lead-col:only-child{{grid-column:1 / span 8}}
-.lead-col h2{{margin:0 0 18px;font-size:17px;line-height:1.3;font-weight:600;color:{SOFT}}}
+:is(.lead-col h2,.lead-col h3){{margin:0 0 18px;font-size:17px;line-height:1.3;font-weight:600;color:{SOFT}}}
 .changed,.did{{margin:0;padding:0;list-style:none}}
 .changed li{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:baseline;padding:18px 0;border-top:1px solid {L.RULE}}}
 .changed li:last-child{{border-bottom:1px solid {L.RULE}}}
@@ -762,6 +779,21 @@ CSS = f"""
 .rl-lane.scale{{margin-top:-8px}}.rl-lane.scale .rl-track{{height:20px;font-size:14px;line-height:20px;color:{SOFT}}}
 .rl-lane.scale span{{position:absolute;transform:translateX(-50%)}}.rl-lane.scale span:first-child{{transform:none}}.rl-lane.scale span:last-child{{transform:translateX(-100%)}}
 .cr{{--lab:clamp(280px,30cqw,400px);--end:44px}}
+/* the highlighted step of a diagram: a piece of clear glass with a warm light behind it, the same glass as the bar */
+:is(.ln-tag.lit,.fl-step.lit,.mn-end,.sp-col.lit,.sh-part.lit,.tl li.lit,.sf-to,.ck li.lit,.mg-out,.lg li.now div){{border:1px solid rgba(255,255,255,.3);color:#FFFBF4;
+background:radial-gradient(120% 180% at 0% 0%,rgba(255,231,196,.34),rgba(255,231,196,0) 62%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));
+-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(255,236,208,.08),0 12px 32px rgba(0,0,0,.38),0 0 56px rgba(255,222,178,.12)}}
+.mg-out .fl-ic{{background:rgba(255,255,255,.14)}}
+/* picture cards of the lab: on the landing and at the top of the lab page */
+.lab-cards{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.lab-card{{display:flex;flex-direction:column;color:inherit;text-decoration:none}}.lab-card:hover{{text-decoration:none}}
+.lab-pic{{display:block;aspect-ratio:4 / 3;border-radius:14px;overflow:clip;background:#1B1B1C;margin-bottom:16px}}
+.lab-pic img{{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{{scale:1.045}}
+.lab-card strong{{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}}
+.lab-line{{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}}
+.lab-cards.two{{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}}.lab-cards.two .lab-pic{{aspect-ratio:16 / 10}}
+@container (max-width: 860px){{.lab-cards,.lab-cards.two{{grid-template-columns:minmax(0,1fr);gap:36px}}.lab-cards .lab-pic,.lab-cards.two .lab-pic{{aspect-ratio:3 / 2}}}}
 .cr-row{{display:grid;grid-template-columns:var(--lab) minmax(0,1fr) var(--end);align-items:stretch;min-height:62px;border-top:1px solid {L.RULE};color:inherit;text-decoration:none}}
 .cr-name{{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 20px 10px 0}}
 .cr-name strong{{font-stretch:125%;font-size:17px;line-height:1.2;font-weight:600}}.cr-name span{{font-size:14.5px;line-height:1.3;color:{SOFT}}}
@@ -801,12 +833,6 @@ html.js .see:not(.in) .ln-plot svg{{clip-path:inset(-10% 100% -10% 0)}}
 html.js .see:not(.in) :is(.ln-tag.end,.ln-dot.lit){{opacity:0}}
 html.js .see .ln-plot svg{{transition:clip-path 1.6s {EASE} .15s}}
 html.js .see :is(.ln-tag.end,.ln-dot.lit){{transition:opacity .5s ease 1.5s}}
-/* the highlighted step of a diagram: a piece of clear glass with a warm light behind it, the same glass as the bar */
-:is(.ln-tag.lit,.fl-step.lit,.mn-end,.sp-col.lit,.sh-part.lit,.tl li.lit,.sf-to,.ck li.lit,.mg-out,.lg li.now div){{border:1px solid rgba(255,255,255,.3);color:#FFFBF4;
-background:radial-gradient(120% 180% at 0% 0%,rgba(255,231,196,.34),rgba(255,231,196,0) 62%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));
--webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(255,236,208,.08),0 12px 32px rgba(0,0,0,.38),0 0 56px rgba(255,222,178,.12)}}
-.mg-out .fl-ic{{background:rgba(255,255,255,.14)}}
 html.js .see:not(.in) :is(.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li,.mg-mid,.mg-out){{opacity:0;transform:translateY(14px)}}
 html.js .see :is(.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li){{transition:opacity .55s ease calc(var(--d) * 90ms + 100ms),transform .7s {EASE} calc(var(--d) * 90ms + 100ms)}}
 html.js .see:not(.in) .fl-step::before{{transform:scale(0)}}html.js .see .fl-step::before{{transition:transform .6s {EASE} calc(var(--d) * 90ms + 350ms)}}

@@ -1597,6 +1597,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     (`next/tools/rules.py`, `RULES` in `gen_room.py`).
   - *In the years chart the row under the pointer comes forward (2026-12-30, owner).* The other rows dim to 55%, its words
     grow by 6%, and on the scale the years it covers light up with a line for its exact span. Same for keyboard focus.
+  - *The lab page lists all five builds (2026-12-30, owner: "all lab builds should also include the space station and
+    restaurant os").* Cards under the hero: Restaurant OS and Space station open their own pages, the other three jump to
+    their part. The hero line and facts now speak for the whole lab; the numbers of the daily brief moved into its part.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

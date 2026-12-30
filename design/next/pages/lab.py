@@ -1,6 +1,26 @@
 import kit as K
 
+import pages.home as H
+
+# every build of the lab in one place: the two with pages of their own, then the three told on this page
+INDEX = f'''<section id="builds" aria-labelledby="builds-h" style="{K.PAD}; padding-bottom: clamp(72px, 9cqw, 136px)">
+<h2 id="builds-h" class="vh">All lab builds</h2>
+{K.lab_cards([(K.CARDS[s][0], K.CARDS[s][1], f"img/{K.CARDS[s][2]}.jpg", pos, s + ".html", K.CARDS[s][3]) for s, pos in (("restaurant-os", "50% 60%"), ("space-station", "20% 90%"))], "two")}
+{K.lab_cards([r[:4] + (r[4].replace("lab.html", ""),) + r[5:] for r in H.LAB])}
+</section>'''
+
+NUMBERS = K.lead_grid("In numbers",
+                      [("24/7", "Live on GCP, self-hosted, fetching fresh data every 30 minutes."),
+                ("1-bit", "An 800×480 e-ink render, dithered to one bit."),
+                ("$0", "Cloud subscriptions. Nothing to pay to keep it running.")],
+                      "What I did",
+                      ["Garmin Connect API: live biometrics, races, sleep and readiness, fetched on a schedule.",
+            "A FastAPI fetcher with a SQLite cache, so a Garmin outage never blanks the display.",
+            "A Pillow renderer: an 800×480 canvas converted to 1-bit with Floyd–Steinberg dithering.",
+            "A TRMNL DIY kit (ESP32) on the nightstand. Everything behind it was designed and built with Claude Code."])
+
 BRIEF = [
+    K.text("<p>A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand.</p>"),
     K.shot("lab-face1", "Face 1: readiness, vitals and today's suggestion.",
            "The e-ink panel on a nightstand, showing training readiness, body battery, VO2 max, endurance and today's suggested run", "photo", "side", K.WARM),
     K.shot("lab-face2", "Face 2: weekly volume, the activity calendar and sleep.",
@@ -19,6 +39,7 @@ BRIEF = [
           K.d_tiles([("cpu", "Compute Engine VM, in Docker", "Ubuntu 24.04 and Docker Compose. Rebuilds keep the SQLite and OAuth token volume intact."),
                      ("clock", "APScheduler cron", "Runs the refresh on the schedule above, every 30 minutes from 04:00 to 22:00 WIB."),
                      ("shield", "Heartbeat and alerts", "A 5-minute heartbeat watches the device. If it goes silent, an outage is logged and an email alert is sent.")], 3), ""),
+    NUMBERS,
 ]
 
 SHOE = [
@@ -45,21 +66,14 @@ COCKPIT = [
 
 SPEC = {
     "slug": "lab", "name": "Lab",
-    "title": "Lab, personal builds made with Claude Code. Denny Ryanto",
-    "desc": "Personal builds made with Claude Code: a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
+    "title": "Lab, concepts and R&D made with Claude Code. Denny Ryanto",
+    "desc": "Concepts and R&D made with Claude Code: a restaurant OS, screens for a space station, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
     "hero": ("cockpit-hero", K.CARDS["lab"][3], "75%"),
-    "line": "Real software on my own hardware, and a concept for an app I use every day.",
+    "line": "Where I experiment with AI. Concepts and R&D that can turn into real products.",
     "hero_w": "42cqw",
-    "facts": [("What", "Personal builds"), ("When", "2025 to now"), ("Made with", "Claude Code"), ("Hardware", "7.5″ e-ink panel, ESP32"), ("Running", "24/7 on GCP")],
-    "intro": "A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand. A shelf label tracks each pair of running shoes. A concept asks what Garmin Connect would look like if it read like a cockpit.",
-    "changed_h": "In numbers",
-    "changed": [("24/7", "Live on GCP, self-hosted, fetching fresh data every 30 minutes."),
-                ("1-bit", "An 800×480 e-ink render, dithered to one bit."),
-                ("$0", "Cloud subscriptions. Nothing to pay to keep it running.")],
-    "did": ["Garmin Connect API: live biometrics, races, sleep and readiness, fetched on a schedule.",
-            "A FastAPI fetcher with a SQLite cache, so a Garmin outage never blanks the display.",
-            "A Pillow renderer: an 800×480 canvas converted to 1-bit with Floyd–Steinberg dithering.",
-            "A TRMNL DIY kit (ESP32) on the nightstand. Everything behind it was designed and built with Claude Code."],
+    "facts": [("What", "Concepts and R&D"), ("Builds", "Five"), ("When", "2025 to now"), ("Made with", "Claude Code")],
+    "intro": "Five builds so far. Restaurant OS and Space station have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
+    "index": INDEX,
     "nav": ["Daily brief", "Shoe tracker", "Cockpit"],
     "parts": [("daily-brief", "Garmin daily brief", "A 7.5″ e-ink athlete panel. Python, FastAPI, Pillow, Docker and GCP.", BRIEF),
               ("shoe-tracker", "Shoe tracker", "A companion build on the shoe rack.", SHOE),
