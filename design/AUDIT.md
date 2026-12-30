@@ -2489,3 +2489,8 @@ Built from the brief in pull request 39 (`design/lab-acme-deposito.md` on its ow
   repository on 2026-12-30. The certificate is cut above its bracketed placeholders.
 - **References (ui-catalogue):** the row of device positions under a folding phone by Davyd NRB (x.com/tell_me_mur/status/2101388475513631145), and a panel whose
   layout follows its width by Alvish (x.com/alvishbaldha/status/2105538797970809133).
+
+The certificate on this page is live, not a picture (2026-12-31, Denny's request: "animated just like the one on the mockup"). It loops, which is an exception to
+"one entrance, not continuous". `bilyet()` in `pages/acme_deposito.py` rebuilds the card from the mockup's `A2-detail.html`: tilt, foil strip and sheen share one 6 second loop.
+Foil and sheen move by transform, not background position, with the same start and end. It has no enlarge button, and holds still when the visitor asks for less motion.
+The text is set in Geist and Geist Mono (SIL Open Font License), cut down to the characters on the card; they are part of the card, not of the site's type.
