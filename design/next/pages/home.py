@@ -29,7 +29,7 @@ CAREER = [("2011-07", "2016-09", 0, "Appsindo", "Lead UI/UX Designer", "about.ht
           ("2016-11", "2024-10", 0, "Dash and Lumio", "Founder and director, VP of Design", "dash-lumio.html"),
           ("2021-09", "2023-06", 1, "LinkAja", "Product Design Lead", "linkaja.html"),
           ("2024-06", "2025-11", 1, "Komunal", "Senior Manager, Product Design and PM oversight", "komunal.html"),
-          ("2025-11", None, 1, "Independent", "Product and AI Design Consultant", "ai.html"),
+          ("2025-11", None, 0, "Independent", "Product and AI Design Consultant", "ai.html"),
           ("2021-01", None, 2, "Board of Dash and Lumio", "Commissioner", "dash-lumio.html#board")]
 
 
@@ -45,15 +45,22 @@ def seal(i):
 
 
 def card(glass=""):
-    """the profile card of the live site as a plate of this site's glass: who, how long, what now, the board seat, the certificates"""
+    """the profile card of the live site as a staff badge laid flat: a plate of this site's glass on a lanyard, with a slot, a clip and a soft glare"""
     certs = "".join(f"<li>{seal(i)}{c}</li>" for i, c in enumerate(CERTS))
     rows = [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"),
             ("Board", "Commissioner, Dash and Lumio")]
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
-    return (f'<aside class="me-card g-night see" data-glass aria-label="Profile" style="{glass}">'
-            '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="88" height="88">'
+    strap = ('<svg class="me-strap" viewBox="0 0 200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>'
+             '<linearGradient id="ms-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4640"/><stop offset=".5" stop-color="#35322E"/><stop offset="1" stop-color="#24221F"/></linearGradient>'
+             '<linearGradient id="ms-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2EEE8"/><stop offset=".5" stop-color="#9C968D"/><stop offset="1" stop-color="#D8D2C8"/></linearGradient></defs>'
+             '<path d="M30 0 L52 0 L108 112 L92 122 Z" fill="url(#ms-a)"/><path d="M148 0 L170 0 L108 122 L92 112 Z" fill="#2A2825"/>'
+             '<path d="M41 0 L100 117 M159 0 L100 117" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>'
+             '<rect x="88" y="106" width="24" height="18" rx="4" fill="url(#ms-m)"/><rect x="88" y="113" width="24" height="1" fill="rgba(0,0,0,.25)"/>'
+             '<path d="M100 124 v8 a7 7 0 1 0 7 7" fill="none" stroke="url(#ms-m)" stroke-width="3.2" stroke-linecap="round"/></svg>')
+    return (f'<div class="me-badge see">{strap}<aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-slot" aria-hidden="true"></i><i class="me-glare" aria-hidden="true"></i>'
+            '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="104" height="104">'
             '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
-            f'<dl>{rows}<div><dt>Certified</dt><dd><ul>{certs}</ul><p class="me-by">{MARK}<span>2026</span></p></dd></div></dl></aside>')
+            f'<dl>{rows}<div><dt>Certified</dt><dd><ul>{certs}</ul><p class="me-by">{MARK}<span>2026</span></p></dd></div></dl></aside></div>')
 
 
 def career(K, body, glass=""):
@@ -69,11 +76,18 @@ SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24'
         "%3Crect width='24' height='24' fill='white' mask='url%28%23m%29'/%3E%3C/svg%3E")
 
 CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-and-lumio > .band-tall{top:24%;height:76%}"
-       "#dash-and-lumio > .band-veil{background:linear-gradient(180deg,#121110 0,#121110 24%,rgba(18,17,16,.78) 31%,rgba(18,17,16,0) 50%)}}"
-       ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,404px);gap:clamp(32px,6cqw,104px);align-items:start}"
-       ".me-card{box-sizing:border-box;padding:24px 24px 20px}"
-       ".me-top{display:flex;align-items:center;gap:16px;margin:0 0 20px}.me-top img{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover}"
-       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:20px;line-height:1.15}"
+       "#dash-and-lumio > .band-veil{background:linear-gradient(180deg,#121110 0,#121110 24%,rgba(18,17,16,.78) 31%,rgba(18,17,16,0) 50%)}"
+       # Komunal's phone stands taller in its render than the others: its picture starts lower and the wall is carried up behind the words
+       "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
+       "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
+       ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,348px);gap:clamp(32px,6cqw,104px);align-items:start}"
+       ".me-badge{position:relative;padding-top:132px;margin-top:-72px}"
+       ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:150px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 30%);mask-image:linear-gradient(rgba(0,0,0,0),#000 30%);z-index:1;pointer-events:none}"
+       ".me-card{position:relative;box-sizing:border-box;padding:50px 24px 20px;border-radius:18px !important;overflow:hidden}"
+       ".me-slot{position:absolute;left:50%;top:14px;width:52px;height:12px;margin-left:-26px;border-radius:6px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
+       ".me-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 43%,rgba(255,255,255,.015) 52%,rgba(255,255,255,0) 60%)}"
+       ".me-top{display:grid;justify-items:center;text-align:center;gap:14px;margin:0 0 20px}.me-top img{width:104px;height:104px;border-radius:50%;object-fit:cover}"
+       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:22px;line-height:1.15}"
        ".me-top span{font-size:15px;line-height:1.3;color:#E8E0D4}"
        ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)}"
        ".me-card dl > div:last-child{padding-bottom:4px}"
@@ -91,7 +105,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"
        "@keyframes gold-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}"
        "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
-       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-card{max-width:440px}}"
+       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;margin:-24px auto 0}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")

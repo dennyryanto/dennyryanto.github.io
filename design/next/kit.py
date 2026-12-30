@@ -324,7 +324,7 @@ def d_career(rows, first, last, cls=""):
     for i, (a, b, lane, name, role, href) in enumerate(rows):
         (a, an), (end, bn) = when(a), when(b) if b else (last, "now")
         say = f"{an} to {bn}"
-        bars.append(f'<a class="cr-bar {"open" if b is None else ""}" href="{href}" style="--a: {(a - first) / span * 100:.3f}%; --w: {(end - a) / span * 100:.3f}%; --l: {lane}; --d: {i}" '
+        bars.append(f'<a class="cr-bar {"open" if b is None else ""}{"" if end - a >= 4 else " short"}" href="{href}" style="--a: {(a - first) / span * 100:.3f}%; --w: {(end - a) / span * 100:.3f}%; --l: {lane}; --d: {i}" '
                     f'title="{e(role)}, {say}"><span>{e(name)}</span>{f'<span class="cr-role" aria-hidden="true">{e(role)}</span>' if end - a >= 4 else ""}<span class="vh">, {e(role)}, {say}</span></a>')
         items.append((a, f'<li><a href="{href}"><span><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}</a></li>'))
     ticks = "".join(f'<span style="left: {(y - first) / span * 100:.3f}%" class="{"y" if (y - first) % 3 == 0 else ""}">{y if (y - first) % 3 == 0 else ""}</span>' for y in range(first, last + 1))
@@ -735,8 +735,8 @@ CSS = f"""
 .cr-lanes{{position:relative;height:calc(var(--n) * 46px - 6px)}}
 .cr-bar{{position:absolute;isolation:isolate;left:var(--a);width:calc(var(--w) - 4px);top:calc(var(--l) * 46px);height:40px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:16px;line-height:1;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none;transition:color .2s ease}}
 .cr-bar::before{{content:"";position:absolute;z-index:-1;inset:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);border-radius:10px;transition:background .2s ease,border-color .2s ease}}
-.cr-bar > span:first-child{{flex:none}}
-.cr-role{{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:400;color:{SOFT};transition:color .2s ease}}
+.cr-bar > span:first-child{{flex:none;font-stretch:125%;font-size:15.5px}}.cr-bar.short{{min-width:max-content}}
+.cr-role{{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:400;color:{SOFT};transition:color .2s ease}}
 .cr-bar.open{{width:var(--w)}}
 .cr-bar.open::before{{border-right:0;border-radius:10px 0 0 10px;-webkit-mask-image:linear-gradient(90deg,#000 50%,rgba(0,0,0,.15));mask-image:linear-gradient(90deg,#000 50%,rgba(0,0,0,.15))}}
 .cr-bar:hover,.cr-bar:focus-visible{{color:#141312}}.cr-bar:hover .cr-role,.cr-bar:focus-visible .cr-role{{color:#3A3631}}
@@ -749,10 +749,10 @@ CSS = f"""
 .cr-list{{display:none;margin:0;padding:0;list-style:none}}
 .cr-list a{{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:14px 0;border-top:1px solid {L.RULE};color:inherit;text-decoration:none}}
 .cr-list li:last-child a{{border-bottom:1px solid {L.RULE}}}
-.cr-list a > span{{display:flex;flex-direction:column;gap:2px}}.cr-list strong{{font-size:18px;line-height:1.3;font-weight:600}}.cr-list a > span span{{font-size:15px;line-height:1.35}}
-.cr-list time{{margin-top:2px;font-size:14.5px;line-height:1.3;color:{SOFT}}}
+.cr-list a > span{{display:flex;flex-direction:column;gap:2px}}.cr-list strong{{font-stretch:125%;font-size:18px;line-height:1.3;font-weight:600}}.cr-list a > span span{{font-size:15px;line-height:1.35;color:{SOFT}}}
+.cr-list time{{margin-top:2px;font-size:14px;line-height:1.3;color:{SOFT};opacity:.8}}
 .cr-list .ic{{color:{SOFT}}}
-@container (max-width: 820px){{.cr-wide{{display:none}}.cr-list{{display:block}}}}
+@container (max-width: 980px){{.cr-wide{{display:none}}.cr-list{{display:block}}}}
 @container (max-width: 600px){{
 .rl-lane{{grid-template-columns:minmax(0,1fr);row-gap:10px}}.rl-lane.scale p{{display:none}}.rl-lane.scale span:nth-child(2),.rl-lane.scale span:nth-last-child(2){{display:none}}
 .lg li{{grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px}}.lg li::before{{left:73.5px}}.lg .lg-gap{{left:96px}}.lg time,.lg strong{{font-size:17px}}
@@ -771,7 +771,7 @@ html.js .see .mg-mid{{transition:opacity .55s ease .5s,transform .7s {EASE} .5s}
 html.js .see:not(.in) :is(.br-track i,.sh-part,.yr-track i){{transform:scaleX(0)}}
 html.js .see:not(.in) .lg li{{opacity:0;transform:translateY(10px)}}html.js .see .lg li{{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s {EASE} calc(var(--d) * 160ms + 100ms)}}
 html.js .see:not(.in) .rl-lane.ticks i.on{{transform:scaleY(.2);opacity:.3}}html.js .see .rl-lane.ticks i.on{{transform-origin:50% 100%;transition:transform .5s {EASE} calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}}
-html.js .see:not(.in) .cr-bar{{opacity:0;clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:opacity .4s ease calc(var(--d) * 120ms + 100ms),clip-path .8s {EASE} calc(var(--d) * 120ms + 100ms),color .2s ease}}html.js .see.in .cr-bar{{clip-path:inset(0 -40% 0 0)}}
+html.js .see:not(.in) .cr-bar{{opacity:0;clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:opacity .4s ease calc(var(--d) * 120ms + 100ms),clip-path .8s {EASE} calc(var(--d) * 120ms + 100ms),color .2s ease}}html.js .see.in .cr-bar{{clip-path:inset(0 -200px 0 0)}}
 html.js .see:not(.in) .cl li svg{{clip-path:inset(0 100% 0 0)}}html.js .see.in .cl li svg{{clip-path:inset(0 0 0 0)}}
 html.js .see .cl li svg{{transition:clip-path .3s linear calc(var(--d) * 300ms + 150ms)}}
 html.js .see:not(.in) :is(.cl-top,.cl-between li,.ck li){{opacity:0}}
