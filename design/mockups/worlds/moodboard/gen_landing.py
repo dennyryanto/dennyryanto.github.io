@@ -353,13 +353,13 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar-links.lens-on a{{position:relative;z-index:1;animation:none;background:none;color:rgba(244,238,228,.74);transition:color .3s ease}}
 .bar-links.lens-on a:hover{{color:#fff}}.bar-links.lens-on a.on{{color:#fff}}
 @media (prefers-reduced-motion: reduce){{.bar-lens{{transition:none}}}}
-/* the bar arrives when a page loads: each piece opens from its middle and drops into place, the name first */
+/* the bar arrives when a page loads: each piece fades in and settles a few pixels down, the name first */
 @media (prefers-reduced-motion: no-preference){{
-.bar > *{{animation:bar-in 1s cubic-bezier(.2,.8,.2,1) backwards}}
+.bar > *{{animation:bar-in .7s cubic-bezier(.2,.7,.2,1) backwards}}
 .bar > .bar-name{{animation-delay:.15s}}.bar > .bar-links{{animation-delay:.3s}}.bar > .bar-right{{animation-delay:.45s}}
-.bar-links a{{animation:bar-word .5s ease backwards;animation-delay:calc(.75s + var(--k,0) * 70ms)}}
+.bar-links a{{animation:bar-word .5s ease backwards;animation-delay:calc(.5s + var(--k,0) * 60ms)}}
 }}
-@keyframes bar-in{{from{{opacity:0;translate:0 -16px;clip-path:inset(0 calc(50% - 22px) round 22px);filter:blur(8px)}}45%{{opacity:1;filter:blur(0)}}to{{opacity:1;translate:0 0;clip-path:inset(0 0 round 22px);filter:blur(0)}}}}
+@keyframes bar-in{{from{{opacity:0;translate:0 -10px}}to{{opacity:1;translate:0 0}}}}
 @keyframes bar-word{{from{{opacity:0;translate:0 6px}}to{{opacity:1;translate:0 0}}}}
 .bar-links::-webkit-scrollbar{{display:none}}
 .bar-links a{{flex:none;display:flex;align-items:center;height:34px;padding:0 15px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap}}
@@ -445,7 +445,7 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 @container (max-width: 560px){{.glass-h span{{display:inline}}}}
 .glass-wall .door-say{{margin-top:clamp(18px,1.7cqw,26px)}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){{
-.glass-h{{--e:clamp(.7px,.085cqw,1.5px);--ds:drop-shadow(calc(var(--e)*-.6) calc(var(--e)*-.6) 0 rgba(255,255,255,.34)) drop-shadow(var(--e) var(--e) 0 #7E7972) drop-shadow(var(--e) var(--e) 0 #66615B) drop-shadow(var(--e) var(--e) 0 #4E4A45) drop-shadow(var(--e) var(--e) 0 #383532) drop-shadow(0 clamp(6px,.7cqw,12px) clamp(6px,.7cqw,11px) rgba(0,0,0,.5));
+.glass-h{{--e:clamp(.7px,.085cqw,1.5px);--ds:drop-shadow(0 calc(var(--e)*-.6) 0 rgba(255,255,255,.34)) drop-shadow(0 var(--e) 0 #7E7972) drop-shadow(0 var(--e) 0 #66615B) drop-shadow(0 var(--e) 0 #4E4A45) drop-shadow(0 var(--e) 0 #383532) drop-shadow(0 clamp(6px,.7cqw,12px) clamp(6px,.7cqw,11px) rgba(0,0,0,.5));
 --bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
 --sx:calc(var(--gx) + var(--pad) + var(--PW)*{DOOR_EDGE} - 33cqw + var(--mx,0)*-7cqw);
 background-color:#B8B4AE;

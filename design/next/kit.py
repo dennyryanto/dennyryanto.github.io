@@ -328,19 +328,20 @@ def d_ruler(lanes, marks=(0, 4, 8, 12, 16, 20, 24)):
 
 
 def d_career(rows, first, last, cls=""):
-    """jobs as bars on one line of years, in lanes where they overlap, and the same jobs as a list for a narrow window.
-    A row: (from, to or None for now, lane, name, role, link)"""
+    """jobs on one line of years: a row for each job, its name and role in one column and its bar on the years beside them, in
+    the order they began; the same jobs as a list for a narrow window. A row: (from, to or None for now, lane, name, role, link)"""
     span = last - first
-    n = max(r[2] for r in rows) + 1
     bars, items = [], []
-    for i, (a, b, lane, name, role, href) in enumerate(rows):
+    for a, b, lane, name, role, href in rows:
         (a, an), (end, bn) = when(a), when(b) if b else (last, "now")
         say = f"{an} to {bn}"
-        bars.append(f'<a class="cr-bar {"open" if b is None else ""}{"" if end - a >= 4 else " short"}" href="{href}" style="--a: {(a - first) / span * 100:.3f}%; --w: {(end - a) / span * 100:.3f}%; --l: {lane}; --d: {i}" '
-                    f'title="{e(role)}, {say}"><span>{e(name)}</span>{f'<span class="cr-role" aria-hidden="true">{e(role)}</span>' if end - a >= 4 else ""}<span class="vh">, {e(role)}, {say}</span></a>')
+        bars.append((a, f'<a class="cr-row" href="{href}" title="{say}" style="--a: {(a - first) / span * 100:.3f}%; --w: {(end - a) / span * 100:.3f}%; --d: @D@">'
+                        f'<span class="cr-name"><strong>{e(name)}</strong><span>{e(role)}</span></span>'
+                        f'<span class="cr-track"><i class="cr-bar{" open" if b is None else ""}"></i></span><span class="vh">, {say}</span>{icon("go")}</a>'))
         items.append((a, f'<li><a href="{href}"><span><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}</a></li>'))
-    ticks = "".join(f'<span style="left: {(y - first) / span * 100:.3f}%" class="{"y" if (y - first) % 3 == 0 else ""}">{y if (y - first) % 3 == 0 else ""}</span>' for y in range(first, last + 1))
-    return (f'<div class="cr {cls}" style="--n: {n}"><div class="cr-wide"><div class="cr-lanes">{"".join(bars)}</div><div class="cr-scale" aria-hidden="true">{ticks}</div></div>'
+    bars = "".join(x.replace("@D@", str(i)) for i, (_, x) in enumerate(sorted(bars, key=lambda t: t[0])))
+    ticks = "".join(f'<span style="left: {(y - first) / span * 100:.3f}%">{y}</span>' for y in range(first, last, 3))
+    return (f'<div class="cr {cls}" style="--step: {3 / span * 100:.4f}%"><div class="cr-wide"><div class="cr-rows">{bars}</div><div class="cr-scale" aria-hidden="true"><div>{ticks}</div></div></div>'
             f'<ol class="cr-list">{"".join(x for _, x in sorted(items, key=lambda t: t[0]))}</ol></div>')
 
 
@@ -760,20 +761,19 @@ CSS = f"""
 .rl-lane.line b{{position:absolute;left:0;right:0;top:9px;height:2px;background:repeating-linear-gradient(90deg,#F1E9DD 0 2px,rgba(0,0,0,0) 2px calc(100% / 288))}}
 .rl-lane.scale{{margin-top:-8px}}.rl-lane.scale .rl-track{{height:20px;font-size:14px;line-height:20px;color:{SOFT}}}
 .rl-lane.scale span{{position:absolute;transform:translateX(-50%)}}.rl-lane.scale span:first-child{{transform:none}}.rl-lane.scale span:last-child{{transform:translateX(-100%)}}
-.cr-lanes{{position:relative;height:calc(var(--n) * 46px - 6px)}}
-.cr-bar{{position:absolute;isolation:isolate;left:var(--a);width:calc(var(--w) - 4px);top:calc(var(--l) * 46px);height:40px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:16px;line-height:1;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none;transition:color .2s ease}}
-.cr-bar::before{{content:"";position:absolute;z-index:-1;inset:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);border-radius:10px;transition:background .2s ease,border-color .2s ease}}
-.cr-bar > span:first-child{{flex:none;font-stretch:125%;font-size:15.5px}}.cr-bar.short{{min-width:max-content}}
-.cr-role{{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:400;color:{SOFT};transition:color .2s ease}}
-.cr-bar.open{{width:var(--w)}}
-.cr-bar.open::before{{border-right:0;border-radius:10px 0 0 10px;-webkit-mask-image:linear-gradient(90deg,#000 50%,rgba(0,0,0,.15));mask-image:linear-gradient(90deg,#000 50%,rgba(0,0,0,.15))}}
-.cr-bar:hover,.cr-bar:focus-visible{{color:#141312}}.cr-bar:hover .cr-role,.cr-bar:focus-visible .cr-role{{color:#3A3631}}
-.cr-bar:hover::before,.cr-bar:focus-visible::before{{background:#F1E9DD;border-color:#F1E9DD}}
-.cr-bar.open:hover,.cr-bar.open:focus-visible{{color:inherit}}.cr-bar.open:hover::before,.cr-bar.open:focus-visible::before{{background:rgba(241,233,221,.16);border-color:rgba(255,255,255,.6)}}
-.cr-bar.open:hover .cr-role,.cr-bar.open:focus-visible .cr-role{{color:{SOFT}}}
-.cr-scale{{position:relative;height:30px;margin-top:10px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;line-height:1;color:{SOFT}}}
-.cr-scale span{{position:absolute;top:0;width:1px;height:5px;background:rgba(255,255,255,.3);text-indent:6px;white-space:nowrap}}
-.cr-scale span.y{{height:16px;padding-top:0;line-height:22px}}
+.cr{{--lab:clamp(280px,30cqw,400px);--end:44px}}
+.cr-row{{display:grid;grid-template-columns:var(--lab) minmax(0,1fr) var(--end);align-items:stretch;min-height:62px;border-top:1px solid {L.RULE};color:inherit;text-decoration:none}}
+.cr-name{{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 20px 10px 0}}
+.cr-name strong{{font-stretch:125%;font-size:17px;line-height:1.2;font-weight:600}}.cr-name span{{font-size:14.5px;line-height:1.3;color:{SOFT}}}
+.cr-track{{position:relative;background:linear-gradient(90deg,rgba(255,255,255,.1) 1px,rgba(255,255,255,0) 1px) 0 0 / var(--step) 100%}}
+.cr-bar{{position:absolute;left:var(--a);width:var(--w);top:50%;height:12px;margin-top:-6px;border-radius:6px;background:#CFC7BB;transition:background .2s ease}}
+.cr-bar.open{{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#CFC7BB 30%,rgba(207,199,187,.12))}}
+.cr-row > .ic{{align-self:center;justify-self:end;color:{SOFT};transition:color .2s ease,transform .2s ease}}
+.cr-row:hover .cr-bar,.cr-row:focus-visible .cr-bar{{background:#fff}}.cr-row:hover .cr-bar.open,.cr-row:focus-visible .cr-bar.open{{background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,.14))}}
+.cr-row:hover > .ic,.cr-row:focus-visible > .ic{{color:#fff;transform:translateX(3px)}}
+.cr-scale{{padding:0 var(--end) 0 var(--lab);border-top:1px solid {L.RULE}}}
+.cr-scale > div{{position:relative;height:30px;font-size:14px;line-height:1;color:{SOFT}}}
+.cr-scale span{{position:absolute;top:0;height:16px;border-left:1px solid rgba(255,255,255,.3);padding-left:6px;line-height:22px;white-space:nowrap}}
 .cr-list{{display:none;margin:0;padding:0;list-style:none}}
 .cr-list a{{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:14px 0;border-top:1px solid {L.RULE};color:inherit;text-decoration:none}}
 .cr-list li:last-child a{{border-bottom:1px solid {L.RULE}}}
@@ -807,7 +807,7 @@ html.js .see .mg-mid{{transition:opacity .55s ease .5s,transform .7s {EASE} .5s}
 html.js .see:not(.in) :is(.br-track i,.sh-part,.yr-track i){{transform:scaleX(0)}}
 html.js .see:not(.in) .lg li{{opacity:0;transform:translateY(10px)}}html.js .see .lg li{{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s {EASE} calc(var(--d) * 160ms + 100ms)}}
 html.js .see:not(.in) .rl-lane.ticks i.on{{transform:scaleY(.2);opacity:.3}}html.js .see .rl-lane.ticks i.on{{transform-origin:50% 100%;transition:transform .5s {EASE} calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}}
-html.js .see:not(.in) .cr-bar{{opacity:0;clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:opacity .4s ease calc(var(--d) * 120ms + 100ms),clip-path .8s {EASE} calc(var(--d) * 120ms + 100ms),color .2s ease}}html.js .see.in .cr-bar{{clip-path:inset(0 -200px 0 0)}}
+html.js .see:not(.in) .cr-bar{{clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:clip-path .9s {EASE} calc(var(--d) * 110ms + 100ms),background .2s ease}}html.js .see.in .cr-bar{{clip-path:inset(0)}}
 html.js .see:not(.in) .cl li svg{{clip-path:inset(0 100% 0 0)}}html.js .see.in .cl li svg{{clip-path:inset(0 0 0 0)}}
 html.js .see .cl li svg{{transition:clip-path .3s linear calc(var(--d) * 300ms + 150ms)}}
 html.js .see:not(.in) :is(.cl-top,.cl-between li,.ck li){{opacity:0}}

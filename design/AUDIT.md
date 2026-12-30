@@ -1523,6 +1523,12 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     beside the name instead of above it, the rows are tighter and the card is a little wider, so it is about 450px tall
     on desktop where it was about 620px plus the strap. The glare, the gold seals and the slide in with the scroll stay.
     The strap drawing is still in `home.py`, unused.
+  - *Years chart as rows, calmer bar arrival, headline depth head on (2026-12-30, owner).* The years chart was boxes
+    floating in lanes, some with a role and some without, one cut at the edge. It is now one row for each job in the order
+    they began: name and role in a column on the left, a plain bar on the years beside them, year lines every three
+    years, a chevron at the end. Jobs still running fade out to the right. The phone list is unchanged. The bar's
+    start-up lost its clip and blur, which made the shadow pop in: each piece now only fades in and settles 10px. The
+    headline's depth is pushed straight down, with no sideways offset, so the letters are seen head on.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
