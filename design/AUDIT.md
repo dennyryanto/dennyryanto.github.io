@@ -2414,3 +2414,9 @@ Chrona moved off the Decision desk page to `pages/chrona.py`, and up from "More 
 public landing page; strategy, research and team notes stay out. The 60% and 40% figures are targets and say so. The render is one phone on a block in late sun:
 a version with three phones on steps was dropped in review ("looks weird compared to the existing other apps"), so every app keeps one screen and one simple place to stand.
 Role is "Co-founder" everywhere (owner, 2026-12-30). One circle in the mockup carries a partner's name, so the site's screens say "Studio"; they were shot from the mockup with that word swapped at capture.
+
+## Genki Sushi shows all four modules (new site)
+
+The Genki part of About takes the full width with two pictures: the kiosk with its ticket (`tools/genki.py`) and the queue display, queue manager and guest
+phones (`tools/genki_queue.py`). The second is drawn straight from the layers of the original Sketch file, which stays in Denny's Drive and is not in this repo;
+`tools/sketch_svg.py` turns its artboards into SVG. The changes made to the original screens are listed at the top of `genki_queue.py`.
