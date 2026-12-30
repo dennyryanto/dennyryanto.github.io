@@ -125,7 +125,8 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:transl
 .bar-project .bar-links{gap:0}.bar-project .bar-links a{padding:0 6px;font-size:14px}
 }
 @container (max-width: 380px){
-.bar-project .bar-links{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+/* the fade at the dock's end says there is more to scroll to; it is only there while there is (the script sets .more) */
+.bar-project .bar-links.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 }
 .on-wall{position:absolute;left:clamp(24px,6.7%,96px);top:var(--top);width:58%}
 .door-say{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}
@@ -1174,6 +1175,8 @@ const pick = () => { const m = window.innerHeight / 2; let n = -1;
 secs.forEach((els, i) => els.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top <= m && r.bottom > m) n = i; }));
 if (n === cur) return;
 const first = cur === -2; cur = n; links.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); place(first); };
+const more = () => nav.classList.toggle('more', nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 6);
+nav.addEventListener('scroll', more, { passive: true }); window.addEventListener('resize', more); more(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { more(); place(true); });
 const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
 window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', () => { on(); place(true); });
 pick(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(true));

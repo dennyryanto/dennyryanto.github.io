@@ -8,7 +8,7 @@ REST = [("Chrona", "A social calendar that drafts the plan for you, built with m
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
 
 
-PICS = {"Chrona": ("stageshow/posters/ai-chrona-compact.webp", "50% 16%"), "Decision desk": ("img/desk.jpg", "45% 62%"),
+PICS = {"Chrona": ("stageshow/posters/ai-chrona-compact.webp", "50% 22%"), "Decision desk": ("img/desk.jpg", "45% 62%"),
         "Lab builds": ("img/cockpit.jpg", "62% 55%"), "Appsindo": ("img/ap-genki.jpg", "50% 50%")}
 
 
@@ -121,18 +121,18 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "html.js .me-badge{opacity:1;transform:none;animation:badge-slide linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}"
        "@keyframes badge-slide{0%{opacity:0;translate:min(46cqw,420px) 0;rotate:5deg}35%{opacity:1}100%{opacity:1;translate:0 0;rotate:0deg}}"
        # a teaser picture for each row of the list of more work. Where there is a pointer it slides in from the right as the row is
-       # pointed at, under its name and inside the row, which opens to hold it; on a touch screen or a narrow window it is a small picture beside the name
+       # pointed at, across the whole width behind the row's words, coming out of a blur; the row keeps its height; on a touch screen or a narrow window it is a small picture beside the name
        ".rest-pic{flex:0 0 92px;order:-1;align-self:center;height:60px;border-radius:10px;overflow:hidden;background:#1B1A19;box-shadow:0 0 0 1px rgba(255,255,255,.12)}"
        ".rest-pic img{display:block;width:100%;height:100%;object-fit:cover}.rest-row > span:first-of-type{flex-basis:150px !important}"
-       "@media (hover: hover) and (pointer: fine){@container (min-width: 981px){"
-       ".rest-row{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto 0fr;gap:0 32px !important;align-items:start !important;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}"
-       ".rest-row:hover,.rest-row:focus-visible{grid-template-rows:auto 1fr}"
-       ".rest-row > span:nth-of-type(1){grid-area:1 / 1}.rest-row > span:nth-of-type(2){grid-area:1 / 2}.rest-row > span:nth-of-type(3){grid-area:1 / 3}"
-       ".rest-pic{grid-area:2 / 1;align-self:stretch;min-height:0;height:auto;max-width:300px;border-radius:0;background:none;box-shadow:none;overflow:hidden;opacity:0;translate:-28px 0;"
-       "transition:opacity .3s ease,translate .5s cubic-bezier(.2,.8,.2,1)}"
-       ".rest-pic img{height:168px;margin-top:18px;border-radius:12px;box-sizing:border-box;border:1px solid rgba(255,255,255,.14)}"
-       ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1;translate:0 0}}}"
-       "@media (prefers-reduced-motion: reduce){.rest-row,.rest-pic{transition:none !important}.rest-pic{translate:0 0 !important}}"
+       "@media (hover: hover) and (pointer: fine){@container (min-width: 981px){#more{overflow-x:clip}"
+       ".rest-row{isolation:isolate}.rest-row:hover,.rest-row:focus-visible{clip-path:inset(0 -100vmax) !important}"
+       ".rest-pic{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100cqw;height:auto;align-self:stretch;margin-left:-50cqw;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 30%,#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 30%,#000 62%);border-radius:0;box-shadow:none;background:none;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease}"
+       ".rest-pic img{position:absolute;inset:0 0 0 auto;width:62% !important;filter:blur(18px);scale:1.08;translate:7% 0;transition:filter .7s cubic-bezier(.2,.8,.2,1),scale .7s cubic-bezier(.2,.8,.2,1),translate .7s cubic-bezier(.2,.8,.2,1)}"
+       ".rest-pic::after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.9) 38%,rgba(13,13,13,.7) 62%,rgba(13,13,13,.48) 84%,rgba(13,13,13,.55))}"
+       ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1}"
+       ".rest-row:hover .rest-pic img,.rest-row:focus-visible .rest-pic img{filter:blur(0);scale:1;translate:0 0}"
+       ".rest-row > span:nth-of-type(3){transition:color .3s ease}.rest-row:hover > span:nth-of-type(3),.rest-row:focus-visible > span:nth-of-type(3){color:#F4EEE4 !important;text-shadow:0 1px 10px rgba(0,0,0,.8)}.rest-row:hover > .ic{color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}}}"
+       "@media (prefers-reduced-motion: reduce){.rest-pic img{transition:none !important;filter:none !important;scale:1 !important;translate:0 0 !important}}"
        # on a phone the door picture, cut tall, showed only one edge of the doorway. There the picture is shown smaller, in the
        # upper half of the window with the whole doorway in view, it fades into the ground below, and the words stand under it
        "@container (max-width: 560px){.door:not(.plain){--H:max(740px,min(100vh,215cqw));--T:60px;--P:calc(var(--H)*.5);--f:.95;--gy:calc(var(--H)*-.52 + var(--T))}"

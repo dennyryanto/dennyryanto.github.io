@@ -1541,6 +1541,12 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     edge of the doorway, so it did not read as a door. Up to 560px wide the picture is now shown smaller, in the upper
     half of the window under the bar, with the whole doorway and wall on both sides; it fades into the ground, and the
     headline and words stand under it. The hero is at least 740px tall there, so a short phone scrolls a little.
+  - *Teaser as a banner behind the row; dock fade only when it scrolls (2026-12-30, owner).* The row no longer changes
+    height. Pointed at, its picture comes in behind the words across the right of the full width, sliding in from the
+    right out of a blur, and fades to the dark ground on the left where the name and the line are. On phones under 380px
+    the dock of a project page always faded its last 40px, which cut the last link even when nothing scrolled: the fade
+    is now only there while there is more to scroll to (the script sets `.more`), and the dock is placed again once the
+    fonts have loaded.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
