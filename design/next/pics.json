@@ -594,11 +594,6 @@
   "w": 2400,
   "h": 1500
  },
- "band-chrona-hero": {
-  "file": "img/band-chrona-hero.jpg",
-  "w": 3600,
-  "h": 1200
- },
  "band-cockpit": {
   "file": "img/band-cockpit.jpg",
   "w": 3600,
@@ -648,5 +643,10 @@
   "file": "img/chrona-hero.jpg",
   "w": 2400,
   "h": 1500
+ },
+ "band-chrona-hero": {
+  "file": "img/band-chrona-hero.jpg",
+  "w": 3600,
+  "h": 1200
  }
 }
