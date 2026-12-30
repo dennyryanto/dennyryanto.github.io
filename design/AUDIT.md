@@ -1511,6 +1511,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *Badge tilt and detail (2026-12-30, owner).* The badge rests 3.5 degrees off upright, turned about its clasp. It now
     sits in a clear sleeve with a lit lip, a visible thickness and two shadows; the card has a bevel, a second glare band
     and a fine print grain; the slot has a reinforced rim; the crimp has a rivet and the clasp a highlight.
+  - *Lanyard detail, smaller tilt, no entrance (2026-12-30, owner).* The tilt is down to 1.2 degrees. The badge no longer
+    slides or drops in; it comes up with the section like everything else. Each ribbon is now drawn in layers: its
+    shadow, a darker cut edge, the weave, two rows of stitching, ribs across it and light along its middle. A bar tack
+    sews the two down above the crimp, and the lower ribbon carries a breakaway buckle.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
