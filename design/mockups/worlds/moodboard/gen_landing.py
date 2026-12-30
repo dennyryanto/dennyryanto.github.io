@@ -198,8 +198,8 @@ def band(i, n, name, pic, t, side, px, what, who, alt):
     """One project of the cascade: a short picture the full width of the page with its words on the wall. The whole band opens
        the room. Its top line holds the name and a round arrow, and stays in view when the next band slides over the rest."""
     slug = name.lower().replace(" ", "-")
-    return f'''<a class="band g-{t}" id="{slug}" href="#{slug}-case" style="--i: {i}; --n: {n}; --tw: {BAND[pic]}; --veil: {VEIL.get(pic, 0)}">
-<img class="pic arrive band-wide" src="{PICS["band-" + pic]}" alt="{e(alt)}">
+    return f'''<a class="band g-{t}" id="{slug}" href="#{slug}-case" style="--i: {i}; --n: {n}; --tw: {BAND[pic]}; --veil: {VEIL.get(pic, 0)}; view-timeline-name: --f{i}; --ft: --f{i + 1}">
+<img class="pic band-wide" src="{PICS["band-" + pic]}" alt="{e(alt)}">
 <img class="pic band-tall" src="{PICS[pic]}" alt="" loading="lazy" style="--px: {px}">
 <span class="band-veil"></span>
 <div class="band-text">
@@ -220,7 +220,7 @@ def page():
 {icon("go")}
 </a>''' for n, what, who in REST)
     PAD = "box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(24px, 6.7%, 96px); padding-right: clamp(24px, 6.7%, 96px)"
-    return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2">
+    return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {PAGE}; color: {INK}; {SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: --c0, --c1, --c2, --f0, --f1, --f2, --f3, --f4, --f5, --f6">
 {bar()}
 {hero()}
 <main id="main">
@@ -322,6 +322,14 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar-links a{{flex:none;display:flex;align-items:center;height:34px;padding:0 15px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap}}
 .bar-links a:hover{{background:rgba(255,255,255,.1)}}
 .bar-right{{justify-self:end;display:flex;gap:8px}}
+/* with a pointer and room, the two buttons with words rest as circles and open when pointed at or reached by keyboard */
+@media (hover: hover) and (pointer: fine){{@container (min-width: 981px){{
+.bar-right :is(.qb,.wb){{gap:0;padding:0 12px;min-width:44px;justify-content:center;transition:padding .35s cubic-bezier(.2,.7,.2,1),gap .35s cubic-bezier(.2,.7,.2,1),box-shadow .18s ease-out}}
+.bar-right .qb{{padding:0 13px}}
+.bar-right :is(.qb,.wb) > span{{display:inline-block;max-width:0;opacity:0;overflow:hidden;transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .25s ease}}
+.bar-right .wb:is(:hover,:focus-visible){{gap:8px;padding:0 20px 0 16px}}.bar-right .qb:is(:hover,:focus-visible){{gap:6px;padding:0 14px 0 18px}}
+.bar-right :is(.qb,.wb):is(:hover,:focus-visible) > span{{max-width:140px;opacity:1}}
+}}}}
 .rb{{position:relative;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:{SHEEN},var(--tint);-webkit-backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));backdrop-filter:blur(22px) saturate(1.3) var(--back,brightness(1));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--lip),0 10px 28px var(--shade);text-decoration:none;transition:background .18s ease-out,color .18s ease-out}}
 a.rb:active,.band:active .rb,.next-grid:active .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}
 @media (hover: hover){{a.rb:hover,.band:hover .rb,.next-grid:hover .rb{{background:var(--solid);color:var(--solidInk);border-color:var(--solid);text-decoration:none}}}}
@@ -464,8 +472,11 @@ background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx)
 @supports (animation-timeline: view()){{
 @media (prefers-reduced-motion: no-preference){{
 .pic.arrive{{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 78%;will-change:filter,transform}}
+/* a band opens sharp; its picture goes out of focus as the next band slides over it, so the strip that is left reads as a label */
+.band > .pic{{animation:fold linear both;animation-timeline:var(--ft);animation-range:entry 45% cover 52%}}
 }}
 }}
+@keyframes fold{{from{{filter:blur(0) brightness(1);transform:scale(1)}}to{{filter:blur(16px) brightness(.82);transform:scale(1.05)}}}}
 @keyframes arrive{{from{{filter:blur(30px) brightness(.62) saturate(.8);transform:scale(1.09)}}60%{{filter:blur(7px) brightness(.9) saturate(.95);transform:scale(1.03)}}to{{filter:blur(0) brightness(1) saturate(1);transform:scale(1)}}}}
 @media (prefers-reduced-motion: reduce){{*{{transition:none !important}}}}
 </style>"""

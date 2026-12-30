@@ -1493,6 +1493,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     drifts with the scroll) and has a few pixels of drawn thickness with a lit top edge. The badge's lanyard was redrawn
     after references: two woven ribbons with stitching meet in a metal crimp, a swivel ring and a clasp go through the
     slot, and the portrait and name are larger. References, from ui-catalogue (pictures not kept here): Optimal Intellect Brand Identity System, Luke Dalton (https://x.com/daltonuiux/status/1988993617898176983); Interactive Badge Personal Portfolio, Wassim (https://x.com/wassgha/status/2000270002088517897); Interactive Profile Pass Card Customization, Josh Grazier (https://x.com/_joshrg/status/2014557519189049651); Lanyard and ID Badge App Icon, Matthew Skiles (https://x.com/matthewskiles/status/2100332985920991451); Interactive ID Badge Designer Portfolio Hero, harini senthil kumar (https://x.com/harinidesignss/status/2059588408952127922); Sam Cheng Personal Site, Sam Cheng (https://x.com/samfcheng/status/2104993779510047203).
+  - *Bands and bar buttons, two more comments (2026-12-30).* A band's picture now opens sharp and goes out of focus as the
+    next band slides over it (`fold`, driven by the next band's view timeline; browsers without scroll timelines keep it
+    sharp). With a pointer and a bar wider than 980, Resume and Get in touch rest as circles and open on hover or
+    keyboard focus; on touch they keep their words.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
