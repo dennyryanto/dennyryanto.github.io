@@ -2435,5 +2435,5 @@ midnight, one ring per cinema and one arc per showing. The film strip can still 
 
 ### Summarecon Malls redrawn
 
-`tools/summarecon.py` draws a new reading of the rewards app: the member card is a printed receipt, the camera reads a shop receipt, and the receipts sent are a
+`tools/summarecon.py` draws a new reading of the rewards app: a home screen whose member card is a printed receipt, the camera reads a shop receipt, and the receipts sent are a
 timeline. The shops are made up; the logo is the site's copy.
