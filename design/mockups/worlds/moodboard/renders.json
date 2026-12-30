@@ -1,0 +1,81 @@
+{
+ "day": {
+  "phone": "/_blob/7b36145a2420fc9dac4dc1d90890935c",
+  "wide": "/_blob/37e5fb8fff9906dfa9ac12708f73f056"
+ },
+ "dark": {
+  "phone": "/_blob/90ec1527af15f26e28f08935633dc2a3",
+  "wide": "/_blob/81de94f033724dbef40412492ae92a74"
+ },
+ "green": {
+  "phone": "/_blob/31d3b60ee289c73e4df517ae3e48f337",
+  "wide": "/_blob/1143eb6e3d773d18cdff6a4c71541cf9"
+ },
+ "raw": {
+  "wide": "/_blob/adc159ef30cfa2723b5057ad218006fc",
+  "phone": "/_blob/154cd6b75795fb2edadfbd0fce5f104c"
+ },
+ "pale": {
+  "wide": "/_blob/9308dc2a02305fed5e432fc9de921b0e",
+  "phone": "/_blob/9f54574218258f40d99998d1acaf7f6f"
+ },
+ "concrete_swatches": [
+  [
+   "Smoked glass",
+   "#151311"
+  ],
+  [
+   "Concrete at night",
+   "#393837"
+  ],
+  [
+   "Lit concrete",
+   "#7E7262"
+  ],
+  [
+   "Concrete by day",
+   "#9D9891"
+  ],
+  [
+   "Sky in the rods",
+   "#D9DBDC"
+  ]
+ ],
+ "gallery": {
+  "wide": "/_blob/c33c9a72b9765741de2e4eb2005a2c7c",
+  "phone": "/_blob/7d1e3d9c5f02859fc095b97bcca64f7d"
+ },
+ "galleryday": {
+  "wide": "/_blob/9f5333b0fc1169e2ce05e77c3b016695",
+  "phone": "/_blob/1230c8bab3dc27eed5ba5b587530f092"
+ },
+ "gallery_swatches": [
+  [
+   "Shade",
+   "#343433"
+  ],
+  [
+   "Wall at night",
+   "#3F3C39"
+  ],
+  [
+   "Lit wall",
+   "#ECDCC3"
+  ],
+  [
+   "Wall by day",
+   "#9E9992"
+  ],
+  [
+   "Floor by day",
+   "#606060"
+  ]
+ ],
+ "hall": {
+  "row": "/_blob/9b363b24c3b32e42efaac5efcdc061e1"
+ },
+ "hallday": {
+  "row": "/_blob/ddae8401be96e4f30b84e954847b43ed",
+  "empty": "/_blob/17b11a7e79016d62cd7f1302cf072985"
+ }
+}

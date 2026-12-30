@@ -13,6 +13,8 @@ import theme   # the colour theme (design/tools/theme.py)
 from PIL import Image
 
 W, R = sys.argv[1], sys.argv[2]
+if os.path.isdir(os.path.join(R, 'design/next')):
+    sys.exit('This builds the site that was live until 2026-12-30. The live site is built by design/next/build.py; give another folder to rebuild the old one.')
 here = os.path.dirname(os.path.abspath(__file__))
 page = open(os.path.join(W, 'portfolio-hifi.html'), encoding='utf-8').read()
 

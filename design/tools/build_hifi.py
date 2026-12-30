@@ -230,6 +230,8 @@ for a in top.find_all('a'):
         a['href'] = 'https://dennyryanto.github.io/denny-ryanto-resume.pdf'
         a['target'] = '_blank'
         a['rel'] = 'noopener'
+for a in top.find_all('a', href='#lab'):
+    a['href'] = '#labs'   # the lab band, above its first case
 for a in top.find_all('a', href='#work'):
     a['href'] = '#linkaja'
 top.find(attrs={'data-r': 'topbar'}).name = 'header'      # the banner landmark
@@ -879,6 +881,8 @@ META = {
     'komunal': ('02', 'Komunal Indonesia', ['Senior Manager, Product Design &amp; PM Oversight', 'Jun 2024 – Nov 2025']),
     'board': ('03', 'Executive and board', ['Dash Inovasi Abadi', 'Lumio Inovasi Technology', 'Nov 2016 – present']),
     'ai': ('04', 'Independent consulting', ['Product &amp; AI Design Consultant', 'Nov 2025 – present']),
+    'lab-os': ('Lab', 'Restaurant OS', ['Owner, guest and kitchen', '2026']),
+    'lab-station': ('Lab', 'Space station', ['GUI exploration', '2026']),
     'lab': ('Lab', 'Built with AI', ['Personal R&amp;D with Claude Code', '2025 – present']),
     'lab-ui': ('Lab', 'AI-assisted UI', ['Personal concept', 'Garmin Connect']),
 }
@@ -895,21 +899,25 @@ TEASE = {'linkaja': 'Home screen today, OPEX chart, support model, intent routin
          'komunal': 'Transformation map, design system, sprint, routing, funnel, shipped flow',
          'board': 'Dash ordering and back office, Lumio signage, governance',
          'ai': 'Decision desk, Chrona product, habit loop, engine',
+         'lab-os': 'Owner dashboard, public voice, guest menu, kitchen screen',
+         'lab-station': 'Crew wall, medic, fire alarm, spacewalk, badge',
          'lab': 'Faces, architecture, deployment, shoe tracker',
          'lab-ui': 'Four screens, the question, close-ups'}
 
 
-# what the two lab builds are made of, one line under the description: specs, not outcomes (the numbers stay in the drawer)
-SPEC = {'lab': ['7.5″ e-ink panel', 'TRMNL DIY kit', 'ESP32'], 'lab-ui': ['4 concept screens', 'Dark glass', 'One pointer']}
+# what the lab builds are made of, one line under the description: specs, not outcomes (the numbers stay in the drawer)
+SPEC = {'lab-os': ['Owner dashboard', 'Guest menu', 'Kitchen screen'], 'lab-station': ['Crew wall', 'Medic', 'Suit and wrist', 'Badge'],
+        'lab': ['7.5″ e-ink panel', 'TRMNL DIY kit', 'ESP32'], 'lab-ui': ['4 concept screens', 'Dark glass', 'One pointer']}
 
 
 def spec_html(cid):
     return ('<ul class="mk-spec">' + ''.join('<li>%s</li>' % t for t in SPEC[cid]) + '</ul>') if cid in SPEC else ''
 
 
-# the two lab cases share a band: personal builds, as opposed to the client work above them
-LAB_BAND = ('<div class="mk-lab-band"><div class="mk-lab-wrap mk-hang"><div class="mk-hl"></div><div class="mk-hb"><div class="mk-lab-t" role="heading" aria-level="2">Lab</div>'
-            '<p>Personal builds, made with Claude Code: real software on my own hardware, and a concept for an app I use every day.</p></div></div></div>')
+# the lab cases share a band: personal builds, as opposed to the client work above them. The nav's Lab link lands on it (#labs);
+# #lab stays the e-ink brief's own address
+LAB_BAND = ('<div class="mk-lab-band" id="labs"><div class="mk-lab-wrap mk-hang"><div class="mk-hl"></div><div class="mk-hb"><div class="mk-lab-t" role="heading" aria-level="2">Lab</div>'
+            '<p>Builds and explorations, made with Claude Code: screens for a restaurant and a space station, real software on my own hardware, and an app I use every day.</p></div></div></div>')
 
 
 def split_hero(h2_html, sub_html, fig_html, toggle_html, flip, cid=''):
@@ -929,7 +937,7 @@ H2 = '<h2 class="mk-h2">%s</h2>'
 # frame of their loop) and inside scaled product screens (UI, not copy) is left out. Then 8s per image up to 8 (each scaled product
 # screen counts as one image), 30s per demo, and about 30s for a case study with diagrams from design/sections/.
 # Re-measured 2026-11-11 after the copy trim and corrected the same day (numbers in design/AUDIT.md).
-READ = {'linkaja': 3, 'komunal': 5, 'board': 2, 'ai': 3, 'lab': 2, 'lab-ui': 2}
+READ = {'linkaja': 3, 'komunal': 5, 'board': 2, 'ai': 3, 'lab-os': 2, 'lab-station': 3, 'lab': 2, 'lab-ui': 2}
 
 
 toggle = toggle.replace('%%READ%%', '%d min read. %s.' % (READ['linkaja'], TEASE['linkaja']))
@@ -974,6 +982,22 @@ CASES = [
          bullets=['Enterprise AI: a data-to-decision workflow that validates and cleans siloed legacy data, then puts live decisions in front of the people running the business.',
                   'Agentic orchestration: multi-agent Claude Code builds with specialist sub-agents for brand, exploration, prototyping and shipping, including Chrona, an AI-first social-planning app.',
                   'Advisory and mentorship: AI-augmented UX strategy and design systems for businesses; coaching designers on AI tooling in their daily work.']),
+    dict(id='lab-os', scene='restaurant', n='LAB / RESTAURANT OS', role='', icon=FLASK,
+         h2='A restaurant OS that drafts the decisions and leaves them to people.',
+         sub='One restaurant on three screens: a dashboard that briefs the owner, a menu guests can ask, and a kitchen screen. The AI proposes and says why. Nothing is ordered, posted or changed until someone approves.',
+         alt='Line drawing: three desktop-shaped layers (guests’ phones with the menu, the kitchen’s order tickets, and the owner’s dashboard as a wireframe). A lit dish on one phone and a lit ticket land as the dashboard’s lit bar and its approve button.',
+         bullets=['One rule on every screen: the AI proposes, a person decides, and the result goes somewhere real, such as a supplier, the kitchen or the menu.',
+                  'Every suggestion stands beside the records that back it, with one action and a way to say it is not useful.',
+                  'Allergies always end with a person. The menu sends guests to the staff, and the kitchen holds the order until the chef releases it.',
+                  'Each screen fits its place: the owner plans the week at a desk or on a phone, the guest orders on their own phone, and the cook reads from a step away with busy hands.']),
+    dict(id='lab-station', scene='station', n='LAB / SPACE STATION', role='', icon=FLASK,
+         h2='A space station where the crew chooses what the wall shows.',
+         sub='Screens for a crew of seven: a wall in the galley, a screen for the medic, a fire alarm, a display for spacewalks and a badge to talk with. They grew out of the kitchen screen above, because both are read from a distance by people with busy hands.',
+         alt='Line drawing: three tablet-shaped layers (the station’s modules seen from above, the crew’s readings, and the crew wall as a wireframe of eight cards). A lit module and a lit reading land as one person’s name and their bar on the wall.',
+         bullets=['Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.',
+                  'Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.',
+                  'In an alarm, each state gives one order in the largest words on the wall, and everyone is counted before anyone fights the fire.',
+                  'One design system, Galley, drawn first for the kitchen and then used for the wall, the suit and the badge.']),
     dict(id='lab', scene='eink', flip=True, n='LAB / BUILT WITH AI', role='PERSONAL R&amp;D · CLAUDE CODE · 2025 – PRESENT', icon=FLASK,
          h2='Shipping real products with AI, end to end.',
          sub='A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand.',
@@ -1066,7 +1090,82 @@ swiss_inline(lk[2], strict=True)
 swiss_inline(shoe, strict=True)
 GARMIN = stage(str(lk[2]), (g_t[0], g_t[1]), after='<div class="mk-after">' + str(lk[3]) + '</div><div class="mk-after">' + str(shoe) + '</div>')
 
+
+
+# ---------- the restaurant OS and the space station: pictures of the screens (design/images/lab, how they were made is in AUDIT.md) ----------
+def pic(name, alt, cap='', phone=False, cls=''):
+    # one picture with its caption; `phone` swaps in a closer crop (<name>-m) on small screens, where a whole wide screen can't be read
+    from PIL import Image
+
+    def load(n):
+        f = os.path.join(HERE, '..', 'images', 'lab', n + '.webp')
+        return 'data:image/webp;base64,' + base64.b64encode(open(f, 'rb').read()).decode(), Image.open(f).size
+    data, (w, h) = load(name)
+    img = '<img alt="%s" width="%d" height="%d" src="%s">' % (_html.escape(alt, quote=True), w, h, data)
+    if phone:
+        mdata, (mw, mh) = load(name + '-m')
+        img = '<picture><source media="(max-width: 600px)" width="%d" height="%d" srcset="%s">%s</picture>' % (mw, mh, mdata, img)
+    return '<figure class="mk-pic%s">%s%s</figure>' % (' ' + cls if cls else '', img, '<figcaption>%s</figcaption>' % cap if cap else '')
+
+
+def pics(*items, cols=1):
+    return '<div class="mk-pics" style="--cols:%d">%s</div>' % (cols, ''.join(items))
+
+
+OS_SCREENS = (
+    unit('Owner dashboard',
+         pics(pic('os-plan', 'The owner’s dashboard on Monday morning: an AI briefing with four things to approve before Christmas Eve, each with a time and a button', 'Monday, 08:10. The week is already drafted, and four things wait for a yes.', phone=True))
+         + pics(pic('os-insight', 'An AI suggestion to order by Tuesday 10:00, beside the supplier amounts it rests on', 'A suggestion beside the records that back it.', phone=True),
+                pic('os-live', 'The dashboard during Christmas Eve dinner, dark, with sales, guests seated and tables in use on plan', 'Christmas Eve, 19:40. The same page turns dark for the evening.', phone=True)),
+         ['Illustrative data'], ['It starts with what to do today, and the charts come after.'])
+    + unit('Public voice',
+           pics(pic('os-voice', 'The dashboard’s public voice section: 17 Google Maps reviews, 44 Instagram posts and 5 TikTok videos this week, the rating by day, and the themes people mention', 'One week of public posts by source, with the rating for each day.', phone=True),
+                pic('os-voice-back', 'Two cards that link public posts to findings: 24 mentions of the Bistecca and 11 of panettone, each with one quote', 'Public posts back a finding from the restaurant’s own records.', phone=True)),
+           ['Illustrative data'], ['Part of the dashboard. The AI reads what people say in public on Google, Instagram and TikTok, groups it into themes, and keeps it apart from the restaurant’s own records.',
+                                   'Quotes carry no names, and no profile of a guest is kept.'])
+    + unit('Guest menu',
+           board('<div class="mk-phones">' + pic('os-dish', 'The Margherita page of the menu, marked popular today, with an Ask button on the photo', 'Popular today', cls='bare')
+                 + pic('os-ask', 'A guest asks whether the Quattro Formaggi has nuts; the menu answers from the recipe and offers to tell the staff about an allergy', 'Ask about a dish', cls='bare')
+                 + pic('os-order', 'Table 12’s order, with drinks on their way and the starters and mains in the kitchen', 'Where each course is', cls='bare') + '</div>'),
+           ['Illustrative data'], ['Guests scan a code at the table, as they already do in Indonesia. This menu also answers their questions, from the recipe.',
+                                   'Photos: Joanie Simon and Alexey Demidov, Unsplash.'])
+    + unit('Kitchen screen',
+           pics(pic('os-pass', 'The kitchen screen on a steel wall: eleven order tickets, late ones outlined in red and one due soon in amber', 'Red is late or an allergy, amber is due soon, and green is ready.'))
+           + pics(pic('os-timing', 'Close view of the AI suggestions: start the Bistecca now, so that all four plates are ready together', 'When to start each dish, so one table’s plates are ready together.'),
+                  pic('os-allergy', 'An opened ticket with a red allergy band and one button: allergy checked, release', 'An allergy holds the order until the chef releases it.'), cols=2),
+           ['Illustrative data'], ['Taps only, with nothing to type and nothing to scroll.']))
+
+STATION_SCREENS = (
+    unit('Crew wall',
+         pics(pic('st-wall', 'The crew wall set into the galley of a space station, with a card for each of the seven people aboard', 'Seven people, what each is doing, and one reading if they share it.', phone=True))
+         + pics(pic('st-amber', 'Close view of two cards: Vance is outside with a heart rate of 124, and Selin’s short sleep is in amber', 'Amber means look here. Selin slept 4 hours 10.'),
+                pic('st-share', 'The captain’s own page, with a private or crew sees switch for each reading', 'One switch for each reading.'), cols=2),
+         [], ['It hangs where everyone eats, so it has to be useful without telling too much.'])
+    + unit('Medic',
+           pics(pic('st-medic', 'The medic’s screen: Brandt’s readings, pain on the left side shown on a drawing of the body, and three ways forward, treat here, ask the ground or go home', 'Brandt has pain on the left side. Three ways forward, each with one number.', phone=True))
+           + pics(pic('st-blood', 'Vance needs blood: a list of who can give, with blood type, place and minutes away, and the steps to follow', 'Vance is bleeding. Who can give, and how far away they are.'),
+                  pic('st-blood-stop', 'The test shows that Okafor is A pos and the badge was wrong, so the screen stops and moves to Ryanto', 'The test disagrees with the badge, so it stops and offers the next person.'), cols=2),
+           [], ['Only the medic and the patient see it. The ship suggests, and the medic decides.'])
+    + unit('Fire alarm',
+           pics(pic('st-fire1', 'The whole wall in red: fire in the gym', 'The first three seconds say one thing.'),
+                pic('st-fire2', 'The alarm gives one order, stay here and mask on, lists four people not yet safe, and shows the fire on a map of the station', 'One order, and who is still missing.'),
+                pic('st-fire3', 'All seven are safe, and the wall tells Okafor to put the fire out', 'All seven are safe, so one person fights the fire.'),
+                pic('st-fire4', 'All clear, with the times of each step from the alarm to its end', 'All clear, with what happened and when.'), cols=2),
+           [], ['The same wall, taken over by the alarm. People come first, then the problem.'])
+    + unit('Spacewalk',
+           pics(pic('st-suit', 'The suit display inside the station: Vance has 3 hours 6 minutes before turning back, with air, heart rate and supplies around a drawing of the suit', 'Inside: whoever watches sees the whole suit.', phone=True),
+                pic('st-wrist', 'The computer on the arm of the space suit, showing the same 3 hours 6 minutes', 'Outside: the computer on the wrist, with keys and a dial for a gloved hand.', phone=True)),
+           [], ['Both ends of the radio read the same numbers. What runs out first decides when to turn back.'])
+    + unit('Badge',
+           pics(pic('st-badge', 'The crew badge, the size of an ID card, with a name, a role, blood type and one key with a finger reader', 'Hold the key and say a name. Three presses raise the alarm.', phone=True),
+                pic('st-ways', 'Four ways to wear the badge: on a cord, with a magnet, with a clip or on a belt', 'Four ways to wear it.'), cols=2),
+           [], ['For talking inside the station. The ship knows where everyone is, so you call a person and not a room.'])
+    + unit('References', '<p class="mk-refs">NASA-STD-3001 and NASA/SP-2010-3407, the Canadian Urological Association on kidney stones, US Central Command on giving blood, the screens Territory Studio made for The Martian, and Natural Earth for the map. '
+           'The people and their readings are made up. The designs have not been tested in real use and are not medical advice.</p>'))
+
 LIVE = {
+    'lab-os': OS_SCREENS,
+    'lab-station': STATION_SCREENS,
     # the transformation map first (four shifts), then one diagram per shift in its order: the design system, the tooling
     # migration, the sprint, then why placements dropped off (placement routing) right before the funnel it lifted
     'komunal': ''.join(figure_unit(n) for n in ('komunal-transformation', 'komunal-design-system', 'komunal-tooling-migration', 'komunal-sprint-sync',
@@ -1096,7 +1195,7 @@ def lab_accent(h):
 def figure(c):
     if 'pair' not in c:
         # tablet, desktop and panel stacks are wide, so their frame is 5:4; the phone stacks stand in 4:5
-        return '<figure class="mk-sv' + (' mk-sv-wide' if c.get('scene') in ('dash', 'eink') else '') + '"><canvas data-stack="' + c.get('scene', c['id']) + '"' + (' data-clear data-accent="' + LAB_HEX + '"' if c['id'] in SPEC else '') + ' role="img" aria-label="' + c['alt'] + '"></canvas></figure>'
+        return '<figure class="mk-sv' + (' mk-sv-wide' if c.get('scene') in ('dash', 'eink', 'restaurant', 'station') else '') + '"><canvas data-stack="' + c.get('scene', c['id']) + '"' + (' data-clear data-accent="' + LAB_HEX + '"' if c['id'] in SPEC else '') + ' role="img" aria-label="' + c['alt'] + '"></canvas></figure>'
     # two stories in one section: side by side in the wide frame, stacked on phones
     cells = ''
     for p in c['pair']:
@@ -1104,6 +1203,9 @@ def figure(c):
         cells += ('<figure class="mk-sv"><canvas data-stack="' + p[1] + '" role="img" aria-label="' + alt + '"></canvas>'
                   '<figcaption class="mk-sv-cap">' + p[0] + '</figcaption></figure>')
     return '<div class="mk-sv-pair">' + cells + '</div>'
+
+
+LAB_FIRST = next(c['id'] for c in CASES if c['id'] in SPEC)
 
 
 def case_section(c):
@@ -1119,14 +1221,14 @@ def case_section(c):
           + ((unit('The screens', board(fan_html, flush=True)) + QUESTION +
               unit('The instrument craft, up close', board(closeups_html), [say(lui_note.get_text(' ', strip=True))])) if c.get('fan') else '') +
           # the cockpit concept has no outcome numbers to report (owner: "we don't need this")
-          ('' if c.get('fan') else unit('Key numbers', stats)) +
+          ('' if c.get('fan') or not stats else unit('Key numbers', stats)) +
           unit('What I did', did)
           + LIVE.get(c['id'], '') + CLOSE +
           '</div></div></div>')
     tog = tog.replace('%%READ%%', '%d min read. %s.' % (READ[c['id']], TEASE[c['id']]))
     lab = c['id'] in SPEC
-    out = (('' if c['id'] != 'lab' else LAB_BAND) +
-            '<section id="' + c['id'] + '" class="mk-case' + (' mk-lab' if lab else '') + '" style="' + ('' if c['id'] == 'lab' else 'border-top:1px solid rgba(242,239,232,.14)') + '">'
+    out = ((LAB_BAND if c['id'] == LAB_FIRST else '') +
+            '<section id="' + c['id'] + '" class="mk-case' + (' mk-lab' if lab else '') + '" style="' + ('' if c['id'] == LAB_FIRST else 'border-top:1px solid rgba(242,239,232,.14)') + '">'
             '<div data-r="wrap" style="max-width:1216px;margin:0 auto;padding:80px 40px 48px">'
             + split_hero(h2, c['sub'], figure(c), tog, False, c['id'])
             + dr + '</div></section>')

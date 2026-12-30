@@ -108,6 +108,77 @@
       ]);
     },
 
+    // Restaurant OS · desktop: the guests' phones → the kitchen's tickets → the owner's dashboard
+    restaurant: function () {
+      // five phones on the table, each on a dish: photo, name, price
+      var phones = [];
+      [0.55, 2.4, 4.25, 6.1, 7.95].forEach(function (x, i) {
+        phones.push(['rect', x, 1.3, x + 1.5, 4.95, 's'], ['line', x + 0.5, 1.55, x + 1.0, 1.55, 's2']);
+        if (i !== 1) phones.push(['img', x + 0.2, 1.8, x + 1.3, 3.0], ['line', x + 0.2, 3.35, x + 1.05, 3.35, 's2'], ['line', x + 0.2, 3.7, x + 0.8, 3.7, 's2'], ['rect', x + 0.2, 4.3, x + 1.3, 4.6, 's2']);
+        else phones.push(['line', x + 0.2, 3.35, x + 1.05, 3.35, 's2'], ['line', x + 0.2, 3.7, x + 0.8, 3.7, 's2'], ['rect', x + 0.2, 4.3, x + 1.3, 4.6, 's2']);
+      });
+      // the pass: tickets with a number tab and their dishes, the stations along the foot
+      var pass = [['line', 0.4, 0.95, 9.6, 0.95, 's2']];
+      for (var c = 0; c < 4; c++) {
+        for (var r = 0; r < 2; r++) {
+          var x = 0.45 + c * 2.3, y = 1.2 + r * 1.95;
+          if (c === 3 && r === 1) continue;
+          pass.push(['rect', x, y, x + 2.15, y + 1.75, 's'], ['rect', x, y, x + 0.5, y + 0.45, 's2'], ['line', x + 0.7, y + 0.24, x + 1.5, y + 0.24, 's2'], ['line', x + 0.2, y + 0.8, x + 1.7, y + 0.8, 's2'], ['line', x + 0.2, y + 1.15, x + 1.3, y + 1.15, 's2']);
+        }
+        pass.push(['rect', 0.45 + c * 2.3, 5.2, 2.6 + c * 2.3, 5.8, 's2']);
+      }
+      // the dashboard: rail, day line, four figures, tonight by the hour, the briefing with its approve button
+      var app = [['rect', 0.35, 0.4, 0.95, 5.85, 's2'], ['circ', 0.65, 0.8, 0.14, 'f2'], ['line', 1.25, 0.62, 3.0, 0.62, 's'], ['line', 1.25, 0.95, 9.6, 0.95, 's2']];
+      [1.5, 2.0, 2.5, 3.0].forEach(function (y) { app.push(['rect', 0.53, y - 0.1, 0.77, y + 0.1, 's2']); });
+      [1.25, 3.0].forEach(function (x) { [1.3, 3.65].forEach(function (y) {
+        app.push(['rect', x, y, x + 1.6, y + 2.15, 's2'], ['rect', x + 0.2, y + 0.4, x + 0.95, y + 0.8, 'f2'], ['line', x + 0.2, y + 1.5, x + 1.4, y + 1.2, 's2']);
+      }); });
+      app.push(['rect', 4.8, 1.3, 9.6, 3.45, 's'], ['line', 5.05, 3.15, 9.35, 3.15, 's2']);
+      [0.5, 0.95, 0, 1.3, 0.85, 0.4].forEach(function (h, i) { if (h) app.push(['rect', 5.2 + i * 0.7, 3.15 - h, 5.6 + i * 0.7, 3.15, 's2']); });
+      app.push(['rect', 4.8, 3.65, 9.6, 5.8, 's'], ['line', 5.05, 4.0, 6.7, 4.0, 's'], ['line', 5.05, 4.5, 7.3, 4.5, 's2'], ['line', 5.05, 4.95, 7.0, 4.95, 's2'], ['line', 5.05, 5.4, 7.2, 5.4, 's2']);
+      return scene('desktop', [{ ops: phones }, { ops: pass }, { ops: app }], [
+        // the dish a guest orders → its bar in tonight's chart
+        { k: 0, at: [3.15, 2.4], ops: [['rect', -0.55, -0.6, 0.55, 0.6, 'Ds'], ['rect', -0.55, 0.3, 0.1, 0.6, 'D']], land: [['rect', 3.45, -0.8, 3.85, 0.75, 'D']] },
+        // the ticket that needs a decision → the approve button
+        { k: 1, at: [8.4, 4.5], ops: [['rect', -1.05, -1.35, 1.1, 0.4, 'Ds'], ['rect', -1.05, -1.35, -0.55, -0.9, 'D'], ['line', -0.85, -0.55, 0.65, -0.55, 'Ds']], land: [['rect', -0.7, -0.22, 0.95, 0.22, 'D']] }
+      ]);
+    },
+
+    // Space station · tablet: the modules → the crew's readings → the crew wall
+    station: function () {
+      // the station from above: a line of modules, the truss across it and its solar panels
+      var plan = [['line', 4.6, 0.35, 4.6, 1.0, 's2'], ['line', 0.6, 1.55, 8.6, 1.55, 's'], ['line', 0.6, 1.75, 8.6, 1.75, 's2']];
+      [0.6, 1.5, 6.9, 7.8].forEach(function (x) { plan.push(['rect', x, 0.35, x + 0.75, 1.45, 's2'], ['line', x + 0.375, 0.35, x + 0.375, 1.45, 's2'], ['rect', x, 1.85, x + 0.75, 2.95, 's2'], ['line', x + 0.375, 1.85, x + 0.375, 2.95, 's2']); });
+      [[1.0, 2.2], [2.35, 3.55], [5.05, 6.1]].forEach(function (m) { plan.push(['rect', 3.95, m[0], 5.25, m[1], 's'], ['line', 3.95, m[0] + 0.3, 5.25, m[0] + 0.3, 's2']); });
+      plan.push(['circ', 4.6, 6.4, 0.25, 's'], ['rect', 5.4, 2.55, 6.5, 3.35, 's'], ['line', 5.25, 2.95, 5.4, 2.95, 's2']);
+      // the readings: one line for each person, a pulse on it
+      var read = [], P = [[0, 0], [0.5, 0], [0.62, -0.28], [0.78, 0.22], [0.9, 0], [1.9, 0], [2.02, -0.28], [2.18, 0.22], [2.3, 0], [3.3, 0], [3.42, -0.28], [3.58, 0.22], [3.7, 0], [4.7, 0]];
+      for (var i = 0; i < 7; i++) {
+        var y = 0.7 + i * 0.92;
+        if (i === 3) continue;
+        read.push(['circ', 0.75, y, 0.16, 's2'], ['pl', P.map(function (p) { return [1.4 + (i % 3) * 0.25 + p[0], y + p[1]]; }), 's2'], ['rect', 7.3, y - 0.16, 8.7, y + 0.16, 's2']);
+      }
+      // the wall: eight cards with a title strip, a large figure and a bar, and the keys along the foot
+      var wall = [['line', 0.3, 0.75, 8.9, 0.75, 's'], ['line', 0.55, 0.48, 1.7, 0.48, 's'], ['line', 7.2, 0.48, 8.65, 0.48, 's2'], ['line', 0.3, 6.0, 8.9, 6.0, 's']];
+      for (var c = 0; c < 4; c++) for (var r = 0; r < 2; r++) {
+        var x = 0.3 + c * 2.15, t = 0.75 + r * 2.625, lit = c === 2 && r === 0;
+        wall.push(['line', x, t + 0.5, x + 2.15, t + 0.5, 's2']);
+        if (c) wall.push(['line', x, t, x, t + 2.625, 's2']);
+        if (r) wall.push(['line', x, t, x + 2.15, t, 's']);
+        if (!lit) wall.push(['line', x + 0.25, t + 0.25, x + 1.45, t + 0.25, 's']);
+        if (c === 3 && r === 1) { [0.95, 1.4, 1.85, 2.3].forEach(function (d) { wall.push(['line', x + 0.25, t + d, x + 1.8, t + d, 's2']); }); continue; }
+        wall.push(['rect', x + 0.25, t + 0.95, x + 1.2, t + 1.5, c === 2 && r === 1 ? 's2' : 'f2']);
+        if (!(c === 2 && r === 1) && !(c === 3 && r === 0)) wall.push(['rect', x + 0.25, t + 1.95, x + 1.85, t + 2.2, 's2']);
+      }
+      [2.45, 4.6, 7.6].forEach(function (x) { wall.push(['line', x, 6.0, x, 6.65, 's2']); });
+      return scene('tablet', [{ ops: plan }, { ops: read }, { ops: wall }], [
+        // the module someone is in → their name on the wall
+        { k: 0, at: [4.6, 4.3], ops: [['rect', -0.65, -0.6, 0.65, 0.6, 'Ds'], ['circ', 0, 0, 0.16, 'D']], land: [['rect', 0, -3.45, 2.15, -3.15, 'D']] },
+        // the reading that is outside its usual range → its bar
+        { k: 1, at: [7.6, 3.46], ops: [['circ', -6.85, 0, 0.16, 'D'], ['pl', P.map(function (p) { return [-6.2 + p[0], p[1]]; }), 'Ds'], ['rect', -0.3, -0.16, 0.6, 0.16, 'D']], land: [['rect', -0.6, -0.76, 1.0, -0.51, 'D']] }
+      ]);
+    },
+
     // Independent · desktop: raw sources → the signal that matters → the decision desk
     independent: function () {
       // the final screen is the workflow builder (dark, Dify-style): app bar, node cards, curved connectors

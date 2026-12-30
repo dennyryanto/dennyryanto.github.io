@@ -26,7 +26,7 @@
 
   /* Phone: inset a gutter from the top and left, off the bottom */
   .cr-phone { position: absolute; left: 0; top: 10px; }   /* the whole phone, at the kit's real iPhone proportions */
-  & .ss-stage[data-layout='compact'] .cr-phone { left: 16px; top: -90px; }
+  & .ss-stage[data-layout='compact'] .cr-phone { left: 16px; top: 8px; }
   .cr-phone .ss-phone__content { background: var(--cr-bg); color: var(--cr-ink); overflow: hidden; }
 
   .cr-app { padding: 0 20px; }

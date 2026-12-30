@@ -1,0 +1,98 @@
+{
+ "81914V": {
+  "blob": "/_blob/e2875202529be056b0a3d00cdc68f1df",
+  "title": "Tactile Button Micro-Interaction",
+  "by": "Kailash",
+  "url": "https://x.com/kail_designs/status/2012839466571100506",
+  "take": "A filled button in a bar, with an arrow after the label. The model for the main action.",
+  "kind": "design"
+ },
+ "H3B13T": {
+  "blob": "/_blob/fee1dffaef48ec9d6b25812d4360f8ec",
+  "title": "Interactive Button Micro-Interaction States",
+  "by": "Adam Wathan",
+  "url": "https://x.com/adamwathan/status/2054137456681779682",
+  "take": "One button shown short, long and as a link, with the same arrow each time. The model for one arrow across every kind.",
+  "kind": "design"
+ },
+ "0BQHYE": {
+  "blob": "/_blob/2d20c4f89e6b2d96edc35ad8e49b3dff",
+  "title": "Interactive Button Hover State Animation",
+  "by": "Widya Bayu W",
+  "url": "https://x.com/RalconStudio/status/2085680487822246097",
+  "take": "The arrow slides a little when the pointer arrives. The model for the movement on hover.",
+  "kind": "design"
+ },
+ "EKAHV7": {
+  "blob": "/_blob/85f511633bae8a26e8c3086e839a630c",
+  "title": "Ticket-Shaped Button Hover State Explorations",
+  "by": "Daksh Aswall",
+  "url": "https://x.com/dakshpixelup/status/2001322233550250055",
+  "take": "The arrow in a box of its own beside the label. Looked at and left out, because it reads as two buttons.",
+  "kind": "design"
+ },
+ "AD5NZ6": {
+  "blob": "/_blob/a9ee5d27e76e81971fc82e4548812e7d",
+  "title": "Onboarding Pagination and Button Morphing Animation",
+  "by": "withAnimation",
+  "url": "https://x.com/withAnimationUI/status/2101203840502726720",
+  "take": "A chevron for next and a round chevron for back. The model for the back link in the bar.",
+  "kind": "design"
+ },
+ "9M4HHH": {
+  "blob": "/_blob/7a56ffe12c63a66fdc00d5b83aeecb7b",
+  "title": "Inline Run Code Button Micro-Interaction",
+  "by": "Aiden Bai",
+  "url": "https://x.com/aidenybai/status/2012935264440914027",
+  "take": "A button that sits inside a sentence, with a chevron. The model for the inline action.",
+  "kind": "design"
+ },
+ "WMM4KB": {
+  "blob": "/_blob/d24f3d7a159db3445c34aaad7d547afb",
+  "title": "Productivity App Focus Mode Button UI",
+  "by": "Michael Nowak",
+  "url": "https://x.com/mnowakdesign/status/1994798829116543234",
+  "take": "A row with a chevron above one filled button, as on an iPhone. The model for a card that ends in a row.",
+  "kind": "design"
+ },
+ "H8BKBE": {
+  "blob": "/_blob/c3cd6e2a3317110c6e9245c3da9bdaf5",
+  "title": "Password Recovery Cyberpunk Button Interaction",
+  "by": "shorya",
+  "url": "https://x.com/Shorya_codes/status/1994062945421025465",
+  "take": "A dark row with a chevron at its end, used as a button.",
+  "kind": "design"
+ },
+ "apple-store": {
+  "blob": "/_blob/23046661f38b3c03da31dd992efa313f",
+  "title": "List of accessory categories for iPhone 15, each with an icon and chevron.",
+  "by": "Apple Store",
+  "url": "https://pixlpin.com/apps/apple-store",
+  "take": "Rows with a chevron at the right end, the way a list on iOS leads further in. The model for More rooms.",
+  "kind": "app screen"
+ },
+ "airbnb": {
+  "blob": "/_blob/9b3499410f4ec468172aacde47bdfab6",
+  "title": "List of cancellation reasons presented in a bottom sheet with forward chevrons.",
+  "by": "Airbnb",
+  "url": "https://pixlpin.com/apps/airbnb-dpfi",
+  "take": "Plain rows, a hairline between them and a chevron. Nothing else is needed to say that a row can be pressed.",
+  "kind": "app screen"
+ },
+ "google-pay": {
+  "blob": "/_blob/a961709a9b0b6dd5c5dc74d77fc577cb",
+  "title": "Business profile with an illustrated header, notification settings link and a remove access option.",
+  "by": "Google Pay",
+  "url": "https://pixlpin.com/apps/google-pay",
+  "take": "One row with a chevron under a small heading, in one of Google's own apps.",
+  "kind": "app screen"
+ },
+ "open": {
+  "blob": "/_blob/37bdb39e9fab0e0f1bcc4809c40081ac",
+  "title": "Full-screen navigation menu with text links for In Person, Digital, Start Trial, and About.",
+  "by": "Open",
+  "url": "https://pixlpin.com/apps/open-6wnf",
+  "take": "Words followed by an arrow, with no box. The model for the inline action.",
+  "kind": "app screen"
+ }
+}
