@@ -89,7 +89,7 @@ def stage(name, alt, px="50%", arrive=False):     # arrive: the whole picture co
 
 
 # an arrow says where a press leads: go, further into the site; back, to where you came from; down, further down this page; out, away from the site
-IC = {"go": "M7.5 4.5 13 10l-5.5 5.5", "back": "M12.5 4.5 7 10l5.5 5.5", "down": "M10 4v12M5 11l5 5 5-5", "out": "M6 14 14 6M7.5 6H14v6.5",
+IC = {"go": "M7.5 4.5 13 10l-5.5 5.5", "back": "M12.5 4.5 7 10l5.5 5.5", "down": "M10 4v12M5 11l5 5 5-5", "save": "M10 3.5v9M6.2 8.8 10 12.5l3.8-3.7M4 13.5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2", "out": "M6 14 14 6M7.5 6H14v6.5",
       # signs that say what a thing is: a letter for getting in touch, four squares for all the work
       "mail": "M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3",
       "grid": "M4 4h4.5v4.5H4zM11.5 4H16v4.5h-4.5zM4 11.5h4.5V16H4zM11.5 11.5H16V16h-4.5z"}
@@ -138,7 +138,7 @@ def bar(kind="home", links=None, signs=None):
        links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
     links = links or [("Work", "#work"), ("More work", "#more"), ("Contact", "#contact")]
     a = "\n".join(f'<a class="s{i}" href="{h}" style="--k: {i}">{x}</a>' for i, (x, h) in enumerate(links))
-    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + ([quiet("Resume", RESUME, "down", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
+    r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + ([quiet("Resume", RESUME, "save", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
     return f'''<a class="skip" href="#{"work" if kind == "home" else "main"}">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
 <div class="bar bar-{kind}">
@@ -250,7 +250,7 @@ def closing(cls=""):
 <div class="reach">
 {cell("Email", "mailto:" + MAIL, "mail", MAIL)}
 {cell("LinkedIn", LINKEDIN, "out", "denny-ryanto")}
-{cell("Resume", RESUME, "down", "PDF")}
+{cell("Resume", RESUME, "save", "PDF")}
 </div>
 </footer>'''
 
