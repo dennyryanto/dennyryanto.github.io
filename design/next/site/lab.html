@@ -545,14 +545,30 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 .ln-tag.end{transform:translate(calc(-100% - 14px),28%)}
 .ln-x{display:flex;justify-content:space-between;margin:12px 0 0 44px;font-size:14px;line-height:1.3;color:#CFC7BB}
 
-.fl{display:flex;align-items:stretch;gap:0;margin:0;padding:0;list-style:none}
-.fl-step{flex:1 1 0;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;min-width:0;padding:18px 18px 20px;border:1px solid rgba(255,255,255,.16);border-radius:12px}
-.fl-step strong{font-size:18px;line-height:1.25;font-weight:600}
-.fl-step > span:last-child{font-size:15.5px;line-height:1.4;color:#CFC7BB}
+.fl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 20px;margin:0;padding:0;list-style:none}
+.fl-step{position:relative;box-sizing:border-box;min-width:0;padding:54px 0 0}
+.fl-step::before{content:"";position:absolute;left:36px;right:-20px;top:17.5px;height:1px;background:rgba(255,255,255,.24);transform-origin:0 0}
+.fl-step:last-child::before{display:none}.fl-step:has(+ .lit)::before{right:-4px}
+.fl-step strong{display:block;font-stretch:125%;font-size:18px;line-height:1.25;font-weight:500}
+.fl-step > span:last-child{display:block;margin-top:5px;font-size:15.5px;line-height:1.4;color:#CFC7BB}
 .fl-ic{display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:50%;background:rgba(255,255,255,.08)}
-.fl-step.lit{border-color:transparent;background:#F1E9DD;color:#141312}
-.fl-step.lit > span:last-child{color:#3A3631}.fl-step.lit .fl-ic{background:rgba(20,19,18,.1)}
-.fl-arrow{flex:none;display:grid;place-items:center;width:clamp(24px,3cqw,44px);color:#CFC7BB}
+.fl .fl-ic{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.24);background:#1C1B19}
+.fl-step.lit{margin:-14px 0 0 -16px;padding:68px 16px 18px;border-radius:12px;background:#F1E9DD;color:#141312}
+.fl-step.lit .fl-ic{left:16px;top:14px;background:#141312;border-color:#141312;color:#F1E9DD}
+.fl-step.lit > span:last-child{color:#3A3631}
+.mn-src{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.mn-src li{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:22px;font-size:15.5px;line-height:1.2;background:rgba(255,255,255,.04)}
+.mn svg.ic{flex:none}
+.mn-fan{display:block;width:100%;height:56px;overflow:visible}.mn-fan path{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1;vector-effect:non-scaling-stroke}
+.mn-fan.s{display:none}
+.mn-mid{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(var(--m),minmax(0,1fr));gap:12px}
+.mn-mid::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.4)}
+.mn-mid li{position:relative;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#1C1B19;border:1px solid rgba(255,255,255,.12);font-size:15.5px;line-height:1.4;color:#CFC7BB}
+.mn-mid svg{margin-top:2px;color:#F4EEE4}.mn-mid strong{display:block;font-stretch:125%;font-weight:500;font-size:17px;color:#F4EEE4}
+.mn-stem{width:1px;height:22px;margin:0 auto;background:rgba(255,255,255,.4)}
+.mn-end{display:flex;gap:14px;align-items:flex-start;max-width:560px;margin:0 auto;padding:22px 24px;border-radius:16px;background:#F1E9DD;color:#141312}
+.mn-end .fl-ic{flex:none;margin:0;background:#141312;color:#F1E9DD}
+.mn-end p{margin:0;font-size:16px;line-height:1.4;color:#3A3631}.mn-end strong{display:block;margin-bottom:4px;font-stretch:125%;font-weight:600;font-size:26px;line-height:1.15;color:#141312}
 
 .sp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,1.6cqw,24px);align-items:stretch}
 .sp-col{box-sizing:border-box;padding:clamp(18px,2.2cqw,30px);border:1px solid rgba(255,255,255,.16);border-radius:12px}
@@ -620,7 +636,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 
 .ln-x span{display:block}.ln-x i{font-style:normal}.ln-x b{display:none;font-weight:600;color:#F1E9DD}
 .ln.up .ln-tag{transform:translate(14px,40%)}.ln.up .ln-tag.end{transform:translate(calc(-100% - 14px),-135%)}
-.fl-step.bad{border-style:dashed;border-color:rgba(255,255,255,.34)}.fl-step.bad .fl-ic{background:none;border:1px dashed rgba(255,255,255,.4)}
+.fl-step.bad .fl-ic{background:#0D0D0E;border:1px dashed rgba(255,255,255,.5)}.fl-step:has(+ .bad)::before{background:none;border-top:1px dashed rgba(255,255,255,.4)}
 .ck{margin:0;padding:0;list-style:none}
 .ck li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 36px;column-gap:16px;align-items:center;min-height:52px;padding:6px 8px 6px 18px;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:17px;line-height:1.35}
 .ck li + li{margin-top:6px}
@@ -721,6 +737,14 @@ html.js .see .ln-plot svg{transition:clip-path 1.6s cubic-bezier(.2,.7,.2,1) .15
 html.js .see :is(.ln-tag.end,.ln-dot.lit){transition:opacity .5s ease 1.5s}
 html.js .see:not(.in) :is(.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li,.mg-mid,.mg-out){opacity:0;transform:translateY(14px)}
 html.js .see :is(.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li){transition:opacity .55s ease calc(var(--d) * 90ms + 100ms),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 90ms + 100ms)}
+html.js .see:not(.in) .fl-step::before{transform:scale(0)}html.js .see .fl-step::before{transition:transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 90ms + 350ms)}
+html.js .see:not(.in) :is(.mn-src li,.mn-mid li,.mn-end){opacity:0;transform:translateY(12px)}html.js .see:not(.in) :is(.mn-mid::before,.mn-stem){opacity:0}
+html.js .see:not(.in) .mn-fan{clip-path:inset(0 0 100% 0)}html.js .see.in .mn-fan{clip-path:inset(-2px 0 -2px 0)}
+html.js .see .mn-src li{transition:opacity .5s ease calc(var(--d) * 90ms + 100ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 90ms + 100ms)}
+html.js .see .mn-fan{transition:clip-path .8s cubic-bezier(.2,.7,.2,1) .5s}
+html.js .see .mn-mid li{transition:opacity .5s ease calc(var(--d) * 140ms + 1s),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 140ms + 1s)}
+html.js .see :is(.mn-mid::before,.mn-stem){transition:opacity .5s ease 1.2s}
+html.js .see .mn-end{transition:opacity .6s ease 1.6s,transform .7s cubic-bezier(.2,.7,.2,1) 1.6s}
 html.js .see .mg-mid{transition:opacity .55s ease .5s,transform .7s cubic-bezier(.2,.7,.2,1) .5s}html.js .see .mg-out{transition:opacity .55s ease .85s,transform .7s cubic-bezier(.2,.7,.2,1) .85s}
 html.js .see:not(.in) :is(.br-track i,.sh-part,.yr-track i){transform:scaleX(0)}
 html.js .see:not(.in) .lg li{opacity:0;transform:translateY(10px)}html.js .see .lg li{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 160ms + 100ms)}
@@ -745,9 +769,16 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 .lead-grid{display:block}.lead-col + .lead-col{margin-top:44px}
 .changed li{grid-template-columns:minmax(0,1fr);row-gap:6px}
 .side.tallshot.phone-s .ex-col,.side.tallshot .demo-col{width:min(100%,calc(78vh * var(--r)),340px)}
-.fl{flex-direction:column}
-.fl-arrow{width:auto;height:28px}.fl-arrow .ic{transform:rotate(90deg)}
-.fl-step{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}.fl-ic{margin-bottom:0}.fl-step > span:last-child{flex:1 1 100%}
+.fl{display:block}
+.fl-step{padding:0 0 26px 54px}.fl-step:last-child{padding-bottom:0}
+.fl-step::before{left:17.5px;right:auto;top:36px;bottom:0;width:1px;height:auto}.fl-step:has(+ .lit)::before{right:auto}
+.fl-step:has(+ .bad)::before{border-top:0;border-left:1px dashed rgba(255,255,255,.4)}
+.fl-step strong{padding-top:6px}
+.fl-step.lit{margin:-4px -4px 0 -16px;padding:16px 18px 18px 70px}.fl-step.lit:not(:last-child){margin-bottom:26px}.fl-step.lit .fl-ic{left:16px;top:14px}.fl-step.lit strong{padding-top:2px}
+.mn-src{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mn-src li{padding:10px 12px;font-size:15px}
+.mn-fan{height:44px}.mn-fan.w{display:none}.mn-fan.s{display:block}
+.mn-mid{display:block;max-width:340px;margin:0 auto}.mn-mid::before{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto}.mn-mid li{margin:0 0 10px}.mn-mid li:last-child{margin:0}
+.mn-end{padding:18px}.mn-end strong{font-size:22px}
 .sp{grid-template-columns:minmax(0,1fr)}.sp-go{height:24px}.sp-go .ic{transform:rotate(90deg)}
 .mg{grid-template-columns:minmax(0,1fr)}.mg-go{height:24px}.mg-go .ic{transform:rotate(90deg)}
 .lp-back{display:none}
@@ -873,11 +904,8 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 <div class="fig-in">
 <h3>The data pipeline</h3>
 <ol class="fl " style="--n: 4"><li class="fl-step" style="--d: 0"><span class="fl-ic"><svg class="ic ic-cloud" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5a3.5 3.5 0 0 1-.4-7 4.5 4.5 0 0 1 8.7-.8A3.9 3.9 0 0 1 14.5 15.5Z"/></svg></span><strong>Garmin Connect API</strong><span>Live biometrics, races, sleep and readiness, through an unofficial Python client.</span></li>
-<li class="fl-arrow" style="--d: 1" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></li>
 <li class="fl-step" style="--d: 1"><span class="fl-ic"><svg class="ic ic-db" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8c3 0 5.5-.9 5.5-2.25S13 3.5 10 3.5 4.5 4.4 4.5 5.75 7 8 10 8ZM4.5 5.75v8.5c0 1.35 2.5 2.25 5.5 2.25s5.5-.9 5.5-2.25v-8.5M4.5 10c0 1.35 2.5 2.25 5.5 2.25s5.5-.9 5.5-2.25"/></svg></span><strong>FastAPI fetcher, SQLite cache</strong><span>Scheduled pulls. Snapshots are cached, so a Garmin outage never blanks the display.</span></li>
-<li class="fl-arrow" style="--d: 2" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></li>
 <li class="fl-step" style="--d: 2"><span class="fl-ic"><svg class="ic ic-layers" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 3.5 7 10 10.5 16.5 7ZM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5"/></svg></span><strong>Pillow renderer</strong><span>Draws an 800×480 canvas, then converts it to 1-bit with Floyd–Steinberg dithering.</span></li>
-<li class="fl-arrow" style="--d: 3" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></li>
 <li class="fl-step lit" style="--d: 3"><span class="fl-ic"><svg class="ic ic-screen" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h12A1.5 1.5 0 0 1 17.5 6v6.5A1.5 1.5 0 0 1 16 14H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5ZM7.5 17h5M10 14v3"/></svg></span><strong>ESP32 e-ink panel</strong><span>The device polls, downloads the rendered picture and draws it over the home network.</span></li></ol>
 <figcaption>Rendered on fetch, not on request.</figcaption>
 </div>
@@ -919,11 +947,8 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 <div class="fig-in">
 <h3>The same lean pipeline</h3>
 <ol class="fl " style="--n: 4"><li class="fl-step" style="--d: 0"><span class="fl-ic"><svg class="ic ic-doc" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h5.5L15 6.5V15.5A1.5 1.5 0 0 1 13.5 17H6a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 6 3ZM11.5 3v3.5H15M7.5 10.5h5M7.5 13.5h5"/></svg></span><strong>JSON</strong><span>Each pair&#x27;s runs and mileage.</span></li>
-<li class="fl-arrow" style="--d: 1" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></li>
 <li class="fl-step" style="--d: 1"><span class="fl-ic"><svg class="ic ic-layers" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 3.5 7 10 10.5 16.5 7ZM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5"/></svg></span><strong>Python render</strong><span>Run on a schedule.</span></li>
-<li class="fl-arrow" style="--d: 2" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></li>
 <li class="fl-step" style="--d: 2"><span class="fl-ic"><svg class="ic ic-wifi" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a9.5 9.5 0 0 1 13 0M6 11.3a6 6 0 0 1 8 0M8.4 14a2.4 2.4 0 0 1 3.2 0"/></svg></span><strong>OpenEPaperLink access point</strong><span>An ESP32-S3 that drives the labels over BLE.</span></li>
-<li class="fl-arrow" style="--d: 3" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></li>
 <li class="fl-step lit" style="--d: 3"><span class="fl-ic"><svg class="ic ic-tag" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5l7.5 7 5.5-5.5-7-7.5h-5ZM6.8 7.3h.1"/></svg></span><strong>Shelf label</strong><span>One per pair.</span></li></ol>
 
 </div>

@@ -1485,6 +1485,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     Independent sits on the first lane, and below 980 the list takes over. Company names are in the expanded width and
     roles are smaller and softer, in the chart and the list. On a phone the Komunal picture starts lower with the wall
     carried up behind the words, so the headline clears the phone.
+  - *Step diagram, picked by the owner (2026-12-30): A and D.* `d_flow` is now a rail: a mark for each step on one line,
+    no boxes, the lit step the only plate; on a phone the rail runs down. The Decision desk figure uses the new `d_many`:
+    four sources run into one line of three steps and end in one plate. Both build in when they come into view.
+    Looked at on the AI, Komunal, Lab and Restaurant OS pages at 390 and 1440; widths, check and still tools re-run.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

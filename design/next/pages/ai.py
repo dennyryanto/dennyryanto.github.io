@@ -4,11 +4,11 @@ DESK = [
     K.demo("ai-decision-desk", "A weekly replenishment run. Four siloed sources go in, are cleaned and checked, and one high-confidence call comes out for the operator to approve.",
            "lead", K.COOL, "The run is illustrative. The client's data is not shown."),
     K.fig("From data to a decision",
-          K.d_flow([("db", "Four sources", "Legacy ERP orders, CRM accounts, warehouse sheets and POS exports.", False),
-                    ("layers", "Clean and validate", "Duplicates are removed and stock units are reconciled before anything is decided.", False),
-                    ("chart", "Demand signals", "Cover is compared against lead time and the sales trend for each unit.", False),
-                    ("split", "Confidence check", "A call at 0.80 or above goes to the operator. A lower one goes to a planner.", False),
-                    ("check", "One call to approve", "The operator reads one recommendation and approves it or sends it to review.", True)]),
+          K.d_many([("db", "Legacy ERP orders"), ("db", "CRM accounts"), ("db", "Warehouse sheets"), ("db", "POS exports")],
+                   [("layers", "Clean and validate", "Duplicates are removed and stock units are reconciled before anything is decided."),
+                    ("chart", "Demand signals", "Cover is compared against lead time and the sales trend for each unit."),
+                    ("split", "Confidence check", "A call at 0.80 or above goes to the operator. A lower one goes to a planner.")],
+                   ("check", "One call to approve", "The operator reads one recommendation and approves it or sends it to review.")),
           "The AI proposes, and a person decides. Low-confidence calls wait for a planner and are skipped in the run."),
 ]
 
