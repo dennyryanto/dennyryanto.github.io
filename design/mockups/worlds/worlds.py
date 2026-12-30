@@ -455,7 +455,7 @@ def room(kind):
         for z0, z1 in ((0, seam), (seam, 4.3), (4.3, 10.3)):
             pc = box(x0, x1, 0, D, z0, z1, WALL, .012, 2, "cast")
             ties = [cylinder((x, 0, 3.7), .09, .4, WALL, "Y", 0, 32) for x in (x0 + 1.1, x1 - 1.1) if abs(x) < 24 and z0 == seam]
-            hit = [t for t, xa, xb, top in tools if x0 < xb and x1 > xa and z0 < top and z1 > .95]
+            hit = [t for t, xa, xb, top in tools if x0 < xb and x1 > xa and z0 < top and (door or z1 > .95)]        # a door is cut down to the floor
             if ties or hit: cut(pc, ties + hit)
     rest, up, x, lean = 0.0, 0.0, 0.0, 7
     if kind == "linkaja":                                                         # a ledge runs along the wall
