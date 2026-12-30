@@ -1614,6 +1614,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     shop on the phone, pay at the kiosk, order on the phone.
   - *MATA2 is redrawn with three screens in place of eight (2026-12-30, owner: "maybe not that much screen", "you pick").*
     `next/tools/mata2.py`: the film, the showtimes, the paid ticket. The film and its poster are made up, in place of real ones.
+  - *The Night Train poster is painted in detail (2026-12-30, owner: "much more detailed", no copyrighted film).* `next/tools/poster.py`
+    makes the whole picture in code: sky, moon, mountains, mist, forest, steam train, viaduct. Nothing in it comes from another work.
+  - *The twelve brands come in once and then stay still (2026-12-30, owner: "initial startup animation, not continuous").*
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

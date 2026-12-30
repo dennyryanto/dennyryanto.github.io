@@ -77,11 +77,13 @@ SPEC = {
            ".ew strong{font-size:19px;line-height:1.3;font-weight:600}.ew span{color:#B9B2A7}"
            # a picture here casts no shadow: the one the shells carry fell across the words under it
            ".ew .shell.photo{box-shadow:0 0 0 1px rgba(255,255,255,.12) !important}.ew .shell.photo::before,.ew .shell.photo::after{box-shadow:none !important}.ew p{position:relative;z-index:1}"
-           # the brands build in one by one when they come into view, then a slow wave of light keeps passing over them
-           "@media (prefers-reduced-motion: no-preference){html.js .see:not(.in) .mk li{opacity:0;transform:translateY(14px) scale(.96)}}html.js .see .mk li{transition:opacity .5s ease calc(var(--d) * 60ms + 100ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--d) * 60ms + 100ms),border-color .2s ease}"
-           "@media (prefers-reduced-motion: no-preference){html.js .see.in .mk img{animation:mk-wave 7.2s ease-in-out calc(var(--d) * .45s + 1.4s) infinite}}"
-           "@keyframes mk-wave{0%,22%,100%{opacity:.66;scale:1}9%{opacity:1;scale:1.06}}"
-           ".mk li:hover{border-color:rgba(255,255,255,.34)}.mk li:hover img{opacity:1;animation-play-state:paused}"
+           # the brands come in once, one after another, when the section comes into view: the tile rises, its logo sharpens and lights up, then it rests
+           "@media (prefers-reduced-motion: no-preference){html.js .see:not(.in) .mk li{opacity:0}"
+           "html.js .see.in .mk li{animation:mk-tile .8s cubic-bezier(.2,.8,.2,1) calc(var(--d) * 85ms + 80ms) backwards}html.js .see.in .mk img{animation:mk-logo 1.5s cubic-bezier(.3,.7,.2,1) calc(var(--d) * 85ms + 240ms) backwards}}"
+           "@keyframes mk-tile{from{opacity:0;transform:translateY(28px) scale(.92)}}"
+           "@keyframes mk-logo{0%{opacity:0;scale:.72;filter:brightness(0) invert(1) blur(10px)}45%{opacity:1;scale:1;filter:brightness(0) invert(1) blur(0)}65%{opacity:1}}"
+           ".mk li,.mk img{transition:border-color .2s ease,opacity .2s ease}"
+           ".mk li:hover{border-color:rgba(255,255,255,.34)}.mk li:hover img{opacity:1}"
            ".cp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}"
            ".cp-h{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:18px;line-height:1.3}.cp-h strong{font-weight:600}.cp-h .ic{color:#B9B2A7}"
            ".cp ul{margin:0;padding:0;list-style:none}.cp ul li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16.5px;line-height:1.35;color:#D9D2C7}"

@@ -1,6 +1,6 @@
 """MATA2, the cinema app, redrawn for the About page as three phones that read in order: the film, its showtimes, the paid ticket.
 It replaces a soft 924 pixel picture of eight screens. Kept from those screens: the dark ground and the sand colour, the votes
-(97), Anggrek XXI and its hearts, seats E17 and E18, the sums of the ticket. The film and its poster are made up and drawn here,
+(97), Anggrek XXI and its hearts, seats E17 and E18, the sums of the ticket. The film is made up and its poster is painted by poster.py,
 because the old picture showed real film posters and faces.
 
     python3 tools/mata2.py FONT_DIR      # the "files" folder of @fontsource/montserrat; writes shots/mata2.jpg, then: python3 pics.py"""
@@ -14,15 +14,7 @@ BACK, SHARE = ic('<path d="M15 5l-7 7 7 7"/>'), ic('<circle cx="6" cy="12" r="2.
 UP = '<path d="M7 11v9H4v-9zM7 11l4-7c1.500 0 2.500 1 2.500 2.500V10H19a1.800 1.800 0 0 1 1.800 2.200l-1.500 6.300A2 2 0 0 1 17.300 20H7"/>'
 HEART = '<path d="M12 20S4 15 4 9.500A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.500C20 15 12 20 12 20z"/>'
 bar = lambda t: f'<div class="sb"><span>{t}</span><svg viewBox="0 0 44 14" fill="#fff"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="21" y="2.5" width="19" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.3"/><rect x="23" y="4.5" width="15" height="6" rx="1.5"/><rect x="41.5" y="5.5" width="1.8" height="4" rx=".9"/></svg></div>'
-stars = "".join(f'<circle cx="{(i * 83 + 17) % 320}" cy="{(i * 47 + 9) % 210}" r="{.6 + i % 3 * .35}" opacity="{.35 + i % 4 * .15}"/>' for i in range(38))
-win = "".join(f'<rect x="{x}" y="371" width="13" height="9" rx="1.5"/>' for x in range(6, 220, 19))
-arch = "".join(f'<path d="M{x} 470v-46a19 19 0 0 1 38 0v46z"/>' for x in range(-14, 330, 50))
-POSTER = f'''<svg class="po" viewBox="0 0 320 480" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0B1524"/><stop offset=".45" stop-color="#24405A"/><stop offset=".72" stop-color="#B5694A"/><stop offset=".84" stop-color="#EBB072"/></linearGradient>
-<radialGradient id="gl"><stop stop-color="#FFE9C4" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9C4" stop-opacity="0"/></radialGradient><linearGradient id="bm" x1="0" x2="1"><stop stop-color="#FFE7B8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE7B8" stop-opacity="0"/></linearGradient></defs>
-<rect width="320" height="480" fill="url(#sky)"/><g fill="#fff">{stars}</g><circle cx="206" cy="196" r="150" fill="url(#gl)"/><circle cx="206" cy="196" r="66" fill="#FBE6C2"/><g fill="#E9CDA0" opacity=".6"><circle cx="186" cy="178" r="12"/><circle cx="226" cy="212" r="17"/><circle cx="214" cy="164" r="7"/></g>
-<path d="M0 318l52-58 34 30 50-74 58 84 38-40 88 74v90H0z" fill="#4A4B5C"/><path d="M0 356l70-52 56 40 64-48 60 50 70-38v90H0z" fill="#2A2E3E"/>
-<path d="M258 372L330 350v44l-72-10z" fill="url(#bm)"/><path d="M-10 362h226c26 0 42 10 46 28H-10z" fill="#0C0F17"/><g fill="#FFD48A">{win}</g><path d="M238 369c8 1 13 5 16 11h-16z" fill="#FFD48A"/>
-<path d="M-10 390h340v90H-10z" fill="#141826"/><g fill="#23293B">{arch}</g></svg>'''
+POSTER = f'<img class="po" src="data:image/jpeg;base64,{b64(HERE / "shots/night-train.jpg")}">'      # painted by tools/poster.py
 day = lambda d, n, on="": f'<i class="{on}"><small>{d}</small>{n}</i>'
 hall = lambda name, fav, times, sel=None: f'<section><h3>{name}<em class="{"on" if fav else ""}">{ic(HEART, 22, "currentColor" if fav else "none")}</em></h3><p>{"".join(f"""<u class="{"on" if t == sel else ""}">{t}</u>""" for t in times)}</p></section>'
 page = f"""<!doctype html><meta charset="utf-8"><style>{fonts}
@@ -31,7 +23,7 @@ page = f"""<!doctype html><meta charset="utf-8"><style>{fonts}
 .p{{position:absolute;top:66px;width:342px;height:708px;border-radius:54px;background:#0b0b0c;padding:11px;box-shadow:0 40px 60px -14px rgba(0,0,0,.52),0 8px 20px rgba(0,0,0,.2),inset 0 0 0 2px #57575b}}.p1{{left:173px}}.p2{{left:579px}}.p3{{left:985px}}
 .s{{position:relative;height:100%;border-radius:43px;overflow:hidden;background:#131315}}.sb{{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0;font-size:15px;font-weight:700}}.sb svg{{width:48px}}
 .nv{{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;height:44px;margin-top:10px;padding:0 20px;font-size:18px;font-weight:700}}.nv svg{{flex:none}}.hm{{position:absolute;left:50%;bottom:9px;width:112px;height:4px;margin-left:-56px;border-radius:2px;background:#fff}}
-.po{{position:absolute;left:0;top:0;width:100%;height:480px}}.s1::after{{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(10,14,22,.45) 0,rgba(10,14,22,0) 16%,rgba(19,19,21,0) 44%,rgba(19,19,21,.94) 65%,#131315 70%)}}
+.po{{position:absolute;left:0;top:0;width:100%;height:480px;object-fit:cover;object-position:50% 100%}}.s1::after{{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(10,14,22,.4) 0,rgba(10,14,22,0) 16%,rgba(19,19,21,0) 53%,rgba(19,19,21,.9) 66%,#131315 69.5%)}}
 .in{{position:absolute;z-index:2;left:20px;right:20px;bottom:34px;text-align:center}}h1{{font-size:38px;line-height:42px;font-weight:800;letter-spacing:-.02em}}.in p{{margin-top:8px;font-size:15px;font-weight:500;color:#BDBAB6}}
 .vo{{display:flex;justify-content:center;align-items:center;gap:20px;margin:18px 0 20px;font-size:28px;font-weight:700}}.vo svg:last-child{{transform:rotate(180deg);color:#A9A6A2}}.vo svg:first-child{{color:{SAND}}}
 .bt{{height:58px;border-radius:29px;background:{SAND};color:#1B1510;display:grid;place-items:center;font-size:18px;font-weight:700}}
