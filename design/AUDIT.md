@@ -1612,6 +1612,8 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *Descriptions in More work are dimmer than the names (2026-12-30, owner).* `#ABA499`; they brighten while the row is hovered.
   - *The Foodhall kiosk stands upright (2026-12-30, owner: "the kiosk should have a vertical screen").* It reads left to right:
     shop on the phone, pay at the kiosk, order on the phone.
+  - *MATA2 is redrawn with three screens in place of eight (2026-12-30, owner: "maybe not that much screen", "you pick").*
+    `next/tools/mata2.py`: the film, the showtimes, the paid ticket. The film and its poster are made up, in place of real ones.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

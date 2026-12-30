@@ -379,11 +379,6 @@
   "w": 924,
   "h": 518
  },
- "ap-mata2": {
-  "file": "img/ap-mata2.jpg",
-  "w": 924,
-  "h": 518
- },
  "me": {
   "file": "img/me.webp",
   "w": 208,
@@ -536,6 +531,11 @@
  },
  "ap-foodhall": {
   "file": "img/ap-foodhall.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-mata2": {
+  "file": "img/ap-mata2.jpg",
   "w": 3000,
   "h": 1680
  }
