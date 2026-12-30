@@ -471,8 +471,8 @@
  },
  "cockpit": {
   "file": "img/cockpit.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "band-dash": {
   "file": "img/band-dash.jpg",
@@ -496,8 +496,8 @@
  },
  "cockpit-hero": {
   "file": "img/cockpit-hero.jpg",
-  "w": 1920,
-  "h": 1200
+  "w": 3200,
+  "h": 2000
  },
  "ck-home": {
   "file": "img/ck-home.webp",
