@@ -1603,6 +1603,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *The Genki Sushi kiosk is redrawn (2026-12-30, owner: "too blurry for an asset, let's recreate it").* `next/tools/genki.py`:
     same layout, words and QR code at 3000 pixels wide, without the caption that was in the picture. The mall name, the year on
     the ticket and the short link were hard to read in the old picture and are the best reading.
+  - *Lab in the bar of the landing (2026-12-30, owner: "the navbar doesn't show lab").* The links are Work, Lab, About and
+    Contact. Restaurant OS and Space station moved out of the cascade of work and stack under the Lab heading, above the three
+    cards, so the bar marks Lab while they are on screen. More work has no link of its own and marks Work.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

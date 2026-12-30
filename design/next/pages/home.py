@@ -17,7 +17,7 @@ def apply(L):
     if getattr(bar, "site", False): return
 
     def site_bar(kind="home", links=None, signs=None):
-        return bar(kind, links or [("Work", "#work"), ("More work", "#more"), ("About", "about.html"), ("Contact", "#contact")], signs)
+        return bar(kind, links or [("Work", "#work"), ("Lab", "#lab"), ("About", "about.html"), ("Contact", "#contact")], signs)
     site_bar.site = True
     L.bar = site_bar
     # Dash and Lumio moves up from the list to a band of its own once its room is rendered
@@ -40,15 +40,27 @@ LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand,
 
 def lab(K, body):
     cards = K.lab_cards(LAB)
-    sec = f'''<section id="lab" class="c0 home-lab" aria-labelledby="lab-h">
-<div class="lab-head see"><h2 id="lab-h">Lab</h2>
+    # the two lab projects with a page of their own come out of the cascade of work and stack again under the Lab heading
+    a = body.index('<a class="band g-night" id="restaurant-os"'); z = body.index("</a>", body.index('id="space-station"')) + 4
+    bands = body[a:z]; body = body[:a] + body[z:]
+    n = body.count('<a class="band ')
+    body = body.replace(f"--n: {n + 2};", f"--n: {n};").replace(f"--ft: --f{n}", "--ft: --f6")
+    for i in range(2): bands = bands.replace(f"--i: {n + i}; --n: {n + 2};", f"--i: {i}; --n: 2;")
+    bands = bands.replace('<span class="band-who">Lab</span>', '<span class="band-who">2026</span>')
+    sec = f'''<section id="lab" class="c1 home-lab" aria-labelledby="lab-h">
+<div class="lab-head lab-in see"><h2 id="lab-h">Lab</h2>
 <div><p>Where I experiment with AI. Concepts and R&amp;D, built with Claude Code, that can turn into real products.</p>
 <p class="home-more"><a href="lab.html"><span>All lab builds</span>{K.icon("go")}</a></p></div></div>
+<div class="cascade">
+{bands}
+</div>
+<div class="lab-in">
 {cards}
+</div>
 </section>
 '''
     a = body.index('<div id="more"')
-    return body[:a] + sec + body[a:]
+    return body[:a] + sec + body[a:].replace('<div id="more" class="c1"', '<div id="more" class="c0"', 1)
 
 
 CAREER = [("2011-07", "2016-09", 0, "Appsindo", "Lead UI/UX Designer", "about.html#earlier-work"),
@@ -110,8 +122,8 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        # Komunal's phone stands taller in its render than the others: its picture starts lower and the wall is carried up behind the words
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
        "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
-       ".home-lab{box-sizing:border-box;max-width:1440px;margin:0 auto;padding:clamp(72px,9cqw,136px) clamp(20px,6.7cqw,96px) 0}"
-       ".lab-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:24px;align-items:start;margin-bottom:clamp(32px,4cqw,56px)}"
+       ".home-lab{padding-top:clamp(72px,9cqw,136px)}.lab-in{box-sizing:border-box;max-width:1440px;margin:0 auto;padding:0 clamp(24px,6.7%,96px)}.home-lab .cascade{margin:0 0 clamp(36px,4cqw,64px)}"
+       ".lab-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:24px;align-items:start;margin-bottom:clamp(32px,4cqw,56px)}.home-lab .lab-head{margin:0 auto clamp(32px,4cqw,56px)}"
        ".lab-head h2{margin:0;font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(30px,3.6cqw,52px);line-height:1.08;letter-spacing:-.012em}"
        ".lab-head p{margin:0;max-width:22em;font-weight:300;font-size:clamp(22px,2.5cqw,36px);line-height:1.22;letter-spacing:-.008em}.lab-head p.home-more{margin-top:clamp(20px,2.2cqw,30px);font-size:17px;line-height:1;font-weight:400;letter-spacing:0;max-width:none}"
        "@container (max-width: 860px){.lab-head{grid-template-columns:minmax(0,1fr);row-gap:16px}}"
