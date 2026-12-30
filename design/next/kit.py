@@ -600,7 +600,7 @@ CSS = f"""
 .ln-dot{{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#0D0D0E;border:2px solid #F1E9DD;box-sizing:border-box}}
 .ln-dot.lit{{background:#F1E9DD;box-shadow:0 0 0 6px rgba(241,233,221,.16)}}
 .ln-tag{{position:absolute;transform:translate(14px,-130%);padding:6px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:#151514;font-size:15px;line-height:1.3;white-space:nowrap}}
-.ln-tag.lit{{border-color:transparent;background:#F1E9DD;color:#141312;font-weight:600}}
+.ln-tag.lit{{font-weight:600}}
 .ln-tag.end{{transform:translate(calc(-100% - 14px),28%)}}
 .ln-x{{display:flex;justify-content:space-between;margin:12px 0 0 44px;font-size:14px;line-height:1.3;color:{SOFT}}}
 
@@ -612,9 +612,9 @@ CSS = f"""
 .fl-step > span:last-child{{display:block;margin-top:5px;font-size:15.5px;line-height:1.4;color:{SOFT}}}
 .fl-ic{{display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:50%;background:rgba(255,255,255,.08)}}
 .fl .fl-ic{{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.24);background:#1C1B19}}
-.fl-step.lit{{margin:-14px 0 0 -16px;padding:68px 16px 18px;border-radius:{L.R["m"]};background:#F1E9DD;color:#141312}}
-.fl-step.lit .fl-ic{{left:16px;top:14px;background:#141312;border-color:#141312;color:#F1E9DD}}
-.fl-step.lit > span:last-child{{color:#3A3631}}
+.fl-step.lit{{margin:-14px 0 0 -16px;padding:68px 16px 18px;border-radius:{L.R["m"]}}}
+.fl-step.lit .fl-ic{{left:16px;top:14px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#FFFBF4}}
+.fl-step.lit > span:last-child{{color:#E9E1D5}}
 .mn-src{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}}
 .mn-src li{{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:22px;font-size:15.5px;line-height:1.2;background:rgba(255,255,255,.04)}}
 .mn svg.ic{{flex:none}}
@@ -625,20 +625,20 @@ CSS = f"""
 .mn-mid li{{position:relative;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:{L.R["m"]};background:#1C1B19;border:1px solid rgba(255,255,255,.12);font-size:15.5px;line-height:1.4;color:{SOFT}}}
 .mn-mid svg{{margin-top:2px;color:#F4EEE4}}.mn-mid strong{{display:block;font-stretch:125%;font-weight:500;font-size:17px;color:#F4EEE4}}
 .mn-stem{{width:1px;height:22px;margin:0 auto;background:rgba(255,255,255,.4)}}
-.mn-end{{display:flex;gap:14px;align-items:flex-start;max-width:560px;margin:0 auto;padding:22px 24px;border-radius:16px;background:#F1E9DD;color:#141312}}
-.mn-end .fl-ic{{flex:none;margin:0;background:#141312;color:#F1E9DD}}
-.mn-end p{{margin:0;font-size:16px;line-height:1.4;color:#3A3631}}.mn-end strong{{display:block;margin-bottom:4px;font-stretch:125%;font-weight:600;font-size:26px;line-height:1.15;color:#141312}}
+.mn-end{{display:flex;gap:14px;align-items:flex-start;max-width:560px;margin:0 auto;padding:22px 24px;border-radius:16px}}
+.mn-end .fl-ic{{flex:none;margin:0;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#FFFBF4}}
+.mn-end p{{margin:0;font-size:16px;line-height:1.4;color:#E9E1D5}}.mn-end strong{{display:block;margin-bottom:4px;font-stretch:125%;font-weight:600;font-size:26px;line-height:1.15;color:#FFFBF4}}
 
 .sp{{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,1.6cqw,24px);align-items:stretch}}
 .sp-col{{box-sizing:border-box;padding:clamp(18px,2.2cqw,30px);border:1px solid rgba(255,255,255,.16);border-radius:{L.R["m"]}}}
-.sp-col.lit{{border-color:transparent;background:#F1E9DD;color:#141312}}
-.sp-label{{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:{SOFT}}}.sp-col.lit .sp-label{{color:#5A544C}}
+
+.sp-label{{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:{SOFT}}}.sp-col.lit .sp-label{{color:#E9E1D5}}
 .sp-name{{margin:6px 0 16px;{L.HEAD};font-weight:600;font-size:clamp(20px,1.9cqw,27px);line-height:1.18;letter-spacing:-.005em}}
 .sp-col ul{{margin:0;padding:0;list-style:none}}
 .sp-col li{{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:17px;line-height:1.4}}
-.sp-col.lit li{{border-top-color:rgba(20,19,18,.16)}}
+.sp-col.lit li{{border-top-color:rgba(255,255,255,.2)}}
 .sp-col li .ic{{margin-top:2px;opacity:.75}}
-.sp-foot{{margin:14px 0 0;font-size:15.5px;line-height:1.4;color:{SOFT}}}.sp-col.lit .sp-foot{{color:#3A3631}}
+.sp-foot{{margin:14px 0 0;font-size:15.5px;line-height:1.4;color:{SOFT}}}.sp-col.lit .sp-foot{{color:#E9E1D5}}
 .sp-go{{display:grid;place-items:center;color:{SOFT}}}
 
 .br{{margin:0;padding:0;list-style:none}}
@@ -652,7 +652,7 @@ CSS = f"""
 
 .sh-bar{{display:flex;gap:4px;height:clamp(56px,6cqw,84px)}}
 .sh-part{{display:flex;align-items:center;box-sizing:border-box;min-width:0;padding:0 clamp(12px,1.6cqw,22px);border:1px solid rgba(255,255,255,.22);border-radius:{L.R["s"]};transform-origin:0 50%}}
-.sh-part.lit{{border-color:transparent;background:#F1E9DD;color:#141312}}
+
 .sh-part strong{{{L.HEAD};font-weight:600;font-size:clamp(22px,2.4cqw,34px);line-height:1}}
 .sh-cols{{display:flex;gap:4px;margin-top:18px}}
 .sh-col{{box-sizing:border-box;min-width:0;padding:0 clamp(12px,1.6cqw,22px) 0 0}}
@@ -666,7 +666,7 @@ CSS = f"""
 .tl li .ic{{margin-bottom:8px;color:{SOFT}}}
 .tl strong{{font-size:18px;line-height:1.25;font-weight:600}}
 .tl li > span{{font-size:16px;line-height:1.42;color:{SOFT}}}
-.tl li.lit{{border-color:transparent;background:#F1E9DD;color:#141312}}.tl li.lit > span,.tl li.lit .ic{{color:#3A3631}}
+.tl li.lit > span,.tl li.lit .ic{{color:#E9E1D5}}
 
 .sf{{margin:0;padding:0;list-style:none}}
 .sf li{{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) 32px minmax(0,4fr);column-gap:16px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}}
@@ -674,7 +674,7 @@ CSS = f"""
 .sf-area{{display:flex;gap:12px;align-items:center;font-size:17px;line-height:1.3;font-weight:600}}.sf-area .ic{{color:{SOFT}}}
 .sf-from{{font-size:17px;line-height:1.35;color:{SOFT}}}
 .sf-go{{display:grid;place-items:center;color:{SOFT}}}
-.sf-to{{justify-self:start;padding:8px 14px;border-radius:9px;background:#F1E9DD;color:#141312;font-size:17px;line-height:1.3;font-weight:600}}
+.sf-to{{justify-self:start;padding:8px 14px;border-radius:9px;font-size:17px;line-height:1.3;font-weight:600}}
 
 .yr{{position:relative}}
 .yr-scale{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;margin-bottom:6px}}
@@ -701,7 +701,7 @@ CSS = f"""
 .ck li + li{{margin-top:6px}}
 .ck strong{{font-weight:600}}.ck span{{color:{SOFT}}}
 .ck .ic{{justify-self:center;color:{SOFT}}}
-.ck li.lit{{border-color:transparent;background:#F1E9DD;color:#141312}}.ck li.lit span,.ck li.lit .ic{{color:#141312}}
+.ck li.lit span,.ck li.lit .ic{{color:#FFFBF4}}
 .ck li:not(.lit) strong{{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1px}}
 .cl ol{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;margin:0;padding:0;list-style:none}}
 .cl li{{display:flex;flex-direction:column;min-width:0}}
@@ -731,7 +731,7 @@ CSS = f"""
 .mg-mid,.mg-out{{display:flex;flex-direction:column;gap:6px;box-sizing:border-box;padding:20px;border:1px solid rgba(255,255,255,.3);border-radius:{L.R["m"]}}}
 .mg-mid strong,.mg-out strong{{font-size:19px;line-height:1.25;font-weight:600}}
 .mg-mid > span:last-child,.mg-out > span:last-child{{font-size:16px;line-height:1.4;color:{SOFT}}}
-.mg-out{{border-color:transparent;background:#F1E9DD;color:#141312}}.mg-out > span:last-child{{color:#3A3631}}.mg-out .fl-ic{{background:rgba(20,19,18,.1)}}
+.mg-out > span:last-child{{color:#E9E1D5}}
 .mg-go{{display:grid;place-items:center;color:{SOFT}}}
 
 .lg{{margin:0;padding:0;list-style:none;max-width:860px}}
@@ -749,7 +749,7 @@ CSS = f"""
 .lg li.now time{{color:#F4EEE4}}
 .lg li.now{{padding-top:calc(var(--gap) * 3px + 38px)}}.lg li.now .lg-gap{{top:calc((var(--gap) * 3px + 38px - 10px) / 2 - 9px)}}
 .lg li.now + li{{padding-top:calc(var(--gap) * 3px + 38px)}}.lg li.now + li .lg-gap{{top:calc((var(--gap) * 3px + 38px + 12px) / 2 - 9px)}}
-.lg li.now div{{margin:-10px 0 -12px;padding:12px 16px 14px;border-radius:{L.R["m"]};background:#F1E9DD;color:#141312}}.lg li.now div span{{color:#3A3631}}
+.lg li.now div{{margin:-10px 0 -12px;padding:12px 16px 14px;border-radius:{L.R["m"]}}}.lg li.now div span{{color:#E9E1D5}}
 .rl{{display:flex;flex-direction:column;gap:18px}}
 .rl-lane{{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:24px;align-items:center}}
 .rl-lane p{{display:flex;flex-direction:column;gap:2px;margin:0}}.rl-lane strong{{font-size:18px;line-height:1.3;font-weight:600}}.rl-lane p span{{font-size:15.5px;line-height:1.4;color:{SOFT}}}
@@ -793,6 +793,12 @@ html.js .see:not(.in) .ln-plot svg{{clip-path:inset(-10% 100% -10% 0)}}
 html.js .see:not(.in) :is(.ln-tag.end,.ln-dot.lit){{opacity:0}}
 html.js .see .ln-plot svg{{transition:clip-path 1.6s {EASE} .15s}}
 html.js .see :is(.ln-tag.end,.ln-dot.lit){{transition:opacity .5s ease 1.5s}}
+/* the highlighted step of a diagram: a piece of clear glass with a warm light behind it, the same glass as the bar */
+:is(.ln-tag.lit,.fl-step.lit,.mn-end,.sp-col.lit,.sh-part.lit,.tl li.lit,.sf-to,.ck li.lit,.mg-out,.lg li.now div){{border:1px solid rgba(255,255,255,.3);color:#FFFBF4;
+background:radial-gradient(120% 180% at 0% 0%,rgba(255,231,196,.34),rgba(255,231,196,0) 62%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));
+-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(255,236,208,.08),0 12px 32px rgba(0,0,0,.38),0 0 56px rgba(255,222,178,.12)}}
+.mg-out .fl-ic{{background:rgba(255,255,255,.14)}}
 html.js .see:not(.in) :is(.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li,.mg-mid,.mg-out){{opacity:0;transform:translateY(14px)}}
 html.js .see :is(.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li){{transition:opacity .55s ease calc(var(--d) * 90ms + 100ms),transform .7s {EASE} calc(var(--d) * 90ms + 100ms)}}
 html.js .see:not(.in) .fl-step::before{{transform:scale(0)}}html.js .see .fl-step::before{{transition:transform .6s {EASE} calc(var(--d) * 90ms + 350ms)}}

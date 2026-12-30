@@ -1583,6 +1583,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     (`worlds.py OUT 1.33334 64 room-…`) and taken in with `python3 next/tools/hires.py OUT`.
   - *A light sweeps across the phone headline (2026-12-30, owner: "yes").* The letters and the door stay where they are; a
     warm band crosses the metal as the page scrolls (`--sc`, in `pages/home.py`). Still under reduced motion.
+  - *The highlighted step of a diagram is glass (2026-12-30, owner: "let's add glassmorphism to these highlight chips").*
+    One shared rule in `kit.py` for every highlighted box, tag and result: clear glass, bright top edge, a warm light in
+    its corner, light text. It replaces the solid cream fill. Bars and dots that carry data stay solid.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
