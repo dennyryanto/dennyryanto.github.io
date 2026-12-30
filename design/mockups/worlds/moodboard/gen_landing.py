@@ -137,7 +137,7 @@ def bar(kind="home", links=None, signs=None):
        when the window is too narrow for all three, the links drop to the foot of the window as a dock.
        links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
     links = links or [("Work", "#work"), ("More work", "#more"), ("Contact", "#contact")]
-    a = "\n".join(f'<a class="s{i}" href="{h}">{x}</a>' for i, (x, h) in enumerate(links))
+    a = "\n".join(f'<a class="s{i}" href="{h}" style="--k: {i}">{x}</a>' for i, (x, h) in enumerate(links))
     r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or [])] + ([quiet("Resume", RESUME, "down", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
     return f'''<a class="skip" href="#{"work" if kind == "home" else "main"}">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
@@ -268,6 +268,33 @@ S.door.style.setProperty('--sc', (r.height ? Math.min(1, Math.max(0, -r.top / r.
 };
 window.addEventListener('scroll', sc, { passive: true, capture: true });
 window.addEventListener('resize', sc);'''
+# The bar's current link as one travelling lens. Link i is current while a section with class c<i> crosses the middle of the window,
+# the same rule as the scroll timeline it replaces. window.LENS, when set, is the three.js drawing of the lens (lens/lens.js).
+NAV_JS = r'''(() => {
+const nav = document.querySelector('.bar-links'); if (!nav) return;
+const links = [...nav.querySelectorAll('a')]; if (!links.length) return;
+const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lens = document.createElement('i'); lens.className = 'bar-lens'; lens.setAttribute('aria-hidden', 'true'); lens.style.opacity = 0; nav.prepend(lens);
+nav.classList.add('lens-on');
+const secs = links.map((a, i) => [...document.querySelectorAll('.c' + i)]);
+let cur = -2, gl = null, raf = 0;
+const place = (jump) => { const a = links[cur];
+if (!a) { lens.style.opacity = 0; if (gl) gl.to(null); return; }
+if (jump) lens.style.transition = 'none';
+lens.style.setProperty('--x', a.offsetLeft + 'px'); lens.style.setProperty('--w', a.offsetWidth + 'px'); lens.style.opacity = '';
+if (jump) { lens.getBoundingClientRect(); lens.style.transition = ''; }
+if (gl) gl.to(a.offsetLeft, a.offsetWidth, jump);
+if (nav.scrollWidth > nav.clientWidth + 2) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: still || jump ? 'auto' : 'smooth' }); };
+const pick = () => { const m = window.innerHeight / 2; let n = -1;
+secs.forEach((els, i) => els.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top <= m && r.bottom > m) n = i; }));
+if (n === cur) return;
+const first = cur === -2; cur = n; links.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); place(first); };
+const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
+window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', () => { on(); place(true); });
+pick(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(true));
+if (!still && window.LENS) { const load = () => import(window.LENS).then((m) => { gl = m.mount(nav); nav.classList.add('lens-gl'); place(true); }).catch(() => {});
+if (document.readyState === 'complete') load(); else window.addEventListener('load', load); }
+})();'''
 LOGIC = r'''class Component extends DCLogic {
 renderVals() {
 if (!this.h) {
@@ -317,7 +344,23 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar > *{{pointer-events:auto}}
 .bar a{{text-decoration:none}}.bar a:hover{{text-decoration:none}}
 .bar-name{{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 20px;white-space:nowrap}}
-.bar-links{{box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}}
+.bar-links{{position:relative;box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}}
+/* the current link, once the script runs: one lens of clear glass that travels between the links (NAV_JS). Without the script the
+   links keep the filled mark of the scroll timeline below. bar-gl is the same lens drawn by lens/lens.js when it has loaded */
+.bar-lens{{position:absolute;z-index:0;left:0;top:4px;bottom:4px;width:var(--w,0px);translate:var(--x,0px) 0;border-radius:999px;pointer-events:none;background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.3);transition:translate .6s cubic-bezier(.3,1.4,.5,1),width .6s cubic-bezier(.3,1.4,.5,1),opacity .3s ease}}
+.bar-gl{{position:absolute;z-index:0;left:0;top:0;pointer-events:none}}
+.lens-gl .bar-lens{{background:none;box-shadow:none}}
+.bar-links.lens-on a{{position:relative;z-index:1;animation:none;background:none;color:rgba(244,238,228,.74);transition:color .3s ease}}
+.bar-links.lens-on a:hover{{color:#fff}}.bar-links.lens-on a.on{{color:#fff}}
+@media (prefers-reduced-motion: reduce){{.bar-lens{{transition:none}}}}
+/* the bar arrives when a page loads: each piece opens from its middle and drops into place, the name first */
+@media (prefers-reduced-motion: no-preference){{
+.bar > *{{animation:bar-in 1s cubic-bezier(.2,.8,.2,1) backwards}}
+.bar > .bar-name{{animation-delay:.15s}}.bar > .bar-links{{animation-delay:.3s}}.bar > .bar-right{{animation-delay:.45s}}
+.bar-links a{{animation:bar-word .5s ease backwards;animation-delay:calc(.75s + var(--k,0) * 70ms)}}
+}}
+@keyframes bar-in{{from{{opacity:0;translate:0 -16px;clip-path:inset(0 calc(50% - 22px) round 22px);filter:blur(8px)}}45%{{opacity:1;filter:blur(0)}}to{{opacity:1;translate:0 0;clip-path:inset(0 0 round 22px);filter:blur(0)}}}}
+@keyframes bar-word{{from{{opacity:0;translate:0 6px}}to{{opacity:1;translate:0 0}}}}
 .bar-links::-webkit-scrollbar{{display:none}}
 .bar-links a{{flex:none;display:flex;align-items:center;height:34px;padding:0 15px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap}}
 .bar-links a:hover{{background:rgba(255,255,255,.1)}}

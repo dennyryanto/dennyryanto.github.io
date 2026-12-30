@@ -42,7 +42,8 @@ def script():
     ss = sorted(os.listdir(os.path.join(SITE, "stageshow")))
     cfg = json.dumps({"js": "stageshow/" + next(f for f in ss if f.endswith(".js")), "css": "stageshow/" + next(f for f in ss if f.endswith(".css"))})
     return ("<script>\nwindow.SS = " + cfg + ";\n(() => { const S = { raf: 0 };\n" + L.SCROLL_JS
-            + "\ndocument.getElementById('top').addEventListener('pointermove', (e) => {" + move + "});\n" + K.JS + "})();\n</script>")
+            + "\ndocument.getElementById('top').addEventListener('pointermove', (e) => {" + move + "});\n" + K.JS + "})();\n"
+            + 'window.LENS = "./js/lens.js";\n' + L.NAV_JS + "\n</script>")
 
 
 def head(title, desc, style, path, pic="img/door.jpg"):

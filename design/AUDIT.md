@@ -1497,6 +1497,14 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     next band slides over it (`fold`, driven by the next band's view timeline; browsers without scroll timelines keep it
     sharp). With a pointer and a bar wider than 980, Resume and Get in touch rest as circles and open on hover or
     keyboard focus; on touch they keep their words.
+  - *The bar's current link, its arrival, and the badge let go (2026-12-30).* The current link is one lens of clear glass
+    that flows to the next link: two capsules on springs joined into one drop, with a lit rim that splits by colour while
+    it moves. It is drawn with three.js (`lens/lens.js`, bundled to `site/js/lens.js`, about 530 KB, loaded after the
+    page; `npm install --ignore-scripts && npm run build` in `lens/`). Without WebGL the same lens is a CSS plate; without
+    scripts the links keep the filled mark of the scroll timeline; with reduced motion it jumps. It cannot bend the page
+    behind it, since a canvas cannot read the page. On load the bar's three pieces open from their middle and drop in,
+    then the links come up one by one. The badge drops on its lanyard when it first comes into view, swings and settles.
+    References, from ui-catalogue (pictures not kept here): Liquid Glass Expandable Tab Bar, rit3zh (https://x.com/rit3zh/status/2125675990101930074); Liquid Glass Tab Bar and Search Morph, Justin.md (https://x.com/JustinPerea/status/2117371349517681069); Liquid Gold Navigation Dock Dark Light Mode, Rafał Staromłyński (https://x.com/staromlynski/status/2016076600987541804); Liquid Metal Menu Navigation Bar, Ali Grids (https://x.com/AliGrids/status/2030554653335986409); Gooey Liquid Tab Bar Micro-Interaction, Sebastiano Guerriero (https://x.com/guerriero_se/status/2092622489784316265); Liquid Metal Chrome Navbar Interaction, Matt (https://x.com/Matthias_Oel/status/2101657149726404774).
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
