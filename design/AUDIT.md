@@ -1537,6 +1537,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *Teaser inside the row (2026-12-30, owner).* The teaser floating over the dates read as messy. On a wide window with a
     pointer the row now opens when pointed at or focused, and the picture slides in under the name, inside the row. The
     dates stay. The rows below move down while it is open. Touch and narrow windows keep the small picture by the name.
+  - *The door on a phone (2026-12-30, owner, from a phone screenshot).* Cut tall, the door picture showed only the left
+    edge of the doorway, so it did not read as a door. Up to 560px wide the picture is now shown smaller, in the upper
+    half of the window under the bar, with the whole doorway and wall on both sides; it fades into the ground, and the
+    headline and words stand under it. The hero is at least 740px tall there, so a short phone scrolls a little.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

@@ -133,6 +133,13 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".rest-pic img{height:168px;margin-top:18px;border-radius:12px;box-sizing:border-box;border:1px solid rgba(255,255,255,.14)}"
        ".rest-row:hover .rest-pic,.rest-row:focus-visible .rest-pic{opacity:1;translate:0 0}}}"
        "@media (prefers-reduced-motion: reduce){.rest-row,.rest-pic{transition:none !important}.rest-pic{translate:0 0 !important}}"
+       # on a phone the door picture, cut tall, showed only one edge of the doorway. There the picture is shown smaller, in the
+       # upper half of the window with the whole doorway in view, it fades into the ground below, and the words stand under it
+       "@container (max-width: 560px){.door:not(.plain){--H:max(740px,min(100vh,215cqw));--T:60px;--P:calc(var(--H)*.5);--f:.95;--gy:calc(var(--H)*-.52 + var(--T))}"
+       ".door:not(.plain) .stage{background:#0D0D0D !important}"
+       ".door:not(.plain) .stage .pic{inset:var(--T) auto auto 0 !important;height:var(--P) !important;object-position:95% 0 !important;"
+       "-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 7%,#000 80%,rgba(0,0,0,0));mask-image:linear-gradient(rgba(0,0,0,0),#000 7%,#000 80%,rgba(0,0,0,0))}"
+       ".door:not(.plain) .glass-wall{top:calc(var(--H)*.52) !important}.glass-wall .door-say{max-width:none !important}.glass-h{font-size:min(44px,10.6cqw) !important}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")
