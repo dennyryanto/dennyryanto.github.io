@@ -21,10 +21,11 @@ NUMBERS = K.lead_grid("In numbers",
 
 BRIEF = [
     K.text("<p>A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand.</p>"),
-    K.shot("lab-face1", "Face 1: readiness, vitals and today's suggestion.",
-           "The e-ink panel on a nightstand, showing training readiness, body battery, VO2 max, endurance and today's suggested run", "photo", "side", K.WARM),
-    K.shot("lab-face2", "Face 2: weekly volume, the activity calendar and sleep.",
-           "The e-ink panel at night, showing weekly kilometres, an activity calendar and sleep", "photo", "side", K.WARM),
+    K.shot("lab-brief", "The panel is e-ink, so it has no light of its own and reads like paper.",
+           "The daily brief on a white e-ink panel, standing on a concrete block in morning sun, with training readiness, body battery, VO2 max, endurance and today's suggested run", "photo", "lead", K.WARM),
+    K.strip([("lab-face1", "Face 1: readiness, vitals and today's suggestion", "Training readiness 61, body battery 61, VO2 max 50 and endurance score 5846, with an easy run suggested and recovery beside it"),
+             ("lab-face2", "Face 2: weekly volume, the activity calendar and sleep", "Weekly kilometres as bars, a calendar of runs and strength sessions in May 2026, and sleep and endurance on the right")],
+            "The screen only has black and white. Every grey is made of black dots.", K.WARM, "eink", "wide"),
     K.fig("The data pipeline",
           K.d_flow([("cloud", "Garmin Connect API", "Live biometrics, races, sleep and readiness, through an unofficial Python client.", False),
                     ("db", "FastAPI fetcher, SQLite cache", "Scheduled pulls. Snapshots are cached, so a Garmin outage never blanks the display.", False),
@@ -44,7 +45,7 @@ BRIEF = [
 
 SHOE = [
     K.shot("lab-shoe", "One e-ink shelf label per running shoe. It shows each pair's total mileage, life used and last run, so I know when to retire them.",
-           "A small e-ink shelf label on a shoe rack, showing Nike Alphafly Next% 2 with 342 km in total and a bar for the shoe's life", "photo", "side", K.WARM),
+           "A small white e-ink label standing on a concrete ledge, showing Nike Alphafly Next% 2 with 342 km in total and a bar for the shoe's life", "photo", "lead", K.WARM),
     K.fig("The same lean pipeline",
           K.d_flow([("doc", "JSON", "Each pair's runs and mileage.", False), ("layers", "Python render", "Run on a schedule.", False),
                     ("wifi", "OpenEPaperLink access point", "An ESP32-S3 that drives the labels over BLE.", False), ("tag", "Shelf label", "One per pair.", True)]), ""),

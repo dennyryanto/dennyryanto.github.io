@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """The three e-ink screens of the lab, redrawn flat from the photographs so a render can stay sharp: the two faces of the Garmin daily brief
-(800 by 480) and the shelf label of the shoe tracker (400 by 240). One ink on one paper, as the panels show them.
+(800 by 480) and the shelf label of the shoe tracker (400 by 240). Drawn at the panels' own size and turned to one bit with Floyd-Steinberg
+   dithering, as the real renderer does, so every grey is made of black dots.
    usage: eink.py FONTS      FONTS: a node_modules folder with @fontsource/rubik, @fontsource/inter-tight and @phosphor-icons/core
-   writes ../mockups/worlds/screens/{brief-1,brief-2,shoe-label}.png at four times the size.
+   writes ../mockups/worlds/screens/{brief-1,brief-2,shoe-label}.png with every dot four pixels wide.
 Left out: the last run's heart rate, which the photograph cuts short. The time of the sync follows the time in the header."""
 import pathlib, subprocess, sys, tempfile
+import numpy as np
+from PIL import Image
 NM = pathlib.Path(sys.argv[1]).resolve(); HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent.parent / "mockups/worlds/screens"
 PH = NM / "@phosphor-icons/core/assets"
@@ -17,21 +20,22 @@ CSS = "".join(face("R", "rubik", w) for w in (400, 500, 600, 700)) + "".join(fac
 *{box-sizing:border-box;margin:0;padding:0}body{background:#fff}.f{position:relative;width:800px;height:480px;background:#fff;color:#000;font:400 12px/16px R;overflow:hidden}
 .i{flex:none;fill:currentColor}b,strong{font-weight:600}.c{font-weight:500;font-size:11px;line-height:14px;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
 header{display:grid;grid-template-columns:138px 226px 156px 1fr;height:88px;background:#000;color:#fff;padding:13px 16px 0}
-header>div{display:flex;gap:12px;align-items:center;height:62px}header>div+div{border-left:1.5px solid #fff;padding-left:18px}header>div:last-child{border:0;padding:0;justify-content:flex-end;text-align:right}
-header big{display:block;font-size:22px;line-height:27px;font-weight:600}.bx{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;padding:1px 7px;font-weight:600;font-size:11px;line-height:15px;letter-spacing:.07em}.bx.k{background:#000;color:#fff;border-color:#000}
-.v{display:grid;grid-template-columns:repeat(4,1fr);height:148px;border-bottom:1.5px solid #000}.v>div{padding:12px 14px 0 16px}.v>div+div{border-left:1.5px solid #000}
-.n{font-size:46px;line-height:50px;font-weight:700;margin-top:5px;letter-spacing:-.01em}.n small{font-size:12px;font-weight:400;margin-left:6px;vertical-align:14px;letter-spacing:0}.br{height:6px;border:1.5px solid #000;margin:5px 0 9px;background:linear-gradient(#000,#000) 0 0/var(--p) 100% no-repeat}.v p:last-child{margin-top:5px}
-.m{display:grid;grid-template-columns:1.17fr 1fr;height:186px;border-bottom:1.5px solid #000}.m>div{position:relative;padding:13px 16px}.m>div+div{border-left:1.5px solid #000}
+header>div{display:flex;gap:12px;align-items:center;height:62px}header>div+div{border-left:2px solid #fff;padding-left:18px}header>div:last-child{border:0;padding:0;justify-content:flex-end;text-align:right}
+header big{display:block;font-size:22px;line-height:27px;font-weight:600}.bx{display:inline-flex;align-items:center;gap:6px;border:2px solid currentColor;padding:1px 7px;font-weight:600;font-size:11px;line-height:15px;letter-spacing:.07em}.bx.k{background:#000;color:#fff;border-color:#000}
+.v{display:grid;grid-template-columns:repeat(4,1fr);height:148px;border-bottom:2px solid #000}.v>div{padding:12px 14px 0 16px}.v>div+div{border-left:2px solid #000}
+.n{font-size:46px;line-height:50px;font-weight:700;margin-top:5px;letter-spacing:-.01em}.n small{font-size:12px;font-weight:400;margin-left:6px;vertical-align:14px;letter-spacing:0}.br{height:9px;border:2px solid #000;margin:5px 0 9px;background:linear-gradient(#000,#000) 0 0/var(--p) 100% no-repeat #C4C4C4}.v p:last-child{margin-top:5px}
+.m{display:grid;grid-template-columns:1.17fr 1fr;height:186px;border-bottom:2px solid #000}.m>div{position:relative;padding:13px 16px}.m>div+div{border-left:2px solid #000}
 .m h2{display:flex;align-items:center;gap:9px;font-size:22px;line-height:28px;font-weight:600;margin:4px 0 8px}.lo{position:absolute;left:16px;bottom:11px}.lo p{display:flex;gap:7px;align-items:center;line-height:19px}
 .r{display:grid;grid-template-columns:104px 1fr auto;align-items:center;height:28px}.r b{font-size:15px}.r small{font-size:12px;font-weight:400;margin-left:6px}
-footer{display:flex;height:58px;align-items:center;padding:0 16px;gap:16px}footer>div{display:flex;gap:9px;align-items:center;height:36px;line-height:15px}footer>div+div:not(.bx){border-left:1.5px solid #000;padding-left:16px}footer b{font-size:14px;line-height:17px}footer .bx{margin-left:auto;height:28px;padding:0 11px}
-.g{display:grid;grid-template-columns:200px 1fr 212px;height:334px;border-bottom:1.5px solid #000}.g>div{padding:12px 14px}.g>div+div{border-left:1.5px solid #000}.g h2{font-size:21px;line-height:27px;font-weight:600;margin-top:2px}
+footer{background:#E4E4E4;display:flex;height:58px;align-items:center;padding:0 16px;gap:16px}footer>div{display:flex;gap:9px;align-items:center;height:36px;line-height:15px}footer>div+div:not(.bx){border-left:2px solid #000;padding-left:16px}footer b{font-size:14px;line-height:17px}footer .bx{background:#fff;margin-left:auto;height:28px;padding:0 11px}
+.g{display:grid;grid-template-columns:200px 1fr 212px;height:334px;border-bottom:2px solid #000}.g>div{padding:12px 14px}.g>div+div{border-left:2px solid #000}.g h2{font-size:21px;line-height:27px;font-weight:600;margin-top:2px}
 .w{position:absolute;left:14px;top:176px;width:172px;height:238px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;text-align:center}.w i{display:block;border-radius:6px;background:#000;margin:5px 0 4px}.w u{display:inline-block;text-decoration:none;font-weight:600;font-size:13px;writing-mode:vertical-rl;rotate:180deg}
-.w .d{background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/2px 2px;border:1.5px solid #000}
-.k7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px 0;justify-items:center;margin-top:8px}.k7 span{display:grid;place-items:center;width:39px;height:39px;border-radius:50%}.k7 .h{height:16px;font-weight:500;font-size:11px;letter-spacing:.05em}.k7 .o{border:1.5px solid #000}.k7 .t{border:3px solid #000;font-weight:600}.k7 .x{background:#000;color:#fff;display:flex;justify-content:center;align-items:center;gap:1px}
-.g .sd{padding:0}.sd>div{height:111px;padding:11px 14px 0}.sd>div+div{border-top:1.5px solid #000}.sd .c span{margin-left:auto;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px}.q{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:29px;margin-top:2px}.q i{background:#000;border-radius:3px}
+.w .d{background:#8C8C8C;border:2px solid #000}
+.k7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px 0;justify-items:center;margin-top:8px}.k7 span{display:grid;place-items:center;width:39px;height:39px;border-radius:50%}.k7 .h{height:16px;font-weight:500;font-size:11px;letter-spacing:.05em}.k7 .o{border:2px solid #000;background:#DDD}.k7 .t{border:3px solid #000;font-weight:600}.k7 .x{background:#000;color:#fff;display:flex;justify-content:center;align-items:center;gap:1px}
+.g .sd{padding:0}.sd>div{height:111px;padding:11px 14px 0}.sd>div+div{border-top:2px solid #000}.sd .c span{margin-left:auto;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px}.q{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:29px;margin-top:2px}.q i{background:#000;border-radius:3px}
+footer p,.k7 .o{text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff,1px 1px #fff,-1px -1px #fff,1px -1px #fff,-1px 1px #fff,2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff}footer>div:not(.bx)>.i{background:#fff;border-radius:4px;outline:2px solid #fff}
 .l{position:relative;width:400px;height:240px;background:#fff;color:#000;font:400 15px/19px T;padding:15px 20px}.l h1{font:700 27px/31px T;letter-spacing:-.015em}.l .c{font:600 13px/17px T;letter-spacing:.045em}.l hr{border:0;border-top:2px solid #000;margin:9px 0}
-.l .a{display:grid;grid-template-columns:136px 1fr}.l .k{font:800 60px/56px T;letter-spacing:-.03em}.l .z{position:relative;height:25px;border:2px solid #000;margin:8px 0 7px}.l .z i{position:absolute;left:0;top:0;bottom:0;width:43%;background:#000}.l .e{display:flex;justify-content:space-between;align-items:center}
+.l .a{display:grid;grid-template-columns:136px 1fr}.l .k{font:800 60px/56px T;letter-spacing:-.03em}.l .z{background:#C8C8C8;position:relative;height:25px;border:2px solid #000;margin:8px 0 7px}.l .z i{position:absolute;left:0;top:0;bottom:0;width:43%;background:#000}.l .e{display:flex;justify-content:space-between;align-items:center}
 """
 def head(day, date, w, deg, wind, aq): return f'''<header><div><p><span class="c">{day}</span><big>{date}</big>PRODUCTIVE PHASE</p></div><div>{ic("cloud", 34)}<p><span class="c">{w}</span><big>{deg}</big>{wind}</p></div>
 <div>{ic("wind", 30, "bold")}<p><span class="c">Air quality</span><big>{aq}</big><span class="bx">MODERATE</span></p></div><div><p><span class="c" style="justify-content:flex-end">Race predictions</span><big><small style="font-size:12px;font-weight:500;vertical-align:5px;margin-right:7px">FM</small>4:15:45</big>HM 1:53:21 · 10K 48:55 · 5K 23:20</p></div></header>'''
@@ -58,6 +62,16 @@ F2 = f'''<div class="f" id="brief-2">{head("Friday · 08:09", "22 MAY", "Overcas
 LB = '''<div class="l" id="shoe-label"><p class="c">NIKE</p><h1>Alphafly Next% 2</h1><p>Volt / Black / University Gold</p><hr><div class="a"><div><p class="k">342</p><p class="c">KM TOTAL</p></div><div><p class="c" style="margin-top:2px">SHOE LIFE · 800 KM CAP</p><p class="z"><i></i></p><p><b style="font-weight:700">43%</b> · 457 km left</p></div></div><hr><div class="e"><span class="c">LAST RUN</span><b style="font:700 17px/20px T">APR 16, 2026</b></div></div>'''
 with tempfile.TemporaryDirectory() as d:
     f = pathlib.Path(d) / "e.html"; f.write_text(f"<!doctype html><meta charset=utf-8><style>{CSS}</style>{F1}{F2}{LB}")
-    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:800,height:1300},deviceScaleFactor:4});await p.goto('file://%s');await p.evaluate(()=>document.fonts.ready);"
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:800,height:1300},deviceScaleFactor:1});await p.goto('file://%s');await p.evaluate(()=>document.fonts.ready);"
           "for(const n of ['brief-1','brief-2','shoe-label'])await p.locator('#'+n).screenshot({path:'%s/'+n+'.png'});await b.close()})()") % (f, OUT)
     subprocess.run(["node", "-e", js], check=True)
+
+def one_bit(p):
+    """black or white, with the rest pushed on to the dots that follow; type is first pulled apart so its edges stay clean"""
+    a = np.asarray(Image.open(p).convert("L")).astype(float); flat = np.isin(a, (0, 140, 196, 200, 221, 228, 255)); a = np.where(flat, a, np.clip((a - 150) * 6 + 150, 0, 255)); h, w = a.shape; a = np.pad(a, 1)
+    for y in range(1, h + 1):
+        for x in range(1, w + 1):
+            o = a[y, x]; n = 255.0 if o > 127 else 0.0; a[y, x] = n; d = o - n
+            if d: a[y, x + 1] += d * 7 / 16; a[y + 1, x - 1] += d * 3 / 16; a[y + 1, x] += d * 5 / 16; a[y + 1, x + 1] += d / 16
+    Image.fromarray(a[1:-1, 1:-1].astype("uint8")).resize((w * 4, h * 4), Image.NEAREST).convert("1").save(p, optimize=True)
+for n in ("brief-1", "brief-2", "shoe-label"): one_bit(OUT / f"{n}.png")

@@ -1636,6 +1636,12 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     the edges now stands beside the headline, not inside it, because one browser cut the background to both and drew the words twice. The jobs are
     rows with bars again, with their dates written out, and a small ruler of years on the left that lights up for the row under the pointer.
     References from the ui-catalogue: Liquid Glass Sphere Typography Motion, James Labi (https://x.com/JameslabiQ/status/2097989273635197268); Moody Dark Botanical Website Footer, Marcel (https://x.com/miltovi777/status/2098526397207654752); Glass you can drag, Janum Trivedi (https://x.com/jmtrivedi/status/1986572630292631861); Refracted Type Motion, Studio Dumbar (https://x.com/studiodumbar); Liquid Glass Edge Vertical Carousel, Marcelo Design X (https://x.com/MarceloDesignX/status/2115889661293822244).
+  - *The daily brief and the shoe tracker have rendered scenes (2026-12-30, owner).* Both screens are redrawn from the photographs
+    (`next/tools/eink.py`): at the panels' own size, then turned to one bit with Floyd-Steinberg dithering, so greys are black dots. They are lit by
+    the room, not from inside (`paper()` in `worlds.py`), in a thin white shell. The brief stands on a block in morning sun, the shoe label on a
+    ledge, leaning like the phones do. Tried and dropped by the owner: modelled shoes, the label clipped to a shelf edge like a price tag, a black
+    frame and a thick white one. The heart rate of the last run is left out (the photograph cuts it) and the sync time follows the header.
+  - *Shaders behind the summary: options only.* `moodboard/gen_shade.py` writes a board of five live ones; none is in the site yet.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

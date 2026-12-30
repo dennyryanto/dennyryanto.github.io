@@ -735,6 +735,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 
 .bar-project .bar-links{transition:opacity .3s ease,translate .4s cubic-bezier(.2,.7,.2,1)}
 @container (max-width: 1120px){html.js #top:not(.past) .bar-project .bar-links{opacity:0;pointer-events:none;translate:0 16px}.bar-veil.foot i{transition:opacity .3s ease}html.js #top:not(.past) .veil-project i{opacity:0}}
+.shell.eink{padding:clamp(7px,.9cqw,14px);border-radius:clamp(9px,1cqw,15px);background:linear-gradient(170deg,#F3F1EC,#D9D5CD);border:0;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.18),0 30px 60px rgba(0,0,0,.45)}.shell.eink .shot{outline:1px solid rgba(0,0,0,.45);background:#E2E0D8}.shell.eink img{border-radius:0;mix-blend-mode:multiply}
 .shell.photo{padding:0;border-radius:12px;overflow:clip}.shell.photo img{border-radius:0}
 .lp-back{position:relative;height:44px;margin:0 8%}
 .lp-back i{position:absolute;inset:0 0 18px;border:1px solid rgba(255,255,255,.3);border-top:0;border-radius:0 0 14px 14px}
@@ -1002,9 +1003,9 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <strong>Space station</strong><span class="lab-line">Screens for a crew of seven. Each person chooses what the others see.</span></a>
 </div>
 <div class="lab-cards ">
-<a class="lab-card see" href="#daily-brief" style="--d: 0"><span class="lab-pic"><img src="img/lab-face1.jpg" alt="The e-ink panel on a nightstand, showing training readiness and today&#x27;s suggested run" loading="lazy" style="object-position: 50% 50%"></span>
+<a class="lab-card see" href="#daily-brief" style="--d: 0"><span class="lab-pic"><img src="img/lab-brief.jpg" alt="The daily brief on a white e-ink panel, standing on a concrete block in morning sun" loading="lazy" style="object-position: 46% 50%"></span>
 <strong>Garmin daily brief</strong><span class="lab-line">A 7.5″ e-ink athlete panel on my nightstand, fed by my live Garmin data.</span></a>
-<a class="lab-card see" href="#shoe-tracker" style="--d: 1"><span class="lab-pic"><img src="img/lab-shoe.jpg" alt="A small e-ink shelf label on a shoe rack" loading="lazy" style="object-position: 50% 50%"></span>
+<a class="lab-card see" href="#shoe-tracker" style="--d: 1"><span class="lab-pic"><img src="img/lab-shoe.jpg" alt="A small white e-ink label standing on a concrete ledge, showing 342 km for one pair of shoes" loading="lazy" style="object-position: 56% 50%"></span>
 <strong>Shoe tracker</strong><span class="lab-line">One e-ink shelf label per running shoe: mileage, life used and last run.</span></a>
 <a class="lab-card see" href="#cockpit" style="--d: 2"><span class="lab-pic"><img src="img/cockpit.jpg" alt="The cockpit concept&#x27;s home screen on a phone, leaning on a concrete pier" loading="lazy" style="object-position: 66% 55%"></span>
 <strong>Cockpit</strong><span class="lab-line">A concept in four screens. What if Garmin Connect read like a cockpit?</span></a>
@@ -1020,20 +1021,27 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="prose" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)"><div><p>A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand.</p></div></div>
 <figure class="ex" style="margin: 0; --k: 0; --glow: rgba(255, 214, 170, 0.14)">
 <div class="ex-wall par-far" aria-hidden="true"></div>
-<div class="ex-in  side" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
-<div class="ex-col" style="--r: 1.5000">
-<div class="shell photo par-near"><div class="shot"><img src="img/lab-face1.jpg" alt="The e-ink panel on a nightstand, showing training readiness, body battery, VO2 max, endurance and today&#x27;s suggested run" style="display: block; width: 100%; aspect-ratio: 1536 / 1024"></div></div>
+<div class="ex-in lead" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
+<div class="ex-col" style="--r: 1.6000">
+<div class="shell photo par-near"><div class="shot"><img src="img/lab-brief.jpg" alt="The daily brief on a white e-ink panel, standing on a concrete block in morning sun, with training readiness, body battery, VO2 max, endurance and today&#x27;s suggested run" style="display: block; width: 100%; aspect-ratio: 2400 / 1500"></div></div>
 </div>
-<figcaption class="par-cap">Face 1: readiness, vitals and today&#x27;s suggestion.</figcaption>
+<figcaption class="par-cap">The panel is e-ink, so it has no light of its own and reads like paper.</figcaption>
 </div>
 </figure>
-<figure class="ex" style="margin: 0; --k: 0; --glow: rgba(255, 214, 170, 0.14)">
+<figure class="ex strip wide" style="margin: 0; --glow: rgba(255, 214, 170, 0.14); --n: 2">
 <div class="ex-wall par-far" aria-hidden="true"></div>
-<div class="ex-in flip side" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
-<div class="ex-col" style="--r: 1.5000">
-<div class="shell photo par-near"><div class="shot"><img src="img/lab-face2.jpg" alt="The e-ink panel at night, showing weekly kilometres, an activity calendar and sleep" style="display: block; width: 100%; aspect-ratio: 1536 / 1024"></div></div>
-</div>
-<figcaption class="par-cap">Face 2: weekly volume, the activity calendar and sleep.</figcaption>
+<div class="strip-in" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
+<ul class="strip-row">
+<li class="see" style="--d: 0">
+<div class="shell eink"><div class="shot"><img src="img/lab-face1.webp" alt="Training readiness 61, body battery 61, VO2 max 50 and endurance score 5846, with an easy run suggested and recovery beside it" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3200 / 1920"></div></div>
+<p>Face 1: readiness, vitals and today&#x27;s suggestion</p>
+</li>
+<li class="see" style="--d: 1">
+<div class="shell eink"><div class="shot"><img src="img/lab-face2.webp" alt="Weekly kilometres as bars, a calendar of runs and strength sessions in May 2026, and sleep and endurance on the right" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3200 / 1920"></div></div>
+<p>Face 2: weekly volume, the activity calendar and sleep</p>
+</li>
+</ul>
+<figcaption>The screen only has black and white. Every grey is made of black dots.</figcaption>
 </div>
 </figure>
 <figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
@@ -1081,9 +1089,9 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </div>
 <figure class="ex" style="margin: 0; --k: 0; --glow: rgba(255, 214, 170, 0.14)">
 <div class="ex-wall par-far" aria-hidden="true"></div>
-<div class="ex-in  side" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
-<div class="ex-col" style="--r: 1.5000">
-<div class="shell photo par-near"><div class="shot"><img src="img/lab-shoe.jpg" alt="A small e-ink shelf label on a shoe rack, showing Nike Alphafly Next% 2 with 342 km in total and a bar for the shoe&#x27;s life" style="display: block; width: 100%; aspect-ratio: 1536 / 1024"></div></div>
+<div class="ex-in lead" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
+<div class="ex-col" style="--r: 1.6000">
+<div class="shell photo par-near"><div class="shot"><img src="img/lab-shoe.jpg" alt="A small white e-ink label standing on a concrete ledge, showing Nike Alphafly Next% 2 with 342 km in total and a bar for the shoe&#x27;s life" style="display: block; width: 100%; aspect-ratio: 2400 / 1500"></div></div>
 </div>
 <figcaption class="par-cap">One e-ink shelf label per running shoe. It shows each pair&#x27;s total mileage, life used and last run, so I know when to retire them.</figcaption>
 </div>

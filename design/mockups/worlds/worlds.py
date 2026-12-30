@@ -9,7 +9,7 @@ prints where the panel falls in the frame). Two screens are tried in each world:
     the moodboard pictures: SCALE .66667, SAMPLES 72 (1600 by 1000)
     shots: day-phone day-wide dark-phone dark-wide raw-phone raw-wide pale-phone pale-wide gallery-phone gallery-wide galleryday-phone galleryday-wide hall-row hall-empty hallday-row hallday-empty green-phone green-wide
     rooms, one for each project: room-linkaja room-komunal room-kitchen room-crew room-medic room-suit room-fire room-dash
-    room-desk room-cockpit, and room-door room-doorday with no screen (2400 by 1500 at SCALE 1)
+    room-desk room-cockpit room-brief room-shoe, and room-door room-doorday with no screen (2400 by 1500 at SCALE 1)
     wide cuts of the rooms for the landing's cascade: band-linkaja band-komunal band-kitchen band-crew band-dash (3600 by 1200
     at SCALE 1; the ones on the landing are SCALE .8, SAMPLES 64)
 
@@ -39,7 +39,10 @@ SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4
           "medic": ("station-medic", 2.4, 1.654, .0), "suit": ("station-suit", 2.4, 1.654, .0),
           "fire": ("station-fire", 2.4, 1.654, .0),
           "dash": ("dash-table", 2.4, 1.8, .0), "desk": ("decision-desk", 3.2, 1.564, .0),
-          "cockpit": ("cockpit-home", .71, 1.537, .088)}
+          "cockpit": ("cockpit-home", .71, 1.537, .088),
+          # e-ink: no light of its own, ink on paper that the room lights (paper below); drawn by design/next/tools/eink.py
+          "brief": ("brief-1", 2.0, 1.2, .0), "shoe": ("shoe-label", 1.3, .78, .0)}
+PAPER = {"brief", "shoe"}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -154,6 +157,21 @@ def screen(kind, y, z, parent=None, border=0.0, spill=1.2):
     o = mesh("screen", bm, m, parent=parent, smooth=False)
     SCREENS.append((o, m.node_tree, em, out)); return o
 
+def paper(kind, y, z, parent=None):
+    """an e-ink screen: a matt sheet with the picture printed on it, lit by the room like everything else"""
+    shot, w, h, r = SCREEN[kind]
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new()
+    f = bm.faces.new([bm.verts.new((px, y, pz + z)) for px, pz in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))])
+    for lp in f.loops: lp[uv].uv = (lp.vert.co.x / w + .5, (lp.vert.co.z - z) / h + .5)
+    bm.normal_update()
+    if f.normal.y > 0: f.normal_flip()
+    m, n, l = nodes("paper"); p = n["Principled BSDF"]; p.inputs["Roughness"].default_value = .6; p.inputs["Specular IOR Level"].default_value = .08
+    img, mx = n.new("ShaderNodeTexImage"), n.new("ShaderNodeMix"); mx.data_type = "RGBA"
+    img.image = bpy.data.images.load(str(HERE / "screens" / f"{shot}.png")); img.interpolation = "Cubic"; img.extension = "EXTEND"
+    mx.inputs[6].default_value = (.009, .009, .010, 1); mx.inputs[7].default_value = (.60, .605, .58, 1)
+    l.new(img.outputs[0], mx.inputs[0]); l.new(mx.outputs[2], p.inputs["Base Color"])
+    return mesh("paper", bm, m, parent=parent, smooth=False)
+
 def area(p, to, w, h, power, col=(1, 1, 1), spread=180):
     d = bpy.data.lights.new("a", "AREA"); d.shape = "RECTANGLE"; d.size, d.size_y, d.energy, d.color = w, h, power, col
     d.spread = math.radians(spread)
@@ -178,6 +196,12 @@ def panel(kind, edge, lean=7.0, rest=0.0):
     e, T = (.014, .085) if r else (.07, .1)
     W, H, th = w + 2 * e, h + 2 * e, math.radians(lean)
     root = empty((0, rest - H * math.sin(th) - .004, .002), (-th, 0, 0))
+    if kind in PAPER:                                                             # e-ink sits in a plain white shell
+        e, T = .05, .05; W, H = w + 2 * e, h + 2 * e; root.location.y = rest - H * math.sin(th) - .004
+        plate(W, H, .055, -T, 0, solid("case", (.80, .795, .78), rough=.38, spec=.35), .014, 4, "panel", root, z=H / 2)
+        plate(w + .014, h + .014, 0, -T - .001, -T + .02, solid("gap", (.10, .10, .098), rough=.8), name="gap", parent=root, z=H / 2)
+        paper(kind, -T - .0022, H / 2, root)
+        return root, Vector((0, root.location.y + H / 2 * math.sin(th) - T, H / 2 * math.cos(th))), H
     plate(W, H, r + e if r else .06, -T, 0, edge, .012, 3, "panel", root, z=H / 2)
     plate(W - .012, H - .012, r + e - .006 if r else .054, -T - .0015, -T + .01, GLASSBLACK, name="face", parent=root, z=H / 2)
     screen(kind, -T - .0022, H / 2, root)
@@ -415,7 +439,7 @@ ROOMS = {  # scene: the screen it shows, and whether it is day
     "medic": ("medic", False), "suit": ("suit", False),                           # the same long wall as crew, the camera moves
     "fire": ("fire", False),                                                      # the crew wall in an alarm: same spot, same camera, the warm light turned low
     "door": (None, False), "doorday": (None, True),
-    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False),   # on the table, on the bench, against the pier
+    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False), "brief": ("brief", True), "shoe": ("shoe", False),   # on the table, on the bench, against the pier
     # places with no work in them yet, to show the set: where each remaining project will stand
     "bench": (None, True), "pier": (None, True), "steps": (None, True), "table": (None, True), "recesses": (None, True),
     "doorstep": (None, True)}
@@ -444,7 +468,7 @@ def room(kind):
     door = kind.startswith("door")
     box(-80, 80, -80, 30 if door else 1.7, -4, 0, FLOOR, 0, name="floor")
     seam, D, pitch = .93, 1.7, 4.4
-    shift = -1.2 if door else {"kitchen": -2.2, "recesses": -2.2, "pier": 2.6, "dash": 2.2, "desk": .4, "cockpit": 2.9}.get(kind, 1.3)      # where the joints fall
+    shift = -1.2 if door else {"kitchen": -2.2, "recesses": -2.2, "pier": 2.6, "dash": 2.2, "desk": .4, "cockpit": 2.9, "brief": -1.6, "shoe": 2.7}.get(kind, 1.3)      # where the joints fall
     tools = []                                                                    # holes in the wall: the tool, its x range, its top
     if kind == "kitchen": tools = [(box(-1.7, 1.7, -.2, 1.1, 1.0, 3.3, WALL, 0, name="niche"), -1.7, 1.7, 3.3)]   # a niche: sill, back and head
     if door: tools = [(box(3.2, 5.6, -.2, D + .2, -.1, 7.0, WALL, 0, name="doorway"), 3.2, 5.6, 7.0)]
@@ -482,18 +506,25 @@ def room(kind):
         lean, up = 12, .5
         rest = -2.95 + (SCREEN[k][2] + .14) * math.sin(math.radians(lean)) - (1.15 - up) * math.tan(math.radians(lean))
     if kind == "cockpit": rest, x = -4.4, .1                                      # on the floor, against the face of the pier
+    if kind == "shoe":                                                            # a ledge along the wall; the label stands on it like the phones do
+        box(-30, 30, -1.5, -.01, .5, .9, WALL, .014, 2, "ledge"); up, lean = .9, 9
+    if kind == "brief":                                                           # a low block beside a bed that is not in the picture
+        box(-1.75, 1.75, -1.9, -.03, 0, 1.3, WALL, .014, 2, "block"); up, lean = 1.3, 9
     root = mid = None; w = 2.4
     if k:
         root, mid, H = panel(k, GRAPHITE, lean, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
     cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62),
             "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84),
-            "dash": ((5.4, -10.6, 2.7), 70), "desk": ((-6.4, -12.0, 1.3), 62), "cockpit": ((4.0, -8.9, .55), 70)}
+            "dash": ((5.4, -10.6, 2.7), 70), "desk": ((-6.4, -12.0, 1.3), 62), "cockpit": ((4.0, -8.9, .55), 70),
+            "brief": ((-4.6, -9.4, 1.5), 90), "shoe": ((3.7, -8.4, 1.15), 104)}
     cams["fire"] = cams["crew"]
     if k:
         off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
         if kind in ("crew", "fire"): target = mid + Vector((1.2, 0, .55))                   # the wall runs away to the right
         if kind == "komunal": target = mid + Vector((-.5, 0, .1))
         if kind == "linkaja": target = mid + Vector((-.6, 0, .25))
+        if kind == "brief": target = mid + Vector((.1, 0, .12))
+        if kind == "shoe": target = mid + Vector((-.12, 0, .10))
         if kind == "suit": target = mid + Vector((-1.1, 0, .2))                   # the panel sits right of centre, the label goes left
         cam = dict(cam=target + Vector(off), to=target, lens=lens, focus=mid, f=40)
     elif kind in PLACES:
@@ -511,6 +542,11 @@ def room(kind):
             d = Vector((-.66, .48, -.58)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
             window(d, [(-40, -40), (40, -40), (40, 3.05), (-40, 3.75)])       # a lintel cuts the sun: a band of light along the ledge
             area((-5, -9, 3), (0, 0, 1), 8, 6, 110, (.92, .95, 1))
+        elif kind == "brief":                                                     # early sun from the left, through a window with one bar
+            d = Vector((.74, .44, -.40)).normalized(); sun(d, 5.6, (1, .85, .66), .6)
+            window(d, [(-1.5, -40), (3.3, -40), (3.3, 3.25), (-1.5, 3.25)]); t = 9.0 / d.y
+            unseen(box(1.62 - d.x * t, 1.78 - d.x * t, -9.02, -8.98, -9 - d.z * t, 9 - d.z * t, GRAPHITE, 0, name="bar"))
+            area((-6, -9, 3), (0, 0, 1), 8, 6, 120, (.90, .94, 1))
         else:
             d = Vector((.70, .46, -.55)).normalized(); sun(d, 4.4, (1, .90, .76), .8)
             window(d, [(-1.9, -40), (40, -40), (40, 16), (-.7, 16)])
@@ -518,7 +554,7 @@ def room(kind):
         return dict(cam, expo=1.0, bloom=.0)
     bg.inputs[1].default_value = 0
     warm = (1, .74, .48)
-    strip = {"dash": 120, "desk": 140, "cockpit": 110}.get(kind, 420 if not door else 520)
+    strip = {"dash": 120, "desk": 140, "cockpit": 110, "shoe": 150}.get(kind, 420 if not door else 520)
     area((0, -.9, 9.4), (0, -.05, 0), 44, .35, strip, (.9, .94, 1), 34)      # a hidden strip in the ceiling grazes the wall
     area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
     if kind == "kitchen":
@@ -531,6 +567,12 @@ def room(kind):
         d.spot_size, d.spot_blend, d.shadow_soft_size = math.radians(46), .7, .25
         o = bpy.data.objects.new("lamp", d); S.collection.objects.link(o); o.location = (-.2, -1.7, 7.4)
         o.rotation_euler = (Vector((0, -.35, 1.6)) - o.location).to_track_quat("-Z", "Y").to_euler()
+    if kind == "shoe":                                                            # one warm lamp over the shelf, and a cool breath on the label
+        d = bpy.data.lights.new("lamp", "SPOT"); d.energy, d.color = 1300, warm
+        d.spot_size, d.spot_blend, d.shadow_soft_size = math.radians(50), .8, .3
+        o = bpy.data.objects.new("lamp", d); S.collection.objects.link(o); o.location = (-2.6, -3.0, 6.6)
+        o.rotation_euler = (Vector((.1, -.3, 1.2)) - o.location).to_track_quat("-Z", "Y").to_euler()
+        area((-4.5, -9, 3.0), (0, -.2, 1.3), 3, 2, 190, (.90, .94, 1))
     if kind == "desk":                                                            # moonlight through a high opening: one cool slanting band
         d = Vector((.45, .60, -.66)).normalized(); sun(d, 2.6, (.60, .74, 1), 1.0)
         window(d, [(.2, -9), (4.4, -9), (6.6, 4.4), (2.4, 4.4)])
@@ -545,7 +587,7 @@ def room(kind):
         only([area((x - 1.0, y - 1.0, 7.5 + up), (x, y - .2, 1.0 + up), 6, .6, 200, (1, .93, .86), 90),
               area((x + 6.5, y - 2.6, 1.6 + up), (x, y - .2, 1.0 + up), .4, 4.2, 80, (.86, .92, 1), 90),
               area((x - 6.5, y - 4, 2.0 + up), (x, y - .2, 1.0 + up), .4, 4.2, 50, (1, .95, .9), 90)], root)
-    elif root:
+    elif root and kind != "shoe":
         rims = [area((x - 1.0, -1.0 + rest, 7.5 + up), (x, -.2 + rest, 1.0 + up), 6, .6, 240, (1, .93, .86), 90),
                 area((x + 6.5, -2.6, 1.6 + up), (x, -.2, 1.0 + up), .4, 4.2, 100, (.86, .92, 1), 90),
                 area((x - 6.5, -4, 2.0 + up), (x, -.2, 1.0 + up), .4, 4.2, 60, (1, .95, .9), 90)]

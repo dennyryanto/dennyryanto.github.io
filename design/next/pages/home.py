@@ -30,10 +30,10 @@ def apply(L):
 
 
 # the lab has a part of its own on the landing, between the work and the list: three builds with their pictures
-LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-face1.jpg", "50% 50%", "lab.html#daily-brief",
-        "The e-ink panel on a nightstand, showing training readiness and today's suggested run"),
-       ("Shoe tracker", "One e-ink shelf label per running shoe: mileage, life used and last run.", "img/lab-shoe.jpg", "50% 50%", "lab.html#shoe-tracker",
-        "A small e-ink shelf label on a shoe rack"),
+LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-brief.jpg", "46% 50%", "lab.html#daily-brief",
+        "The daily brief on a white e-ink panel, standing on a concrete block in morning sun"),
+       ("Shoe tracker", "One e-ink shelf label per running shoe: mileage, life used and last run.", "img/lab-shoe.jpg", "56% 50%", "lab.html#shoe-tracker",
+        "A small white e-ink label standing on a concrete ledge, showing 342 km for one pair of shoes"),
        ("Cockpit", "A concept in four screens. What if Garmin Connect read like a cockpit?", "img/cockpit.jpg", "66% 55%", "lab.html#cockpit",
         "The cockpit concept's home screen on a phone, leaning on a concrete pier")]
 

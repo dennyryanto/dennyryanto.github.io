@@ -344,21 +344,6 @@
   "w": 2048,
   "h": 1536
  },
- "lab-face1": {
-  "file": "img/lab-face1.jpg",
-  "w": 1536,
-  "h": 1024
- },
- "lab-face2": {
-  "file": "img/lab-face2.jpg",
-  "w": 1536,
-  "h": 1024
- },
- "lab-shoe": {
-  "file": "img/lab-shoe.jpg",
-  "w": 1536,
-  "h": 1024
- },
  "ck-ready": {
   "file": "img/ck-ready.webp",
   "w": 1170,
@@ -543,5 +528,25 @@
   "file": "img/door-clear.jpg",
   "w": 1920,
   "h": 1200
+ },
+ "lab-brief": {
+  "file": "img/lab-brief.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "lab-shoe": {
+  "file": "img/lab-shoe.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "lab-face1": {
+  "file": "img/lab-face1.webp",
+  "w": 3200,
+  "h": 1920
+ },
+ "lab-face2": {
+  "file": "img/lab-face2.webp",
+  "w": 3200,
+  "h": 1920
  }
 }

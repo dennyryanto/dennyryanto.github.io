@@ -50,8 +50,8 @@ ADD.update({
     "ro-voice": I + "os-voice.webp", "ro-voice-back": I + "os-voice-back.webp",
     "ro-dish": ("cut", I + "os-dish.webp", (17, 17, 17, 0)), "ro-ask": ("cut", I + "os-ask.webp", (17, 17, 17, 0)), "ro-order": ("cut", I + "os-order.webp", (17, 17, 17, 0)),
     "ro-pass": S + "kitchen-pass.png", "ro-times": S + "kitchen-times.png", "ro-allergy": S + "kitchen-allergy.png", "ro-station": S + "kitchen-station.png",
-    # the lab: photographs of the builds, and the cockpit concept's screens
-    "lab-face1": A + "e20d5c7218229fb6.jpg", "lab-face2": A + "aae2b3c3eb2d9d40.jpg", "lab-shoe": A + "8cdceca927fd91cb.jpg",
+    # the lab: the two e-ink builds, and the cockpit concept's screens
+    "lab-brief": W + "room-brief.jpg", "lab-shoe": W + "room-shoe.jpg", "lab-face1": "../mockups/worlds/screens/brief-1.png", "lab-face2": "../mockups/worlds/screens/brief-2.png",     # screens by tools/eink.py
     # the phone screens carry a status bar and the design's tab bar: tools/cockpit_screens.js
     "ck-home": "shots/cockpit/ck-home.png", "ck-dense": "shots/cockpit/ck-dense.png", "ck-hard": "shots/cockpit/ck-hard.png", "ck-plan": "shots/cockpit/ck-plan.png",
     **{f"rule-{i}": f"shots/rules/rule-{i}.png" for i in (1, 2, 3, 4)},      # cut by tools/rules.py
