@@ -1,0 +1,155 @@
+{
+ "0P2PPA": {
+  "blob": "/_blob/dedf317126eb37b802079d853664be80",
+  "title": "Minimal Dark Creative Agency Website",
+  "by": "Ahmad",
+  "url": "https://x.com/Ahmad_Carbon06/status/1993964852134498440",
+  "take": "A full picture with the words straight on it and one small button. No card. The model for the door without its plate.",
+  "group": "page",
+  "kind": "design"
+ },
+ "XS00FS": {
+  "blob": "/_blob/82a07391561fbb1c03af74aa494bc810",
+  "title": "Gabriel Valdivia",
+  "by": "Gabriel Valdivia",
+  "url": "https://www.gabrielvaldivia.com/",
+  "take": "A design leader's own site: one line of words, then the projects as a row of short cards. Nothing below competes with the top.",
+  "group": "page",
+  "kind": "design"
+ },
+ "NE6KXX": {
+  "blob": "/_blob/dd9fbbc98acf3b573b73a20433223721",
+  "title": "Pacey Fitness Stacking Program Cards",
+  "by": "Lazar Filipović",
+  "url": "https://x.com/filipoviclazar_/status/2011521259515826363",
+  "take": "Cards that stack as you scroll, each sliding over the last. Short, with words on one side and the picture on the other. The model for option A.",
+  "group": "page",
+  "kind": "design"
+ },
+ "ZEABGP": {
+  "blob": "/_blob/2ea71f7c4e70cd341a3b45f167cb081b",
+  "title": "How We Work Accordion Cards Interaction",
+  "by": "Himawan",
+  "url": "https://x.com/adamhmwn/status/2094054327262548012",
+  "take": "Cards one under the other: the open one is tall, the rest are short strips with a name. The model for the strips in A and for option B.",
+  "group": "page",
+  "kind": "design"
+ },
+ "C7HV00": {
+  "blob": "/_blob/aabf4d655e73a22d49e7820ea6e07535",
+  "title": "Studio Seven Agency Archive",
+  "by": "Emisho",
+  "url": "https://x.com/Emishonowayi/status/2054853871072166317",
+  "take": "A plain list of projects. A picture comes only for the line under the cursor, so there is one picture at a time.",
+  "group": "page",
+  "kind": "design"
+ },
+ "B2067Z": {
+  "blob": "/_blob/c03a95caaf45bc8a75158d67908226c1",
+  "title": "Trifold Portfolio Interaction and Theme Toggle",
+  "by": "Nick Stepuk",
+  "url": "https://x.com/stfnco/status/2000929029931905086",
+  "take": "A list on one side and one picture on the other, which changes with the line you are on.",
+  "group": "page",
+  "kind": "design"
+ },
+ "CRJMZ3": {
+  "blob": "/_blob/ca58cfa4779f0f4ad36e16d61b51ad38",
+  "title": "Interactive Collapsible Card Stack List",
+  "by": "Moiz Arshi",
+  "url": "https://x.com/MoizArshi29/status/2049384712670748750",
+  "take": "Rows with a small picture and a name, which fold into a stack and open again.",
+  "group": "page",
+  "kind": "design"
+ },
+ "0ABXGF": {
+  "blob": "/_blob/6dabb73ad881429a57ff65b911bdffc2",
+  "title": "Expanding Image Accordion Carousel",
+  "by": "Gustav ❖",
+  "url": "https://x.com/gustavwf/status/1995447594261311888",
+  "take": "Strips of picture side by side. The one you point at opens wide and the others wait.",
+  "group": "page",
+  "kind": "design"
+ },
+ "1JJ5E5": {
+  "blob": "/_blob/bf2db70447dff751711fe6a287d5f97b",
+  "title": "Liquid Glass Red UI Buttons",
+  "by": "Lynel",
+  "url": "https://x.com/LynelSkroll/status/1989630241741123789",
+  "take": "A round arrow button beside a button with a word: same height, same material. Round and rounded sit together when each has its own job.",
+  "group": "button",
+  "kind": "design"
+ },
+ "AD5NZ6": {
+  "blob": "/_blob/2944f9f36fb5b81f9ab3b1078ffb7d44",
+  "title": "Onboarding Pagination and Button Morphing Animation",
+  "by": "withAnimation",
+  "url": "https://x.com/withAnimationUI/status/2101203840502726720",
+  "take": "Round for back, words for the main step. Back needs no word.",
+  "group": "button",
+  "kind": "design"
+ },
+ "8X959W": {
+  "blob": "/_blob/20353680bf8132391fda084629363fec",
+  "title": "Ecommerce Add to Cart Button Micro-interaction",
+  "by": "jhey",
+  "url": "https://x.com/jh3yy/status/1991876524719648779",
+  "take": "A round button with only a sign, which grows a word when you point at it. The model for the name of the next project.",
+  "group": "button",
+  "kind": "design"
+ },
+ "CMSYX4": {
+  "blob": "/_blob/0ffc02853f106f4cdf81fe3b43d69e79",
+  "title": "Titan",
+  "by": "Titan",
+  "url": "https://www.titan.com/",
+  "take": "The other way round: the words and a round arrow inside one button.",
+  "group": "button",
+  "kind": "design"
+ },
+ "63DHQB": {
+  "blob": "/_blob/0a9b9e2be34df524107c2f6ef8640c25",
+  "title": "Framer 3.0 Icons",
+  "by": "benjamin",
+  "url": "https://x.com/benjaminnathan/status/2067625599686832225",
+  "take": "Three sign-only buttons with tight corners, not circles. The model for option 2, one corner for everything.",
+  "group": "button",
+  "kind": "design"
+ },
+ "JAQWM9": {
+  "blob": "/_blob/6c5e45a5265e93a9cc142e9ea06f3141",
+  "title": "Linear UI Components",
+  "by": "Adrien Griveau",
+  "url": "https://x.com/Griveau/status/2090746237934883043",
+  "take": "Small sign-only buttons grouped on one dark plate, with corners that follow the plate.",
+  "group": "button",
+  "kind": "design"
+ },
+ "Q58YWC": {
+  "blob": "/_blob/52212a4b53454d8c82dee8e330da3943",
+  "title": "Tactile Segmented Button Groups",
+  "by": "Maxim Kuznetsov",
+  "url": "https://x.com/disarto_max/status/1998445189946298495",
+  "take": "One height for every button in a set, with words or without.",
+  "group": "button",
+  "kind": "design"
+ },
+ "BMF6WD": {
+  "blob": "/_blob/5f839947c2eff68c915ae31580e4a2e8",
+  "title": "liquid metal",
+  "by": "Brett",
+  "url": "https://x.com/BrettFromDJ",
+  "take": "Quiet signs, and one round button for the step that matters.",
+  "group": "button",
+  "kind": "design"
+ },
+ "P7JPC3": {
+  "blob": "/_blob/4c3dc2a48e21ea566aa0901f702e60e8",
+  "title": "Shader Glass Buttons",
+  "by": "Tran Mau Tri Tam",
+  "url": "https://x.com/tranmautritam/status/2079207566526259654",
+  "take": "Round glass buttons that carry only a sign.",
+  "group": "button",
+  "kind": "design"
+ }
+}

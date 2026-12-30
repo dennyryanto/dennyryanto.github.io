@@ -1401,6 +1401,908 @@ rabbit under reduced motion). The tried versions are in PR #49's history (742c7b
 and reduced motion; page height and the position of the top bar, headline, profile card, index cells, clients strip, case
 sections, contact and footer are identical to the page before the change at 1440 and 390; no console errors or failed requests.
 
+## The whole site in the new direction (2026-12-29, open, not live)
+
+Nine pages built in `design/next/` from the landing and project page chosen below: the landing, seven project pages and About.
+The live site (`index.html`, `assets/`) is untouched. Open `design/next/site/index.html` through a local server to read it.
+Preview: the artifact "Portfolio, new site preview" (slug `fb0dea37-ea29-40f9-a101-f6698e433105`,
+https://claude.ai/artifact/Y15FFGKtVe6mZKSWfoTZ1N, private), which is `site/` as it is plus one search tag per page. Update
+it in place after a build. Whether its page-to-page links work inside the viewer has not been checked.
+
+- **How it is built:** `python3 build.py` writes `site/`. The landing comes from `moodboard/gen_landing.py`, the space station
+  from `moodboard/gen_room.py`, and every other page from a `SPEC` in `pages/<name>.py` laid out by `kit.py` (hero, facts,
+  summary, up to five parts, next project, contact). Pictures are registered by `pics.py` in `pics.json`; sources are
+  `shots/` (flat captures), `assets/img/` and `mockups/worlds/renders/`. Copy is taken from the live site and the resume only.
+- **Pages and order:** LinkAja, Komunal, Dash and Lumio, Independent consulting (Decision desk and Chrona), Restaurant OS,
+  Space station, Lab; each ends on the next. About is reached from the bar and the landing. Restaurant OS never names Dash
+  and carries no "personal concept" line; the cockpit concept keeps "Personal concept, not affiliated with Garmin."
+- **Renders (Blender, `worlds.py`):** three new rooms in the same concrete, `room-dash` (tablet on a cast table, warm lamp),
+  `room-desk` (wide screen on a bench, cool light) and `room-cockpit` (phone against a pier), and `band-dash` for the landing,
+  which now has five bands. A hero needs bare wall under its headline, so four rooms have a second view with the camera
+  shifted sideways (`VIEWS` in `worlds.py`: `kitchenside`, `dashside`, `deskside`, `cockpitside`). The room view is still used
+  for the landing's phone crop and the "next project" card.
+- **About has no render.** A rendered scene is for the landing and a project's hero. A daylight doorway was rendered, looked
+  flat and was removed; About opens on type (`"hero": None` in its `SPEC`).
+- **Animate or not:** a looping stageshow demo stands in for a screen only where the flow is the point (LinkAja routing chat,
+  Komunal shipped flow, decision desk, Chrona). Drawings build once when they scroll into view. Hero renders and every other
+  screen are still. A screen enlarges in a dialog; the button shows on hover, focus and touch.
+- **Timelines** (the owner likes chronological UI): the career as bars on one line of years on the landing (a list below
+  820 px) and as rows on About, with months from the resume; the board years on Dash and Lumio; table 12 minute by minute on
+  the kitchen screen, with the times that are on the captured screens; one day of the e-ink panel as a ruler of half hours.
+- **Charts:** the two line charts are one smooth curve over a fading fill, with a tick for each month and a dashed drop at
+  the last point. The Komunal funnel is a tapering funnel in five stages, the last one lit, instead of bars. Illustrative
+  figures stay marked as illustrative in their captions.
+- **Flat kitchen screens** come from the lab prototype (`pass.html`, `station.html`, round 3) at 1366 by 1024, not from a render.
+- **Checked** (Chromium only, `tools/`): `check.py` finds no broken link, anchor, missing picture, missing alt, duplicate id,
+  second h1 or banned word on any page; `look.js` reports no sideways scroll and no console error on all nine pages at 1440,
+  820 and 390, and every screen at 390 and 1440 was looked at; `still.js` finds nothing left invisible with reduced motion
+  asked for or with scripts off; the four looping demos mount and change between two frames four seconds apart with no error,
+  and a screen opens in the dialog and closes on Escape. **Not checked:** Safari and Firefox, a real phone, the Lighthouse
+  scores, and the link-preview image, which is still the live site's.
+- **References** (ui-catalogue, looked at, not copied; thumbnails are not in this repo):
+  diagrams: [Tuki](https://x.com/TukiFromKL/status/1989691748004573519), [Harsh Singh](https://x.com/haaarshsingh/status/2113295780450587049),
+  [Ayush Soni](https://x.com/ayushsoni_io/status/1994736782857089119), [Ava Thiery](https://x.com/ava_thiery/status/1994453232211333521);
+  timelines: [Sebastiano Guerriero](https://x.com/guerriero_se/status/2042249935022612725), [erik](https://x.com/flowstated/status/2019882228512354729),
+  [Sepide Moqadasi](https://x.com/sepide_moqadasi/status/1993667193666752598), [UFO Timeline](https://ufotimeline.com/),
+  [Monalog](https://x.com/monalogco/status/2102024991558525114), [cristian rus](https://x.com/CristianRus4/status/2081354194842497167);
+  charts: Matt ([line chart](https://x.com/uixmat/status/2013271851133284763), [funnel](https://x.com/uixmat/status/2025661070547820636)),
+  Maxim Kuznetsov ([support analytics](https://x.com/disarto_max/status/2099609107787337930), [request throughput](https://x.com/disarto_max/status/2004607348787306698),
+  [cycling widget](https://x.com/disarto_max/status/1995908175673827734), and "Opt-in performance", no link in the catalogue),
+  [Mertcan](https://x.com/sitenley/status/2090206983328526418), [Akash](https://x.com/a1x45h/status/2096637936372727883),
+  [Flo](https://x.com/flohoeller), [Halil](https://x.com/halil_works/status/1998362663727071576), [James](https://x.com/jmsbaduor/status/1997334274681213123).
+- **Profile card (owner asked where it fits, then to restyle it for this site):** on the landing, beside the paragraph
+  that sums up the fifteen years, above the career line: the live site's place for it (text, then the card in the last
+  columns). `card()` in `pages/home.py`: portrait, name, "Product design leader, Jakarta", Experience, Now, Board, and
+  Certified with the live site's seals, which turn one after another and stop with reduced motion. Styling is this
+  site's: a plate of the same smoked glass as the bar and the facts panel (`glass("night")`, light under the pointer),
+  16 px corners and Mona Sans. The seals are gold, as on the live site: pale metal was tried and the owner asked for the
+  gold back, so it is the one colour in the site's own chrome. Left out: the
+  three tags (the hero's line says the same) and the card's easter egg, whose text counts three eggs that this site does
+  not have. Below 980 px the card goes under the paragraph. About is unchanged. *Checked:* no sideways scroll or console
+  error at 1440, 820 and 390; the seals run nine animations and none with reduced motion. Chromium only.
+- **Three fixes from the owner's phone (2026-12-30):**
+  - *Links to a place in the page glide there* (`html{scroll-behavior:smooth}` in `kit.py`, only without reduced motion).
+    Targets still stop 96 px under the bar.
+  - *The sideways row of screens on a phone could be pushed up and down*, which cut the top of the shells: `overflow-x`
+    alone made the row scroll both ways, and cells that had not yet arrived gave it height to scroll. It now moves
+    sideways only (`overflow-y:hidden`, with room inside for the shells' edges).
+  - *A screen enlarged* opened wider than a phone. It now opens whole, fitted to the window, and can be made larger up to
+    its own pixels: a pinch, a double tap or click, ctrl and the wheel, or the two buttons. Smaller, larger and close sit
+    in one row under the picture, so nothing lies over it. `openZoom()` and `setZoom()` in `kit.py`.
+    *Checked* in Chromium at 390 and 1440: opens inside the window, every corner can be reached when enlarged, double
+    click returns to fitted, Escape closes, no errors. The pinch itself was not tried on a real phone.
+  - *A dark panel stood behind the phone in a demo.* It was the demo's own stage. Where a stage holds a phone and no
+    window, the stage is now clear, the plate has no shadow, and a phone the stage cuts short fades out at its foot
+    (`BARE` and `FADE` in `kit.py`). The posters had the panel baked in; `tools/posters.py` takes it out of the eight
+    phone posters. The decision desk keeps its plate where it shows the wide window. Looked at live and as posters
+    (scripts off) at 390, and live at 700 and 1440.
+  - *Options for the step diagram (open, the owner picks).* `options/flow.py` draws the Decision desk figure five ways at
+    phone and wide width: as it is now, A a rail without boxes, B wired cards with a branch, C a run trace with the
+    demo's times, D four sources into one plate. The board is the page `flow-options.html` in the preview artifact. The
+    site's diagram is unchanged until one is picked. References, from ui-catalogue (pictures not kept here): Database Upgrade Activity Progress Pipeline, Vas (https://x.com/justvasi/status/1998814973435490476); AI Workflow Automation Stepped Process Section, Ashik (https://x.com/AshikArtistry/status/1996837262882230489); Workflow Version History Timeline Popover, Kevin (https://x.com/kvnkld/status/2001312331759055249); Collapsible Nested Workflow Node Animation, nanda (https://x.com/nandafyi/status/2004213111486820795); Dark Mode AI Workflow Automation Canvas, elaya (https://x.com/elayadesigns/status/2005253620019925430); Pipeline Conversion Analytics Card, Maxim Kuznetsov (https://x.com/disarto_max/status/2008230518517608941); Self-Correcting AI Agent Architecture Diagram, Bruce Cao (https://x.com/bruce_CQT/status/2017702095437369707); Workflow Automation Node Cards, Michael Nowak (https://x.com/mnowakdesign/status/2045517222840545399); Interactive Vertical Stepper Timeline Hover Animation, Adi (https://x.com/AdityaSur11/status/2087079068231692436); Sub-Agent Fanout Workflow UI Animation, Jeet (https://x.com/jeetnirnejak/status/2092611495448445101); Deploy Pipeline Progress Card Animation, Alex roy (https://x.com/alexroyhe/status/2060541709243519391); RAG Pipeline, @jeetnirnejak.
+  - *Four comments on the landing (2026-12-30).* The profile card is a staff badge laid flat: slot, clip and lanyard drawn
+    in the page, a soft glare, gold seals kept. The years chart no longer cuts a name: a short bar is as wide as its name,
+    Independent sits on the first lane, and below 980 the list takes over. Company names are in the expanded width and
+    roles are smaller and softer, in the chart and the list. On a phone the Komunal picture starts lower with the wall
+    carried up behind the words, so the headline clears the phone.
+  - *Step diagram, picked by the owner (2026-12-30): A and D.* `d_flow` is now a rail: a mark for each step on one line,
+    no boxes, the lit step the only plate; on a phone the rail runs down. The Decision desk figure uses the new `d_many`:
+    four sources run into one line of three steps and end in one plate. Both build in when they come into view.
+    Looked at on the AI, Komunal, Lab and Restaurant OS pages at 390 and 1440; widths, check and still tools re-run.
+  - *Headline and badge, two more comments (2026-12-30).* The glass headline no longer follows the pointer (it still
+    drifts with the scroll) and has a few pixels of drawn thickness with a lit top edge. The badge's lanyard was redrawn
+    after references: two woven ribbons with stitching meet in a metal crimp, a swivel ring and a clasp go through the
+    slot, and the portrait and name are larger. References, from ui-catalogue (pictures not kept here): Optimal Intellect Brand Identity System, Luke Dalton (https://x.com/daltonuiux/status/1988993617898176983); Interactive Badge Personal Portfolio, Wassim (https://x.com/wassgha/status/2000270002088517897); Interactive Profile Pass Card Customization, Josh Grazier (https://x.com/_joshrg/status/2014557519189049651); Lanyard and ID Badge App Icon, Matthew Skiles (https://x.com/matthewskiles/status/2100332985920991451); Interactive ID Badge Designer Portfolio Hero, harini senthil kumar (https://x.com/harinidesignss/status/2059588408952127922); Sam Cheng Personal Site, Sam Cheng (https://x.com/samfcheng/status/2104993779510047203).
+  - *Bands and bar buttons, two more comments (2026-12-30).* A band's picture now opens sharp and goes out of focus as the
+    next band slides over it (`fold`, driven by the next band's view timeline; browsers without scroll timelines keep it
+    sharp). With a pointer and a bar wider than 980, Resume and Get in touch rest as circles and open on hover or
+    keyboard focus; on touch they keep their words.
+  - *The bar's current link, its arrival, and the badge let go (2026-12-30).* The current link is one lens of clear glass
+    that flows to the next link: two capsules on springs joined into one drop, with a lit rim that splits by colour while
+    it moves. It is drawn with three.js (`lens/lens.js`, bundled to `site/js/lens.js`, about 530 KB, loaded after the
+    page; `npm install --ignore-scripts && npm run build` in `lens/`). Without WebGL the same lens is a CSS plate; without
+    scripts the links keep the filled mark of the scroll timeline; with reduced motion it jumps. It cannot bend the page
+    behind it, since a canvas cannot read the page. On load the bar's three pieces open from their middle and drop in,
+    then the links come up one by one. The badge drops on its lanyard when it first comes into view, swings and settles.
+    References, from ui-catalogue (pictures not kept here): Liquid Glass Expandable Tab Bar, rit3zh (https://x.com/rit3zh/status/2125675990101930074); Liquid Glass Tab Bar and Search Morph, Justin.md (https://x.com/JustinPerea/status/2117371349517681069); Liquid Gold Navigation Dock Dark Light Mode, Rafał Staromłyński (https://x.com/staromlynski/status/2016076600987541804); Liquid Metal Menu Navigation Bar, Ali Grids (https://x.com/AliGrids/status/2030554653335986409); Gooey Liquid Tab Bar Micro-Interaction, Sebastiano Guerriero (https://x.com/guerriero_se/status/2092622489784316265); Liquid Metal Chrome Navbar Interaction, Matt (https://x.com/Matthias_Oel/status/2101657149726404774).
+  - *Badge from the side (2026-12-30, owner).* The lanyard no longer hangs from above and fades out: it lies flat and runs
+    off the right edge of the page, and the badge slides in from that side and settles. `#about` clips sideways, so the
+    strap adds no sideways scroll (`look.js` lists the strap's parts under "over"; that is the clipped strap).
+  - *Badge tilt and detail (2026-12-30, owner).* The badge rests 3.5 degrees off upright, turned about its clasp. It now
+    sits in a clear sleeve with a lit lip, a visible thickness and two shadows; the card has a bevel, a second glare band
+    and a fine print grain; the slot has a reinforced rim; the crimp has a rivet and the clasp a highlight.
+  - *Lanyard detail, smaller tilt, no entrance (2026-12-30, owner).* The tilt is down to 1.2 degrees. The badge no longer
+    slides or drops in; it comes up with the section like everything else. Each ribbon is now drawn in layers: its
+    shadow, a darker cut edge, the weave, two rows of stitching, ribs across it and light along its middle. A bar tack
+    sews the two down above the crimp, and the lower ribbon carries a breakaway buckle.
+  - *Badge back to the hanging one, slides in with the scroll (2026-12-30, owner).* The side lanyard, the tilt, the sleeve
+    and the detailed ribbons are dropped: the badge is the upright one hanging from above again (as of the "lanyard
+    redrawn after references" note). It slides in from the right as the page is scrolled, tied to the scroll with a view
+    timeline, and is home once most of it shows. Browsers without view timelines, and reduced motion, show it in place.
+  - *No lanyard, shorter card (2026-12-30, owner).* The lanyard and the slot are off the profile card. The portrait sits
+    beside the name instead of above it, the rows are tighter and the card is a little wider, so it is about 450px tall
+    on desktop where it was about 620px plus the strap. The glare, the gold seals and the slide in with the scroll stay.
+    The strap drawing is still in `home.py`, unused.
+  - *Years chart as rows, calmer bar arrival, headline depth head on (2026-12-30, owner).* The years chart was boxes
+    floating in lanes, some with a role and some without, one cut at the edge. It is now one row for each job in the order
+    they began: name and role in a column on the left, a plain bar on the years beside them, year lines every three
+    years, a chevron at the end. Jobs still running fade out to the right. The phone list is unchanged. The bar's
+    start-up lost its clip and blur, which made the shadow pop in: each piece now only fades in and settles 10px. The
+    headline's depth is pushed straight down, with no sideways offset, so the letters are seen head on.
+  - *Teasers on the list of more work, download sign on the resume (2026-12-30, owner).* Each row of "More work" has a
+    picture (`PICS` in `pages/home.py`, taken from pictures already on the site). With a pointer on a wide window it
+    slides in from the right as the row is pointed at or focused, over the line of dates, which fades. On a touch screen
+    or a narrow window, where nothing can be pointed at, it is a small picture beside the name. The resume button shows
+    an arrow into a tray; the plain down arrow is kept for "See the work".
+  - *Teaser inside the row (2026-12-30, owner).* The teaser floating over the dates read as messy. On a wide window with a
+    pointer the row now opens when pointed at or focused, and the picture slides in under the name, inside the row. The
+    dates stay. The rows below move down while it is open. Touch and narrow windows keep the small picture by the name.
+  - *The door on a phone (2026-12-30, owner, from a phone screenshot).* Cut tall, the door picture showed only the left
+    edge of the doorway, so it did not read as a door. Up to 560px wide the picture is now shown smaller, in the upper
+    half of the window under the bar, with the whole doorway and wall on both sides; it fades into the ground, and the
+    headline and words stand under it. The hero is at least 740px tall there, so a short phone scrolls a little.
+  - *Teaser as a banner behind the row; dock fade only when it scrolls (2026-12-30, owner).* The row no longer changes
+    height. Pointed at, its picture comes in behind the words across the right of the full width, sliding in from the
+    right out of a blur, and fades to the dark ground on the left where the name and the line are. On phones under 380px
+    the dock of a project page always faded its last 40px, which cut the last link even when nothing scrolled: the fade
+    is now only there while there is more to scroll to (the script sets `.more`), and the dock is placed again once the
+    fonts have loaded.
+  - *Moving between pages, and a batch of comments (2026-12-30, owner).* Pages cross-fade where the browser has
+    cross-document view transitions (`ARRIVE` in `build.py`); the bar's name and buttons hold still through it, and the
+    bar's own start-up is kept for a first load or a refresh (`html.came` marks an arrival from inside the site). Every
+    project page and About now starts like the landing: picture into focus, headline out of a blur, facts and summary
+    rise after. On a phone the door's letters are plain light metal and the picture no longer drifts, since the picture
+    inside the letters read as letters cut in pieces. "About me" moved from under the years chart to a button under the
+    opening paragraph. About page: thinner bars on the timeline, no drop shadow on the earlier-work pictures (it fell on
+    the words under them), and the twelve brands build in one by one, then a slow wave of light passes over them.
+  - *The way back, and the wrist dial (2026-12-30, owner).* Inside a project the first piece of the bar is "All work"
+    with a back sign, in place of the name (and of the grid sign on the right). The landing remembers where it was
+    left, so the button returns to that place in the list; arriving from elsewhere it opens the list at its top. The
+    dial on the wrist computer is a real control now: drag it, roll the wheel over it, press it or use the arrow keys,
+    and its ridges run past as the pages change. The row of page names stays under it as the labelled way in.
+  - *Chrona shows the whole phone, and the bar's links cannot be pushed aside (2026-12-30, owner).* The narrow design
+    of the Chrona demo cut the phone above its first row and faded its foot; it is 358 by 736 now with the whole phone
+    in it (`design/stageshow/components/ai-chrona`, poster rebuilt). The bundle in `next/site/stageshow` was rebuilt
+    from that source; the live site's `assets/stageshow` was left alone and picks the change up at its next build.
+    In the bar, the row of links is clipped rather than scrollable whenever every link fits (`.fit`), so the lens
+    overshooting the last link can no longer scroll the words out of the pill.
+  - *Cockpit screens with phone chrome, pictures that fade in (2026-12-30, owner).* The four cockpit phone screens now
+    carry a status bar and the design's own five-tab bar (`next/tools/cockpit_screens.js`, from the private
+    `garmin-connect-mono` repo: its 3x viewport renders and the tab bar markup of `mockup/screens/R2-Home.html`). The
+    design never drew a status bar, so that one is plain, in the design's type and ink. While a picture downloads, a
+    screen in a shell shows a slow sweep of light in its place, and every picture fades in on arrival (`ld-wait`,
+    `ld-hold`, `ld-in` in `kit.py`). Dates on the years chart sit above a bar when they do not fit beside it.
+  - *The lab has a part of its own on the landing (2026-12-30, owner: "we need to emphasize this section more, since
+    i'm into experimenting with AI developing concepts and RnD that can turn into a real product").* Between the work
+    and the list: "Lab", one sentence, a button to the lab page and three picture cards (daily brief, shoe tracker,
+    cockpit), each opening its part of `lab.html`. The "Lab builds" row left the list of more work (`LAB`, `lab()` in
+    `pages/home.py`). The sentence is the owner's own statement; nothing else is claimed.
+  - *Every cockpit screen is a whole phone, and the heroes are sharper (2026-12-30, owner).* The three close-ups are now the
+    same screens scrolled, with status bar and tab bar, in phone shells (`next/tools/cockpit_screens.js`). The render's
+    screen (`worlds/screens/cockpit-home.png`) is the same composed picture. Room renders are redone at 3200 by 2000
+    (`worlds.py OUT 1.33334 64 room-…`) and taken in with `python3 next/tools/hires.py OUT`.
+  - *A light sweeps across the phone headline (2026-12-30, owner: "yes").* The letters and the door stay where they are; a
+    warm band crosses the metal as the page scrolls (`--sc`, in `pages/home.py`). Still under reduced motion.
+  - *The highlighted step of a diagram is glass (2026-12-30, owner: "let's add glassmorphism to these highlight chips").*
+    One shared rule in `kit.py` for every highlighted box, tag and result: clear glass, bright top edge, a warm light in
+    its corner, light text. It replaces the solid cream fill. Bars and dots that carry data stay solid.
+  - *The wrist roller is a drum (2026-12-30, owner: "doesn't look like a roller, maybe darken the edges").* Ridges are placed
+    by the sine of their angle and lit by how far they face the light, so both sides crowd and go dark; dragging turns
+    the drum (`kit.py`, the resting state is in `gen_room.py`).
+  - *A graduated blur under the bar (2026-12-30, owner: "a graduated blur like in ios when the user scrolls down").* Three
+    layers of growing blur and a dark tint (`.bar-veil` in `gen_landing.py`), in over the first 90 px of scroll, on every
+    page. On a phone the links at the foot have the same, turned over. A plain tint when the reader asks for less transparency.
+  - *The four rules have pictures (2026-12-30, owner: "too texty without any graphics or icons").* Each rule on the space
+    station page is a short title, one sentence and a detail cut from the finished screens that shows it
+    (`next/tools/rules.py`, `RULES` in `gen_room.py`).
+  - *In the years chart the row under the pointer comes forward (2026-12-30, owner).* The other rows dim to 55%, its words
+    grow by 6%, and on the scale the years it covers light up with a line for its exact span. Same for keyboard focus.
+  - *The lab page lists all five builds (2026-12-30, owner: "all lab builds should also include the space station and
+    restaurant os").* Cards under the hero: Restaurant OS and Space station open their own pages, the other three jump to
+    their part. The hero line and facts now speak for the whole lab; the numbers of the daily brief moved into its part.
+  - *The Genki Sushi kiosk is redrawn (2026-12-30, owner: "too blurry for an asset, let's recreate it").* `next/tools/genki.py`:
+    same layout, words and QR code at 3000 pixels wide, without the caption that was in the picture. The mall name, the year on
+    the ticket and the short link were hard to read in the old picture and are the best reading.
+  - *Lab in the bar of the landing (2026-12-30, owner: "the navbar doesn't show lab").* The links are Work, Lab, About and
+    Contact. Restaurant OS and Space station moved out of the cascade of work and stack under the Lab heading, above the three
+    cards, so the bar marks Lab while they are on screen. More work has no link of its own and marks Work.
+  - *Genki Sushi and Foodhall in drawn shells (2026-12-30, owner).* The Genki screen sits on a tablet and its ticket comes out of
+    a thermal printer (`next/tools/genki.py`). Foodhall is a redesigned self-checkout in a kiosk shell with the order on a phone
+    (`next/tools/foodhall.py`); the kiosk layout is new, the products show no brands, and the total adds up.
+  - *Descriptions in More work are dimmer than the names (2026-12-30, owner).* `#ABA499`; they brighten while the row is hovered.
+  - *The Foodhall kiosk stands upright (2026-12-30, owner: "the kiosk should have a vertical screen").* It reads left to right:
+    shop on the phone, pay at the kiosk, order on the phone.
+  - *MATA2 is redrawn with three screens in place of eight (2026-12-30, owner: "maybe not that much screen", "you pick").*
+    `next/tools/mata2.py`: the film, the showtimes, the paid ticket. The film and its poster are made up, in place of real ones.
+  - *The Night Train poster is painted in detail (2026-12-30, owner: "much more detailed", no copyrighted film).* `next/tools/poster.py`
+    makes the whole picture in code: sky, moon, mountains, mist, forest, steam train, viaduct. Nothing in it comes from another work.
+  - *The twelve brands come in once and then stay still (2026-12-30, owner: "initial startup animation, not continuous").*
+  - *Footer: four options on a board, nothing chosen (2026-12-30, owner: "give some options for the footer before building").*
+    `mockups/worlds/moodboard/gen_foot.py`: A the name in glass, B one large address, C a glass panel, D the lit doorway. A is recommended.
+    References and credits: `foot_refs.json`.
+  - *The headline of the door is clear glass (2026-12-30, owner: "a more transparent effect, like a glass").* The letters used to carry the wall
+    blurred and inverted, which read as brushed metal. Now they show the wall itself, a little out of line as glass bends it
+    (`moodboard/bake_clear.py`), and light on their bevelled edges gives the shape (an SVG filter on a second, hidden copy of the words, worked out
+    once). On a phone the ground shows through and the sweep of light stays.
+  - *The years on the landing are a ruler (2026-12-30, owner: "put the year on the left side, style it like a ruler").* Years run down the left edge
+    with a tick for every quarter; each job is a glass block beside them, as long as it lasted, so jobs held at the same time stand side by side.
+    A needle rests on this month, follows the pointer and reads out the month. Under 1120px of content width the jobs are a list with the ruler
+    down its side. `d_career()` in `kit.py`. References from the ui-catalogue: macOS Folder Timeline, Raul (https://x.com/raul_dronca/status/2102715944938418349); Minimalist Personal Portfolio with Hover Previews, bobby giangeruso (https://x.com/_bgian/status/2105434285205541183); Interactive Timezone Converter Widget, diip3sh (https://x.com/diip3sh/status/2069821861836558612); Timer on a ruler, Apple (https://x.com/apple); Playful Onboarding Height and Weight Picker, Aurelien (https://x.com/Aurelien_Gz/status/2017567141847851102); Timeline Version History Rewind Interaction, erik (https://x.com/flowstated/status/2019882228512354729).
+  - *The foot of every page is one glass panel (2026-12-30, owner picked option C of the footer board).* The role he is open to, links to every page,
+    and three wide cells: email (with a copy button), LinkedIn and resume. `closing()` in `gen_landing.py`; board and credits in
+    `moodboard/gen_foot.py` and `foot_refs.json`.
+  - *Flat glass letters, and the rows of the years again (2026-12-30, owner: "too embossed", "I like the previous design, just make the year ruler
+    more compact").* The bevel is gone: the headline has one hairline of light, a fainter one opposite and a soft shadow. The hidden copy that draws
+    the edges now stands beside the headline, not inside it, because one browser cut the background to both and drew the words twice. The jobs are
+    rows with bars again, with their dates written out, and a small ruler of years on the left that lights up for the row under the pointer.
+    References from the ui-catalogue: Liquid Glass Sphere Typography Motion, James Labi (https://x.com/JameslabiQ/status/2097989273635197268); Moody Dark Botanical Website Footer, Marcel (https://x.com/miltovi777/status/2098526397207654752); Glass you can drag, Janum Trivedi (https://x.com/jmtrivedi/status/1986572630292631861); Refracted Type Motion, Studio Dumbar (https://x.com/studiodumbar); Liquid Glass Edge Vertical Carousel, Marcelo Design X (https://x.com/MarceloDesignX/status/2115889661293822244).
+  - *The daily brief and the shoe tracker have rendered scenes (2026-12-30, owner).* Both screens are redrawn from the photographs
+    (`next/tools/eink.py`): at the panels' own size, then turned to one bit with Floyd-Steinberg dithering, so greys are black dots. They are lit by
+    the room, not from inside (`paper()` in `worlds.py`), in a thin white shell. The brief stands on a block in morning sun, the shoe label on a
+    ledge, leaning like the phones do. Tried and dropped by the owner: modelled shoes, the label clipped to a shelf edge like a price tag, a black
+    frame and a thick white one. The heart rate of the last run is left out (the photograph cuts it) and the sync time follows the header.
+  - *Dark folds behind the summary and at the top of About (2026-12-30, owner's pick from five).* `moodboard/gen_shade.py` is the board; the site's
+    own copy is `next/folds.py`. WebGL, runs only in view, one still frame with reduced motion, dim under the words. After "Chromatic Metallic
+    Liquid Waves" by Aaron (link in `shade_refs.json`).
+  - *All five lab builds are one cascade on the landing (2026-12-30, owner).* The brief, the shoe tracker and the cockpit got wide renders
+    (`band-brief`, `band-shoe`, `band-cockpit`) and `STACK` in `pages/home.py`; the three cards are left on the lab page only. A band whose
+    `--ft` timeline is not named in `timeline-scope` stays blurred, so the last one points at `--none`, which is.
+- **Closed after a last look:**
+  - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
+    and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
+    picture, `#c8f23c` in the demo), so the two agree. The site's own chrome has no accent.
+  - *The size of the phones.* Each device is set to fill about the same share of its picture (the two phones stand at
+    about half the frame's height), so every screen reads at one size in the bands. No picture shows two devices
+    together, so nothing gives their relative size away. Kept.
+  - *The landing's arrow.* It stays a sign with no word, which is what the owner asked of buttons. It is named "See the
+    work" for screen readers, shows that name beside it on hover and focus, and "Work" stands in words in the bar or the
+    dock in the same view.
+  - *Widths.* After the chart rework all nine pages were run again at 820 and 390 as well as 1440: no sideways scroll, no
+    console error.
+- **Open, for the owner only:** the badge
+  reads "O pos" because the lab prototype's badge of the captain does (`build/badge-people.js`), so say if that should
+  not be shown.
+
+## Scenes in one world: three candidate worlds (2026-12-29, open)
+
+A reset. All nine revamp directions below are parked; only the facts and the case copy carry over. Before any page layout, the
+look is settled with a moodboard: the "Three worlds moodboard" artifact (a design canvas, slug `124e85d4-7eb6-40a3-99be-95f13e4b6074`).
+Sources in `design/mockups/worlds/`.
+
+- **Idea:** every app is rendered into a scene, like the kitchen screen and the crew wall, so all the work shares one frame and one
+  visual language. Every app sits in one imagined place with one set of materials and one light.
+- **Art direction:** strong typography, strong layout, glass and shaders stay. "Brutalist" and "bold flat colour" give way to clean,
+  organic, futuristic, minimalist.
+- **Just the scene (owner's correction):** the screen is a plain thin glass panel. No designed housings or shells around it. The
+  work goes into the place and the light. Shipped screens (LinkAja, Komunal) are exact and keep real phone proportions.
+- **One frame:** every scene is 16:10 landscape, with the screen inside the middle 4:5 so the same picture crops for phones.
+  `worlds.py` prints where the panel falls in the frame; the wide panel sits from 31% to 69% of the width.
+- **No people or hands. No logos except on the screens.** Stills first in Blender, motion later.
+- **Three worlds:** Daylight (pale plaster studio, one low sun, frosted glass, near white with one accent), Dark glass (black bench,
+  wall of smoked glass lit from behind, black and warm white, no neon), Greenhouse (frosted panes with a garden out of focus behind,
+  pale stone, water, colour from the backdrop). Each has two test renders from the same camera: the LinkAja home screen and the
+  crew wall.
+- **Eighteen scenes in the chosen world:** LinkAja; Komunal; Dash table app; Dash captain app; Dash back office; Lumio (CMS and one
+  sign); Chrona; Decision desk; Restaurant dashboard; Guest menu; Kitchen screen; Crew wall; Medic; Suit and wrist; Badge; E-ink
+  panel and shoe label; Garmin concept; Appsindo. The fire alarm is a state of the crew wall.
+- **Redraws:** both e-ink faces, the shoe label and the Genki Sushi kiosk are redrawn from pictures; the other three Appsindo apps
+  are shown small at the quality they have. Real e-ink PNG output replaces the redraw if it arrives.
+- **Kept:** the gunmetal kitchen and crew wall renders stay as they are in the Lab repo and the LinkedIn posts. Both get rendered
+  again in the chosen world.
+- **References:** eight per world from the ui-catalogue, credited by creator with a link on each board. The thumbnails are other
+  people's work and are not in this repo; `moodboard/credits.json` holds the names and links.
+- **Build:** `python3 design/mockups/worlds/worlds.py OUT_DIR SCALE SAMPLES [shot ...]` (needs `pip install bpy`). The moodboard
+  pictures are SCALE .66667 and 72 samples, 1600 by 1000. On four CPU cores a full-size shot (SCALE 1, 200 samples) takes about a
+  quarter of an hour. `moodboard/gen.py` writes the canvas boards.
+- **Owner's pick (2026-12-29):** Dark glass, with the background changed to an industrial, brutalist concrete room that has glass in
+  it. Built as a fourth world in `worlds.py`: a cast concrete wall with joints and tie holes, a honed concrete floor, one slot closed
+  with glass rods and lit from behind, and a sheet of smoked glass leaning on the wall with the screen leaning on it. Shots
+  `raw-phone`, `raw-wide` (night) and `pale-phone`, `pale-wide` (the same room by day, asked for as a comparison). Both are on the
+  "Concrete room, dark and light" board of the moodboard; `moodboard/gen_concrete.py` writes it.
+- **Catalogue note:** the ui-catalogue has little on concrete rooms (its search reads only titles and descriptions), so that board
+  uses four new references and four carried over from Dark glass.
+- **Owner's review of the concrete room (2026-12-29):** the direction is right ("a gallery look and feel and a modern timeless
+  design"), but the glass in the picture is too distracting. The glass moves out of the render and becomes live interface on the
+  page.
+- **Gallery room:** the same room rendered bare. No slot, no glass rods, no smoked sheet; the screen leans on the wall itself and
+  the tie holes sit above it. Shots `gallery-phone`, `gallery-wide` (night) and `galleryday-phone`, `galleryday-wide` (day), from
+  `raw(kind, lit, bare=True)` in `worlds.py`. Board "Gallery room, night and day" (`moodboard/gen_gallery.py`).
+- **Live glass:** three page elements, drawn with `backdrop-filter` over whatever scene is behind them: a glass bar (navigation), a
+  glass plate (title and facts) and a fluted strip at the picture's edge that shows the next scene through it and crosses the
+  picture only when the scene changes. A soft light follows the pointer on the plates; none of it moves by itself, and it all
+  stops under reduced motion. Working example: the "Live glass" artboard (`moodboard/gen_live.py`; `test_live.js` checks the
+  logic, `shot_live.js` takes pictures of it at 1440, 820 and 390 wide). It was looked at on the canvas; the button press could
+  not be driven there, so the night and day states were checked in a plain copy of the same markup.
+- **Owner's pick (2026-12-29):** the gallery room with live glass. The rest is archived: on the canvas the three worlds and the
+  concrete room boards moved to an "Archive" page, and nothing was deleted. The artifact is now called "Gallery room moodboard".
+- **The hall:** a longer run of the same wall for landing pages (`hall(kind, lit)` in `worlds.py`). `hall-row` and `hallday-row`
+  show four works leaning in a row (Komunal and LinkAja on phones, the kitchen pass, the crew wall); `hall-empty` and
+  `hallday-empty` are the wall alone. The tie holes sit in one row high on the wall, so the wall between them and the works is
+  clear for a headline. `worlds.py` prints where each work sits in the frame, and the wall labels page places its captions from
+  those numbers.
+- **Glass and type board** (`moodboard/gen_heroes.py`, references in `moodboard/hero_refs.json`): four kinds of live glass over
+  the same render (smoked, milky, clear, fluted) with their values, three rules (six layers make one plate; corners stay almost
+  square; small text sits on glass and only the headline sits on the wall), twelve references from the ui-catalogue with credits,
+  and four ways to set the headline.
+- **Four landing page studies**, each a fluid page with the site's real headline and one pairing of glass and type:
+  the title wall (night row, wide Anybody on the wall, glass bar and a glass plate for the lede); type behind glass (empty wall by
+  day, heavy expanded Archivo, a fluted band that follows the pointer and blurs the letters behind it); wall labels (day row,
+  Instrument Serif, a small glass caption under each work that links to its case); the glass column (one work at night, a tall
+  smoked column that holds a light-weight headline, the lede, the buttons and a short list of work). On phones the plates drop
+  below the picture and the wall labels become a plain list. The hero is 16:10 but never taller than the window (it gives up at
+  most an eighth of the picture, from the top), and the picture is pinned to the floor, so the headline and the labels keep their
+  place on the wall. Checked in plain copies at 1440, 820 and 390 wide and in windows 900, 780 and 600 tall (`shot_heroes.js`);
+  `test_heroes.js` runs the pointer handler (the glass light and the fluted band follow the pointer, and both stay still under
+  reduced motion). On the canvas the pages were looked at as stills only; the pointer could not be driven there.
+- **Not used:** `hall-empty` (the empty wall at night) rendered with a stray strip of light on the floor at the left. It is not on
+  any page and its picture is not in `renders/`. Fix the rake light before using that shot.
+- **Owner's review of the landing pages (2026-12-29):** "A gallery feel per product or project is what I meant." Every project
+  needs its own camera angle or scene on a similar concrete setting, and the landing needs a different look that does not display
+  all the products at once. The four studies above moved to a canvas page called "Landing, first round".
+- **A room for each project** (`room(kind)` in `worlds.py`, drafts only): the same cast concrete, a different place and camera
+  for each project. `room-linkaja` on a ledge, from the right and a little below, by day; `room-komunal` in a corner, from the
+  left and above, by day; `room-kitchen` in a niche with its own light, almost square on, at night; `room-crew` on the floor of a
+  long wall, low along it, at night; `room-door` and `room-doorday` are a doorway of light and no work, for a landing.
+- **Options board** (`moodboard/gen_options.py`, references in `option_refs.json`): the four draft rooms, three landings that show
+  no line-up (A the doorway; B one room at a time, with a glass index; C wall text, with one small picture), and eight
+  references from the ui-catalogue with credits. Put to the owner as questions; nothing is chosen yet.
+- **Owner's answers (2026-12-29), "yes to all":** landing A, the doorway, with the projects following as full-screen rooms on
+  scroll; each room takes the light that suits its screen (light screens by day, dark screens at night); one place per project,
+  and every scene of that project stays in that place while the camera moves (LinkAja on the ledge, Komunal in the corner,
+  Restaurant OS in the niche, the space station on the long wall); headlines in a quiet serif (Instrument Serif) with Hanken
+  Grotesk for text, and expanded Archivo retired in this direction; live glass kept to three jobs: the navigation bar, a small
+  label by each work, and a fluted sweep when the room changes.
+- **Landing A as a working page** (`moodboard/gen_landing.py`, pictures in `landing_pics.json`): the doorway with the headline on
+  the wall, a short statement, four rooms and a plain list of the rest. The bar and labels are live glass with the pointer
+  light. The sweep is CSS only (`animation-timeline: view()`): a band of ten flutes crosses each room as it scrolls in and is
+  off the picture when the room has arrived; without support, or under reduced motion, there is no band. The stage uses
+  `overflow: clip`, because `hidden` would make the stage the scroller the sweep is timed against. On pages 820 wide and under,
+  the headline and labels sit below the pictures and day labels turn smoked, since they are then on the dark page. Checked on
+  plain copies at 1440, 820 and 390 wide (`shot_landing.js`, no sideways scroll), the sweep by scroll position
+  (`test_landing.js`) and the pointer light (`test_landing_light.js`), both also under reduced motion.
+- **Owner's second answers (2026-12-29), "yes to all":** places for the rest (Dash on a long bench cast out of the floor, Lumio
+  at a free-standing pier, Chrona on a flight of steps, the decision desk on a concrete table, the Lab hardware in a row of small
+  recesses, Appsindo at the threshold of the doorway; Restaurant OS keeps the niche and the space station the long wall); four
+  full rooms on the landing (LinkAja, Komunal, Restaurant OS, space station) and the others listed under "More rooms"; "Enter
+  this room" opens the project's own page, where the camera moves to a new spot in the same place for each screen, with the case
+  text between the pictures; no accent colour in this direction, colour comes from the screens and the warm light; the gallery
+  wording stays ("Walk in", "Enter this room", "More rooms").
+- **Later, not now:** the owner expects to rebuild some projects to fit the new direction, and wants that kept until the design
+  is final. Do not start rebuilding a project before they say so.
+- **Ten places** (`room-bench`, `room-pier`, `room-steps`, `room-table`, `room-recesses`, `room-doorstep` are empty drafts by
+  day; `moodboard/gen_places.py` writes the board). Each will take the light that suits its screens once those exist.
+- **First project page** (`moodboard/gen_room.py`): the space station on the long wall. `room-medic` (from the right and above)
+  and `room-suit` (close, square on, the panel right of centre so the label goes left) join `room-crew`; screens are
+  `screens/station-medic.png` and `station-suit.png`, converted from `design/images/lab`. The text is the site's own, from
+  `build_hifi.py`. The fire alarm, wrist computer and badge are named on the page as still to come. `gen_room.py` imports
+  `gen_landing.py` for the glass, the stage and the sweep, and both read `landing_pics.json`.
+- **Wide screens on phones:** under 600 wide a stage holding a landscape screen is 80% of the page width high, not a full
+  screen, so the screen is not cut (`WIDEWORK` in `gen_landing.py`); each scene gives the horizontal position to hold.
+- **Owner's third review (2026-12-29):** the fluted strip that swept across a room as it arrived is rejected ("the curtain glass
+  effect is not that good"); the transition should act on the whole picture. The typeface should look more futuristic, so the
+  serif headline face (Instrument Serif) is dropped. The impeccable skill is no longer used on this work.
+- **Whole-picture arrival** (`gen_landing.py`, class `arrive` on the stage picture): the picture starts blurred, a little dim
+  and slightly enlarged and comes into focus as the room scrolls in (`animation-timeline: view()`, entry 0% to 78%); still under
+  reduced motion and in browsers without scroll timelines. `test_landing.js` reads the blur at seven scroll offsets (30 px down
+  to 0, and 0 throughout under reduced motion). This is the recommendation, applied to the landing and the room page; the owner
+  has not chosen yet.
+- **Futuristic type:** sixteen Google faces were tried on the doorway picture (`shot_fonts.js`). Four are offered: Unbounded 300
+  (applied as the recommendation: wide, soft, nine weights, clear numerals), Michroma (the family of the space station screens;
+  one weight, odd percent sign), Jura (thin, technical) and Anybody at 135% width. Running text stays Hanken Grotesk. Heading
+  styles sit in `HEAD` and `H` in `gen_landing.py`, so changing the face is one edit.
+- **Comparison board** (`moodboard/gen_iter.py`, page "Motion and type" on the canvas): the four arrivals on a loop (A the glass
+  clears; B a full sheet of fluted glass that fades; C the doorway opens, a tall slot widening; D the lights come up), the four
+  faces each on the first screen, and eight references from the ui-catalogue. Credits and source links are in
+  `moodboard/iter_refs.json`: Ovyon Labs, tejas, aron, Chatto, Loti, Kailash, Manu Arora, chakib. The catalogue does not name
+  typefaces, so the type references were chosen by eye.
+- **Owner's fourth review (2026-12-29):** the project page "looks too much of a gallery style instead of a product/project
+  walkthrough", and the UI should be modern, with rounded edges and glassmorphism, in the same concrete world. This replaces
+  "square, not round" from the live glass notes: the bar, the buttons and the list of parts are pills, glass plates have 24 px
+  corners and pictures sit in frames with corners up to 32 px (`glass(t, blur, r)` in `gen_landing.py`).
+- **Project page as a walkthrough** (`moodboard/gen_room.py`, rewritten; the gallery version is in the history). A glass pill at
+  the foot of the window lists the parts and marks the current one with CSS only (`view-timeline` on each part, `timeline-scope`
+  on the page); `test_room.js` checks it at 1440 and 390. Wording on this page is plain ("Next project", "Open Restaurant OS",
+  "All work"); the landing keeps the gallery wording the owner approved.
+- **Owner's fifth review (2026-12-29), the room only at the top:** "You don't need to put the project or the screenshots in a
+  gallery scene each time." The rendered scene is for the landing and for the hero of a project page, as on a portfolio or a
+  shop's product page. Inside the page the screenshots themselves show and explain the work, and the hero or other pictures may
+  fill the width. So the page is now: the room from edge to edge with the headline and five facts on glass; one paragraph; one
+  part for each screen (name and reason, the flat screenshot at the width of the page, closer views with one sentence each);
+  the rules; sources; the next project, which is the one other place a room appears, as the door to that project. The fire
+  alarm's first screen runs from edge to edge of the window (`bleed()`), cut only in its empty red margins; that picture is the
+  1000 px capture enlarged to two colours with clean edges, until a sharper capture exists. On a phone the hero is a 4:5 crop.
+  The medic and suit scenes and `room-fire` are not on the page any more; they stay as renders.
+- **Canvas limit:** a board shows at most 8,000 px of height. `gen_room.py` writes the page and further boards that carry on
+  where a row begins (`RoomMid`, `RoomEnd`, `RoomPhoneEnd`; the cuts come from `shot_room.js`).
+- **Fire alarm scene** (`room-fire`, `screens/station-fire.png`): the crew wall in the same spot with the same camera, the warm
+  light turned low so the red screen lights the floor. Rendered for the fourth review; kept for the landing or a later use.
+- **Owner's sixth review (2026-12-29), the bar, the corners and the rows:** "Let's iterate the header or navbar more", "rework
+  the corner radius, too rounded", and for the screenshots inside a project: "use parallax effect and showcase them on a single
+  line instead of bunching them up like thumbnails, we can create a mock shell or environment, don't use 3d render". Then, while
+  that was being built: single elements may be taken from the lab's own pages, "for example the badge", laid flat at a natural
+  tilt, and may bleed off the edge of the page.
+  - **Bar** (`bar()` in `gen_landing.py`): three pieces on one line, each on its own glass: the name, the links with the
+    current one filled, one or two actions. On a project page the links are the parts of the project, so the pill at the foot
+    of the window is gone. When the window is too narrow for all three (720 px on the landing, 1120 px on a project page) the
+    links drop to the foot of the window as a dock. The mark is CSS only (`view-timeline` on each section, `timeline-scope` on
+    the page). The landing's last section is at least 60% of the window tall so that Contact can be marked. Two other bars are
+    drawn on the board for comparison: plain words on a hairline that turn to glass after the first screen, and a dock at the
+    foot on every size. The owner has not chosen yet.
+  - **Corners** (`R` in `gen_landing.py`): 8 px for small parts and pictures, 12 px for buttons and bars, 16 px for cards and
+    frames. Pills are gone. A drawn tablet keeps its own rounder corner because it is a device, not a control.
+  - **Rows** (`row()` in `gen_room.py`): each screenshot has a full-width row. The screen sits in a shell drawn in CSS (a thin
+    frame for a wall screen, a tablet, or no frame for a drawing) on a wall drawn in CSS (seams, tie holes, one warm light, a
+    glow in the colour of the screen). A leading screenshot takes the width of the page, never taller than 74% of the window;
+    a closer view takes eight columns with its sentence beside it, on alternate sides. Nothing below the hero is a render.
+  - **Parallax:** the wall, the shell and the sentence run on `animation-timeline: view()` at different speeds, and the hero
+    picture falls back as it leaves. All of it is off with reduced motion, and off in a frame taller than 2,400 px, which is
+    how the canvas shows a page (nothing scrolls there, so each row would freeze at a different offset).
+  - **Fire alarm on one line** (`.reel`): the four moments stand side by side in a part that holds still (`position: sticky`)
+    while the line moves sideways with the scroll. From 900 px wide, with motion allowed; otherwise the four are ordinary rows.
+    This is also the horizontal reading of "a single line", shown beside the vertical one so the owner can choose.
+  - **Things cut out of the screens:** `moodboard/grab_parts.js` opens a page of `experiments-lab/crew-health` with the lab's
+    own stand-in viewer and saves one element with nothing behind it; the five badges it made are in `worlds/parts/`. The Badge
+    part opened with four of them on a dark table, the captain's badge cut by the right edge. The seventh review replaced
+    that with one badge.
+  - **Canvas:** the page is about 19,600 px in a tall frame (17,200 before the wrist computer got a part of its own, 18,500 before the talk screen), so it is three boards at desktop width and two at phone width,
+    cut where a row begins and of about equal height (`shot_room.js` writes the cuts, and measures in a tall frame because the
+    row sizes depend on the window's height).
+  - **Checked:** `test_room.js` at 1440 and 390: each part marks its own link; the wall, shell and sentence of a row have
+    different offsets as it crosses the window; the fire alarm line holds at the top and moves 0, half and all of the way;
+    with reduced motion every offset is 0 and the line is four rows. No sideways scroll at 1440, 1920, 1024, 820 and 390.
+    Scrolling was tested in a local copy, not inside the canvas.
+- **Owner's seventh review (2026-12-29), one badge and buttons with arrows:** "don't stack the badges, just show a single badge,
+  and the placement didn't show the fingerprint sensor nor the function of the badge with lights indicator", and for buttons:
+  "i like the inline buttons with arrow like the one found on iOS UI or material UI".
+  - **One badge** (`badge()` in `gen_room.py`): the captain's badge alone, 50% of the page wide. Two small labels name the
+    light, and the key with its finger reader.
+  - **At the edge, on its cord, captions level** (same day, the owner's next note: "move the badge and clip the corners to the
+    edge of the screen for a more natural placement or look, also include the lanyard, and don't tilt the captions"): the badge
+    lies against the left edge of the screen, turned 8 degrees (`RZ`), so the edge cuts its lower left corner; the light, the
+    key and the reader stay in view. The cord is the one on the lab's `Badge-cord` page, drawn by the page (`CORD`): a clip at
+    each end of the top edge and two loops that run off the screen. The captions are no longer inside the turned badge: they
+    stand level on the page at the point `proj()` works out for the part they name, with a dot and an upright line. The badge
+    drifts with the scroll and no longer turns.
+  - **A realistic look, without a render and without an angle** (three notes in a row: "The badge needs to have realistic 3D
+    look to it", then "Don't use 3d render", then "Lay flat, don't shoot from an angle"): the badge is still the flat cut-out,
+    seen from straight above. Its depth is drawn by the page with what a thing on a table has. A bevelled edge is bright where
+    the light comes from (upper left) and dark opposite (`.bdg-edge`). Glass lies over the face with a soft glare that
+    slides as the page scrolls (`.bdg-glass`; a hard-edged glare was tried first, and the owner chose the soft one: "Keep a soft
+    glare for the badge"), and the face has a fine grain. The key is set into the face (`.bdg-cap`). Three
+    shadows under the badge say how thick it is: a tight one, a short one and a wide soft one, all falling down and right
+    (`.bdg-sh`). The light glows onto the name plate below it and onto the table above the top edge, in the colour of the
+    state (`.bdg-sp`). The cord is shaded as a round braided cord with its own shadow, and the table has a soft pool of light
+    under the badge so the shadows can be seen. A version turned in space with CSS 3D (38 degrees, with stacked slabs for the
+    side) was built first and dropped on the third note; it is not in the code.
+  - **The light works:** the three parts of the light are drawn by the page over the cut-out, at the places measured in the
+    lab's page (the light at 2.78% and 4.35% of the badge, the reader at 79.94% and 42.03%). Beside the badge the six states
+    from the lab's `Badge-lights` page are a group of radio buttons: Ready, You talk, Someone talks, A voice waits, Alarm,
+    Charge it. Choosing one lights the badge (`:has(:checked)`, no script). Blue moves and red flashes, as in the lab, and both
+    hold still with reduced motion. Before anyone chooses, "You talk" is on show. The reader's print turns green in that state
+    only, because the key reads the finger while it is held. On a phone the states are a grid of two columns under the badge,
+    so the badge stays in view while one is chosen.
+  - **Sharper pictures:** the lab's pages can be drawn again at any size, so `grab_parts.js` now also takes whole pages at
+    twice their size: the four fire alarm screens and the three badge drawings, among them a new one for the finger reader
+    (`worlds/parts/d-*.png`). Only `badge-ryanto.png` of the five cut-outs is in use.
+  - **Buttons** (`button()`, `cell()` and `icon()` in `gen_landing.py`): three kinds. The main action is filled, one to a
+    screen, with its arrow after the words. An inline action is the words and an arrow with no box. A row is a whole line
+    with the arrow at its far end, alone under a card or in a list. The arrow says where the press leads: a chevron for
+    further in, a chevron before the words for back, an arrow down for further down the page, and an arrow up and to the
+    right for leaving the site (drawn, not used yet). On the landing: "Walk in" with an arrow down and "Get in touch" inline
+    beside it, each room label ends in the row "Enter this room", and every line of More rooms has a chevron. In the bar:
+    "All work" with a back chevron and "Next project" with a chevron. The arrow moves 3 px on hover.
+  - **Checked:** `test_room.js` chooses each state and reads which parts are lit (none, www, bbb, -w-, rrr, a--), the reader
+    (green only for "You talk"), and the arrow keys. The earlier checks still pass. No sideways scroll at five widths.
+  - **Board** (`moodboard/gen_buttons.py`, "Buttons with arrows, and one badge"): the three kinds, the four arrows, before
+    and now, what changed in the Badge part, and twelve references with credits (`btn_refs.json`): eight designs and four app
+    screens.
+- **The wrist computer on its arm, with no frame (2026-12-29):** the owner's note: "let's move to the wrist computer and give it
+  the same treatment, exclude the frame and bring out the arm into the edge of the page". The Spacewalk part showed the lab's
+  drawing of the arm inside a drawn frame; that row is gone and `wrist()` in `gen_room.py` takes its place.
+  - **Two cut-outs:** `grab_parts.js` takes the arm of the suit from the lab's `Wrist-arm` page with the computer hidden and
+    nothing behind it (`wrist-arm.png`), and the computer by itself once for each page the dial turns to (`wrist-time`, `-body`,
+    `-outside`, `-job`, `-back`), all in `worlds/parts/`. The page lays the computer on the arm, so it can put shadows between
+    the two.
+  - **Placement:** the arm lies flat, seen from straight above, turned 4 degrees (`WZ`), and comes in from the left edge of the
+    screen, which cuts its sleeve. In a wide window it is 94 percent of the width, so the glove ends near the right edge. On a
+    phone it is wider than the screen, so the computer can be read and the right edge cuts the glove.
+  - **Depth, drawn by the page as on the badge:** the arm has a shadow on the table and is shaded as a round sleeve, lighter
+    along the top and dark along the bottom (`.wst-round`, masked with the arm's own picture). The computer has three shadows
+    falling on the arm, a bevelled edge, glass with the same soft glare set into the housing, two raised keys and a dial shaded
+    as a roller.
+  - **The dial works:** under the arm, "Turn the dial to see a page" has the five pages, Time, Body, Outside, Job and Way back.
+    Choosing one changes the screen on the arm and the sentence under the row. It is the badge's mechanism: radio buttons and
+    `:has()`, no script, and the arrow keys work.
+  - **Captions:** four, level, each with a dot and an upright line, placed by `projw()`: the strap, the keys, the dial and the
+    large type. On a phone two of the lines are longer so that captions on one side stand clear of each other.
+  - **Checked:** `test_room.js` at 1440, 390 and 1440 with reduced motion: each of the five choices shows its own page and its
+    own sentence, and the arrow key moves to the page before. The arm starts left of the screen at both widths. No sideways
+    scroll at 1440, 1920, 1024, 820 and 390. Looked at on the canvas after the update; choosing a page was tested in a local
+    copy, not clicked on the canvas.
+- **The voice sample, with its graph moving (2026-12-29):** the owner's note: "I need the audio or voice UI sample with the
+  audio graph animated". The sample is the lab's `Crew-iPad-talk` page, the crew wall while Ryanto holds the key and talks to
+  Okafor. It is the first row of the Badge part, after the badge itself, in the same drawn wall shell as the other screens.
+  - **The picture has no graph in it:** `grab_parts.js` (`VOICE`) takes the page at twice its size with `svg.voice` hidden
+    (`parts/d-talk.png`), and prints where the graph and the count stand, which `VBOX` and `CBOX` in `gen_room.py` repeat.
+  - **The page draws the graph:** `voice_strip()` uses the lab's own sum (`voicePath` in the lab page: columns of 3 px, 3 px
+    apart, mirrored round a middle line, colour `#7fd3e6`) to draw one strip of 343 columns, and `.vox` shows 93 of them. The
+    strip steps two columns to the left every 80 ms, the lab's speed, with `steps()` and no script. One round is 250 columns,
+    ten seconds; the last 93 columns repeat the first 93, and the voice drops to the middle line at the join, so the loop has
+    no jump. The window is cut to a point at both ends with `clip-path`, where the lab shrinks the columns one by one.
+  - **The count follows:** `parts/d-talk-count.png` is the lab's count from 0:00 to 0:09 as one strip, stepped once a second
+    in time with the graph. It starts again at 0:00 with the loop, which a real call would not do.
+  - **Still when asked:** with reduced motion nothing moves and the screen reads 0:04, as the lab's own picture does.
+  - **Checked:** `test_room.js` reads the strip two seconds apart at 1440 and 390 (it moves, and the count matches) and with
+    reduced motion (0 columns, 0:04). No sideways scroll at 1440, 1920, 1024, 820 and 390. Looked at on the canvas, where the
+    row is in the last board of each width.
+  - **Open:** the wrist computer has a voice sample too ("Talking. Just answer." over the open page), not shown yet.
+- **The landing, second look: research only (2026-12-29):** the owner's notes on the doorway landing: "we only need one large
+  hero/landing", "the small left corner card below it made it look weird", the project pictures "are competing with it with
+  full immersive image", "maybe made the height shorter, with cascading projects underneath", "the button sizes and stylings
+  looks competing with each other, let's minimize text on the buttons and explore with icons instead of texts", "is it still
+  possible using a round button next to the rounded buttons?", and "research first". Nothing is built into the landing yet.
+  `moodboard/gen_land2.py` writes the board "The landing, second look" (canvas page "Landing: the doorway", beside the landing).
+  - **The door without its plate:** the sentence stands on the wall under the headline, Walk in is a round arrow that points
+    down, and Get in touch is said once, in the bar. Every piece of the bar is 44 px high.
+  - **Three ways to lay the projects under it,** drawn at half size with the real pictures: A, the cascade (sheets with the
+    name on the top line and a 21:9 picture, each sliding over the picture of the one before so the names pile up; sticky only,
+    no script; my pick), B, one list of all ten projects with the line in the middle of the window open, C, two columns with
+    the right one starting lower.
+  - **Buttons, a sign or words and not both:** three sets shown on the bar of a project page and on the door. 1, round signs
+    beside rounded words (my pick: round has one job, a sign with no words that moves you, and it repeats the round holes in
+    the wall), 2, one 12 px corner for everything, 3, everything round. A table lists which words become signs; Get in touch
+    is the one button that keeps its words.
+  - **References:** seventeen from the ui-catalogue, credited on the board and in `moodboard/land2_refs.json` (the stills are
+    on the canvas only, not in this repo).
+  - **Open:** which layout, which set of buttons, whether More rooms stays a separate list, whether the sentence between the
+    door and the first project stays.
+- **The landing rebuilt from the second look (2026-12-29):** the owner chose the cascade and asked for changes: "maybe we can round
+  the buttons more so it matches the circle buttons", "the cascade looks good, but maybe shorten it further and make it full
+  width, it's a bit weird since it doesn't have any text on the image", "build everything else according to your
+  recommendations", "add icons to relevant buttons such as get in touch could get an email icon", and on the kitchen picture,
+  "the kitchen galley you took was from a 3d render", "put the flat kitchen screen and 3d render it".
+  - **The door** is the only picture that fills the window. Its plate is gone: the sentence stands on the wall under the
+    headline, and one round arrow leads down (it says "Walk in" when pointed at).
+  - **The cascade** (`band()` in `moodboard/gen_landing.py`): each of the four projects is a band the full width of the page,
+    three times as wide as it is high (a third of the door at 1440 by 900), with its name, sentence and role on the wall. The
+    whole band is the link. The top 72 px hold the name and a round arrow; the next band slides over the rest and stops one line
+    lower, so the names pile up under the bar, and the pile leaves as one piece. Sticky only, no script; each band carries a
+    margin as high as the lines under it, taken back by the next, so the pile is not broken up as it leaves. In a window under
+    700 px high the bands simply follow one another.
+  - **Wide cuts of the rooms:** the bands needed the work right of the middle and the wall free on the left, which the 16:10
+    pictures did not give. `worlds.py` takes a new shot, `band-<room>` (3600 by 1200 at full size; the lens and how far the view
+    is moved are in `BANDS`), from the same rooms and lights: `renders/band-linkaja`, `band-komunal`, `band-kitchen`, `band-crew`.
+    On a phone a band is taller (128% of the width) and uses the 16:10 picture, cut at the work; night rooms get a veil at the
+    top so the words read over the niche.
+  - **The kitchen screen:** `screens/kitchen-pass.png` was itself a picture of an earlier 3D render of the screen, so the room
+    showed a render inside a render. It is now the flat pass screen taken from the lab's own page at 1366 by 1024, and
+    `room-kitchen` was rendered again with it.
+  - **Buttons:** two kinds, both 44 px high and fully round. `sign()` is a round button with a sign and no words; it only moves
+    you (down, on, to all work) and shows its name when pointed at. `word()` is the one button with words, Get in touch, filled,
+    with a letter before the words. The pieces of the bar are the same height and as round. Rows keep their chevron.
+  - **Project page:** All work and Next project in the bar became two round signs (four squares, and an arrow that says
+    "Next: Restaurant OS"); four squares and not a back arrow, because a back arrow beside a forward one reads as previous and
+    next. The card for the next project is one link with a round arrow. On a phone Get in touch is a round letter. The first
+    picture of the page is unchanged.
+  - **Checked** with `test_landing.js` and by eye at 1440 by 900 and 390 by 844: the pile sits at 76, 148 and 220 px (68, 128,
+    188 on a phone) when the last band arrives, the bands do not stick in a window 600 px high, and every button and piece of
+    the bar is 44 px high (the dock of links on a phone is 50). The words against the wall (`test_band_contrast.js`): the
+    role line on the Komunal band was 2.8:1 on its shaded wall, so the day bands now lift the wall under the words with a
+    pale veil (`VEIL`, .52 for Komunal, .2 for LinkAja; top down on a phone), and every line is 5.6:1 or better at both
+    widths. `shot_cascade.js` takes the window at several scroll stops. Not checked: a real phone, Safari, a screen reader.
+  - **Open:** whether the paragraph stays between the door and the first band; whether the six other projects get bands when
+    their rooms have work in them; the door on a phone still has its words under the picture and not on it.
+- **Typeface pairings (2026-12-29):** the owner asked to "see some typeface pairings". Board `moodboard/gen_pairs.py`, page
+  "Typeface pairings" on the canvas. Six pairs of a heading face and a text face, each set on the same real pieces of the
+  landing (bar, door, paragraph, the Komunal band, three rows, the foot) at three quarters of their size; the pieces come
+  from `gen_landing.py` and only the faces, weights and heading sizes change, through variables on each sample.
+  - A. Unbounded with Hanken Grotesk (on the pages now). B. Unbounded with Plus Jakarta Sans. C. Mona Sans, wide (wdth 125)
+    for headings and regular for text (my pick). D. Funnel Display with Funnel Sans. E. Geist for everything. F. Archivo
+    wide and heavy with Switzer, the pair of the live site (Switzer is not on Google Fonts: the board loads the site's own
+    variable file, `assets/fonts/2a46d02291560d57.woff2`, added to the canvas).
+  - The other eight faces load from Google Fonts. Nothing is decided: the pages still use A.
+  - **Not checked:** phone widths, and how each face holds up in the long text of a project page.
+  - **References** (`moodboard/gen_typerefs.py`, credits in `type_refs.json`, second board on the same page): the owner asked
+    to "pull up references from ui-catalogue for typefaces pairings". 37 designs looked at, sixteen kept, in a lead and three
+    groups: one family for both jobs (six; backs C and E), a wide face for the name and a plain one for the rest (six; backs
+    F, C and the structure of A and B), and a second voice in mono, serif or handwriting (three; none of the six pairs).
+    Findings: of the four boards that name their faces three use one family; a wide face only ever sets a name or a headline;
+    on a full picture the heavy wide headline takes over and the medium one does not. No reference uses a light, soft, wide
+    face like Unbounded at 300, and none is a portfolio on dark room pictures. The catalogue is searched by its words and few
+    entries name their faces; site references are one frame of a video. The stills live only on the canvas.
+- **Hero: wide type in glass (2026-12-29):** after the references the owner wrote "a wide bold typeface for the hero and add
+  glass effect will be cool i think", then "like jesko jets design on your board", then "don't split it up, just the typeface
+  effect". So: the headline stays one block (no words on either side of the door, no new render), set wide and bold, and
+  made of glass. Board `moodboard/gen_glasshero.py`, third board on the page "Typeface pairings".
+  - **How the glass is made:** a second copy of the door picture lies exactly over the first, changed by a CSS filter and cut
+    to the letters with an SVG `clipPath` of `<text>`; an edge of light, a sheen and a soft shadow are drawn from the same
+    letters; the real `h1` stays for screen readers. A first try with `backdrop-filter` cut by the same clip path lost its
+    cut inside a rounded, scaled frame in Chromium (it filled the box of the text), so it was dropped.
+  - **Three kinds of glass:** smoked (blur, then invert .84 with hue turned back: pale letters on the wall, dark letters in
+    the doorway, so the headline may cross the light; my pick, two lines at 96 px), clear (blur and brighten only; must stay
+    on the wall, three lines at 78 px) and frosted (heavier tint).
+  - **Three faces:** Mona Sans wdth 125 weight 700 (my pick: the bold of pair C's family, nearest to Jesko Jets), Archivo
+    wdth 125 weight 800 (live site), Unbounded 700. A phone frame (390 by 720) sets the headline in four lines on the picture;
+    the landing as built puts the words under the picture on a phone, so choosing glass changes that.
+  - **Checked** (`test_glass_contrast.js` then `test_glass_contrast.py`, Chromium, against 3:1 for large type): smoked 5.2:1
+    on the wall and 4.2:1 in the doorway, with about a tenth of the letter area in the doorway under 3:1 at the edge of the
+    door; frosted 4.4:1; clear 2.8:1, under the level. **Not checked:** Safari, Firefox, a real phone, the headline while the
+    page scrolls, and a responsive build (the board uses fixed sizes at 1440 and 390; line breaks are set by hand).
+- **The glass headline and Mona Sans, built into the landing (2026-12-29):** the owner answered the four questions of the
+  glass board with "cool, go with your recco". Decided: smoked glass, crossing the doorway; Mona Sans for the whole site
+  (wide and bold for the headline, wide for headings and names, regular for text; this closes the typeface round, pair C);
+  on a phone the headline stands on the picture, not under it; build it into the landing.
+  - **How it is made now** (`moodboard/gen_landing.py`, `hero()`): the headline is real text. It carries a second
+    picture, `renders/door-glass.jpg`, cut to its letters with `background-clip: text`; the letters are transparent with a
+    thin light stroke, a sheen and a drop shadow. The second picture is sized and placed by `calc` from the same numbers
+    as the door's `cover` (`--P`, `--PW`, `--f`), so at rest the two lie exactly over each other (measured: 0.0 px off at
+    four windows). First it sat on a wall-sized box with `cover`; it moved to the headline so it can travel (see parallax).
+    `moodboard/bake_glass.py` makes the second picture from the door render (blur, then the invert, hue, saturate and
+    contrast numbers of the board's smoked glass, at half size, 14 KB). This replaces the board's SVG clip path, which
+    needed hand-set lines and fixed sizes. The headline wraps by itself: two lines from about 700 px wide, four on a phone.
+  - **Fallbacks:** without `background-clip: text` the headline is plain pale text; before the glass picture loads the
+    letters are a flat pale grey; with reduced motion nothing moves.
+  - **Motion:** the words come into focus once when the page opens (blur 22 px to 0 and fade, 1.1 s). Under the pointer the
+    letters catch a light, through the same `data-glass` handler as the bar.
+  - **Parallax on the headline (same day):** the owner asked: "Make headline have parallax effect so the light can reflect
+    and refract on the glass text." Three things move. Parallax: the wall lags the page by 16% of the scroll, so the
+    letters travel over it. Refraction: the picture inside the letters moves 23%, and 3cqw sideways, so what the glass
+    shows slides against the wall behind it. Reflection: a warm streak with a bright core lies on the letters beside the
+    door and crosses the headline as the page scrolls. The pointer adds to all three (`--mx`, `--my`: the headline shifts
+    up to 8 px, its picture 18 px the other way, the streak 7cqw). Scroll is read by a small script (`SCROLL_JS`) that
+    sets `--sc` on the door, 0 to 1; a CSS scroll timeline did it first, but my check of the canvas drew the phone board
+    at the end of the timeline, with the picture pushed down, and the script also works where scroll timelines do not
+    exist. Reduced motion: nothing moves. `test_glass_parallax.js` shoots three scroll and three pointer positions.
+  - **Smoked plates (same day):** the owner: "check on the buttons glass effect, some are black". The smoked tint was a
+    58% black, so on a dark wall a round button or a bar pill drew darker than the wall, as a black disc. Now the tint is
+    a dark grey (`rgba(48, 46, 43, .62)`), with a lit top edge (`SHEEN`), a clearer rim, and `--back` on the backdrop
+    (`contrast(.6) brightness(.8)`), which pulls what is behind towards a dark grey: a dark wall comes out a little
+    lighter, a pale floor much darker. Words on the phone dock over a pale room: contrast 5.6 (lowest 5%: 4.5), measured.
+    It applies to every smoked plate in `gen_landing.py` and `gen_room.py`.
+  - **The black button was a stuck hover (same day):** a screenshot from the owner's phone showed the round button of
+    the LinkAja room solid black beside a glass one. On a phone a tap leaves `:hover` on what was tapped, and the hover
+    style fills the button with `--solid`. The hover rule now sits in `@media (hover: hover)`, and `:active` gives the
+    press its answer. A headless tap does not leave `:hover`, so `test_touch_hover.js` forces it: in a phone context the
+    button stays glass, in a desktop context it turns solid. Not checked on a real phone.
+  - **Role line (same day):** the owner, on the same screenshot: "The role typeface is too similar to the title typeface".
+    The line with the role and years was the text face a size down, in a softer colour. It is now the narrow cut of
+    Mona Sans (`FACT`: wdth 80, weight 500, 14 px, 13 on a phone; 15 in the list of more rooms), so the page uses three
+    widths of one family: wide for names, regular for text, narrow for facts. Open: whether "title" meant the sentence
+    above it or the project's name, and whether the fact labels of the project page should take the narrow cut too.
+  - **Role line, references and five ways (same day):** the owner then asked for references from ui-catalogue "on how to
+    do this subtitle or subheader". Board `moodboard/gen_sub.py` ("The role line: references and five ways", first page of
+    the canvas; credits in `sub_refs.json`, the stills only on the canvas). Ten designs kept of 24 looked at. What they
+    say: none sets the fact as a plain line under a sentence, which is where ours sits; they put it on the name's line,
+    straight under the name, or in a column or table of its own; in one face it is smaller and grey; a second look is a
+    mono (ruled out here) or a box. Five ways drawn on the LinkAja band at a 1440 window and on a phone, with the top
+    line of the next band over the foot: A under the sentence in the narrow cut (what is built), B on the name's line in
+    the text face, small and grey, and under the name on a phone (my pick: the stacked bands then say name and role),
+    C under the name in the narrow cut, D the role in a chip of glass, E two rows with labels (runs into the picture on a
+    phone; better for the top of a project page). Nothing is built from the board yet: it waits for the owner's choice.
+  - **Pressed row runs edge to edge (same day):** the owner, on a phone screenshot of "More rooms" with the Dash row lit
+    only as wide as the text: "The selected or active state needs to be edge to edge or full width". The lit state of a
+    row (`.rest-row`) now fills the full width of the window (a spread shadow of the same tint, cut to the row's height
+    with `clip-path: inset(0 -100vmax)`), while the thin lines between rows stay as wide as the text. It shows on press
+    and on keyboard focus, and on hover only where a pointer can hover, so it no longer stays lit after a tap. Checked
+    with the state forced at a phone size and at 1440 wide; no sideways scroll. Not checked on a real phone.
+  - **The room is for the renders only; new copy (same day):** the owner: "Ditch the room concept, what I meant was for
+    the render only. And let's come up with new copies given the context on my original website contents". This
+    reverses the earlier "gallery wording kept". The concrete rooms stay as the pictures. The words no longer call a
+    project a room: "Walk in" is "See the work", "Enter this room" is "Read the case study", "More rooms" is "More work".
+    New copy on the landing, every line taken from the live site (`index.html`) or the Lab entries in `build_hifi.py`,
+    nothing invented: the paragraph after the door ("Fifteen years across four companies..."), the four bands
+    (LinkAja: self-service and the 80% cut, then the home screen; Komunal: one design system and one sprint, then 43% to
+    55%; Restaurant OS: three screens, the AI proposes and a person decides; Space station: each person chooses what the
+    others see), the six rows of "More work" (Dash with 30+ chains and about 200,000 diners a month and the board seat,
+    Lumio, Chrona, Decision desk, Lab hardware, Appsindo with its four clients) and the closing line ("Open to a Head or
+    AVP of Product Design role in Jakarta."). On a phone the sentence of a band now runs under the round button, and the
+    Komunal sentence is kept to two lines so its role line stays off the picture. Open: the headline and its sentence
+    are unchanged; whether the availability also goes in the hero; the project pages' copy waits for the rebuild.
+  - **Critique by a design manager (same day):** the owner: "Critique the design, deploy a design manager for this". A
+    separate agent, briefed with the pages and not with opinions, looked at the landing, the space station page and the
+    live site at 1440, 390 and 820 wide. Verdict: better looking and a quarter of the length of the live site (304 words
+    against 1,175), but weaker for the goal, because it sells craft more than leadership. Findings, most serious first:
+    (1) the first screen names no role, city or aim; the "open to" line is at the very end, where the live site has it
+    in the first screen; (2) two of the four bands are lab work while Dash and Lumio, the strongest leadership evidence,
+    are list rows; (3) in a band the outcome is a caption and the role the smallest text, and "One design system and one
+    sprint" can be read as "it took one sprint"; (4) "four companies" against five named employers, Lumio without dates,
+    the board years overlapping two jobs unexplained, three names for personal work; (5) one way to make contact, no
+    resume or LinkedIn; (6) the bar's order (Work, Lab, About, Contact) is not the page's, "Lab" leads to "More work",
+    and two items light at the end; (7) on a phone the dock covers the last button by 14 px and the project page's bar
+    cuts "Badge"; (8) the project page shows its thinking ("Four rules") 94% of the way down; (9) its screens are about
+    35% of their size on a phone and cannot be enlarged, and its 25 pictures all load at once; (10) the stack of bands
+    switches off under 700 px of window height, which a phone's toolbars can cross; (11) letters of the headline over
+    the doorway fall to 1.3:1 to 3.5:1 against their surround; (12) the focus ring on "Get in touch" is 1.05:1 to
+    1.54:1, the dock's links are 40 px high, no main landmark or skip link, the title is still "The doorway". It
+    challenged two settled decisions: the door hero carries no information about the person, and the phones are too
+    small in the LinkAja and Komunal pictures to tell shipped work from lab work. Not acted on yet: it waits for the
+    owner. The agent's measurements are its own; (6), (10) and the title are confirmed in the generator.
+  - **Acting on the critique (same day):** five questions, the owner: "yes to all". Built in `gen_landing.py` and
+    `gen_room.py`, on the canvas as version 1798553182.
+    - *Plain fixes (findings 5, 6, 7, 10, 12).* Contact: the foot of both pages is one block, `closing()`: the "open to"
+      line and three rows, Email with the address, LinkedIn, Resume (PDF); the home bar gets a glass "Resume" pill beside
+      "Get in touch" from 980 wide. Bar: Work, More work, Contact, in page order; the lit link follows one line across
+      the middle of the window (inset 50% 50%), so one is lit at a time, and Contact is lit at the end. Phone: the dock
+      uses `100dvh` and the safe area, its links are 44 high, and the closing has room under it (dock top 704, last row
+      ends 668 at 390 by 780); the project bar on a phone shows the name and "Get in touch" with its words and no bare
+      icons; its dock fits at 390 (355 of 364) and fades at the edge under 380, where it scrolls. Stack: on from 520 px of
+      window height (was 700), so 1366 by 650 and 375 by 553 stack; the phone layout of the bands starts at 640 wide
+      (was 820), so 820 wide gets the wide bands (page 4,340 tall, was 7,322). Access: the ring on "Get in touch" is pale
+      on the dark page, a skip link, a main landmark, a real page title; on the project page the fact labels are paler
+      and the badge's three notes sit on small dark plates.
+    - *Hero.* Under the headline: "Product design leader in Jakarta, open to Head or AVP roles. Fifteen years across
+      fintech, enterprise and consumer platforms." (the live site's first screen says the same things).
+    - *Bands.* The name is a label with the role beside it (20 px wide cut, role 16 px regular; on a phone the role is
+      the second line of the strip, 13 px), and the outcome is the large line (30 px at 1440, 19 px on a phone).
+      LinkAja: "Self-service flows cut customer-service cost by up to 80%, for 70M+ users." Komunal: "Three teams on one
+      design system and one sprint. Deposit completion rose from about 43% to 55%." The role is no longer in the narrow
+      cut, in the bands or in the list. Measured on the pictures: role 5.4:1 to 10.5:1, outcome 8.5:1 to 11.1:1 (means).
+    - *Timeline.* The live site counts Dash and Lumio as one company, so the list has one row, "Dash and Lumio" ("The
+      product company I founded...", "Founder and director, VP of Design, 2016 to 2024. On its board as commissioner
+      since 2021."); the paragraph after the door names the four ("a software house, the product company I founded, an
+      e-wallet used by 70M+ people and a regulated fintech") and adds the board seat and the consulting. Personal work
+      is "Lab" everywhere; "Lab hardware" is "Hardware builds"; Appsindo has its title in full.
+    - *Kept as it was:* the two lab bands (Dash and Lumio move up when their renders exist); finding 11 (letters over the
+      doorway); findings 8 and 9 (the project page's order, and its screens on a phone) wait for the rebuild; the hero's
+      arrow has no word beside it; the project page's dock still lies over the facts on the first screen of a phone.
+      The board "The role line" was not redrawn: `gen_sub.py` now draws its five ways with the new band styles.
+    - *Open:* the site says founder and director to 2024 and LinkAja from 2021; the page does not explain the overlap.
+      Whose products Chrona and the decision desk are. "and PM oversight" in the Komunal role.
+    - *Checked:* Chromium at 1440 by 900, 1366 by 650, 820 by 1100, 390 by 780, 375 by 553, 360 by 640; the tests
+      `test_touch_hover`, `test_glass_landing`, `test_landing`, `test_glass_parallax`, `test_room` pass; the canvas draws
+      both pages. Not checked: Safari, Firefox, a real phone (so `dvh`, the safe area and the 520 line are untried there).
+  - **Answers, darker glass and tracking (same day):** the owner: "Chrona is my own product, I stepped back on an
+    advisory role during my tenure at linkaja and Komunal, yes restore pm oversight. Yes darken the letters and I think
+    they're too tight together, check the kerning and tracking". On the canvas as version 1798553886.
+    - *Copy.* Chrona's role is "My own product, 2025 to now". Dash and Lumio: "Founder and director, VP of Design, 2016
+      to 2024. From 2021 I stepped back to an advisory role, as commissioner on its board." Komunal: "Senior Manager,
+      Product Design and PM oversight, 2024 to 2025"; it takes two lines in the strip on a phone. The decision desk was
+      not answered and stays "Independent consultant".
+    - *Glass over the doorway.* One more layer in the letters, under the sheen and over the baked picture: a dark tint
+      (rgba 26 22 18 at .6, `--dk`) from 65% to 83% of the picture's width, which is the opening and its lit side. It is
+      laid on the door behind the letters, so it does not drift with the picture inside them. Letters against what is
+      behind them, in the doorway: median 7.4:1 at 1440 (was 4.6), and 3:1 or more for 100% of the letter pixels at
+      1440, 99% at 1920, 95% at 820 and 91% at 390 wide (were 92, 91, 92 and 69). On the wall nothing changed (5.5:1).
+    - *Tracking.* Kerning is on and the face has it ("To" is 9.6 px and "AV" 12.1 px tighter than unkerned at 96 px).
+      The tightness was the tracking: the headline had -0.03em on the bold wide cut, with an outline and a shadow on
+      top, and its letters touched. It is 0 now; the headline still takes two lines at 1440 (1,223 of 1,248 px), 1920
+      and 820, and four at 390. The other wide headings go from -0.025em to -0.01em (hero and big), -0.02em to -0.008em
+      (section heads) and -0.015em to -0.005em (list names).
+    - *Widths in between.* Under 1100 wide the role sits under the name in the strip; the phone layout of the bands
+      starts at 720 (640 for an hour), so the longer Komunal role never reaches the phone in the picture.
+    - *Checked:* the same five tests pass, Chromium only. Not on a real phone, Safari or Firefox.
+  - **Headline wordings, and the glass not darkened after all (same day):** the owner: "Decision desk is client work,
+    and for advisory role, don't say step back, just say I switched to advisory roles. Check the headline wording again,
+    it's still the same, is it on purpose?" and then "On second thought, don't darken the glass text on the door".
+    - *Copy.* Decision desk: "Client work as an independent consultant, 2025 to now". Dash and Lumio: "... From 2021 I
+      switched to advisory roles, as commissioner on its board."
+    - *Glass.* The dark tint over the doorway is taken out again (`--dk` and its layer are gone). The looser tracking
+      stays. In the doorway the letters are back at a median of 4.6:1 at 1440, with 3:1 or more for 95% of the letter
+      pixels at 1440, 94% at 1920, 86% at 820 and 83% at 390.
+    - *Headline.* It was kept on purpose, from the live site, and the question about it was never answered. New board
+      "The headline: five wordings" (`gen_headline.py`, `shot_headline.js`), each set in the glass headline at 1440 and
+      on a phone: A "Design leadership, measured in outcomes." (now), B "I lead design that moves the numbers." (my
+      pick), C "Design strategy, turned into results.", D "I build design teams that deliver results.", E "Lower cost,
+      higher conversion." All fit in two lines at 1440. The landing keeps A until the owner picks.
+  - **The all-screen badge on the space station page (same day):** the owner: "There's an update on the badge design on
+    the space station part". The lab's badge (experiments-lab `main`, pull request 27) is now a screen for its whole
+    front, with one light strip, a line of words under it, the key on the side and the finger reader in the key.
+    - *The badge on the table.* One picture for each of the lab's eight states, cut from its "what the screen shows"
+      page (`grab_parts.js`, `Badge-screens.dc.html`): at rest, you talk, someone talks, a voice waits, the ship asks,
+      a notice, alarm, charge it. The page shows the chosen one; "The ship asks" is shown first, because it has the
+      light, the print and the arrow at the key. The page still draws the depth itself (no render, seen from straight
+      above): bevel, glass, shadows, the cord, the glow of the light on the table, and now the key as a nub on the
+      right side, lit where the lab lights it. A dark veil over the strip moves the light for a voice and an alarm,
+      in the lab's own steps, and not at all with reduced motion. The old three-part light, the square key on the
+      face and the green print over it are gone.
+    - *Rows.* The three sheets (front and sides, whose finger, four ways to wear it) are taken again from the lab, and
+      one is added: the six screens of a yes to the ship (`Badge-yes.dc.html`).
+    - *Credit.* The references line now names Meta's Muse Charm, which the lab's README gives as the source of the
+      all-screen badge.
+    - *Checked:* `test_room.js` (each of the eight choices shows its own screen, light colour, movement and key, by
+      click and by keyboard; no movement with reduced motion), and looked at 1440, 820 and 390 in Chromium. The check
+      of the canvas leaves the new pictures out, so they were looked at in the local build only. Not on a real phone,
+      Safari or Firefox.
+  - **Headline chosen (same day):** the owner said yes to B, so the mock-up landing now reads "I lead design that moves
+    the numbers." The live site still says "Design leadership, measured in outcomes." until the rebuild. On a phone
+    the two halves run on, so it breaks as "I lead design / that moves / the numbers." and no word stands alone
+    (`@container (max-width: 560px)`). The headline board marks B as chosen and A as the live site's.
+    *Checked:* two lines at 1440, 1920 and 820, three at 390; the glass, band, hover and parallax tests pass. In the
+    doorway 3:1 or more for 97% of the letter pixels at 1440, 93% at 1920, 91% at 820 and 88% at 390. Chromium only.
+  - **Sizes:** headline `clamp(44px, 6.667cqw, 128px)`, so 96 px at 1440. Phone: the door fills the window (at most 215% of
+    its width), the picture is cut at 63% so the wall is left and the doorway right, and the sentence stays on the wall.
+  - **Type:** `HEAD` is Mona Sans wdth 125 weight 400 (names 500, wordmark 600), `SANS` is Mona Sans; sizes are those of
+    pair C. The project page (`gen_room.py`) takes the same faces and was put on the canvas again. Boards made before this
+    date keep Unbounded and Hanken Grotesk on the canvas; run again they would take the new faces (`gen_pairs.py` asks for
+    the plain headline with `hero(glass=False)`).
+  - **Checked** in Chromium (`shot_landing.js`, `test_landing.js`, `test_glass_landing.js`, then
+    `test_glass_contrast.py land`): no sideways scroll at 1440, 820 and 390; the letters' picture sits at the same position
+    as the door's at four windows; contrast of the letters against 3:1 for large type, at rest, measured again with the
+    streak: on the wall 5.0 to 5.5 (98% or more of the letter area passes), in the doorway 4.5 to 4.6 with 91 to 92%
+    passing at 1440, 1920 and 820, and on a phone only the word "in" stands at the door's edge, where 69% passes. While
+    the page scrolls the letters at the door's edge show wall where the door is, by up to 7% of the scroll; not measured. **Not checked:** Safari and Firefox (not installed here), a real
+    phone, the light under the pointer, and the live site, which is untouched.
+- **Reference board** (`moodboard/gen_walk.py`, page "Project page" on the canvas): the three bars at half size, the corners
+  before and now, what changed inside a project page, and thirteen references with credits (`nav_refs.json`). The board of the
+  fourth review, with its eight references (`walk_refs.json`), is in the history.
+- **Open:** which of the three bars; whether "a single line" means a row each or the sideways line for every part; which other
+  elements to cut out of the screens; whether the one main action should stay filled or become inline too; which arrival and which face; the page for
+  a shipped product (LinkAja or Komunal), which needs more screens captured and would put results after the facts; fresh sharp
+  captures of every screen; then the final scenes.
+
+## Site revamp, round three: three complete routes (2026-12-28, open)
+
+Numbered on from round two. Unlike the earlier rounds, each one is a whole site with all eight case studies designed in it.
+Live as the "Revamp, round three" artifact (slug `694acaef-ec86-4dcb-bc33-fa89367a41b7`); sources in `design/mockups/revamp-3/`.
+
+- **7 Sentence:** the portfolio is one sentence that always fills the window. Phrases unfold into more words; solid phrases open
+  a case. Familjen Grotesk, two flat colours at a time, taken from the product. GSAP only.
+- **8 Size:** "Same job, different distance." Screens stand on one three.js studio floor at true relative size, from the crew badge
+  to a billboard, and scrolling walks the camera back. Anybody, whose letters widen as the screens grow.
+- **9 Dial:** "How much should the screen decide?" One glass control rebuilds the page in five steps, from a table to one button.
+  Orange means something waits for a person, so the middle step, his answer, is all orange. Hanken Grotesk.
+- **Copy:** `cases.js` holds the case studies once for all three; only facts from the current site and the resume.
+- **Sizes in Size:** only the badge (86 by 55 by 5 mm) and the panel (7.5 inch) are facts. The others are estimates for the scene and
+  are never printed. The opening line does not claim to show every screen.
+- **Charts:** the Komunal 43 and 55 sit on a track whose full width is 100.
+- **Build:** `python3 design/mockups/revamp-3/build.py <outdir> [route ...]`; `shot.cjs` takes screenshots and reports errors.
+- **Not measured:** smoothness on real devices. Everything here was seen through a software renderer.
+
+## Site revamp, round two: six directions (2026-12-28, open)
+
+Asked for: start over, carry nothing across from the site or from round one, change the story too, with new ui-catalogue references and GMUNK
+references from the web. `design/mockups/revamp-2/` holds six live directions in one page (keys 1 to 6; 4 to 6 were added when more designs were asked for). Preview: "Revamp, round two",
+https://claude.ai/artifact/UV6r4c2gbU1tNfFNb2Tzqq. Build with `python3 design/mockups/revamp-2/build.py <outdir>`.
+
+- **Pause** (Onest): a film about pausing films to look at the screens. Scrolling moves one camera past glowing panes; the text is subtitles; Space or the button
+  stops the film and shows notes on the screen in view. Recommended.
+- **Hundred** (Host Grotesk): each project told as a hundred people. The same 100 blocks rearrange to the true counts (72 and 28, 43 then 55), one flat colour each.
+- **Disc** (Unbounded and Onest): one screen, no scroll. Roles are arcs of light placed by their real dates; turning the disc shows which ran together.
+- **Ask** (Mona Sans): each project opens with a user's question in window-sized letters, which melt into the answer. The questions are written for the page.
+- **Day** (Red Hat Display): one day from sunrise to orbit, told by a glass clock over a shader sky. The last scene shows the real time in Jakarta.
+  The people and times are invented scenes, apart from 19:40 and 09:42, which are on the screens.
+- **Still** (Geologica): "I take things away." A white relief with traced shadows; two coloured lights add up to white, so colour shows only in shadow.
+
+Facts come from the resume and the site. The restaurant entry never names Dash. The Dash, LinkAja and Komunal panes are simplified drawings, not screenshots.
+Full case studies are not written for any direction yet. References, with links, are in `refs.json` and in each direction's Notes. gmunk.com refuses
+automated visits, so GMUNK references come from interviews and articles; ideas only, no images or assets.
+
+## Site revamp: six directions (2026-12-28, open)
+
+Asked for: a fresh, minimal, brutalist look led by type and layout, with glass, bold colour and shaders, built with three.js and GSAP.
+The content and its order stay as agreed. `design/mockups/revamp/` holds six live directions in one page (keys 1 to 6): Signal (red, Anton, dither),
+Lens (white, Geist, liquid glass over the headline), Flute (cobalt, Instrument Sans, reeded glass and sideways panes), Block (poster colours, Inter Tight,
+stacked sheets), Burst (dark, Archivo expanded, light streaks) and Plates (pink, Switzer, 3D glass sheets).
+Each option lists its ui-catalogue references with credit under "About" (`refs.json`); video references were judged from their poster frames.
+
+- Build: `python3 design/mockups/revamp/build.py <outdir>`. `lib.js` is three.js 0.170 and GSAP 3.13 bundled with esbuild from `lib-entry.js`.
+- Artifact: "Revamp options" (https://claude.ai/artifact/VwgUQ6CFp8UcMUpxCENsJE), updated in place.
+- Nothing in `index.html` or `assets/` has changed. The Lab entries above are held until a direction is chosen.
+
+## Lab: restaurant OS and space station (2026-12-28)
+
+Two new Lab entries, `lab-os` and `lab-station`, before the e-ink brief and the cockpit. Status: on the hi-fi artifact for
+review; `index.html` and `assets/` are rebuilt once the owner approves.
+
+- **Owner's decisions:** the space station screens can be public. The restaurant entry appears without a "personal concept"
+  line, and its product name is never written (copy, captions, alt text); only the D mark shows, on the collapsed rail.
+  Four full Lab entries are fine.
+- **Pattern:** the usual hero and drawer. No key numbers, because neither has a measured result (`case_section` now skips the
+  unit when a case has none). The Lab band moves to the first Lab case (`LAB_FIRST`) and is the target of the nav's Lab link
+  (`#labs`); `#lab` still opens the e-ink brief, so old links keep working.
+- **Drawings:** scenes `restaurant` (guests' phones, kitchen tickets, dashboard) and `station` (modules, readings, crew wall)
+  in `stack.js`.
+- **Pictures:** `design/images/lab/*.webp`, about 2 MB together, placed by `pic()` and `pics()`. `phone=True` swaps in
+  `<name>-m.webp` up to 600px wide, where a whole wide screen can't be read. They are photographs of the prototypes and 3D
+  renders in the owner's private experiments repo. The dashboard is captured with `.shell.is-collapsed`.
+- **Added after the first preview (owner):** the dashboard's OSINT part, under its on-screen name "Public voice" (the Google,
+  Instagram and TikTok marks stay, because they name the source), and the medic's screens.
+- **Dates on the screens differ:** the dashboard is 21 and 24 December, the kitchen 11 December. The copy treats them as
+  separate moments, not one night.
+- **Kitchen screen:** shown once, under the restaurant; the space station entry says its look came from there.
+- **Local checks:** give `portfolio-hifi.html` a doctype and a charset first, as the artifact host does. Opened as a bare
+  file it is in quirks mode and the line drawings never start.
+
 ## Section mockups (2026-10-13)
 
 One section at a time can be polished in isolation:
@@ -1505,3 +2407,65 @@ those before continuing. Resume from here.
     (`animation-timeline: view()`). Don't pause or override them.
   - The site CSS targets `[data-r~="stat-row"] > div`, so new index cells that
     are `<a>` need their own container-query rules.
+
+### Chrona has its own page (new site)
+Chrona moved off the Decision desk page to `pages/chrona.py`, and up from "More work" to a band of the landing. Screens come from the product's own
+(private) repository: the store screens and the single pieces of the landing page, copied into `worlds/screens/chrona-*.png` and `next/shots/chrona/`. Words come from its
+public landing page; strategy, research and team notes stay out. The 60% and 40% figures are targets and say so. The render is one phone on a block in late sun:
+a version with three phones on steps was dropped in review ("looks weird compared to the existing other apps"), so every app keeps one screen and one simple place to stand.
+Role is "Co-founder" everywhere (owner, 2026-12-30). One circle in the mockup carries a partner's name, so the site's screens say "Studio"; they were shot from the mockup with that word swapped at capture.
+
+## Genki Sushi shows all four modules (new site)
+
+The Genki part of About takes the full width with three pictures, all drawn by `tools/genki.py`: the queue display and queue manager, the kiosk with its ticket, and
+the guest's phone. Denny asked for a new reading of the UI (as with MATA2), not a copy of the 2016 screens with their old status bar. What each module does is kept
+from the original design file, which stays in Denny's Drive; the numbers and times agree across all the screens.
+
+### Calendars of Genki Sushi and MATA2
+
+Both had the same row of four day boxes. Each now has a calendar made from its own world: Genki's month is a sushi belt (a plate is a day with tables left) with
+busy hours as bars; MATA2 picks the day on a strip of film and lays the showings on the evening, each as long as the film. References from ui-catalogue, looked at
+for the idea of building a calendar from an object and for showing a state on each day: Minimalist Machined Metal Perpetual Calendar by Ras Maus
+(https://x.com/RasmusNielsen/status/2025671278196138151), Interactive Date Picker Stamp by Solutionb (https://x.com/SolutionB2u/status/2099695046178083303),
+Interactive Monthly Moments Calendar by Aleks (https://x.com/aleksliving/status/2094603807615258784), Strain App Calendar by Dominik Tyka
+(https://x.com/tyka_dominik/status/2125900361022230637), and the table booking screen of Swiggy.
+
+Denny then chose a second option for MATA2, and it is the one on the site: the countdown circle at the start of a reel, read as a clock face from noon to
+midnight, one ring per cinema and one arc per showing. The film strip can still be drawn with `tools/mata2.py FONT_DIR strip`.
+
+The circle was then drawn in full (owner: polished, with detailed illustrations): the sky turns with the hours, the moon of the film's poster is the middle, the
+night train on its track is the time now, and each cinema has a small front. Looked at in open-ui: Apple Watch Solar Dial (1626494941), Moonlitt (1960639940),
+Sunlitt (1739347842). Nothing was copied.
+
+### Summarecon Malls redrawn
+
+`tools/summarecon.py` draws a new reading of the rewards app: a home screen with a membership card (owner: a card, not points on a receipt), the camera on a shop
+receipt, and the receipts sent as a timeline. The drawn mall front, bakery and table of the first version are gone, photos took their place; the shops and the member are made up; the logo is the
+site's copy. Looked at in ui-catalogue: Klarna, Grab, sweetgreen, Swiggy, Instacart and PayPal screens (each belongs to its company). In open-ui: Study Snacks shop
+(1955065080), Swiggy gourmet header (1008909684), Apple App Clips scan (1505364367).
+
+### Each redrawn app has its own shapes
+
+Owner (2026-12-30): the buttons, corners and elements of the redrawn apps were too much alike; Genki Sushi stays as it is.
+
+- *MATA2* keeps the buttons of the real app (owner): a slim sand pill with a small label in capitals, and small square time chips in sand and grey. The cast is
+  initials in circles (owner; drawn portraits were tried and dropped). The paid ticket carries the Night Train poster.
+- *Summarecon Malls* has corners of 12, a tab bar fixed to the edge with a raised square camera button, and a slide to send in place of a button. The slide
+  is a common payment pattern; its open-ui entries are CRED (1955483596) and Swiggy (1871810625).
+- *Foodhall* has corners of 4, square add buttons and a dark green bar that fills the bottom of the screen.
+
+Owner, same day: Foodhall "looks bad", use real photos, polish everything; Summarecon should look "like a real shipped app". Both were redrawn from the start after
+looking at shipped apps in ui-catalogue (Instacart, Uber Eats, DoorDash, Swiggy, sweetgreen for the shop; 7-Eleven, Klarna, PayPal, Nike, Cash App, Gojek for the
+rewards; each screen belongs to its company). What was taken from them: screens drawn at true phone size and then scaled, white ground with one brand colour,
+products cut out onto one quiet ground, real photos, five plain tabs. The photos are from Unsplash under its free licence; their addresses are in the two scripts.
+
+## The new site is live (2026-12-30)
+
+Owner: "Let's ship it". `design/next/tools/golive.py` copies `design/next/site/` to the root of the repo: ten pages, `img/`, `js/`, `stageshow/`. The old
+`index.html` and `assets/` are removed; they are in git history (commit `0ab4804`) and their sources stay in `design/`.
+
+- Logos and the portrait the new build takes from the old site moved to `design/next/shots/from-old-site/`.
+- Easter eggs: owner, "must go sadly, I'll build it another day". They were in the old page only: ten taps on the profile card (`build_hifi.py`), the
+  terminal with the rabbit (`design/sections/egg-matrix.html`), the crab at the footer (`build_hifi.py`). The sources are kept to build from.
+- Old section links that are pages now go to them: `#ai`, `#board`, `#background`, `#lab-ui` (`OLD_LINKS` in `build.py`).
+- Shared links show `img/share.jpg`, 1200 by 630, taken from the landing by `tools/share.js`.

@@ -1,0 +1,662 @@
+{
+ "door": {
+  "file": "img/door.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "linkaja": {
+  "file": "img/linkaja.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "komunal": {
+  "file": "img/komunal.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "kitchen": {
+  "file": "img/kitchen.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "crew": {
+  "file": "img/crew.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "wall": {
+  "file": "img/wall.jpg",
+  "w": 1800,
+  "h": 1241
+ },
+ "d-amber": {
+  "file": "img/d-amber.jpg",
+  "w": 1210,
+  "h": 700
+ },
+ "d-share": {
+  "file": "img/d-share.jpg",
+  "w": 870,
+  "h": 600
+ },
+ "d-blood": {
+  "file": "img/d-blood.jpg",
+  "w": 900,
+  "h": 1359
+ },
+ "d-blood-stop": {
+  "file": "img/d-blood-stop.jpg",
+  "w": 900,
+  "h": 1359
+ },
+ "d-fire2": {
+  "file": "img/d-fire2.webp",
+  "w": 2420,
+  "h": 1668
+ },
+ "d-fire3": {
+  "file": "img/d-fire3.webp",
+  "w": 2420,
+  "h": 1668
+ },
+ "d-fire4": {
+  "file": "img/d-fire4.webp",
+  "w": 2420,
+  "h": 1668
+ },
+ "d-badge": {
+  "file": "img/d-badge.webp",
+  "w": 2480,
+  "h": 1668
+ },
+ "d-ways": {
+  "file": "img/d-ways.webp",
+  "w": 2480,
+  "h": 1668
+ },
+ "s-medic": {
+  "file": "img/s-medic.jpg",
+  "w": 1820,
+  "h": 1254
+ },
+ "s-suit": {
+  "file": "img/s-suit.jpg",
+  "w": 1820,
+  "h": 1254
+ },
+ "d-fire1": {
+  "file": "img/d-fire1.webp",
+  "w": 2420,
+  "h": 1668
+ },
+ "d-finger": {
+  "file": "img/d-finger.webp",
+  "w": 2480,
+  "h": 1668
+ },
+ "w-arm": {
+  "file": "img/w-arm.webp",
+  "w": 3746,
+  "h": 1800
+ },
+ "w-time": {
+  "file": "img/w-time.webp",
+  "w": 2480,
+  "h": 1088
+ },
+ "w-body": {
+  "file": "img/w-body.webp",
+  "w": 2480,
+  "h": 1088
+ },
+ "w-outside": {
+  "file": "img/w-outside.webp",
+  "w": 2480,
+  "h": 1088
+ },
+ "w-job": {
+  "file": "img/w-job.webp",
+  "w": 2480,
+  "h": 1088
+ },
+ "w-back": {
+  "file": "img/w-back.webp",
+  "w": 2480,
+  "h": 1088
+ },
+ "d-talk": {
+  "file": "img/d-talk.webp",
+  "w": 2420,
+  "h": 1668
+ },
+ "d-talk-count": {
+  "file": "img/d-talk-count.webp",
+  "w": 720,
+  "h": 2240
+ },
+ "band-linkaja": {
+  "file": "img/band-linkaja.jpg",
+  "w": 2880,
+  "h": 960
+ },
+ "band-komunal": {
+  "file": "img/band-komunal.jpg",
+  "w": 2880,
+  "h": 960
+ },
+ "band-kitchen": {
+  "file": "img/band-kitchen.jpg",
+  "w": 2880,
+  "h": 960
+ },
+ "band-crew": {
+  "file": "img/band-crew.jpg",
+  "w": 2880,
+  "h": 960
+ },
+ "door-glass": {
+  "file": "img/door-glass.jpg",
+  "w": 960,
+  "h": 600
+ },
+ "b-s0": {
+  "file": "img/b-s0.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s1": {
+  "file": "img/b-s1.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s2": {
+  "file": "img/b-s2.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s3": {
+  "file": "img/b-s3.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s4": {
+  "file": "img/b-s4.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s5": {
+  "file": "img/b-s5.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s6": {
+  "file": "img/b-s6.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "b-s7": {
+  "file": "img/b-s7.webp",
+  "w": 2682,
+  "h": 1716
+ },
+ "d-yes": {
+  "file": "img/d-yes.webp",
+  "w": 2960,
+  "h": 2000
+ },
+ "la-pay1": {
+  "file": "img/la-pay1.webp",
+  "w": 1125,
+  "h": 2436
+ },
+ "la-pay2": {
+  "file": "img/la-pay2.webp",
+  "w": 1125,
+  "h": 2436
+ },
+ "la-pay3": {
+  "file": "img/la-pay3.webp",
+  "w": 1125,
+  "h": 2436
+ },
+ "la-pay4": {
+  "file": "img/la-pay4.webp",
+  "w": 1125,
+  "h": 2436
+ },
+ "la-icons": {
+  "file": "img/la-icons.webp",
+  "w": 1780,
+  "h": 1692
+ },
+ "la-home": {
+  "file": "img/la-home.webp",
+  "w": 1236,
+  "h": 2745
+ },
+ "la-before": {
+  "file": "img/la-before.webp",
+  "w": 619,
+  "h": 1375
+ },
+ "dl-table": {
+  "file": "img/dl-table.webp",
+  "w": 2048,
+  "h": 1536
+ },
+ "dl-captain": {
+  "file": "img/dl-captain.webp",
+  "w": 2048,
+  "h": 1536
+ },
+ "dl-office": {
+  "file": "img/dl-office.webp",
+  "w": 2880,
+  "h": 1840
+ },
+ "dl-cms": {
+  "file": "img/dl-cms.webp",
+  "w": 2880,
+  "h": 1800
+ },
+ "dl-net1": {
+  "file": "img/dl-net1.webp",
+  "w": 603,
+  "h": 459
+ },
+ "dl-net2": {
+  "file": "img/dl-net2.webp",
+  "w": 603,
+  "h": 459
+ },
+ "dl-net3": {
+  "file": "img/dl-net3.webp",
+  "w": 603,
+  "h": 459
+ },
+ "dl-net4": {
+  "file": "img/dl-net4.webp",
+  "w": 603,
+  "h": 459
+ },
+ "ro-plan": {
+  "file": "img/ro-plan.webp",
+  "w": 1820,
+  "h": 1206
+ },
+ "ro-plan-m": {
+  "file": "img/ro-plan-m.webp",
+  "w": 780,
+  "h": 1688
+ },
+ "ro-insight": {
+  "file": "img/ro-insight.webp",
+  "w": 1820,
+  "h": 872
+ },
+ "ro-live": {
+  "file": "img/ro-live.webp",
+  "w": 1820,
+  "h": 1206
+ },
+ "ro-voice": {
+  "file": "img/ro-voice.webp",
+  "w": 1820,
+  "h": 1403
+ },
+ "ro-voice-back": {
+  "file": "img/ro-voice-back.webp",
+  "w": 1820,
+  "h": 594
+ },
+ "ro-dish": {
+  "file": "img/ro-dish.webp",
+  "w": 526,
+  "h": 1168
+ },
+ "ro-ask": {
+  "file": "img/ro-ask.webp",
+  "w": 526,
+  "h": 1157
+ },
+ "ro-order": {
+  "file": "img/ro-order.webp",
+  "w": 526,
+  "h": 1149
+ },
+ "ro-pass": {
+  "file": "img/ro-pass.webp",
+  "w": 2048,
+  "h": 1536
+ },
+ "ro-times": {
+  "file": "img/ro-times.webp",
+  "w": 2048,
+  "h": 1536
+ },
+ "ro-allergy": {
+  "file": "img/ro-allergy.webp",
+  "w": 2048,
+  "h": 1536
+ },
+ "ro-station": {
+  "file": "img/ro-station.webp",
+  "w": 2048,
+  "h": 1536
+ },
+ "ck-ready": {
+  "file": "img/ck-ready.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-status": {
+  "file": "img/ck-status.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-load": {
+  "file": "img/ck-load.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "me": {
+  "file": "img/me.webp",
+  "w": 208,
+  "h": 208
+ },
+ "lg-ismaya": {
+  "file": "img/lg-ismaya.webp",
+  "w": 266,
+  "h": 90
+ },
+ "lg-sogo": {
+  "file": "img/lg-sogo.webp",
+  "w": 257,
+  "h": 95
+ },
+ "lg-map": {
+  "file": "img/lg-map.webp",
+  "w": 260,
+  "h": 148
+ },
+ "lg-philips": {
+  "file": "img/lg-philips.webp",
+  "w": 245,
+  "h": 55
+ },
+ "lg-dana": {
+  "file": "img/lg-dana.webp",
+  "w": 267,
+  "h": 84
+ },
+ "lg-tokopedia": {
+  "file": "img/lg-tokopedia.webp",
+  "w": 251,
+  "h": 62
+ },
+ "lg-netflix": {
+  "file": "img/lg-netflix.webp",
+  "w": 215,
+  "h": 68
+ },
+ "lg-jasamarga": {
+  "file": "img/lg-jasamarga.webp",
+  "w": 200,
+  "h": 175
+ },
+ "lg-summarecon": {
+  "file": "img/lg-summarecon.webp",
+  "w": 262,
+  "h": 110
+ },
+ "lg-lafayette": {
+  "file": "img/lg-lafayette.webp",
+  "w": 259,
+  "h": 125
+ },
+ "lg-genki": {
+  "file": "img/lg-genki.webp",
+  "w": 184,
+  "h": 117
+ },
+ "dash": {
+  "file": "img/dash.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "lg-rainbow": {
+  "file": "img/lg-rainbow.svg",
+  "w": 956,
+  "h": 178
+ },
+ "desk": {
+  "file": "img/desk.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "cockpit": {
+  "file": "img/cockpit.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "band-dash": {
+  "file": "img/band-dash.jpg",
+  "w": 2880,
+  "h": 960
+ },
+ "kitchen-hero": {
+  "file": "img/kitchen-hero.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "dash-hero": {
+  "file": "img/dash-hero.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "desk-hero": {
+  "file": "img/desk-hero.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "cockpit-hero": {
+  "file": "img/cockpit-hero.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "ck-home": {
+  "file": "img/ck-home.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-dense": {
+  "file": "img/ck-dense.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-hard": {
+  "file": "img/ck-hard.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "ck-plan": {
+  "file": "img/ck-plan.webp",
+  "w": 1170,
+  "h": 2532
+ },
+ "rule-1": {
+  "file": "img/rule-1.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "rule-2": {
+  "file": "img/rule-2.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "rule-3": {
+  "file": "img/rule-3.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "rule-4": {
+  "file": "img/rule-4.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "door-clear": {
+  "file": "img/door-clear.jpg",
+  "w": 1920,
+  "h": 1200
+ },
+ "lab-face1": {
+  "file": "img/lab-face1.webp",
+  "w": 3200,
+  "h": 1920
+ },
+ "lab-face2": {
+  "file": "img/lab-face2.webp",
+  "w": 3200,
+  "h": 1920
+ },
+ "lab-brief": {
+  "file": "img/lab-brief.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "ch-replies": {
+  "file": "img/ch-replies.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-nlfield": {
+  "file": "img/ch-nlfield.webp",
+  "w": 1630,
+  "h": 341
+ },
+ "ch-nudge": {
+  "file": "img/ch-nudge.webp",
+  "w": 1440,
+  "h": 554
+ },
+ "ch-overlap": {
+  "file": "img/ch-overlap.webp",
+  "w": 1730,
+  "h": 841
+ },
+ "ch-birthday": {
+  "file": "img/ch-birthday.webp",
+  "w": 1520,
+  "h": 451
+ },
+ "ch-circlerow": {
+  "file": "img/ch-circlerow.webp",
+  "w": 1630,
+  "h": 321
+ },
+ "ch-planned": {
+  "file": "img/ch-planned.webp",
+  "w": 1490,
+  "h": 380
+ },
+ "lab-shoe": {
+  "file": "img/lab-shoe.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "band-cockpit": {
+  "file": "img/band-cockpit.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "ch-ask": {
+  "file": "img/ch-ask.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-today": {
+  "file": "img/ch-today.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-circle": {
+  "file": "img/ch-circle.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-invites": {
+  "file": "img/ch-invites.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-pulse": {
+  "file": "img/ch-pulse.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-week": {
+  "file": "img/ch-week.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-month": {
+  "file": "img/ch-month.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "ch-compose": {
+  "file": "img/ch-compose.webp",
+  "w": 1110,
+  "h": 2472
+ },
+ "chrona-hero": {
+  "file": "img/chrona-hero.jpg",
+  "w": 2400,
+  "h": 1500
+ },
+ "band-chrona-hero": {
+  "file": "img/band-chrona-hero.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "band-lab-brief": {
+  "file": "img/band-lab-brief.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "band-lab-shoe": {
+  "file": "img/band-lab-shoe.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "ap-genki": {
+  "file": "img/ap-genki.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-genki-guest": {
+  "file": "img/ap-genki-guest.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-genki-staff": {
+  "file": "img/ap-genki-staff.jpg",
+  "w": 3000,
+  "h": 1440
+ },
+ "ap-foodhall": {
+  "file": "img/ap-foodhall.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-summarecon": {
+  "file": "img/ap-summarecon.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-mata2": {
+  "file": "img/ap-mata2.jpg",
+  "w": 3000,
+  "h": 1680
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "bar-lens",
+  "private": true,
+  "description": "The glass lens that marks the current link in the bar, drawn with three.js. npm install --ignore-scripts, then npm run build.",
+  "scripts": { "build": "esbuild lens.js --bundle --minify --format=esm --target=es2020 --outfile=../site/js/lens.js" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.188.0" }
+}

@@ -1,0 +1,21 @@
+const fs = require('fs');
+const src = fs.readFileSync(__dirname + '/project/LiveGlass.dc.html', 'utf8');
+const logic = src.match(/data-dc-script[^>]*>([\s\S]*?)<\/script>/)[1];
+const body = src.match(/<x-dc>([\s\S]*?)<\/x-dc>/)[1];
+const props = JSON.parse(src.match(/data-props='([^']*)'/)[1]);
+class DCLogic { constructor() { this.props = {}; this.state = null; } setState(s) { this.state = Object.assign({}, this.state, s); } }
+global.window = { matchMedia: () => ({ matches: false }) };
+let raf = null; global.requestAnimationFrame = (f) => { raf = f; return 1; };
+const Component = new Function('DCLogic', logic + '; return Component;')(DCLogic);
+const c = new Component();
+const holes = [...new Set([...body.matchAll(/\{\{\s*([\w.$]+)\s*\}\}/g)].map(m => m[1]))];
+let v = c.renderVals();
+const missing = holes.filter(h => v[h] === undefined);
+console.log('holes', holes.length, 'missing', missing, 'props', Object.keys(props));
+console.log('night:', v.label, v.clip, v.bandLeft, v.pressed, v.blur, v.bandShow);
+v.flip(); v = c.renderVals();
+console.log('day:', v.label, v.clip, v.bandLeft, v.pressed, v.pageBg);
+v.flip(); v = c.renderVals(); console.log('back:', v.label);
+c.props = { blur: 8, flutes: false }; v = c.renderVals(); console.log('tweaks:', v.blur, v.bandShow);
+const set = {}; const el = { getBoundingClientRect: () => ({ left: 100, top: 50, width: 200 }), offsetWidth: 400, style: { setProperty: (k, x) => set[k] = x } };
+v.light({ currentTarget: { querySelectorAll: () => [el] }, clientX: 150, clientY: 80 }); raf(); console.log('light:', set);
