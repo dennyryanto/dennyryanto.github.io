@@ -2417,6 +2417,6 @@ Role is "Co-founder" everywhere (owner, 2026-12-30). One circle in the mockup ca
 
 ## Genki Sushi shows all four modules (new site)
 
-The Genki part of About takes the full width with two pictures: the kiosk with its ticket (`tools/genki.py`) and the queue display, queue manager and guest
-phones (`tools/genki_queue.py`). The second is drawn straight from the layers of the original Sketch file, which stays in Denny's Drive and is not in this repo;
-`tools/sketch_svg.py` turns its artboards into SVG. The changes made to the original screens are listed at the top of `genki_queue.py`.
+The Genki part of About takes the full width with three pictures, all drawn by `tools/genki.py`: the queue display and queue manager, the kiosk with its ticket, and
+the guest's phone. Denny asked for a new reading of the UI (as with MATA2), not a copy of the 2016 screens with their old status bar. What each module does is kept
+from the original design file, which stays in Denny's Drive; the numbers and times agree across all the screens.

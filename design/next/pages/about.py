@@ -19,14 +19,15 @@ OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue d
         "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, the showtimes at three cinemas, and a paid ticket")]
 
 
-MORE = {"ap-genki": ("ap-genki-queue", "A wall screen with the current and upcoming queue numbers, a tablet with the waiting parties sorted by table size, and three phones: booking a table, "
-                     "waiting in the queue and a table that is ready")}       # a second picture: the project takes the full width
+MORE = {"ap-genki": [("ap-genki-staff", "The queue display on a wall screen: A27 goes to table 12, two more numbers with their tables, and the next four. Beside it the queue manager on a tablet, with the waiting groups sorted by size"),
+                     ("ap-genki", "A tablet with a yellow screen that asks how many people, beside a thermal printer with a ticket for number A27 coming out"),
+                     ("ap-genki-guest", "Three phone screens for the guest: booking a table, waiting in line as A27, and the table that is ready")]}     # several pictures: the project takes the full width, its first picture too
 
 
 def earlier():
     pic = lambda k, alt: f'''<div class="shell photo"><div class="shot"><img src="{K.PICS[k]}" alt="{e(alt)}" loading="lazy" style="display: block; width: 100%; aspect-ratio: {K.SIZES[k][0]} / {K.SIZES[k][1]}"></div></div>'''
     cells = "\n".join(f'''<li class="see{" two" if k in MORE else ""}" style="--d: {i}">
-{pic(k, alt)}{pic(*MORE[k]) if k in MORE else ""}
+{"".join(pic(*m) for m in MORE.get(k, [(k, alt)]))}
 <p><strong>{e(name)}</strong><span>{e(line)}</span></p>
 </li>''' for i, (k, name, line, alt) in enumerate(OLD))
     return f'<div class="ew-wrap" style="{K.PAD}"><ul class="ew">{cells}</ul></div>'
@@ -78,7 +79,7 @@ SPEC = {
     "css": ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
            ".ew-wrap{padding-top:clamp(36px,4.4cqw,64px);padding-bottom:clamp(36px,4.4cqw,64px)}"
            ".ew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) 24px;margin:0;padding:0;list-style:none}"
-           ".ew .two{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}"
+           ".ew .two{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.ew .two>.shell{margin-top:24px}.ew .two>.shell:first-child{grid-column:1/-1;margin-top:0}"
            ".ew p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:24px;margin:18px 0 0;font-size:17px;line-height:1.42}"
            ".ew strong{font-size:19px;line-height:1.3;font-weight:600}.ew span{color:#B9B2A7}"
            # a picture here casts no shadow: the one the shells carry fell across the words under it
@@ -97,6 +98,6 @@ SPEC = {
            ".mk li{display:grid;place-items:center;aspect-ratio:16 / 9;border:1px solid rgba(255,255,255,.1);border-radius:12px}"
            ".mk img{display:block;width:auto;height:auto;max-width:58%;max-height:44%;object-fit:contain;filter:brightness(0) invert(1);opacity:.66}"
            "@container (max-width: 1000px){.cp{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.mk{grid-template-columns:repeat(4,minmax(0,1fr))}}"
-           "@container (max-width: 720px){.ew,.ew .two{grid-template-columns:minmax(0,1fr)}.ew .two{row-gap:16px}.ew .two p{margin-top:2px}.ew p{grid-template-columns:minmax(0,1fr);row-gap:6px}}"
+           "@container (max-width: 720px){.ew,.ew .two{grid-template-columns:minmax(0,1fr)}.ew .two>.shell{margin-top:16px}.ew p{grid-template-columns:minmax(0,1fr);row-gap:6px}}"
            "@container (max-width: 560px){.cp{grid-template-columns:minmax(0,1fr)}.mk{grid-template-columns:repeat(3,minmax(0,1fr))}}",
 }

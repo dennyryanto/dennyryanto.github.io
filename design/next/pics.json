@@ -509,11 +509,6 @@
   "w": 1240,
   "h": 744
  },
- "ap-genki": {
-  "file": "img/ap-genki.jpg",
-  "w": 3000,
-  "h": 1680
- },
  "ap-foodhall": {
   "file": "img/ap-foodhall.jpg",
   "w": 3000,
@@ -639,11 +634,6 @@
   "w": 3600,
   "h": 1200
  },
- "ap-genki-queue": {
-  "file": "img/ap-genki-queue.jpg",
-  "w": 3000,
-  "h": 1680
- },
  "band-lab-brief": {
   "file": "img/band-lab-brief.jpg",
   "w": 3600,
@@ -653,5 +643,20 @@
   "file": "img/band-lab-shoe.jpg",
   "w": 3600,
   "h": 1200
+ },
+ "ap-genki": {
+  "file": "img/ap-genki.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-genki-guest": {
+  "file": "img/ap-genki-guest.jpg",
+  "w": 3000,
+  "h": 1680
+ },
+ "ap-genki-staff": {
+  "file": "img/ap-genki-staff.jpg",
+  "w": 3000,
+  "h": 1440
  }
 }
