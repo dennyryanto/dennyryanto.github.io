@@ -35,6 +35,34 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&amp;display=swap">')
 
 
+# moving between the site's pages: the browser cross-fades the two pages where it can (a view transition), the name and the
+# buttons of the bar hold still through it, and the bar's own start-up is kept for a first load or a refresh. Every page then
+# starts the same way: its picture comes into focus, its headline comes out of a blur, the rest follows
+ARRIVE = """<script>try { var n = performance.getEntriesByType('navigation')[0]; if (sessionStorage.getItem('in') && n && n.type !== 'reload') document.documentElement.classList.add('came'); sessionStorage.setItem('in', '1'); } catch (e) {}</script>
+<style>
+@view-transition{navigation:auto}
+.bar-name{view-transition-name:bar-name}.bar-right{view-transition-name:bar-right}
+::view-transition-old(root){animation:vt-out .28s ease both}::view-transition-new(root){animation:vt-in .5s ease .08s both}
+::view-transition-group(bar-name),::view-transition-group(bar-right){animation-duration:.4s}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+html.came .bar > .bar-name,html.came .bar > .bar-right{animation:none}
+html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation-delay:calc(.25s + var(--k,0) * 50ms)}
+@media (prefers-reduced-motion: no-preference){
+.hero .stage .pic{animation:in-pic 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero .hero-shade{animation:in-fade 1.2s ease both}
+.hero .hero-kicker{animation:in-rise .8s cubic-bezier(.2,.7,.2,1) .2s both}
+.hero h1{animation:in-focus 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.hero :is(.facts,.hp-facts){animation:in-rise .9s cubic-bezier(.2,.7,.2,1) .55s both}
+.lead-in{animation:in-rise .9s cubic-bezier(.2,.7,.2,1) .7s both}
+}
+@media (prefers-reduced-motion: reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}}
+@keyframes in-pic{from{opacity:0;filter:blur(18px);scale:1.06}to{opacity:1;filter:blur(0);scale:1}}
+@keyframes in-fade{from{opacity:0}}
+@keyframes in-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes in-focus{from{opacity:0;filter:blur(16px);translate:0 14px}to{opacity:1;filter:blur(0);translate:0 0}}
+</style>"""
+
+
 def script():
     """the pointer and scroll numbers the glass and the door read, and the two small behaviours of a project page: parts come
     into view once (for drawings that build), and a screen opens larger when it is tapped"""
@@ -63,6 +91,7 @@ def head(title, desc, style, path, pic="img/door.jpg"):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 {FONT}
 {style}
+{ARRIVE}
 </head>
 <body>
 '''

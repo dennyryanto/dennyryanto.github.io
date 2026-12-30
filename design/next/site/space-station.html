@@ -656,7 +656,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 .yr-role{margin:4px 0 0;font-size:16.5px;line-height:1.35}
 .yr-line{margin:4px 0 0;font-size:15.5px;line-height:1.4;color:#CFC7BB}
 .yr-track{position:relative;height:44px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,rgba(0,0,0,0) 1px var(--step))}
-.yr-track i{position:absolute;left:var(--a);width:var(--w);top:10px;height:24px;border-radius:6px;background:#F1E9DD;transform-origin:0 50%}
+.yr-track i{position:absolute;left:var(--a);width:var(--w);top:16px;height:12px;border-radius:6px;background:#F1E9DD;transform-origin:0 50%}
 .yr-track i.open{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#F1E9DD 70%,rgba(241,233,221,.35))}
 .yr-track span{position:absolute;left:calc(var(--a) + var(--w) + 10px);top:11px;font-size:14px;line-height:22px;white-space:nowrap;color:#CFC7BB}
 .yr li.late .yr-track span{left:auto;right:calc(100% - var(--a) + 10px)}
@@ -831,6 +831,29 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 .fig-in{padding:20px 16px}
 .demo-plate{border-radius:0;margin:0 calc(0px - clamp(20px,6.7cqw,96px))}
 }
+</style>
+<script>try { var n = performance.getEntriesByType('navigation')[0]; if (sessionStorage.getItem('in') && n && n.type !== 'reload') document.documentElement.classList.add('came'); sessionStorage.setItem('in', '1'); } catch (e) {}</script>
+<style>
+@view-transition{navigation:auto}
+.bar-name{view-transition-name:bar-name}.bar-right{view-transition-name:bar-right}
+::view-transition-old(root){animation:vt-out .28s ease both}::view-transition-new(root){animation:vt-in .5s ease .08s both}
+::view-transition-group(bar-name),::view-transition-group(bar-right){animation-duration:.4s}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+html.came .bar > .bar-name,html.came .bar > .bar-right{animation:none}
+html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation-delay:calc(.25s + var(--k,0) * 50ms)}
+@media (prefers-reduced-motion: no-preference){
+.hero .stage .pic{animation:in-pic 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero .hero-shade{animation:in-fade 1.2s ease both}
+.hero .hero-kicker{animation:in-rise .8s cubic-bezier(.2,.7,.2,1) .2s both}
+.hero h1{animation:in-focus 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.hero :is(.facts,.hp-facts){animation:in-rise .9s cubic-bezier(.2,.7,.2,1) .55s both}
+.lead-in{animation:in-rise .9s cubic-bezier(.2,.7,.2,1) .7s both}
+}
+@media (prefers-reduced-motion: reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}}
+@keyframes in-pic{from{opacity:0;filter:blur(18px);scale:1.06}to{opacity:1;filter:blur(0);scale:1}}
+@keyframes in-fade{from{opacity:0}}
+@keyframes in-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes in-focus{from{opacity:0;filter:blur(16px);translate:0 14px}to{opacity:1;filter:blur(0);translate:0 0}}
 </style>
 </head>
 <body>

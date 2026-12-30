@@ -1547,6 +1547,14 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     the dock of a project page always faded its last 40px, which cut the last link even when nothing scrolled: the fade
     is now only there while there is more to scroll to (the script sets `.more`), and the dock is placed again once the
     fonts have loaded.
+  - *Moving between pages, and a batch of comments (2026-12-30, owner).* Pages cross-fade where the browser has
+    cross-document view transitions (`ARRIVE` in `build.py`); the bar's name and buttons hold still through it, and the
+    bar's own start-up is kept for a first load or a refresh (`html.came` marks an arrival from inside the site). Every
+    project page and About now starts like the landing: picture into focus, headline out of a blur, facts and summary
+    rise after. On a phone the door's letters are plain light metal and the picture no longer drifts, since the picture
+    inside the letters read as letters cut in pieces. "About me" moved from under the years chart to a button under the
+    opening paragraph. About page: thinner bars on the timeline, no drop shadow on the earlier-work pictures (it fell on
+    the words under them), and the twelve brands build in one by one, then a slow wave of light passes over them.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

@@ -687,7 +687,7 @@ CSS = f"""
 .yr-role{{margin:4px 0 0;font-size:16.5px;line-height:1.35}}
 .yr-line{{margin:4px 0 0;font-size:15.5px;line-height:1.4;color:{SOFT}}}
 .yr-track{{position:relative;height:44px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,rgba(0,0,0,0) 1px var(--step))}}
-.yr-track i{{position:absolute;left:var(--a);width:var(--w);top:10px;height:24px;border-radius:6px;background:#F1E9DD;transform-origin:0 50%}}
+.yr-track i{{position:absolute;left:var(--a);width:var(--w);top:16px;height:12px;border-radius:6px;background:#F1E9DD;transform-origin:0 50%}}
 .yr-track i.open{{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#F1E9DD 70%,rgba(241,233,221,.35))}}
 .yr-track span{{position:absolute;left:calc(var(--a) + var(--w) + 10px);top:11px;font-size:14px;line-height:22px;white-space:nowrap;color:{SOFT}}}
 .yr li.late .yr-track span{{left:auto;right:calc(100% - var(--a) + 10px)}}

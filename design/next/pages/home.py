@@ -74,9 +74,9 @@ def card(glass=""):
 
 def career(K, body, glass=""):
     """the paragraph that sums up fifteen years with the profile card beside it, then the years as one line; every bar opens its page"""
-    strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}<p><a href="about.html">About me{K.icon("go")}</a></p></div>'
+    strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}</div>'
     a = body.index('<div id="about"'); p = body.index("<p", a); z = body.index("</p>", a) + len("</p>")
-    return body[:p] + '<div class="home-top">' + body[p:z] + card(glass) + "</div>\n" + strip + body[z:]
+    return body[:p] + '<div class="home-top"><div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:]
 
 
 SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cmask id='m'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 "
@@ -139,7 +139,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".door:not(.plain) .stage{background:#0D0D0D !important}"
        ".door:not(.plain) .stage .pic{inset:var(--T) auto auto 0 !important;height:var(--P) !important;object-position:95% 0 !important;"
        "-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 7%,#000 80%,rgba(0,0,0,0));mask-image:linear-gradient(rgba(0,0,0,0),#000 7%,#000 80%,rgba(0,0,0,0))}"
-       ".door:not(.plain) .glass-wall{top:calc(var(--H)*.52) !important}.glass-wall .door-say{max-width:none !important}.glass-h{font-size:min(44px,10.6cqw) !important}}"
+       ".door:not(.plain) .glass-wall{top:calc(var(--H)*.52) !important}.glass-wall .door-say{max-width:none !important}.door:not(.plain) .stage .pic{translate:none !important}.glass-h{background-image:linear-gradient(180deg,#EFEAE2,#B4AFA8) !important;background-size:auto !important;background-position:0 0 !important}.glass-h{font-size:min(44px,10.6cqw) !important}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
-       ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
-       ".home-years p a:hover{color:#F4EEE4}")
+       ".home-more{margin:clamp(24px,2.6cqw,36px) 0 0;font-size:17px;line-height:1}.home-more a{box-sizing:border-box;height:48px;padding:0 20px 0 22px;border:1px solid rgba(255,255,255,.3);border-radius:24px;transition:background .2s ease,color .2s ease;display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
+       ".home-more a:hover{background:#F1E9DD;color:#141312 !important}")

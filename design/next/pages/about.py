@@ -46,7 +46,7 @@ MARKS = [("lg-ismaya", "Ismaya Group"), ("lg-sogo", "SOGO"), ("lg-map", "MAP"), 
 
 
 def marks():
-    return '<ul class="mk">' + "".join(f'<li><img src="{K.PICS[k]}" alt="{e(n)}" loading="lazy" width="{K.SIZES[k][0]}" height="{K.SIZES[k][1]}"></li>' for k, n in MARKS) + "</ul>"
+    return '<ul class="mk">' + "".join(f'<li style="--d: {i}"><img src="{K.PICS[k]}" alt="{e(n)}" loading="lazy" width="{K.SIZES[k][0]}" height="{K.SIZES[k][1]}"></li>' for i, (k, n) in enumerate(MARKS)) + "</ul>"
 
 
 SPEC = {
@@ -75,6 +75,13 @@ SPEC = {
            ".ew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) 24px;margin:0;padding:0;list-style:none}"
            ".ew p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:24px;margin:18px 0 0;font-size:17px;line-height:1.42}"
            ".ew strong{font-size:19px;line-height:1.3;font-weight:600}.ew span{color:#B9B2A7}"
+           # a picture here casts no shadow: the one the shells carry fell across the words under it
+           ".ew .shell.photo{box-shadow:0 0 0 1px rgba(255,255,255,.12) !important}.ew .shell.photo::before,.ew .shell.photo::after{box-shadow:none !important}.ew p{position:relative;z-index:1}"
+           # the brands build in one by one when they come into view, then a slow wave of light keeps passing over them
+           "@media (prefers-reduced-motion: no-preference){html.js .see:not(.in) .mk li{opacity:0;transform:translateY(14px) scale(.96)}}html.js .see .mk li{transition:opacity .5s ease calc(var(--d) * 60ms + 100ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--d) * 60ms + 100ms),border-color .2s ease}"
+           "@media (prefers-reduced-motion: no-preference){html.js .see.in .mk img{animation:mk-wave 7.2s ease-in-out calc(var(--d) * .45s + 1.4s) infinite}}"
+           "@keyframes mk-wave{0%,22%,100%{opacity:.66;scale:1}9%{opacity:1;scale:1.06}}"
+           ".mk li:hover{border-color:rgba(255,255,255,.34)}.mk li:hover img{opacity:1;animation-play-state:paused}"
            ".cp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}"
            ".cp-h{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:18px;line-height:1.3}.cp-h strong{font-weight:600}.cp-h .ic{color:#B9B2A7}"
            ".cp ul{margin:0;padding:0;list-style:none}.cp ul li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16.5px;line-height:1.35;color:#D9D2C7}"
