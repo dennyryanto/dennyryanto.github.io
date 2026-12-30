@@ -1,11 +1,11 @@
-"""MATA2, the cinema app, redrawn for the About page as three phones that read in order: the film (scrolled a little, so its details show), its showtimes, the paid ticket. The day is picked on a strip of film and
-the showings lie on the evening, each as long as the film, so the end is visible too.
+"""MATA2, the cinema app, redrawn for the About page as three phones that read in order: the film (scrolled a little, so its details show), its showtimes, the paid ticket. The day and its showings are the
+countdown circle at the start of a reel, read as a clock from noon to midnight: one ring per cinema, one arc per showing, as long as the film.
 It replaces a soft 924 pixel picture of eight screens. Kept from those screens: the dark ground and the sand colour, the votes
 (97), Anggrek XXI and its hearts, seats E17 and E18, the sums of the ticket. The film, its synopsis and its cast are made up and its poster is painted by poster.py,
 because the old picture showed real film posters and faces.
 
     python3 tools/mata2.py FONT_DIR      # the "files" folder of @fontsource/montserrat; writes shots/mata2.jpg, then: python3 pics.py
-    A second word, leader, draws the other calendar (option B) into shots/mata2-leader.jpg"""
+    A second word, strip, draws the calendar that was not chosen (days on a strip of film) into shots/mata2-strip.jpg"""
 import base64, math, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent.parent
 b64 = lambda p: base64.b64encode(pathlib.Path(p).read_bytes()).decode()
@@ -60,7 +60,7 @@ LEADER = f"""<style>.ld{{position:absolute;left:10px;top:104px;overflow:visible;
 .cn{{position:absolute;left:20px;right:20px;top:421px}}.cn p{{display:flex;align-items:center;gap:11px;height:50px;font-size:15px;font-weight:600;border-top:1px solid #2C2C30}}.cn p:first-child{{border:0}}.cn svg{{flex:none}}.cn b{{margin-left:auto;font-size:15px;font-weight:700;color:#F1EADF}}.cn p.on b{{padding:0 11px;border-radius:15px;line-height:30px;background:{SAND};color:#1B1510}}
 </style><p class="dn" style="left:22px"><small>Fri</small>14</p><p class="dn" style="right:22px"><small>Sun</small>16</p>{leader()}
 <div class="cn">{"".join(f'<p class="{"on" if n == 0 else ""}">{ring(n)}{name}<b>{t[3] + " to 22:57" if n == 0 else t[3]}</b></p>' for n, (name, _, t) in enumerate(HALLS))}</div>"""
-OPTION = sys.argv[2] if len(sys.argv) > 2 else "strip"; SCHEDULE = LEADER if OPTION == "leader" else STRIP
+OPTION = sys.argv[2] if len(sys.argv) > 2 else "leader"; SCHEDULE = LEADER if OPTION == "leader" else STRIP
 page = f"""<!doctype html><meta charset="utf-8"><style>{fonts}
 *,*::before,*::after{{box-sizing:border-box;margin:0;padding:0}}body{{width:1500px;height:840px;overflow:hidden;position:relative;font-family:M;color:#fff;background:linear-gradient(180deg,#ebebeb 0,#e3e3e3 35%,#c6c6c6 88%,#cdcdcd)}}
 .ci{{position:absolute;left:-157px;top:167px;width:826px;height:826px;border-radius:50%;background:linear-gradient(170deg,#c4c4c4,#dcdcdc 45%,#f6f6f6 85%);box-shadow:0 10px 40px rgba(0,0,0,.12)}}
@@ -94,5 +94,5 @@ section p{{position:relative;height:42px;margin-top:8px;border-radius:12px;backg
 <div class="bt">My tickets</div><i class="hm"></i></div></div>"""
 with tempfile.TemporaryDirectory() as d:
     f = pathlib.Path(d) / "g.html"; f.write_text(page)
-    js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:840},deviceScaleFactor:2});await p.goto('file://" + str(f) + "');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:'" + str(HERE / (f"shots/mata2-{OPTION}.jpg" if OPTION != "strip" else "shots/mata2.jpg")) + "',quality:88,type:'jpeg'});await b.close()})()"
+    js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:840},deviceScaleFactor:2});await p.goto('file://" + str(f) + "');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:'" + str(HERE / (f"shots/mata2-{OPTION}.jpg" if OPTION != "leader" else "shots/mata2.jpg")) + "',quality:88,type:'jpeg'});await b.close()})()"
     subprocess.run(["node", "-e", js], check=True)

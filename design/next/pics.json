@@ -649,13 +649,13 @@
   "w": 3000,
   "h": 1440
  },
- "ap-mata2": {
-  "file": "img/ap-mata2.jpg",
+ "ap-summarecon": {
+  "file": "img/ap-summarecon.jpg",
   "w": 3000,
   "h": 1680
  },
- "ap-summarecon": {
-  "file": "img/ap-summarecon.jpg",
+ "ap-mata2": {
+  "file": "img/ap-mata2.jpg",
   "w": 3000,
   "h": 1680
  }
