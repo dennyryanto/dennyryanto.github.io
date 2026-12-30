@@ -39,7 +39,7 @@ CERTS = ["AI-Native SDLC Playbook", "Claude Code 101", "AI Fluency: Framework an
 
 
 def seal(i):
-    """the live site's seal, in this site's pale metal and not in gold: a scalloped disc with a tick cut out of it, five layers thick, turning on its axis"""
+    """the live site's gold seal (the owner asked for the gold back): a scalloped disc with a tick cut out of it, five layers thick, turning on its axis"""
     edge = "".join(f'<i class="gs-edge" style="--z: {z}px"></i>' for z in (-1, 0, 1))
     return f'<span class="gold-seal" aria-hidden="true" style="--spin-delay: {-.45 * i:.2f}s"><i class="gs-back"></i>{edge}<i class="gs-front"></i></span>'
 
@@ -83,9 +83,9 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".gold-seal{display:inline-block;flex:none;position:relative;width:18px;height:18px;transform-style:preserve-3d}"
        f".gold-seal > i{{position:absolute;inset:0;-webkit-mask:url(\"{SEAL}\") center / contain no-repeat;mask:url(\"{SEAL}\") center / contain no-repeat;"
        "-webkit-backface-visibility:hidden;backface-visibility:hidden}"
-       ".gold-seal > .gs-front,.gold-seal > .gs-back{background:linear-gradient(115deg,#BDB3A4 0%,#D8CFC1 38%,#F1E9DD 45%,#FFFFFF 50%,#F1E9DD 55%,#D8CFC1 62%,#BDB3A4 100%) 50% 0 / 320% 100%}"
+       ".gold-seal > .gs-front,.gold-seal > .gs-back{background:linear-gradient(115deg,#D6A12B 0%,#E8B84A 38%,#F7DC8A 45%,#FFF6D4 50%,#F7DC8A 55%,#E8B84A 62%,#D6A12B 100%) 50% 0 / 320% 100%}"
        ".gold-seal > .gs-front{transform:translateZ(2px)}.gold-seal > .gs-back{transform:translateZ(-2px) rotateY(180deg)}"
-       ".gold-seal > .gs-edge{background:#857D71;transform:translateZ(var(--z));-webkit-backface-visibility:visible;backface-visibility:visible}"
+       ".gold-seal > .gs-edge{background:#A9781C;transform:translateZ(var(--z));-webkit-backface-visibility:visible;backface-visibility:visible}"
        "@media (prefers-reduced-motion: no-preference){"
        ".gold-seal{animation:gold-spin 5.6s cubic-bezier(.45,0,.2,1) var(--spin-delay,0s) infinite}"
        ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"

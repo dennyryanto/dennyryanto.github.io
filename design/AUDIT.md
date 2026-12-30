@@ -1455,7 +1455,8 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   columns). `card()` in `pages/home.py`: portrait, name, "Product design leader, Jakarta", Experience, Now, Board, and
   Certified with the live site's seals, which turn one after another and stop with reduced motion. Styling is this
   site's: a plate of the same smoked glass as the bar and the facts panel (`glass("night")`, light under the pointer),
-  16 px corners, Mona Sans, and the seals in pale metal instead of gold, since the site has no accent. Left out: the
+  16 px corners and Mona Sans. The seals are gold, as on the live site: pale metal was tried and the owner asked for the
+  gold back, so it is the one colour in the site's own chrome. Left out: the
   three tags (the hero's line says the same) and the card's easter egg, whose text counts three eggs that this site does
   not have. Below 980 px the card goes under the paragraph. About is unchanged. *Checked:* no sideways scroll or console
   error at 1440, 820 and 390; the seals run nine animations and none with reduced motion. Chromium only.
