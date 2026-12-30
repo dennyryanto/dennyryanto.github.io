@@ -12,9 +12,9 @@ YEARS = K.fig("Jul 2011 to now",
 OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue display, manager and mobile reservations for peak-hour demand.",
         "A tablet with a yellow screen that asks for the number of customers, beside a thermal printer with a queue ticket coming out"),
        ("ap-foodhall", "Foodhall", "Self-service grocery: customer app, kiosk, runner and pickup modules for checkout without queues.",
-        "An upright self-checkout kiosk with avocados, peppers and broccoli in the basket and the total to pay. A phone on its left shows the shop, and a phone on its right shows the order being prepared"),
+        "An upright self-checkout kiosk with avocados, peppers and broccoli in the basket and the total to pay. A phone on its left shows the shop with photos of fresh food, and a phone on its right shows the order being prepared, with its pick up number"),
        ("ap-summarecon", "Summarecon Malls", "A receipt-to-points rewards app, removing on-site queues and adding spend insights for the malls.",
-        "Three phone screens of a mall rewards app: the home screen with a membership card, points, stamps and an offer from a bakery, a shop receipt read by the camera, and a timeline of the receipts sent"),
+        "Three phone screens of a mall rewards app: the home screen with a membership card, points, stamps and an offer from a bakery, a shop receipt read by the camera, and the list of receipts sent with the points for each"),
        ("ap-mata2", "MATA2", "Cinema schedules, reviews and ticketing in one app, praised by local tech press.",
         "Three dark phone screens of a cinema app: a film page scrolled to its run time, synopsis and cast, the showtimes of three cinemas as rings on a clock, like the countdown circle at the start of a film, with the sky turning from day to night and a small train at the time now, and a paid ticket with the film's poster")]
 

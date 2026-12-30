@@ -1608,7 +1608,7 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     cards, so the bar marks Lab while they are on screen. More work has no link of its own and marks Work.
   - *Genki Sushi and Foodhall in drawn shells (2026-12-30, owner).* The Genki screen sits on a tablet and its ticket comes out of
     a thermal printer (`next/tools/genki.py`). Foodhall is a redesigned self-checkout in a kiosk shell with the order on a phone
-    (`next/tools/foodhall.py`); the kiosk layout is new, the products are plain drawings without brands, and the total adds up.
+    (`next/tools/foodhall.py`); the kiosk layout is new, the products show no brands, and the total adds up.
   - *Descriptions in More work are dimmer than the names (2026-12-30, owner).* `#ABA499`; they brighten while the row is hovered.
   - *The Foodhall kiosk stands upright (2026-12-30, owner: "the kiosk should have a vertical screen").* It reads left to right:
     shop on the phone, pay at the kiosk, order on the phone.
@@ -2440,7 +2440,7 @@ Sunlitt (1739347842). Nothing was copied.
 ### Summarecon Malls redrawn
 
 `tools/summarecon.py` draws a new reading of the rewards app: a home screen with a membership card (owner: a card, not points on a receipt), the camera on a shop
-receipt, and the receipts sent as a timeline. Every picture in it is drawn in the script; the shops, the member and the mall front are made up; the logo is the
+receipt, and the receipts sent as a timeline. The drawn mall front, bakery and table of the first version are gone, photos took their place; the shops and the member are made up; the logo is the
 site's copy. Looked at in ui-catalogue: Klarna, Grab, sweetgreen, Swiggy, Instacart and PayPal screens (each belongs to its company). In open-ui: Study Snacks shop
 (1955065080), Swiggy gourmet header (1008909684), Apple App Clips scan (1505364367).
 
@@ -2450,7 +2450,11 @@ Owner (2026-12-30): the buttons, corners and elements of the redrawn apps were t
 
 - *MATA2* keeps the buttons of the real app (owner): a slim sand pill with a small label in capitals, and small square time chips in sand and grey. The cast is
   initials in circles (owner; drawn portraits were tried and dropped). The paid ticket carries the Night Train poster.
-- *Summarecon Malls* has corners of 10 to 14, a tab bar fixed to the edge with a raised square camera button, and a slide to send in place of a button. The slide
+- *Summarecon Malls* has corners of 12, a tab bar fixed to the edge with a raised square camera button, and a slide to send in place of a button. The slide
   is a common payment pattern; its open-ui entries are CRED (1955483596) and Swiggy (1871810625).
-- *Foodhall* has square yellow price labels, black rules, photos edge to edge and a bar that fills the bottom of the screen. The food is real photos (owner), so the
-  basket is now fresh food in place of toothpaste, cleaner and snacks. The photos are from Unsplash under its free licence; their addresses are in `tools/foodhall.py`.
+- *Foodhall* has corners of 4, square add buttons and a dark green bar that fills the bottom of the screen.
+
+Owner, same day: Foodhall "looks bad", use real photos, polish everything; Summarecon should look "like a real shipped app". Both were redrawn from the start after
+looking at shipped apps in ui-catalogue (Instacart, Uber Eats, DoorDash, Swiggy, sweetgreen for the shop; 7-Eleven, Klarna, PayPal, Nike, Cash App, Gojek for the
+rewards; each screen belongs to its company). What was taken from them: screens drawn at true phone size and then scaled, white ground with one brand colour,
+products cut out onto one quiet ground, real photos, five plain tabs. The photos are from Unsplash under its free licence; their addresses are in the two scripts.
