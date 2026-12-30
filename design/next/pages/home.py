@@ -50,15 +50,19 @@ def card(glass=""):
     rows = [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"),
             ("Board", "Commissioner, Dash and Lumio")]
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
-    strap = ('<svg class="me-strap" viewBox="0 0 200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>'
-             '<linearGradient id="ms-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4640"/><stop offset=".5" stop-color="#35322E"/><stop offset="1" stop-color="#24221F"/></linearGradient>'
-             '<linearGradient id="ms-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2EEE8"/><stop offset=".5" stop-color="#9C968D"/><stop offset="1" stop-color="#D8D2C8"/></linearGradient></defs>'
-             '<path d="M30 0 L52 0 L108 112 L92 122 Z" fill="url(#ms-a)"/><path d="M148 0 L170 0 L108 122 L92 112 Z" fill="#2A2825"/>'
-             '<path d="M41 0 L100 117 M159 0 L100 117" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>'
-             '<rect x="88" y="106" width="24" height="18" rx="4" fill="url(#ms-m)"/><rect x="88" y="113" width="24" height="1" fill="rgba(0,0,0,.25)"/>'
-             '<path d="M100 124 v8 a7 7 0 1 0 7 7" fill="none" stroke="url(#ms-m)" stroke-width="3.2" stroke-linecap="round"/></svg>')
+    # the lanyard: two woven ribbons meet in a crimp, a swivel ring hangs from it and a clasp goes through the badge's slot
+    strap = ('<svg class="me-strap" viewBox="0 0 200 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>'
+             '<pattern id="ms-w" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#77716A"/><rect width="2" height="4" fill="#6A655E"/></pattern>'
+             '<linearGradient id="ms-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.2)"/><stop offset=".3" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.34)"/></linearGradient>'
+             '<linearGradient id="ms-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F2EC"/><stop offset=".45" stop-color="#A9A39A"/><stop offset=".6" stop-color="#E4DED5"/><stop offset="1" stop-color="#8D877E"/></linearGradient></defs>'
+             '<g><path id="ms-b" d="M150 0 L172 0 L111 172 L91 164 Z" fill="url(#ms-w)"/><path d="M150 0 L172 0 L111 172 L91 164 Z" fill="rgba(0,0,0,.3)"/>'
+             '<path d="M28 0 L50 0 L109 164 L89 172 Z" fill="url(#ms-w)"/><path d="M28 0 L50 0 L109 164 L89 172 Z" fill="url(#ms-s)"/>'
+             '<path d="M31 0 L92 170 M47 0 L107 165" stroke="rgba(255,255,255,.22)" stroke-width=".8" stroke-dasharray="2.5 2.5" fill="none"/></g>'
+             '<rect x="86" y="158" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M86 165.5h28M86 172.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/>'
+             '<circle cx="100" cy="188" r="6.5" fill="none" stroke="url(#ms-m)" stroke-width="3"/>'
+             '<path d="M95 197 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M96.5 203 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/></svg>')
     return (f'<div class="me-badge see">{strap}<aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-slot" aria-hidden="true"></i><i class="me-glare" aria-hidden="true"></i>'
-            '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="104" height="104">'
+            '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="116" height="116">'
             '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
             f'<dl>{rows}<div><dt>Certified</dt><dd><ul>{certs}</ul><p class="me-by">{MARK}<span>2026</span></p></dd></div></dl></aside></div>')
 
@@ -81,13 +85,13 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
        "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
        ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,348px);gap:clamp(32px,6cqw,104px);align-items:start}"
-       ".me-badge{position:relative;padding-top:132px;margin-top:-72px}"
-       ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:150px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 30%);mask-image:linear-gradient(rgba(0,0,0,0),#000 30%);z-index:1;pointer-events:none}"
+       ".me-badge{position:relative;padding-top:204px;margin-top:-132px}"
+       ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:230px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:1;pointer-events:none}"
        ".me-card{position:relative;box-sizing:border-box;padding:50px 24px 20px;border-radius:18px !important;overflow:hidden}"
-       ".me-slot{position:absolute;left:50%;top:14px;width:52px;height:12px;margin-left:-26px;border-radius:6px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
+       ".me-slot{position:absolute;left:50%;top:13px;width:58px;height:13px;margin-left:-29px;border-radius:7px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
        ".me-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 43%,rgba(255,255,255,.015) 52%,rgba(255,255,255,0) 60%)}"
-       ".me-top{display:grid;justify-items:center;text-align:center;gap:14px;margin:0 0 20px}.me-top img{width:104px;height:104px;border-radius:50%;object-fit:cover}"
-       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:22px;line-height:1.15}"
+       ".me-top{display:grid;justify-items:center;text-align:center;gap:16px;margin:0 0 20px}.me-top img{width:116px;height:116px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 0 6px rgba(255,255,255,.06)}"
+       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:25px;line-height:1.1}"
        ".me-top span{font-size:15px;line-height:1.3;color:#E8E0D4}"
        ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)}"
        ".me-card dl > div:last-child{padding-bottom:4px}"
@@ -105,7 +109,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"
        "@keyframes gold-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}"
        "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
-       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;margin:-24px auto 0}}"
+       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;margin:-84px auto 0}}"
        ".home-years{margin-top:clamp(40px,5cqw,72px)}"
        ".home-years p{margin:18px 0 0;font-size:17px;line-height:1.3}.home-years p a{display:inline-flex;gap:8px;align-items:center;color:#CFC7BB;text-decoration:none}"
        ".home-years p a:hover{color:#F4EEE4}")

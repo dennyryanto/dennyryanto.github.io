@@ -107,20 +107,20 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:transl
 .door-say{margin:clamp(14px,1.5cqw,22px) 0 clamp(20px,2cqw,30px);max-width:34em;font-size:clamp(17px,1.4cqw,20px);line-height:1.45;color:#DDD5C9}
 .door{--f:.5;--L:clamp(24px,6.7cqw,96px);--PW:calc(var(--P)*1.6);--gx:calc((100cqw - var(--PW))*var(--f) - var(--L));--gy:calc(var(--P)*-0.33)}
 .glass-wall{left:var(--L);right:var(--L);width:auto}
-.glass-h{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-5px)}
+.glass-h{--pad:.25em;margin:calc(var(--pad)*-1);padding:var(--pad);font-size:clamp(44px,6.667cqw,128px);color:#F4EEE4;--mx:0;--my:0}
 .glass-h span{display:block}
 /* on a phone the two halves run on, so no word is left alone on a line */
 @container (max-width: 560px){.glass-h span{display:inline}}
 .glass-wall .door-say{margin-top:clamp(18px,1.7cqw,26px)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-.glass-h{--ds:drop-shadow(0 clamp(5px,.62cqw,10px) clamp(5px,.62cqw,10px) rgba(0,0,0,.5));
+.glass-h{--e:clamp(.7px,.085cqw,1.5px);--ds:drop-shadow(calc(var(--e)*-.6) calc(var(--e)*-.6) 0 rgba(255,255,255,.34)) drop-shadow(var(--e) var(--e) 0 #7E7972) drop-shadow(var(--e) var(--e) 0 #66615B) drop-shadow(var(--e) var(--e) 0 #4E4A45) drop-shadow(var(--e) var(--e) 0 #383532) drop-shadow(0 clamp(6px,.7cqw,12px) clamp(6px,.7cqw,11px) rgba(0,0,0,.5));
 --bx:calc(var(--gx) + var(--pad) + var(--mx,0)*18px);--by:calc(var(--gy) + var(--pad) + var(--my,0)*10px);
 --sx:calc(var(--gx) + var(--pad) + var(--PW)*0.65 - 33cqw + var(--mx,0)*-7cqw);
 background-color:#B8B4AE;
-background-image:radial-gradient(22cqw circle at var(--lx,-99cqw) var(--ly,-99cqw),rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
+background-image:radial-gradient(22cqw circle at -99cqw -99cqw,rgba(255,238,210,.5),rgba(255,238,210,0) 70%),linear-gradient(104deg,rgba(255,236,204,0) 14%,rgba(255,236,204,.3) 41%,rgba(255,251,242,.9) 50%,rgba(255,236,204,.3) 59%,rgba(255,236,204,0) 86%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(255,255,255,.1)),var(--glass);
 background-repeat:no-repeat;background-size:auto,32cqw 100%,auto,var(--PW) var(--P);
 background-position:0 0,calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3cqw*var(--sc,0)) calc(var(--by) + var(--H)*0.23*var(--sc,0));
--webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.3);filter:var(--ds)}
+-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);filter:var(--ds)}
 }
 @media (prefers-reduced-motion: reduce){.glass-h{--mx:0;--my:0}}
 @media (prefers-reduced-motion: no-preference){

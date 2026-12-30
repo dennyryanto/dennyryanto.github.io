@@ -1489,6 +1489,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     no boxes, the lit step the only plate; on a phone the rail runs down. The Decision desk figure uses the new `d_many`:
     four sources run into one line of three steps and end in one plate. Both build in when they come into view.
     Looked at on the AI, Komunal, Lab and Restaurant OS pages at 390 and 1440; widths, check and still tools re-run.
+  - *Headline and badge, two more comments (2026-12-30).* The glass headline no longer follows the pointer (it still
+    drifts with the scroll) and has a few pixels of drawn thickness with a lit top edge. The badge's lanyard was redrawn
+    after references: two woven ribbons with stitching meet in a metal crimp, a swivel ring and a clasp go through the
+    slot, and the portrait and name are larger. References, from ui-catalogue (pictures not kept here): Optimal Intellect Brand Identity System, Luke Dalton (https://x.com/daltonuiux/status/1988993617898176983); Interactive Badge Personal Portfolio, Wassim (https://x.com/wassgha/status/2000270002088517897); Interactive Profile Pass Card Customization, Josh Grazier (https://x.com/_joshrg/status/2014557519189049651); Lanyard and ID Badge App Icon, Matthew Skiles (https://x.com/matthewskiles/status/2100332985920991451); Interactive ID Badge Designer Portfolio Hero, harini senthil kumar (https://x.com/harinidesignss/status/2059588408952127922); Sam Cheng Personal Site, Sam Cheng (https://x.com/samfcheng/status/2104993779510047203).
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
