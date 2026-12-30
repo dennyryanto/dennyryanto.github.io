@@ -340,8 +340,8 @@ def d_career(rows, first, last, cls=""):
                         f'<span class="cr-track"><i class="cr-bar{" open" if b is None else ""}"></i></span><span class="vh">, {say}</span>{icon("go")}</a>'))
         items.append((a, f'<li><a href="{href}"><span><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}</a></li>'))
     bars = "".join(x.replace("@D@", str(i)) for i, (_, x) in enumerate(sorted(bars, key=lambda t: t[0])))
-    ticks = "".join(f'<span style="left: {(y - first) / span * 100:.3f}%">{y}</span>' for y in range(first, last, 3))
-    return (f'<div class="cr {cls}" style="--step: {3 / span * 100:.4f}%"><div class="cr-wide"><div class="cr-rows">{bars}</div><div class="cr-scale" aria-hidden="true"><div>{ticks}</div></div></div>'
+    ticks = "".join(f'<span style="left: {(y - first) / span * 100:.3f}%"><b>{y}</b></span>' for y in range(first, last, 3))
+    return (f'<div class="cr {cls}" style="--step: {3 / span * 100:.4f}%"><div class="cr-wide"><div class="cr-rows">{bars}</div><div class="cr-scale" aria-hidden="true"><div>{ticks}<i></i></div></div></div>'
             f'<ol class="cr-list">{"".join(x for _, x in sorted(items, key=lambda t: t[0]))}</ol></div>')
 
 
@@ -771,6 +771,14 @@ CSS = f"""
 .cr-row > .ic{{align-self:center;justify-self:end;color:{SOFT};transition:color .2s ease,transform .2s ease}}
 .cr-row:hover .cr-bar,.cr-row:focus-visible .cr-bar{{background:#fff}}.cr-row:hover .cr-bar.open,.cr-row:focus-visible .cr-bar.open{{background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,.14))}}
 .cr-row:hover > .ic,.cr-row:focus-visible > .ic{{color:#fff;transform:translateX(3px)}}
+/* the row under the pointer comes forward and the others step back; the years it covers do the same on the scale below (script) */
+.cr-row{{transition:opacity .25s ease}}.cr-name{{transform-origin:0 50%;transition:scale .3s cubic-bezier(.2,.7,.2,1)}}
+.cr-rows:has(.cr-row:is(:hover,:focus-visible)) .cr-row:not(:hover,:focus-visible){{opacity:.55}}.cr-row:hover{{text-decoration:none}}
+.cr-row:is(:hover,:focus-visible) .cr-name{{scale:1.06}}.cr-row:is(:hover,:focus-visible) .cr-name span{{color:#F4EEE4}}.cr-row:is(:hover,:focus-visible) .cr-bar{{scale:1 1.3}}
+.cr-scale span{{transition:opacity .25s ease,color .25s ease,border-color .25s ease}}.cr-scale b{{display:inline-block;font-weight:inherit;transform-origin:0 50%;transition:scale .3s cubic-bezier(.2,.7,.2,1)}}
+.cr-scale.on span{{opacity:.5}}.cr-scale.on span.in{{opacity:1;color:#fff;border-color:#fff}}.cr-scale.on span.in b{{scale:1.1}}
+.cr-scale i{{position:absolute;top:-1px;left:var(--a);width:var(--w);height:2px;background:#fff;opacity:0;transition:left .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1),opacity .25s ease}}.cr-scale.on i{{opacity:1}}
+@media (prefers-reduced-motion: reduce){{.cr-name,.cr-bar,.cr-scale b,.cr-scale i{{transition:none !important}}}}
 .cr-scale{{padding:0 var(--end) 0 var(--lab);border-top:1px solid {L.RULE}}}
 .cr-scale > div{{position:relative;height:30px;font-size:14px;line-height:1;color:{SOFT}}}
 .cr-scale span{{position:absolute;top:0;height:16px;border-left:1px solid rgba(255,255,255,.3);padding-left:6px;line-height:22px;white-space:nowrap}}
@@ -817,7 +825,7 @@ img.ld-hold{{opacity:0}}img.ld-in{{animation:ld-in .55s ease both}}
 @media (prefers-reduced-motion: reduce){{img.ld-wait,img.ld-in{{animation:none}}}}
 html.js .see:not(.in) .lg li{{opacity:0;transform:translateY(10px)}}html.js .see .lg li{{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s {EASE} calc(var(--d) * 160ms + 100ms)}}
 html.js .see:not(.in) .rl-lane.ticks i.on{{transform:scaleY(.2);opacity:.3}}html.js .see .rl-lane.ticks i.on{{transform-origin:50% 100%;transition:transform .5s {EASE} calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}}
-html.js .see:not(.in) .cr-bar{{clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:clip-path .9s {EASE} calc(var(--d) * 110ms + 100ms),background .2s ease}}html.js .see.in .cr-bar{{clip-path:inset(0)}}
+html.js .see:not(.in) .cr-bar{{clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:clip-path .9s {EASE} calc(var(--d) * 110ms + 100ms),background .2s ease,scale .3s ease}}html.js .see.in .cr-bar{{clip-path:inset(0)}}
 html.js .see:not(.in) .cl li svg{{clip-path:inset(0 100% 0 0)}}html.js .see.in .cl li svg{{clip-path:inset(0 0 0 0)}}
 html.js .see .cl li svg{{transition:clip-path .3s linear calc(var(--d) * 300ms + 150ms)}}
 html.js .see:not(.in) :is(.cl-top,.cl-between li,.ck li){{opacity:0}}
@@ -905,6 +913,17 @@ JS = r"""
   const set = () => { q = 0; const v = Math.min(1, Math.max(0, (scrollY - 8) / 90)).toFixed(3); vs.forEach((e) => { if (e.style.getPropertyValue('--v') !== v) e.style.setProperty('--v', v); }); };
   addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(set); }, { passive: true }); set();
 })();
+
+// the years chart: the years a role covers light up on the scale while its row is under the pointer or in focus
+document.querySelectorAll('.cr-wide').forEach((w) => {
+  const sc = w.querySelector('.cr-scale'), line = sc && sc.querySelector('i'), rows = w.querySelector('.cr-rows'); if (!line) return;
+  const year = parseFloat(getComputedStyle(w.parentElement).getPropertyValue('--step')) / 3, ticks = [...sc.querySelectorAll('span')];
+  const on = (r) => { if (!r) { sc.classList.remove('on'); return; } const a = parseFloat(r.style.getPropertyValue('--a')), b = a + parseFloat(r.style.getPropertyValue('--w'));
+    line.style.setProperty('--a', a + '%'); line.style.setProperty('--w', b - a + '%'); sc.classList.add('on');
+    ticks.forEach((t) => { const x = parseFloat(t.style.left); t.classList.toggle('in', x + year > a && x < b); }); };
+  rows.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') on(e.target.closest('.cr-row')); }); rows.addEventListener('pointerleave', () => on(null));
+  rows.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) on(e.target.closest('.cr-row')); }); rows.addEventListener('focusout', () => on(null));
+});
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages
 (() => {

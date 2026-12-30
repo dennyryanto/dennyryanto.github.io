@@ -1595,6 +1595,8 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *The four rules have pictures (2026-12-30, owner: "too texty without any graphics or icons").* Each rule on the space
     station page is a short title, one sentence and a detail cut from the finished screens that shows it
     (`next/tools/rules.py`, `RULES` in `gen_room.py`).
+  - *In the years chart the row under the pointer comes forward (2026-12-30, owner).* The other rows dim to 55%, its words
+    grow by 6%, and on the scale the years it covers light up with a line for its exact span. Same for keyboard focus.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
