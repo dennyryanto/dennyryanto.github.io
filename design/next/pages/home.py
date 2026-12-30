@@ -1,4 +1,5 @@
 """The landing: what the moodboard generator draws, with the links and the list of work of a real site."""
+import folds
 
 DASH = ("Dash and Lumio", "dash", "night", "left", "58%", "The product company I founded. Restaurant ordering across 30+ chains, and signage screens across 150+ locations.",
         "Founder and director, VP of Design, 2016 to 2024", "The Dash table menu on a tablet, leaning on a concrete wall above a bench, in warm evening light")
@@ -38,24 +39,31 @@ LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand,
         "The cockpit concept's home screen on a phone, leaning on a concrete pier")]
 
 
+# the same three as bands of the cascade: name, picture, its focus on a phone, the small word beside the name, how wide the words run, how far the wall under them is darkened
+STACK = [("Garmin daily brief", "lab-brief", "46%", "E-ink panel", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "E-ink label", "38cqw", ".2"),
+         ("Cockpit", "cockpit", "50%", "Concept", "38cqw", "0")]
+
+
 def lab(K, body):
-    cards = K.lab_cards(LAB)
-    # the two lab projects with a page of their own come out of the cascade of work and stack again under the Lab heading
+    """all five builds as one cascade under the Lab heading: the two with a page of their own, then the three told on the lab page"""
+    import gen_landing as L
     a = body.index('<a class="band g-night" id="restaurant-os"'); z = body.index("</a>", body.index('id="space-station"')) + 4
     bands = body[a:z]; body = body[:a] + body[z:]
-    n = body.count('<a class="band ')
-    body = body.replace(f"--n: {n + 2};", f"--n: {n};").replace(f"--ft: --f{n}", "--ft: --f6")
-    for i in range(2): bands = bands.replace(f"--i: {n + i}; --n: {n + 2};", f"--i: {i}; --n: 2;")
+    n = body.count('<a class="band '); m = 2 + len(STACK)
+    body = body.replace(f"--n: {n + 2};", f"--n: {n};").replace(f"--ft: --f{n}", "--ft: --none")
+    for i in range(2): bands = bands.replace(f"--i: {n + i}; --n: {n + 2};", f"--i: {i}; --n: {m};")
     bands = bands.replace('<span class="band-who">Lab</span>', '<span class="band-who">2026</span>')
+    for i, ((name, pic, px, who, tw, veil), row) in enumerate(zip(STACK, LAB), 2):
+        L.BAND[pic], L.VEIL[pic] = tw, veil; slug = name.lower().replace(" ", "-")
+        b = L.band(n + i, n + m, name, pic, "night", "left", px, row[1], who, row[5])
+        bands += "\n" + b.replace(f"--i: {n + i}; --n: {n + m};", f"--i: {i}; --n: {m};").replace(f"#{slug}-case", row[4]).replace("Read the case study", "See the build")
+    body = body.replace("--f6\"", ", ".join(["--f6"] + [f"--f{k}" for k in range(7, n + m + 1)] + ["--none"]) + '"', 1)
     sec = f'''<section id="lab" class="c1 home-lab" aria-labelledby="lab-h">
 <div class="lab-head lab-in see"><h2 id="lab-h">Lab</h2>
 <div><p>Where I experiment with AI. Concepts and R&amp;D, built with Claude Code, that can turn into real products.</p>
 <p class="home-more"><a href="lab.html"><span>All lab builds</span>{K.icon("go")}</a></p></div></div>
 <div class="cascade">
 {bands}
-</div>
-<div class="lab-in">
-{cards}
 </div>
 </section>
 '''
@@ -109,7 +117,7 @@ def career(K, body, glass=""):
     """the paragraph that sums up fifteen years with the profile card beside it, then the years as one line; every bar opens its page"""
     strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}</div>'
     a = body.index('<div id="about"'); p = body.index("<p", a); z = body.index("</p>", a) + len("</p>")
-    return body[:p] + '<div class="home-top"><div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:]
+    return body[:p] + '<div class="home-top">' + folds.CANVAS + '<div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:] + "\n" + folds.JS
 
 
 SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cmask id='m'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 "
@@ -117,7 +125,15 @@ SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24'
         "stroke-linejoin='round'/%3E%3Cpath d='m8.6 12.2 2.3 2.3 4.6-4.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E"
         "%3Crect width='24' height='24' fill='white' mask='url%28%23m%29'/%3E%3C/svg%3E")
 
-CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-and-lumio > .band-tall{top:24%;height:76%}"
+CSS = (folds.CSS +
+       # five bands deep, so the strips of the lab's stack are a little lower, more so in a short window
+       "#garmin-daily-brief,#shoe-tracker{background:#6B6863}#shoe-tracker{background:#6C6155}.home-lab .cascade{--S:64px;margin-bottom:0}.home-lab .band-name{padding-top:21px}"
+       "@media (max-height: 860px){.home-lab .cascade{--S:56px}.home-lab .band-name{padding-top:17px}}"
+       "@container (max-width: 1100px){.home-lab .cascade{--S:60px}.home-lab .band-name{padding-top:8px}}@container (max-width: 720px){.home-lab .cascade{--S:56px}.home-lab .band-name{padding-top:7px}}"
+       "@container (min-width: 721px){.home-lab .band-veil{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,21,20,var(--veil,0)) 0,rgba(22,21,20,var(--veil,0)) calc(var(--tw) - 8%),rgba(22,21,20,0) calc(var(--tw) + 14%))}}"
+       "@container (max-width: 720px){:is(#garmin-daily-brief,#shoe-tracker) > .band-tall{top:20%;height:80%}#garmin-daily-brief{--g:109,108,106}#shoe-tracker{--g:113,102,89}"
+       ":is(#garmin-daily-brief,#shoe-tracker){background:rgb(var(--g))}:is(#garmin-daily-brief,#shoe-tracker) > .band-veil{background:linear-gradient(180deg,rgba(18,17,16,.5) 0,rgba(18,17,16,.36) 22%,rgba(18,17,16,0) 46%),linear-gradient(180deg,rgb(var(--g)) 0,rgb(var(--g)) 20%,rgba(var(--g),.6) 27%,rgba(var(--g),0) 42%) !important}}"
+       "@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-and-lumio > .band-tall{top:24%;height:76%}"
        "#dash-and-lumio > .band-veil{background:linear-gradient(180deg,#121110 0,#121110 24%,rgba(18,17,16,.78) 31%,rgba(18,17,16,0) 50%)}"
        # Komunal's phone stands taller in its render than the others: its picture starts lower and the wall is carried up behind the words
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"

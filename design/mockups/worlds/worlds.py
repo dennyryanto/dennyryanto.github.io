@@ -32,7 +32,7 @@ SIZE = (2400, 1500)
 # the wall on the left. shot band-<room>; each gives the lens, and how far the view is moved sideways and up (in frame widths)
 BAND = (3600, 1200)
 BANDS = {"kitchen": (56, -.17, 0), "crew": (60, -.22, -.05), "linkaja": (60, -.12, -.03), "komunal": (61, -.14, 0),
-         "dash": (45, -.16, .017)}
+         "dash": (45, -.16, .017), "brief": (58, -.255, -.02), "shoe": (74, -.185, -.02), "cockpit": (61, -.20, 0)}
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
           "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.206, 1.654, .0),     # the flat pass screen, taken from the lab's own page at 1366 by 1024

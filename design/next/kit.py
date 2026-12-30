@@ -474,7 +474,9 @@ def page(S):
     pic, alt, px = S["hero"] or ("door", "", "50%")
     if pic not in PICS: pic = "door"     # a room that is not rendered yet
     if plain:
+        import folds
         top = f'''<header class="hero hero-plain">
+{folds.HEAD}
 <div style="{PAD}">
 <p class="hero-kicker">{e(S["name"])}</p>
 <h1 style="margin: 0; {L.H["hero"]}; font-size: clamp(44px, 7.4cqw, 116px); line-height: .98; letter-spacing: -0.02em; text-wrap: balance; color: #F4EEE4">{e(S["line"])}</h1>
@@ -482,7 +484,9 @@ def page(S):
 {chr(10).join(f"<div><dt>{k_}</dt><dd>{e(v)}</dd></div>" for k_, v in S["facts"])}
 </dl>
 </div>
-</header>'''
+</header>
+<style>{folds.CSS}</style>
+{folds.JS}'''
     changed = "\n".join(f'<li class="see" style="--d: {i}"><strong>{e(n)}</strong><span>{e(t)}</span></li>' for i, (n, t) in enumerate(S.get("changed", [])))
     did = "\n".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in S.get("did", []))
     lead = f'''<section class="lead-in" style="{PAD}" aria-label="Summary">
@@ -535,7 +539,7 @@ CSS = f"""
 .proj .facts{{grid-template-columns:repeat(var(--fc,5),minmax(0,1fr))}}
 .proj .hero-h{{width:min(92%,var(--hw,1100px))}}
 @container (max-width: 1180px){{.proj .hero-h{{width:auto}}}}
-.hero-plain{{padding:clamp(132px,13cqw,208px) 0 0}}
+.hero-plain{{padding:clamp(132px,13cqw,208px) 0 clamp(20px,3cqw,44px)}}
 .hero-plain h1{{max-width:13ch}}
 .hp-facts{{display:grid;grid-template-columns:repeat(var(--fc,5),minmax(0,1fr));gap:0 28px;margin:clamp(48px,6cqw,96px) 0 0;border-top:1px solid rgba(255,255,255,.2)}}
 .hp-facts > div{{padding:18px 0 0}}

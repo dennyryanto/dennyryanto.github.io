@@ -64,7 +64,7 @@ ADD.update({
     "lg-summarecon": A + "004c1a2077547d57.webp", "lg-lafayette": A + "4329b92e43394303.webp", "lg-genki": A + "c60007fda0404d12.webp",
     # the rooms rendered for the pages made after the first four
     "door-clear": W + "door-clear.jpg",     # what the glass headline shows inside its letters (moodboard/bake_clear.py)
-    "dash": W + "room-dash.jpg", "band-dash": W + "band-dash.jpg", "desk": W + "room-desk.jpg", "cockpit": W + "room-cockpit.jpg",
+    "dash": W + "room-dash.jpg", "band-dash": W + "band-dash.jpg", "band-lab-brief": W + "band-brief.jpg", "band-lab-shoe": W + "band-shoe.jpg", "band-cockpit": W + "band-cockpit.jpg", "desk": W + "room-desk.jpg", "cockpit": W + "room-cockpit.jpg",
     # the same rooms with the view moved sideways, so the screen stands right of the middle and the headline has bare wall: the heroes
     "kitchen-hero": W + "room-kitchenside.jpg", "dash-hero": W + "room-dashside.jpg", "desk-hero": W + "room-deskside.jpg", "cockpit-hero": W + "room-cockpitside.jpg",
 })

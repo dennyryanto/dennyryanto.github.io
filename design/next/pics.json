@@ -548,5 +548,20 @@
   "file": "img/lab-face2.webp",
   "w": 3200,
   "h": 1920
+ },
+ "band-lab-brief": {
+  "file": "img/band-lab-brief.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "band-lab-shoe": {
+  "file": "img/band-lab-shoe.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "band-cockpit": {
+  "file": "img/band-cockpit.jpg",
+  "w": 3600,
+  "h": 1200
  }
 }

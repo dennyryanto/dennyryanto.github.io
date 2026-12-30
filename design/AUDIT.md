@@ -1641,7 +1641,12 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     the room, not from inside (`paper()` in `worlds.py`), in a thin white shell. The brief stands on a block in morning sun, the shoe label on a
     ledge, leaning like the phones do. Tried and dropped by the owner: modelled shoes, the label clipped to a shelf edge like a price tag, a black
     frame and a thick white one. The heart rate of the last run is left out (the photograph cuts it) and the sync time follows the header.
-  - *Shaders behind the summary: options only.* `moodboard/gen_shade.py` writes a board of five live ones; none is in the site yet.
+  - *Dark folds behind the summary and at the top of About (2026-12-30, owner's pick from five).* `moodboard/gen_shade.py` is the board; the site's
+    own copy is `next/folds.py`. WebGL, runs only in view, one still frame with reduced motion, dim under the words. After "Chromatic Metallic
+    Liquid Waves" by Aaron (link in `shade_refs.json`).
+  - *All five lab builds are one cascade on the landing (2026-12-30, owner).* The brief, the shoe tracker and the cockpit got wide renders
+    (`band-brief`, `band-shoe`, `band-cockpit`) and `STACK` in `pages/home.py`; the three cards are left on the lab page only. A band whose
+    `--ft` timeline is not named in `timeline-scope` stays blurred, so the last one points at `--none`, which is.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
