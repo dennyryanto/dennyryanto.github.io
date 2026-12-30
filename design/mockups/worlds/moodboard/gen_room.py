@@ -146,10 +146,11 @@ def talk_live():     # what the page draws over the picture of the talk screen
             f'<span class="vox-n" aria-hidden="true" style="left: {cx / 12.10:.3f}%; top: {cy / 8.34:.3f}%; width: {cw / 12.10:.3f}%; height: {ch / 8.34:.3f}%"><img src="{L.PICS["d-talk-count"]}" alt=""></span>')
 
 GLYPH = '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.5" aria-hidden="true"><path d="M48 44V64M48 71V84M39 84V46A9 9 0 0 1 57 46V60M57 68V84M30 66V46A18 18 0 0 1 66 46V84M30 73V80M21 74V46A27 27 0 0 1 75 46V54M75 61V76M12 52V46A36 36 0 0 1 84 46V68M12 59V68"/></svg>'
-RULES = ["Privacy first: each person chooses what the others see, and the wall says so when someone shares nothing.",
-         "Colour only when it means something. Amber is outside the usual range, red is an alarm, and green is checked and safe.",
-         "In an alarm, each state gives one order in the largest words on the wall, and everyone is counted before anyone fights the fire.",
-         "One design system, Galley, drawn first for the kitchen and then used for the wall, the suit and the badge."]
+# the picture key, the rule, what it means here, what the picture shows
+RULES = [("rule-1", "Privacy first", "Each person chooses what the others see, and the wall says so when someone shares nothing.", "Two crew cards side by side. Moreau shows 6 hours 50 of sleep. Brandt's card says shares nothing"),
+         ("rule-2", "Colour only when it means something", "Amber is outside the usual range, red is an alarm, and green is checked and safe.", "Selin's short sleep in amber, a fire alarm in red and an all clear in green"),
+         ("rule-3", "One order at a time", "In an alarm, each state gives one order in the largest words on the wall, and everyone is counted before anyone fights the fire.", "The fire alarm says stay here, mask on, and counts 3 of 7 people safe"),
+         ("rule-4", "One design system", "Galley was drawn first for the kitchen and then used for the wall, the suit and the badge.", "Four details in one style: a kitchen ticket, a crew card, the suit's turn back time and the badge")]
 SOURCES = ("References: NASA-STD-3001 and NASA/SP-2010-3407, the Canadian Urological Association on kidney stones, US Central Command on giving blood, "
            "the screens Territory Studio made for The Martian, Meta's Muse Charm for a badge that is all screen, and Natural Earth for the map. The people and their readings are made up. "
            "The designs have not been tested in real use and are not medical advice.")
@@ -321,7 +322,11 @@ def page():
 <dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">{k}</dt>
 <dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">{e(v)}</dd>
 </div>''' for k, v in FACTS)
-    rules = "\n".join(f'<li style="padding: 24px 26px 26px; font-size: 19px; line-height: 1.45; {CARD}; border-radius: {L.R["l"]}">{e(r)}</li>' for r in RULES)
+    rules = "\n".join(f'''<li class="rule see" style="--d: {i % 2}; {CARD}; border-radius: {L.R["l"]}">
+<img src="{L.PICS[k]}" alt="{e(alt)}" loading="lazy">
+<h3>{e(t)}</h3>
+<p>{e(r)}</p>
+</li>''' for i, (k, t, r, alt) in enumerate(RULES))
     parts = "\n".join(part(i, *c) for i, c in enumerate(PARTS))
     bar = L.bar("project", [(c[1], "#" + c[0]) for c in PARTS], [("grid", "All work", "#top"), ("go", "Next: Restaurant OS", "#next")])
     return f'''<div id="top" onPointerMove="{{{{ move }}}}" style="width: 100%; background: {L.PAGE}; color: {L.INK}; {L.SANS}; container-type: inline-size; --H: clamp(max(560px, 55cqw), 62.5cqw, 100vh); --P: max(var(--H), 62.5cqw); timeline-scope: {", ".join(f"--c{i}" for i in range(len(PARTS)))}">
@@ -532,7 +537,10 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 @keyframes bdveilvoice{{0%{{opacity:0}}30%{{opacity:.45}}50%{{opacity:.1}}80%{{opacity:.35}}}}
 @keyframes bdveilflash{{0%{{opacity:0}}50%{{opacity:.65}}}}
 .reel-wall,.reel-line{{display:none}}
-.rules{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.rules{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+.rule{{overflow:clip;padding:0 0 28px}}.rule img{{display:block;width:100%;aspect-ratio:5 / 3;border-bottom:1px solid rgba(255,255,255,.1)}}
+.rule h3{{margin:24px clamp(20px,2cqw,28px) 8px;font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(21px,1.9cqw,27px);line-height:1.2;letter-spacing:-.006em}}
+.rule p{{margin:0 clamp(20px,2cqw,28px);max-width:34em;font-size:18px;line-height:1.45;color:#CFC7BB}}
 @supports (animation-timeline: view()){{
 {MOVE}{{
 .par-far{{animation:far linear both;animation-timeline:view()}}

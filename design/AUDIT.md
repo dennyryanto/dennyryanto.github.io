@@ -1592,6 +1592,9 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   - *A graduated blur under the bar (2026-12-30, owner: "a graduated blur like in ios when the user scrolls down").* Three
     layers of growing blur and a dark tint (`.bar-veil` in `gen_landing.py`), in over the first 90 px of scroll, on every
     page. On a phone the links at the foot have the same, turned over. A plain tint when the reader asks for less transparency.
+  - *The four rules have pictures (2026-12-30, owner: "too texty without any graphics or icons").* Each rule on the space
+    station page is a short title, one sentence and a detail cut from the finished screens that shows it
+    (`next/tools/rules.py`, `RULES` in `gen_room.py`).
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

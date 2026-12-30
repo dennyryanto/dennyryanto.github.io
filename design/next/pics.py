@@ -54,6 +54,7 @@ ADD.update({
     "lab-face1": A + "e20d5c7218229fb6.jpg", "lab-face2": A + "aae2b3c3eb2d9d40.jpg", "lab-shoe": A + "8cdceca927fd91cb.jpg",
     # the phone screens carry a status bar and the design's tab bar: tools/cockpit_screens.js
     "ck-home": "shots/cockpit/ck-home.png", "ck-dense": "shots/cockpit/ck-dense.png", "ck-hard": "shots/cockpit/ck-hard.png", "ck-plan": "shots/cockpit/ck-plan.png",
+    **{f"rule-{i}": f"shots/rules/rule-{i}.png" for i in (1, 2, 3, 4)},      # cut by tools/rules.py
     "ck-ready": "shots/cockpit/ck-ready.png", "ck-status": "shots/cockpit/ck-status.png", "ck-load": "shots/cockpit/ck-load.png",
     # about: the four Appsindo boards, the portrait and the client marks
     "ap-genki": A + "51c929f21eab0379.jpg", "ap-foodhall": A + "5f10f6c71bd08ce2.jpg", "ap-summarecon": A + "9b420c6a527d3f47.jpg", "ap-mata2": A + "8d90194bc713bb22.jpg",

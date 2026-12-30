@@ -412,7 +412,10 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}
 @keyframes bdveilvoice{0%{opacity:0}30%{opacity:.45}50%{opacity:.1}80%{opacity:.35}}
 @keyframes bdveilflash{0%{opacity:0}50%{opacity:.65}}
 .reel-wall,.reel-line{display:none}
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.rule{overflow:clip;padding:0 0 28px}.rule img{display:block;width:100%;aspect-ratio:5 / 3;border-bottom:1px solid rgba(255,255,255,.1)}
+.rule h3{margin:24px clamp(20px,2cqw,28px) 8px;font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(21px,1.9cqw,27px);line-height:1.2;letter-spacing:-.006em}
+.rule p{margin:0 clamp(20px,2cqw,28px);max-width:34em;font-size:18px;line-height:1.45;color:#CFC7BB}
 @supports (animation-timeline: view()){
 @media (prefers-reduced-motion: no-preference) and (max-height: 2400px){
 .par-far{animation:far linear both;animation-timeline:view()}

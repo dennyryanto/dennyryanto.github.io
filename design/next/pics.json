@@ -518,5 +518,25 @@
   "file": "img/ck-plan.webp",
   "w": 1170,
   "h": 2532
+ },
+ "rule-1": {
+  "file": "img/rule-1.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "rule-2": {
+  "file": "img/rule-2.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "rule-3": {
+  "file": "img/rule-3.webp",
+  "w": 1240,
+  "h": 744
+ },
+ "rule-4": {
+  "file": "img/rule-4.webp",
+  "w": 1240,
+  "h": 744
  }
 }
