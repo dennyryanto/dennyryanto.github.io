@@ -1460,6 +1460,17 @@ it in place after a build. Whether its page-to-page links work inside the viewer
   three tags (the hero's line says the same) and the card's easter egg, whose text counts three eggs that this site does
   not have. Below 980 px the card goes under the paragraph. About is unchanged. *Checked:* no sideways scroll or console
   error at 1440, 820 and 390; the seals run nine animations and none with reduced motion. Chromium only.
+- **Three fixes from the owner's phone (2026-12-30):**
+  - *Links to a place in the page glide there* (`html{scroll-behavior:smooth}` in `kit.py`, only without reduced motion).
+    Targets still stop 96 px under the bar.
+  - *The sideways row of screens on a phone could be pushed up and down*, which cut the top of the shells: `overflow-x`
+    alone made the row scroll both ways, and cells that had not yet arrived gave it height to scroll. It now moves
+    sideways only (`overflow-y:hidden`, with room inside for the shells' edges).
+  - *A screen enlarged* opened wider than a phone. It now opens whole, fitted to the window, and can be made larger up to
+    its own pixels: a pinch, a double tap or click, ctrl and the wheel, or the two buttons. Smaller, larger and close sit
+    in one row under the picture, so nothing lies over it. `openZoom()` and `setZoom()` in `kit.py`.
+    *Checked* in Chromium at 390 and 1440: opens inside the window, every corner can be reached when enlarged, double
+    click returns to fitted, Escape closes, no errors. The pinch itself was not tried on a real phone.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the

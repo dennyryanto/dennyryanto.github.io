@@ -32,6 +32,7 @@ IC = dict(L.IC, **{
     "check": "M4.5 10.5 8.5 14.5 15.5 6",
     "x": "M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5",
     "plus": "M10 4.5v11M4.5 10h11",
+    "minus": "M4.5 10h11",
     "expand": "M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4",
     "chat": "M4.5 4.5h11A1.5 1.5 0 0 1 17 6v6a1.5 1.5 0 0 1-1.5 1.5H9L5.5 16.5v-3h-1A1.5 1.5 0 0 1 3 12V6a1.5 1.5 0 0 1 1.5-1.5Z",
     "person": "M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 16.5c.6-2.6 3-4 6-4s5.4 1.4 6 4",
@@ -474,7 +475,7 @@ def page(S):
 </main>
 {door(nxt) if nxt else ""}
 {L.closing("in-project")}
-<dialog class="zoom" aria-label="The screen at full size"><form method="dialog"><button class="rb" aria-label="Close">{icon("x")}</button></form><div class="zoom-pan"><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="The screen at full size"><div class="zoom-pan"><img alt=""></div><div class="zoom-ctl"><button type="button" class="rb" data-z="out" aria-label="Smaller">{icon("minus")}</button><button type="button" class="rb" data-z="in" aria-label="Larger">{icon("plus")}</button><form method="dialog"><button class="rb" aria-label="Close">{icon("x")}</button></form></div></dialog>
 </div>'''
 
 
@@ -528,10 +529,11 @@ CSS = f"""
 .shell.phone .zoom-b{{right:16px;bottom:16px}}
 .zoom{{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(8,8,8,.94);color:#F4EEE4}}
 .zoom::backdrop{{background:#080808}}
-.zoom form{{position:absolute;right:16px;top:16px;z-index:1}}
+.zoom form{{display:flex;margin-left:12px}}
 .zoom .rb{{border:1px solid rgba(255,255,255,.22);background:rgba(30,29,27,.9);color:#F4EEE4;cursor:pointer}}
-.zoom-pan{{width:100%;height:100%;overflow:auto;display:grid;place-items:center;overscroll-behavior:contain}}
-.zoom-pan img{{display:block;max-width:none;width:var(--zw,auto);margin:24px}}
+.zoom-pan{{box-sizing:border-box;width:100%;height:100%;padding:16px 16px 84px;overflow:auto;display:flex;overscroll-behavior:contain;scrollbar-width:none}}.zoom-pan::-webkit-scrollbar{{display:none}}
+.zoom-ctl{{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1;display:flex;gap:8px}}.zoom-ctl .rb:disabled{{opacity:.4;cursor:default}}
+.zoom-pan img{{display:block;flex:none;max-width:none;width:var(--zw,auto);height:auto;margin:auto;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}}.zoom-pan img.at-max{{cursor:zoom-out}}
 
 .strip-in{{position:relative}}
 .strip-row{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(16px,2.4cqw,36px);margin:0 auto;padding:0;list-style:none;max-width:calc(var(--n) * 300px)}}
@@ -742,6 +744,8 @@ CSS = f"""
 .lg li{{grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px}}.lg li::before{{left:73.5px}}.lg .lg-gap{{left:96px}}.lg time,.lg strong{{font-size:17px}}
 }}
 
+/* a link to a place in the page glides there; with reduced motion it jumps as before */
+{MOVE}{{html{{scroll-behavior:smooth}}}}
 {MOVE}{{
 html.js .see:not(.in) .ln-plot svg{{clip-path:inset(-10% 100% -10% 0)}}
 html.js .see:not(.in) :is(.ln-tag.end,.ln-dot.lit){{opacity:0}}
@@ -783,7 +787,7 @@ html.js li.see{{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s 
 .sf li{{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);row-gap:10px}}.sf-area{{grid-column:1 / -1}}
 .yr li,.yr-scale{{grid-template-columns:minmax(0,1fr)}}.yr-scale > div{{grid-column:1}}.yr li{{row-gap:12px}}
 .yr-track{{height:62px}}.yr-track span,.yr li.inside .yr-track span{{left:var(--a);right:auto;top:38px;color:{SOFT}}}.yr li.late .yr-track span{{left:auto;right:calc(100% - var(--a) - var(--w))}}
-.strip-row{{display:flex;max-width:none;margin:0 calc(0px - clamp(20px,6.7cqw,96px));padding:0 clamp(20px,6.7cqw,96px) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px}}
+.strip-row{{display:flex;max-width:none;margin:0 calc(0px - clamp(20px,6.7cqw,96px));padding:28px clamp(20px,6.7cqw,96px) 28px;margin-top:-28px;margin-bottom:-20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px}}
 .strip-row::-webkit-scrollbar{{display:none}}
 .strip-row li{{flex:none;width:min(64cqw,280px);scroll-snap-align:center}}
 .strip.wide .strip-row li{{width:86cqw}}
@@ -817,18 +821,50 @@ if (top && hero && document.querySelector('.bar-project')) {
 }
 // a screen opens at full size: a round button on each shell, and a sheet over the page that can be moved around in
 const dlg = document.querySelector('dialog.zoom');
+// the sheet: the screen opens fitted to the window, whole; from there it can be made larger (buttons, a pinch, a double tap or
+// click, ctrl and the wheel) up to its own pixels (or twice the fitted size, if that is more), and moved around in
+let zw = 0, zfit = 0, zmax = 0;
+function setZoom(w, fx, fy) {
+  const pan = dlg.querySelector('.zoom-pan'), big = pan.querySelector('img');
+  w = Math.max(zfit, Math.min(zmax, w));
+  const r = big.getBoundingClientRect(), pr = pan.getBoundingClientRect();
+  if (fx === undefined) { fx = pr.left + pr.width / 2; fy = pr.top + pr.height / 2; }
+  const u = r.width ? (fx - r.left) / r.width : .5, v = r.height ? (fy - r.top) / r.height : .5;     // the point of the picture under the finger stays there
+  zw = w; big.style.setProperty('--zw', Math.round(w) + 'px');
+  const n = big.getBoundingClientRect();
+  pan.scrollLeft += n.left + u * n.width - fx; pan.scrollTop += n.top + v * n.height - fy;
+  big.classList.toggle('at-max', zw >= zmax - 1 && zmax > zfit + 1);
+  dlg.querySelector('[data-z="out"]').disabled = zw <= zfit + 1; dlg.querySelector('[data-z="in"]').disabled = zw >= zmax - 1;
+}
+function openZoom(img) {
+  const pan = dlg.querySelector('.zoom-pan'), big = pan.querySelector('img');
+  big.src = img.currentSrc || img.src; big.alt = img.alt;
+  dlg.showModal();
+  const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, W = pan.clientWidth - 32, H = pan.clientHeight - 100;
+  zfit = Math.min(W, H * nw / nh, nw * 2); zmax = Math.max(nw, zfit * 2);
+  pan.scrollTo(0, 0); setZoom(zfit);
+}
+if (dlg) {
+  const pan = dlg.querySelector('.zoom-pan'), big = pan.querySelector('img');
+  dlg.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => setZoom(zw * (b.dataset.z === 'in' ? 1.6 : 1 / 1.6))));
+  big.addEventListener('dblclick', (ev) => setZoom(zw > zfit * 1.05 ? zfit : Math.min(zmax, zfit * 2.5), ev.clientX, ev.clientY));
+  pan.addEventListener('wheel', (ev) => { if (!ev.ctrlKey) return; ev.preventDefault(); setZoom(zw * Math.exp(-ev.deltaY / 200), ev.clientX, ev.clientY); }, { passive: false });
+  let d0 = 0, w0 = 0;     // two fingers size the picture, not the page
+  const gap = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  pan.addEventListener('touchstart', (ev) => { if (ev.touches.length === 2) { d0 = gap(ev.touches); w0 = zw; } }, { passive: true });
+  pan.addEventListener('touchmove', (ev) => {
+    if (ev.touches.length !== 2 || !d0) return; ev.preventDefault();
+    setZoom(w0 * gap(ev.touches) / d0, (ev.touches[0].clientX + ev.touches[1].clientX) / 2, (ev.touches[0].clientY + ev.touches[1].clientY) / 2);
+  }, { passive: false });
+  pan.addEventListener('touchend', () => { d0 = 0; }, { passive: true });
+  window.addEventListener('resize', () => { if (dlg.open) dlg.close(); });
+}
 if (dlg && dlg.showModal) document.querySelectorAll('.shell .shot > img').forEach((img) => {
   if (img.closest('.bdg, .wst')) return;
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'zoom-b'; b.setAttribute('aria-label', 'See this screen larger');
   b.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"/></svg>';
-  b.addEventListener('click', () => {
-    const big = dlg.querySelector('img');
-    big.src = img.currentSrc || img.src; big.alt = img.alt;
-    const tall = img.naturalHeight > img.naturalWidth;
-    big.style.setProperty('--zw', Math.round(Math.min(img.naturalWidth, Math.max(tall ? 420 : 1100, window.innerWidth * (tall ? .5 : .92)))) + 'px');
-    dlg.showModal();
-  });
+  b.addEventListener('click', () => openZoom(img));
   img.parentElement.appendChild(b);
 });
 if (dlg) dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.classList.contains('zoom-pan')) dlg.close(); });
