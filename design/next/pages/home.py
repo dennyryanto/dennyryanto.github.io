@@ -61,7 +61,7 @@ def card(glass=""):
              '<rect x="86" y="158" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M86 165.5h28M86 172.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/>'
              '<circle cx="100" cy="188" r="6.5" fill="none" stroke="url(#ms-m)" stroke-width="3"/>'
              '<path d="M95 197 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M96.5 203 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/></svg>')
-    return (f'<div class="me-badge see">{strap}<aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-slot" aria-hidden="true"></i><i class="me-glare" aria-hidden="true"></i>'
+    return (f'<div class="me-badge see"><aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-glare" aria-hidden="true"></i>'
             '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="116" height="116">'
             '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
             f'<dl>{rows}<div><dt>Certified</dt><dd><ul>{certs}</ul><p class="me-by">{MARK}<span>2026</span></p></dd></div></dl></aside></div>')
@@ -84,16 +84,16 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        # Komunal's phone stands taller in its render than the others: its picture starts lower and the wall is carried up behind the words
        "#komunal{background:rgb(165,159,149)}#komunal > .band-tall{top:11%;height:89%}"
        "#komunal > .band-veil{background:linear-gradient(180deg,rgb(165,159,149) 0,rgb(165,159,149) 11%,rgba(165,159,149,.8) 17%,rgba(165,159,149,0) 40%)}}"
-       ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,348px);gap:clamp(32px,6cqw,104px);align-items:start}"
-       ".me-badge{position:relative;padding-top:204px;margin-top:-132px}"
+       ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,392px);gap:clamp(32px,6cqw,104px);align-items:start}"
+       ".me-badge{position:relative}"
        ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:230px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:1;pointer-events:none}"
-       ".me-card{position:relative;box-sizing:border-box;padding:50px 24px 20px;border-radius:18px !important;overflow:hidden}"
+       ".me-card{position:relative;box-sizing:border-box;padding:22px 24px 18px;border-radius:18px !important;overflow:hidden}"
        ".me-slot{position:absolute;left:50%;top:13px;width:58px;height:13px;margin-left:-29px;border-radius:7px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
        ".me-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 43%,rgba(255,255,255,.015) 52%,rgba(255,255,255,0) 60%)}"
-       ".me-top{display:grid;justify-items:center;text-align:center;gap:16px;margin:0 0 20px}.me-top img{width:116px;height:116px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 0 6px rgba(255,255,255,.06)}"
-       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:25px;line-height:1.1}"
+       ".me-top{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:18px;margin:0 0 18px}.me-top img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 0 5px rgba(255,255,255,.06)}"
+       ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:23px;line-height:1.1}"
        ".me-top span{font-size:15px;line-height:1.3;color:#E8E0D4}"
-       ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.14)}"
+       ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}"
        ".me-card dl > div:last-child{padding-bottom:4px}"
        ".me-card dt{font-size:15px;line-height:1.45;color:#E8E0D4}.me-card dd{margin:0;font-size:15px;line-height:1.45;font-weight:600}"
        ".me-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.me-card li{display:flex;align-items:center;gap:9px;line-height:1.3}"
@@ -109,7 +109,7 @@ CSS = ("@container (max-width: 720px){#dash-and-lumio{background:#121110}#dash-a
        ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"
        "@keyframes gold-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}"
        "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
-       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:348px;margin:-84px auto 0}}"
+       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:392px;margin:0 auto}}"
        # the badge slides in from the side as the page is scrolled: its place follows the scroll, and it is home once a third of it shows
        "#about{overflow-x:clip}"
        "@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){"

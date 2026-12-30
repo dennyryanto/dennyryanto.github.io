@@ -1519,6 +1519,10 @@ it in place after a build. Whether its page-to-page links work inside the viewer
     and the detailed ribbons are dropped: the badge is the upright one hanging from above again (as of the "lanyard
     redrawn after references" note). It slides in from the right as the page is scrolled, tied to the scroll with a view
     timeline, and is home once most of it shows. Browsers without view timelines, and reduced motion, show it in place.
+  - *No lanyard, shorter card (2026-12-30, owner).* The lanyard and the slot are off the profile card. The portrait sits
+    beside the name instead of above it, the rows are tighter and the card is a little wider, so it is about 450px tall
+    on desktop where it was about 620px plus the strap. The glare, the gold seals and the slide in with the scroll stay.
+    The strap drawing is still in `home.py`, unused.
 - **Closed after a last look:**
   - *Lime on the decision desk render.* Not the site's accent: it is the product screen's own colour, like LinkAja's red
     and Komunal's blue. The render shows the same frame as the live demo under it, in the same lime (`#c8f13d` in the
