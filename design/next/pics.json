@@ -374,11 +374,6 @@
   "w": 1170,
   "h": 2532
  },
- "ap-genki": {
-  "file": "img/ap-genki.jpg",
-  "w": 924,
-  "h": 518
- },
  "ap-foodhall": {
   "file": "img/ap-foodhall.jpg",
   "w": 924,
@@ -538,5 +533,10 @@
   "file": "img/rule-4.webp",
   "w": 1240,
   "h": 744
+ },
+ "ap-genki": {
+  "file": "img/ap-genki.jpg",
+  "w": 3000,
+  "h": 1680
  }
 }
