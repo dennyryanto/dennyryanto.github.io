@@ -9,6 +9,9 @@ absolutely placed, so each is read right before its own text. Check with: pdftot
 import base64, html, io, os, subprocess, tempfile
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 FONT = os.path.join(ROOT, "design/mockups/revamp-2/fonts/mona-sans.woff2")
@@ -70,27 +73,40 @@ def cut(weight, width, name):
     return base64.b64encode(b.getvalue()).decode()
 
 
+def wordmark(text="DennyRyanto", track=-30):
+    """The name in one piece, as a drawing: set as text without its space, hiring systems would read it as one word.
+    The real name is the h1 in the line under it."""
+    f = instancer.instantiateVariableFont(TTFont(FONT), {"wght": 700, "wdth": 125}); g, m = f.getGlyphSet(), f.getBestCmap()
+    near = {"De": 14, "yR": 12, "Ry": 22, "ya": 6, "to": 10, "en": 4}      # pairs that sit too close, opened by eye
+    x, d, box = 0, "", []
+    for i, ch in enumerate(text):
+        n = m[ord(ch)]; t = (1, 0, 0, -1, x, 0); b, q = BoundsPen(g), SVGPathPen(g, ntos=lambda v: str(round(v)))
+        g[n].draw(TransformPen(b, t)); g[n].draw(TransformPen(q, t)); d += q.getCommands(); box.append(b.bounds); x += g[n].width + track + near.get(text[i:i + 2], 0)
+    x0, y0, x1, y1 = min(b[0] for b in box), min(b[1] for b in box), max(b[2] for b in box), max(b[3] for b in box)
+    return f'<svg class="wm" aria-hidden="true" viewBox="{x0 - 1:.0f} {y0 - 1:.0f} {x1 - x0 + 3:.0f} {y1 - y0 + 2:.0f}"><path d="{d}"/></svg>'
+
+
 def page():
     faces = "".join(f"@font-face{{font-family:{fam};font-weight:{w};src:url(data:font/ttf;base64,{cut(w, wd, n)})}}" for fam, w, wd, n in
-                    (("M", 400, 100, "MonaSans-Regular"), ("M", 600, 100, "MonaSans-SemiBold"), ("L", 300, 100, "MonaSans-Light"), ("W", 600, 118, "MonaSansWide-SemiBold"), ("X", 700, 125, "MonaSansExpanded-Bold")))
+                    (("M", 400, 100, "MonaSans-Regular"), ("M", 600, 100, "MonaSans-SemiBold"), ("L", 300, 100, "MonaSans-Light"), ("W", 600, 118, "MonaSansWide-SemiBold")))
     job = lambda c, r, d, about, li: (f'<article class="{"" if c else "same"}"><p class="d">{e(d)}</p><div><div class="hd">' + (f"<h3>{e(c)}</h3>" if c else "") + f'<p class="r">{e(r)}</p></div>'
          + (f'<p class="a">{e(about)}</p>' if about else "") + "<ul>" + "".join(f"<li><b>{e(k)}:</b> {e(t)}</li>" for k, t in li) + "</ul></div></article>")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Denny Ryanto, resume</title><style>{faces}
 @page{{size:A4;margin:13mm 15mm 11mm}}*{{margin:0;padding:0;box-sizing:border-box}}
-:root{{--c:42mm;--ink:#0F0E0D;--gr:#57544F;--soft:#625E58;--txt:#3B3733;--line:.5pt solid #CBC5BC}}
-body{{font:400 9pt/1.4 M;color:var(--txt);font-variant-ligatures:none;-webkit-print-color-adjust:exact}}a{{color:inherit;text-decoration:none}}b,h1,h2,h3,.lead,.top a{{color:var(--ink)}}b{{font-weight:600}}ul{{list-style:none}}
-h1{{font:700 71pt/.86 X;letter-spacing:-.045em;word-spacing:.09em;white-space:nowrap;margin-left:-1.4mm}}
-h1 span{{color:var(--gr)}}.top{{display:grid;grid-template-columns:1fr auto;margin-top:7mm;padding-top:2.6mm;border-top:1pt solid #141210}}.top .lead{{font-weight:600}}.top .open{{color:var(--soft)}}.top p,.top address{{font-style:normal;line-height:1.5}}.top address{{display:grid;grid-template-columns:auto auto;column-gap:8mm}}
+:root{{--c:42mm;--soft:#625C54;--line:.5pt solid #CBC5BC}}
+body{{font:400 9pt/1.4 M;color:#141210;font-variant-ligatures:none;-webkit-print-color-adjust:exact}}a{{color:inherit;text-decoration:none}}b{{font-weight:600}}ul{{list-style:none}}
+.wm{{display:block;width:calc(100% - .5mm);overflow:visible;fill:#141210}}h1{{display:inline;font:inherit}}
+.top{{display:grid;grid-template-columns:1fr auto;margin-top:5mm;padding-top:2.6mm;border-top:1pt solid #141210}}.top .lead{{font-weight:600}}.top .open{{color:var(--soft)}}.top p,.top div,.top address{{font-style:normal;line-height:1.5}}.top address{{display:grid;grid-template-columns:auto auto;column-gap:8mm}}
 h2{{font:600 9.6pt/1.35 W}}section{{margin-top:5.6mm}}
-.pro,.res,article{{display:grid;grid-template-columns:var(--c) minmax(0,1fr)}}.pro h2{{margin-top:.6mm}}.pro p{{font:300 12pt/1.36 L;letter-spacing:-.005em}}.pro p{{text-wrap:pretty}}.pro p{{color:var(--ink)}}.pro p+p{{margin-top:1.6mm;color:var(--gr)}}
+.pro,.res,article{{display:grid;grid-template-columns:var(--c) minmax(0,1fr)}}.pro h2{{margin-top:.6mm}}.pro p{{font:300 12pt/1.36 L;letter-spacing:-.005em}}.pro p{{text-wrap:pretty}}.pro p+p{{margin-top:1.6mm}}
 .res h2{{margin-top:1.9mm}}.res li{{display:grid;grid-template-columns:42mm 1fr;align-items:baseline;padding:1.2mm 0;border-top:var(--line)}}.res li:last-child{{border-bottom:var(--line)}}.res b{{font:600 12pt/1.3 W;letter-spacing:-.01em}}
 .exp>h2,.sk>h2,.edu>h2{{font-size:13pt;margin-bottom:2mm;break-after:avoid}}
 article{{padding:2.3mm 0 2.5mm;border-top:var(--line)}}article.same{{border-top:0;padding-top:0}}
-.hd{{break-after:avoid;break-inside:avoid}}h3{{font:600 11pt/1.3 W}}.r{{font-weight:600;color:var(--gr)}}.same .r{{color:var(--ink)}}.d{{margin-top:.3mm;color:var(--soft)}}.same .d{{margin-top:0}}
+.hd{{break-after:avoid;break-inside:avoid}}h3{{font:600 11pt/1.3 W}}.r{{font-weight:600}}.d{{margin-top:.3mm;color:var(--soft)}}.same .d{{margin-top:0}}
 .a{{color:var(--soft);break-after:avoid}}article li{{margin-top:.95mm;break-inside:avoid}}article ul{{margin-top:1.3mm}}
 .p2{{break-before:page;display:flex;align-items:baseline;justify-content:space-between;color:var(--soft);padding-bottom:3.5mm}}.p2 b{{font:600 9.2pt/1.4 W;color:#141210}}
-.row{{display:grid;grid-template-columns:var(--c) 1fr;padding:1.3mm 0;border-top:var(--line);break-inside:avoid}}.row>:first-child{{color:var(--soft)}}.sk .row>:first-child{{color:var(--ink);font-weight:600}}
-</style><header><h1>Denny <span>Ryanto</span></h1><div class="top"><div><p class="lead">{e(LEAD)}</p><p class="open">{e(OPEN)}</p></div>
+.row{{display:grid;grid-template-columns:var(--c) 1fr;padding:1.3mm 0;border-top:var(--line);break-inside:avoid}}.row>:first-child{{color:var(--soft)}}.sk .row>:first-child{{color:inherit;font-weight:600}}
+</style><header>{wordmark()}<div class="top"><div><div class="lead"><h1>Denny Ryanto</h1>, {e(LEAD[0].lower() + LEAD[1:])}</div><p class="open">{e(OPEN)}</p></div>
 <address><a href="mailto:denny.ryanto@gmail.com">denny.ryanto@gmail.com</a><a href="https://dennyryanto.github.io/">dennyryanto.github.io</a><a href="tel:+62818865101">+62 818 865 101</a><a href="https://www.linkedin.com/in/denny-ryanto/">linkedin.com/in/denny-ryanto</a></address></div></header>
 <section class="pro"><h2>Profile</h2><div>{"".join(f"<p>{e(p)}</p>" for p in PROFILE)}</div></section>
 <section class="res"><h2>Results</h2><ul>{"".join(f"<li><b>{e(a)}</b> <span>{e(b)}</span></li>" for a, b in RESULTS)}</ul></section>
