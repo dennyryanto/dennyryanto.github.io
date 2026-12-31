@@ -2532,3 +2532,14 @@ The owner asked to bring "a designer and builder at heart" into the About page, 
 - **About headline:** "A designer and builder at heart." The old one repeated the timeline; the years and companies are still in "In short".
 - **Not a Claude Code story (same day):** the owner: "don't lean too much into Claude Code narrative". The introduction leads with leadership and outcomes, then two sentences on building, and names AI but no tool. The tool stays where it is a plain fact: the Lab, the certificates and the list of tools.
 - **Facts from the owner:** for most of those years others built the work, and ideas are tested before a team is asked to build.
+
+### The tools in 3D (2026-12-31)
+
+The owner wanted Git and GitHub to show beside Figma and the Adobe suite. Tried first: a stitched tool belt with glass patches. The owner: "don't put them inside a square, just make a 3D version", spinning "like my profile card gold coin", "like items in mario kart".
+
+- **Now (`next/tools3d.py`):** each logo is a solid piece that floats, bobs and spins over a soft pool of light. Five are clear glass; Git and GitHub are ivory, because they are the newest. It replaces the Tools list under Capabilities.
+- **The spin** has the time of the gold seals (one turn in 1.9 s, then a rest, 5.6 s in all), so the logos face the reader most of the time. This loops by request, like the seals.
+- **How:** one WebGL 2 shader, no library. It runs only in view; reduced motion gets a still picture; without WebGL 2 the logos are flat SVG. Class names start with `t3d` (`tl` belongs to the timeline).
+- **No certificate look:** gold stays with the Anthropic certificates.
+- **Not used:** a graph of the merged pull requests, and one large badge.
+- **Logos:** Simple Icons (CC0), one colour. The branching lines of neon.tech (in ui-catalogue) were looked at for the graph.

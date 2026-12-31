@@ -1,4 +1,5 @@
 import kit as K
+import tools3d
 from kit import e, icon
 
 YEARS = K.fig("Jul 2011 to now",
@@ -37,8 +38,7 @@ CAPS = [("flag", "Leadership", ["Transformation leadership", "Product strategy a
                                 "Stakeholder management", "Corporate governance", "Business development", "Mentoring"]),
         ("pen", "Design", ["Design systems", "UX strategy and audits", "Information architecture", "User research", "Prototyping", "Accessibility", "UI and UX design"]),
         ("spark", "AI and emerging tech", ["Agentic orchestration", "Agentic workflows and automation", "AI-native SDLC", "AI feature strategy", "AI-assisted prototyping",
-                                           "Prompt engineering", "Model Context Protocol (MCP)"]),
-        ("tool", "Tools", ["Claude Code", "Figma", "Framer", "Sketch", "Adobe Creative Suite"])]
+                                           "Prompt engineering", "Model Context Protocol (MCP)"])]
 
 
 def caps():
@@ -74,9 +74,9 @@ SPEC = {
     "nav": ["Timeline", "Earlier work", "Capabilities", "Clients"],
     "parts": [("timeline", "Timeline", "Six roles on one scale of years. Each one opens its project.", [YEARS]),
               ("earlier-work", "Earlier work", "Appsindo Technology is a software house and agency that designs and builds apps for its clients. Four of the products I designed there, from 2011 to 2016.", [earlier()]),
-              ("capabilities", "Capabilities", "What I lead, what I design, and what I build with.", [K.fig("Four groups", caps(), "")]),
+              ("capabilities", "Capabilities", "What I lead, what I design, and what I build with.", [K.fig("Three groups", caps(), ""), K.fig("Tools", tools3d.html() + tools3d.JS, "")]),
               ("clients", "Clients and brands", "Brands I have designed for.", [K.fig("Twelve brands", marks(), "")])],
-    "css": ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
+    "css": tools3d.CSS + ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
            ".ew-wrap{padding-top:clamp(36px,4.4cqw,64px);padding-bottom:clamp(36px,4.4cqw,64px)}"
            ".ew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) 24px;margin:0;padding:0;list-style:none}"
            ".ew .two{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.ew .two>.shell{margin-top:24px}.ew .two>.shell:first-child{grid-column:1/-1;margin-top:0}"
@@ -91,7 +91,7 @@ SPEC = {
            "@keyframes mk-logo{0%{opacity:0;scale:.72;filter:brightness(0) invert(1) blur(10px)}45%{opacity:1;scale:1;filter:brightness(0) invert(1) blur(0)}65%{opacity:1}}"
            ".mk li,.mk img{transition:border-color .2s ease,opacity .2s ease}"
            ".mk li:hover{border-color:rgba(255,255,255,.34)}.mk li:hover img{opacity:1}"
-           ".cp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}"
+           ".cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}"
            ".cp-h{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:18px;line-height:1.3}.cp-h strong{font-weight:600}.cp-h .ic{color:#B9B2A7}"
            ".cp ul{margin:0;padding:0;list-style:none}.cp ul li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16.5px;line-height:1.35;color:#D9D2C7}"
            ".mk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}"
