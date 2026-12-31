@@ -793,5 +793,15 @@
   "file": "img/ad-mat-tax.webp",
   "w": 1074,
   "h": 1968
+ },
+ "ad-tl-all": {
+  "file": "img/ad-tl-all.webp",
+  "w": 900,
+  "h": 582
+ },
+ "ad-tl-jan": {
+  "file": "img/ad-tl-jan.webp",
+  "w": 900,
+  "h": 582
  }
 }

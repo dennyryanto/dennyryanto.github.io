@@ -111,6 +111,21 @@ WTAGS = [(.216, .06, "up", "l", .06, .06, "Strapped to the arm of the suit"),
          (.7443, .493, "dn", "r", .25, .25, "A thumb dial turns the pages"),
          (.17, .783, "dn", "l", .13, .13, "Large type, read at arm's length through a visor")]
 
+# the lines and labels over a picture are hidden until this is pressed: it sits by the picture and shows all of them at once (the press is in next/kit.py)
+def notes(what):
+    return (f'<button type="button" class="nt" aria-pressed="false" aria-label="Notes on {e(what)}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M10 3.6v6.2"/><circle cx="10" cy="12.4" r="1.9"/><path d="M4 3.6h12"/></svg><span class="nt-s">Notes</span><span class="nt-h">Hide notes</span></button>')
+
+NOTES_CSS = """
+.nt{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;margin:0;border:0;background:none;color:#B5ADA1;font:inherit;font-size:16px;line-height:1;font-weight:400;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:color .25s ease}
+.nt:hover,.nt[aria-pressed="true"]{color:#F4EEE4}.nt:focus-visible{outline:2px solid #F4EEE4;outline-offset:4px;border-radius:8px}
+.nt[aria-pressed="true"] circle{fill:currentColor}.nt[aria-pressed="false"] .nt-h,.nt[aria-pressed="true"] .nt-s{display:none}
+html:not(.js) .nt{display:none}
+.wst-tag{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.wst:has(.nt[aria-pressed="true"]) .wst-tag{opacity:1;visibility:visible;transition:opacity .4s ease}
+@media (prefers-reduced-motion: reduce){:is(.nt,.wst-tag){transition:none !important}}
+"""
+
 def projw(u, v):
     """the same as proj(), for the arm"""
     a = math.radians(WZ)
@@ -216,7 +231,6 @@ def bdg_moves():
 def badge():     # the badge on a table, seen from above, and beside it the states of its screen, which can be chosen
     alt, say, note = BADGE
     screens = "\n".join(f'<img class="bdg-scr s{k}" src="{L.PICS[f"b-s{k}"]}" alt="">' for k in range(len(STATES)))
-    tl, tk, tc = proj(.36, .044), proj(1.004, .5), proj(.2, -.2)     # the middle of the light, the middle of the key, between the loops
     states = "\n".join(f'''<label class="st st{k}"><input type="radio" name="bdg-light" value="{k}"><span class="mini" aria-hidden="true"><i{f' class="{c}"' if c else ""}></i></span><span class="st-n">{n}</span><span class="st-d">{e(d)}</span></label>''' for k, (n, d, c, _, _) in enumerate(STATES))
     return f'''<figure class="ex bdg" style="margin: 0">
 <div class="bdg-in" style="{PAD}">
@@ -234,7 +248,6 @@ def badge():     # the badge on a table, seen from above, and beside it the stat
 <i class="bdg-edge" aria-hidden="true"></i>
 </div>
 </div>
-<span class="bdg-tag tg-key" style="left: {tk[0]:.2f}%; top: {tk[1]:.2f}%"><span>The key talks and reads your finger</span></span>
 </div>
 </div>
 <figcaption class="bdg-side">
@@ -275,6 +288,7 @@ def wrist():     # the computer on the arm of the suit, with no frame: the arm c
 {tags}
 </div>
 </div>
+{notes("the wrist computer")}
 <figcaption class="wst-side" style="{PAD}">
 <p class="wst-say" style="margin: 0">{e(say)}</p>
 <fieldset class="wst-pages" style="margin: 0; min-width: 0">
@@ -426,7 +440,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .bleed{{padding:0;background:#D82A23}}
 .bleed img{{height:min(48cqw,80vh)}}
 .bleed figcaption{{position:absolute;left:0;right:0;bottom:clamp(16px,2cqw,28px);font-size:19px;line-height:1.4;color:#fff}}
-.bdg{{background:radial-gradient(46% 70% at 26% 48%,rgba(255,232,204,.13),rgba(255,232,204,0) 72%),radial-gradient(60% 80% at 30% 20%,rgba(255,224,188,.1),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
+{NOTES_CSS}.bdg{{background:radial-gradient(46% 70% at 26% 48%,rgba(255,232,204,.13),rgba(255,232,204,0) 72%),radial-gradient(60% 80% at 30% 20%,rgba(255,224,188,.1),rgba(255,224,188,0) 70%),linear-gradient(180deg,#1A1918,#111110)}}
 .bdg{{position:relative;padding:0;--bw:min(50cqw,calc(58vh * 1.565));--rad:calc(var(--bw) * .0731)}}
 .bdg-in{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:center;min-height:calc(var(--bw) * 1.2);padding-top:48px;padding-bottom:48px}}
 .bdg-stage{{position:absolute;left:calc(var(--bw) * -.018);top:calc(var(--bw) * .37);width:var(--bw)}}
@@ -449,18 +463,6 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .bdg-glass{{position:absolute;inset:0;z-index:2;background:linear-gradient(128deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 24%,rgba(255,255,255,0) 42%),linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.035) 38%,rgba(255,255,255,.085) 46%,rgba(255,255,255,.035) 54%,rgba(255,255,255,0) 62%),radial-gradient(90% 120% at 100% 100%,rgba(0,0,0,.34),rgba(0,0,0,0) 60%);background-size:100% 100%,260% 100%,100% 100%;background-position:0 0,38% 0,0 0;background-repeat:no-repeat;pointer-events:none}}
 .bdg i.w{{background:#fff;color:#fff}}.bdg i.b{{background:#7fd3e6;color:#7fd3e6}}.bdg i.r{{background:#ff4b44;color:#ff4b44}}.bdg i.a{{background:#ffb938;color:#ffb938}}
 {bdg_rules()}
-.bdg-tag{{position:absolute;width:0;height:0;font-size:clamp(13px,1.1cqw,16px);line-height:1.3;white-space:nowrap;color:#CFC7BB;--len:calc(var(--bw) * .1)}}
-.bdg-tag::before{{content:"";position:absolute;left:0;width:1px;height:var(--len);background:currentColor;opacity:.6}}
-.bdg-tag::after{{content:"";position:absolute;left:-2px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:currentColor}}
-.bdg-tag > span{{position:absolute;padding:3px 9px;border-radius:9px;background:rgba(14,13,12,.74);color:#F4EEE4}}
-.tg-light{{--len:calc(var(--bw) * .052)}}
-.tg-light::before{{bottom:0}}
-.tg-light > span{{left:0;bottom:calc(var(--len) + 6px)}}
-.tg-key{{--len:calc(var(--bw) * .37)}}
-.tg-key::before{{top:0}}
-.tg-key > span{{right:0;top:calc(var(--len) + 6px)}}
-.tg-cord::before, .tg-cord::after{{display:none}}
-.tg-cord > span{{left:0;top:0}}
 .bdg-side{{position:relative;grid-column:9 / span 4;display:flex;flex-direction:column;gap:22px}}
 .bdg-say{{font-weight:300;font-size:clamp(21px,2.05cqw,29px);line-height:1.3;letter-spacing:-.005em}}
 .bdg-states{{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:{L.R["l"]};background:rgba(255,255,255,.045)}}
@@ -516,6 +518,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .wst-tag.l > span{{left:0}}.wst-tag.r > span{{right:0}}
 .wst-side{{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding-bottom:clamp(44px,6.4cqw,100px)}}
 .wst-say{{grid-column:1 / span 5;font-weight:300;font-size:clamp(21px,2.05cqw,29px);line-height:1.3;letter-spacing:-.005em}}
+.wst > .nt{{position:absolute;top:calc(var(--aw) * .458 + 40px);right:clamp(20px,6.7cqw,96px);z-index:3}}
 .wst-pages{{grid-column:7 / span 6;padding:0;border:0}}
 .wst-pages legend{{padding:0 8px 8px;font-size:15px;line-height:1.3;color:#CFC7BB}}
 .wst-row{{display:flex;gap:2px;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:{L.R["l"]};background:rgba(255,255,255,.045)}}
@@ -577,12 +580,11 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .wst-stage{{margin-left:calc(var(--aw) * -.078)}}
 .wst-tag{{--len:calc(var(--aw) * var(--lp))}}
 .wst-side{{display:flex;flex-direction:column;gap:22px}}
-.wst-pages{{order:-1}}
+.wst > .nt{{position:relative;top:auto;right:auto;display:flex;margin:-18px auto 18px}}.wst-pages{{order:-1}}
 .wst-say{{font-size:21px;font-weight:400;line-height:1.35;letter-spacing:0}}
 .pg{{font-size:15px;padding:0 4px}}
 .bdg-in{{display:block;min-height:0;padding-top:0}}
-.bdg-stage{{position:relative;left:auto;top:auto;margin-left:calc(0px - clamp(20px, 6.7cqw, 96px) - var(--bw) * .018);padding:calc(var(--bw) * .4) 0 calc(var(--bw) * .27)}}
-.tg-cord > span{{top:calc(var(--bw) * -.075)}}
+.bdg-stage{{position:relative;left:auto;top:auto;margin-left:calc(0px - clamp(20px, 6.7cqw, 96px) - var(--bw) * .018);padding:calc(var(--bw) * .4) 0 calc(var(--bw) * .17)}}
 .bdg-side{{margin-top:0;gap:20px}}
 .bdg-states{{order:-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}}
 .st{{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 10px 11px}}
