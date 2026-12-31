@@ -498,9 +498,7 @@ def page(S):
 {chr(10).join(f"<div><dt>{k_}</dt><dd>{e(v)}</dd></div>" for k_, v in S["facts"])}
 </dl>
 </div>
-</header>
-<style>{folds.CSS}</style>
-{folds.JS}'''
+</header>'''
     changed = "\n".join(f'<li class="see" style="--d: {i}"><strong>{e(n)}</strong><span>{e(t)}</span></li>' for i, (n, t) in enumerate(S.get("changed", [])))
     did = "\n".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in S.get("did", []))
     lead = f'''<section class="lead-in" style="{PAD}" aria-label="Summary">

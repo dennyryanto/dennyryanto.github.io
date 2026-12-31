@@ -288,14 +288,14 @@ def closing(cls=""):
     cols = "".join(f'<li><p>{h}</p><ul>' + "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in ls) + "</ul></li>" for h, ls in FOOT)
     way = lambda ic, n, note, u: f'<a class="fc-way" href="{u}"><span class="fc-n">{n}</span><span class="fc-note">{note}</span>{icon(ic)}</a>'
     copy = f'''<button type="button" class="rb ft-copy" data-copy="{MAIL}" aria-label="Copy the address" data-tip="Copy the address">{icon("copy")}{icon("check")}</button>'''
-    return f'''<footer id="contact" class="{cls} closing g-night"><div class="ft" style="{PAD}">
-<div class="fc-plate see">
+    return f'''<footer id="contact" class="{cls} closing g-night"><canvas class="folds folds-foot" aria-hidden="true"></canvas><div class="ft" style="{PAD}">
+<div class="fc-at"><div class="fc-plate see">
 <div class="fc-say"><p style="margin: 0; {H["big"]}; text-wrap: balance">Open to a Head or AVP of Product Design role in Jakarta.</p><p class="fc-why">A role where design owns outcomes, across fintech, platform or consumer products.</p></div>
 <nav aria-label="All pages" class="fc-nav"><ul class="ft-cols">
 {cols}
 </ul></nav>
 <div class="fc-ways"><div class="fc-mail">{way("mail", "Email", MAIL, "mailto:" + MAIL)}{copy}</div>{way("out", "LinkedIn", "denny-ryanto", LINKEDIN)}{way("save", "Resume", "PDF", RESUME)}</div>
-</div>
+</div></div>
 <div class="ft-end"><span>Jakarta, Indonesia</span>{quiet("Back to top", "#top", "up")}</div>
 </div></footer>'''
 
@@ -386,7 +386,7 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .qb .ic{{width:18px;height:18px}}
 .closing{{position:relative;overflow:clip;padding-top:clamp(56px,7cqw,112px);padding-bottom:clamp(20px,2cqw,32px)}}
 .closing::before{{content:"";position:absolute;inset:auto -10% -30cqw;height:60cqw;background:radial-gradient(50% 50% at 60% 50%,rgba(255,214,160,.17),rgba(214,150,92,0) 72%);pointer-events:none}}
-.ft{{position:relative}}
+.ft,.fc-at{{position:relative}}.fc-plate{{position:relative}}
 .ft-copy{{padding:0;cursor:pointer;font:inherit}}.ft-copy .ic-check,.ft-copy.done .ic-copy{{display:none}}.ft-copy.done .ic-check{{display:block}}
 .ft-cols{{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:32px 24px;margin:0;padding:0;list-style:none}}.ft-cols ul{{margin:0;padding:0;list-style:none}}
 .ft-cols p{{margin:0 0 8px;padding:6px 0;font-size:16px;line-height:24px;color:{MUTED}}}

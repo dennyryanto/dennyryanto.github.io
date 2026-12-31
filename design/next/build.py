@@ -117,7 +117,9 @@ def finish(html, path):
 
 
 def write(path, title, desc, style, body, pic="img/share.jpg"):
-    html = finish(head(title, desc, style, path, pic) + body + "\n" + script() + "\n</body>\n</html>\n", path)
+    import folds, cardlens     # the moving light is at the foot of every page, and at the top of two
+    style = style.replace("</style>", folds.CSS + "\n" + cardlens.CSS + "</style>")
+    html = finish(head(title, desc, style, path, pic) + body + "\n" + folds.JS + "\n" + cardlens.JS + "\n" + script() + "\n</body>\n</html>\n", path)
     open(os.path.join(SITE, path), "w").write(html)
     print(f"{path:22} {len(html) // 1024} KB")
 
