@@ -2505,4 +2505,4 @@ lights that part, and the buttons under the card change its state. Under 1240px 
 
 The words on this page were rewritten for a first-time reader (2026-12-31, Denny: "without underlying context about the app, this is pretty much gibberish for first time readers"). The order is
 now: what a time deposit is, what the concept tells you, what was tried, then the detail. The 713 point rule only appears in the folding part, and the text of a card or a round stands above it.
-`design/FIRST-READ-AUDIT.md` is the prompt for checking the other pages the same way.
+The skill `first-read-audit` (`.claude/skills/first-read-audit/`) checks the other pages the same way. It only reports.
