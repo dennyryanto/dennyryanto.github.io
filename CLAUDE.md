@@ -10,7 +10,7 @@ All of it is **generated**: don't edit it by hand. The source is `design/next/`.
     python3 tools/golive.py    # copies site/ to the root; live once merged to main
 
 Pages are in `design/next/pages/`, shared parts in `kit.py`, the landing in `design/mockups/worlds/moodboard/gen_landing.py`.
-One typeface, Mona Sans. No accent colour. `denny-ryanto-resume.pdf` at the root is linked from every page: keep its name.
+One typeface, Mona Sans. No accent colour. `denny-ryanto-resume.pdf` at the root is linked from every page: keep its name. `python3 design/resume/build.py` writes it.
 
 The site before this one (one page, Archivo and Switzer, lime accent, easter eggs) is in git history at `0ab4804`; its sources are still in
 `design/tools/`, `design/sections/` and `design/generative/`, and `design/AUDIT.md` describes both.

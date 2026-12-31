@@ -2558,3 +2558,14 @@ The owner, from a phone: "we can make the timeline section more compact". It was
 - **Git left out (same day, owner):** six tools now, one row on wide screens and two rows of three on narrow ones. The "New" badge and the hop are on Claude Code and GitHub.
 - **Dates under the role on phones (same day, owner):** name, role, then dates, all on one left edge so the eye runs straight down. Wide screens keep the columns. The underline is for a mouse only; on a phone it stayed on after a tap.
 - **Dash and Lumio named once (same day, chosen by the owner from three layouts):** the board role sits under the founder role without a line between them. Each still has its own link.
+
+## Resume (2026-12-31)
+
+The owner asked for a new resume PDF and a fresh design from ui-catalogue. `python3 design/resume/build.py` writes `denny-ryanto-resume.pdf`
+at the root; the words are at the top of that file and must match the site.
+
+- **Look:** the site on paper. The name runs the full width like a wordmark, then thin lines, dates in a left column and a light, larger profile. Black on white, Mona Sans, no accent colour, no numbered sections.
+- **References:** ODA (oda.services), Fons Mans (minimal invoice), Kasper (A4 invoice template), Unknown Untitled. Ideas only, nothing copied.
+- **For hiring systems:** real text in reading order, tagged, static cuts of the typeface. Two A4 pages, and LinkAja starts the second.
+- **New facts, from the site unless noted:** 6 designers at LinkAja, 2 designers (from the owner, also on the Komunal page now), a PM and a PO at Komunal, 43% to 55%, 72% by the chatbot, ISO 27001, Dash and Lumio numbers, Chrona, GitHub.
+- **Chosen from five designs (owner):** the wide name. Off-grid, super letters in blue and orange, and a standing name were drawn and not used. All black, with the space in the name: two shades of black, and the name in one piece, were tried and dropped. Without the space, hiring systems read "DennyRyanto".
