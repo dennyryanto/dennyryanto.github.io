@@ -1,5 +1,5 @@
 """The tools on the About page: each logo is a solid piece of glass that floats, bobs and spins (asked for by the owner: "a 3D version", spinning "like my profile card gold
-   coin", "like items in mario kart"; no tile behind it). Git and GitHub, the newest two, are ivory instead of clear.
+   coin", "like items in mario kart"; no tile behind it). All seven are the same glass.
    A shader draws them: the outline of each logo becomes a distance field, the field is given depth, and light is followed into the glass and out again.
    The spin has the time of the gold seals: one turn, then a rest facing the reader. It runs only while it can be seen. With reduced motion it is one still picture, and
    without WebGL 2 or scripts the logos are plain SVG. Logos: Simple Icons (CC0; Adobe from version 11 or older), in one colour."""
@@ -16,25 +16,24 @@ P = {
 }
 TOOLS = [("figma", "Figma", "Product design"), ("adobe", "Adobe suite", "Graphics and images"), ("sketch", "Sketch", "Interface design"), ("framer", "Framer", "Interactive prototypes"),
          ("claudecode", "Claude Code", "Building with AI"), ("git", "Git", "Version history"), ("github", "GitHub", "Reviews and releases")]
-NEW = ("git", "github")
 
 
 def html():
-    li = "".join(f'<li{" class=" + chr(34) + "lit" + chr(34) if k in NEW else ""}><span class="t3d-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="{P[k]}"/></svg></span><strong>{e(n)}</strong><em>{e(w)}</em></li>' for k, n, w in TOOLS)
+    li = "".join(f'<li><span class="t3d-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="{P[k]}"/></svg></span><strong>{e(n)}</strong><em>{e(w)}</em></li>' for k, n, w in TOOLS)
     return f'<div class="t3d"><canvas aria-hidden="true"></canvas><ul>{li}</ul></div>'
 
 
 CSS = """.t3d{--t:clamp(72px,7.6cqw,108px);position:relative;padding:36px 0 4px}.t3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .t3d ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:40px;margin:0;padding:0;list-style:none}
 .t3d li{display:grid;align-content:start;justify-items:center;text-align:center}
-.t3d-m{display:block;width:var(--t);height:var(--t);color:#B9B2A7}.t3d .lit .t3d-m{color:#F1EADF}.t3d-m svg{display:block;width:100%;height:100%}
+.t3d-m{display:block;width:var(--t);height:var(--t);color:#D9D2C7}.t3d-m svg{display:block;width:100%;height:100%}
 .t3d strong{margin-top:46px;font-size:18px;font-weight:600;line-height:1.25}.t3d em{font-style:normal;margin-top:4px;color:#B9B2A7;font-size:15px;line-height:1.35}
 .t3d.gl canvas{opacity:1}.t3d.gl .t3d-m svg{visibility:hidden}
 @container (max-width: 1000px){.t3d ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container (max-width: 640px){.t3d{--t:clamp(40px,15cqw,68px);padding-top:20px}.t3d ul{row-gap:28px}.t3d strong{margin-top:28px;font-size:15px}.t3d em{display:none}}"""
 
 FRAG = """precision highp float;
-uniform vec2 c;uniform float s,a,b,lit,px,v;uniform sampler2D A;
+uniform vec2 c;uniform float s,a,b,px,v;uniform sampler2D A;
 const float H=.27,R=.125;
 float d2(vec2 p){vec2 q=clamp(p,-1.24,1.24);return texture2D(A,q/2.5+.5).r+length(p-q);}
 float sd(vec3 p){vec2 w=vec2(d2(p.xy)+R,abs(p.z)-H+R);return min(max(w.x,w.y),0.)+length(max(w,0.))-R;}
@@ -48,7 +47,7 @@ vec3 env(vec3 d){vec3 o=vec3(.030,.028,.026);
  o+=vec3(.30,.285,.26)*smoothstep(.35,1.,d.z)*(.55+.9*d.y);o+=vec3(.34,.31,.27)*smoothstep(.3,1.,-d.z)*(.75+.8*d.y+.5*d.x);return o;}
 void main(){vec2 q=(gl_FragCoord.xy-c)/s;vec4 o=vec4(0.);
  float sw=length((q-vec2(0.,-1.42))*vec2(1.,5.2)),wd=.45+.55*abs(cos(a));sw=length((q-vec2(0.,-1.42))*vec2(1./wd,5.2));
- float pool=pow(clamp(1.-sw,0.,1.),2.)*(.30-.9*b)*(lit>.5?1.:.62);o=vec4(vec3(1.,.90,.76)*pool,pool*.6);
+ float pool=pow(clamp(1.-sw,0.,1.),2.)*(.30-.9*b)*.7;o=vec4(vec3(1.,.90,.76)*pool,pool*.6);
  vec2 u=q-vec2(0.,b);
  if(abs(u.x)<1.2&&abs(u.y)<1.2){mat3 M=rot(a,.13);vec3 ro=vec3(0.,0.,5.4)*1.,rd=normalize(vec3(u,0.)-ro);ro=ro*M;rd=rd*M;
   float t=4.2,best=1e3,bt=4.2;bool hit=false;
@@ -57,8 +56,7 @@ void main(){vec2 q=(gl_FragCoord.xy-c)/s;vec4 o=vec4(0.);
   if(al>.004){vec3 p=ro+rd*bt,n=nor(p);float nv=clamp(-dot(n,rd),0.,1.),F=.05+.95*pow(1.-nv,4.);
    mat3 W=M;vec3 rf=W*reflect(rd,n);vec3 rl=env(rf);vec3 col;
    vec3 wn=W*n;
-   if(lit>.5){float df=.5+.5*dot(wn,normalize(vec3(-.35,.75,.6)));col=vec3(1.,.945,.855)*(.40+.72*df);col+=rl*(F*.8+.12);col-=.10*smoothstep(.0,-.9,wn.y);}
-   else{vec3 r1=refract(rd,n,1./1.46);float k=.03;for(int i=0;i<16;i++){float d=-sd(p-n*.012+r1*k);if(d<.002&&i>1)break;k+=max(d,.012);}
+   {vec3 r1=refract(rd,n,1./1.46);float k=.03;for(int i=0;i<16;i++){float d=-sd(p-n*.012+r1*k);if(d<.002&&i>1)break;k+=max(d,.012);}
     vec3 p2=p+r1*k,n2=-nor(p2);vec3 th;
     vec3 a1=refract(r1,n2,1.445),a2=refract(r1,n2,1.46),a3=refract(r1,n2,1.475);vec3 fl=reflect(r1,n2);
     if(dot(a1,a1)<.1)a1=fl;if(dot(a2,a2)<.1)a2=fl;if(dot(a3,a3)<.1)a3=fl;
@@ -74,7 +72,7 @@ const p = g.createProgram(), F = `@@FRAG@@`;
 [[g.VERTEX_SHADER, 'attribute vec2 z;void main(){gl_Position=vec4(z,0,1);}'], [g.FRAGMENT_SHADER, F]].forEach(([y, x]) => { const o = g.createShader(y); g.shaderSource(o, x); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error('tools', g.getShaderInfoLog(o)); g.attachShader(p, o); });
 g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return;
 g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
-const at = g.getAttribLocation(p, 'z'), U = {}; g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0); ['c', 's', 'a', 'b', 'lit', 'px', 'v'].forEach((n) => U[n] = g.getUniformLocation(p, n));
+const at = g.getAttribLocation(p, 'z'), U = {}; g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0); ['c', 's', 'a', 'b', 'px', 'v'].forEach((n) => U[n] = g.getUniformLocation(p, n));
 g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, tex = [];
 // the outline of a logo as distances: how far every point is from its edge, inside and out (Felzenszwalb and Huttenlocher)
@@ -96,7 +94,7 @@ const ease = (x) => { if (x >= 1) return 1; let u = x; for (let i = 0; i < 6; i+
 const draw = () => { g.disable(g.SCISSOR_TEST); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.enable(g.SCISSOR_TEST); g.viewport(0, 0, c.width, c.height);
   P.forEach(([x, y, s], i) => { const t = T - i * .22, on = still ? 1 : Math.min(1, Math.max(0, t / .7)), rise = 1 - Math.pow(1 - on, 3); if (on <= 0) return;
     const turn = still ? 0 : ease(Math.min(1, (t % 5.6) / 1.904)) * Math.PI * 2, a = turn + (still ? -.42 : Math.sin(t * 1.12 - .9) * .40), b = still ? 0 : Math.sin(t * 2.1) * .055 - (1 - rise) * .5;
-    g.bindTexture(g.TEXTURE_2D, tex[i]); g.scissor(Math.floor(x - s * 1.25), Math.floor(y - s * 1.8), Math.ceil(s * 2.5), Math.ceil(s * 3.1)); g.uniform2f(U.c, x, y); g.uniform1f(U.s, s); g.uniform1f(U.a, a); g.uniform1f(U.b, b); g.uniform1f(U.lit, marks[i].parentElement.classList.contains('lit') ? 1 : 0); g.uniform1f(U.px, 1.3 / s); g.uniform1f(U.v, rise); g.drawArrays(g.TRIANGLES, 0, 3); }); };
+    g.bindTexture(g.TEXTURE_2D, tex[i]); g.scissor(Math.floor(x - s * 1.25), Math.floor(y - s * 1.8), Math.ceil(s * 2.5), Math.ceil(s * 3.1)); g.uniform2f(U.c, x, y); g.uniform1f(U.s, s); g.uniform1f(U.a, a); g.uniform1f(U.b, b); g.uniform1f(U.px, 1.3 / s); g.uniform1f(U.v, rise); g.drawArrays(g.TRIANGLES, 0, 3); }); };
 const step = (n) => { T += Math.min(50, n - (last || n)) / 1000; last = n; draw(); raf = seen ? requestAnimationFrame(step) : 0; };
 const go = () => { if (ready && seen && !still && !raf) { last = 0; raf = requestAnimationFrame(step); } };
 c.addEventListener('webglcontextlost', () => { box.classList.remove('gl'); ready = seen = false; });

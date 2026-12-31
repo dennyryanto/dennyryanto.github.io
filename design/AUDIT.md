@@ -2537,7 +2537,7 @@ The owner asked to bring "a designer and builder at heart" into the About page, 
 
 The owner wanted Git and GitHub to show beside Figma and the Adobe suite. Tried first: a stitched tool belt with glass patches. The owner: "don't put them inside a square, just make a 3D version", spinning "like my profile card gold coin", "like items in mario kart".
 
-- **Now (`next/tools3d.py`):** each logo is a solid piece that floats, bobs and spins over a soft pool of light. Five are clear glass; Git and GitHub are ivory, because they are the newest. It replaces the Tools list under Capabilities.
+- **Now (`next/tools3d.py`):** each logo is a solid piece that floats, bobs and spins over a soft pool of light. All seven are the same clear glass: Git and GitHub were ivory at first, to mark them as the newest, and the owner saw a mismatch. It replaces the Tools list under Capabilities.
 - **The spin** has the time of the gold seals (one turn in 1.9 s, then a rest, 5.6 s in all), so the logos face the reader most of the time. This loops by request, like the seals.
 - **How:** one WebGL 2 shader, no library. It runs only in view; reduced motion gets a still picture; without WebGL 2 the logos are flat SVG. Class names start with `t3d` (`tl` belongs to the timeline).
 - **No certificate look:** gold stays with the Anthropic certificates.
