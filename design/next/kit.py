@@ -406,7 +406,7 @@ CARDS = {
                       "A kitchen order screen standing in a lit niche in a dark concrete wall", "47%"),
     "space-station": ("Space station", "Screens for a crew of seven. Each person chooses what the others see.", "crew",
                       "A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall", "29%"),
-    "acme-deposito": ("Acme Deposito", "A time deposit concept for a folding phone. The layout follows the window, not the device.", "acme-hero",
+    "acme-deposito": ("Acme Deposito", "A banking concept that keeps track of time deposits, on a phone that folds.", "acme-hero",
                       "The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light", "68%"),
     "lab": ("Lab", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "cockpit",
             "The Garmin cockpit concept on a phone, standing against a dark concrete pier, with warm light on the wall behind", "50%"),

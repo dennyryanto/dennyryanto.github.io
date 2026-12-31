@@ -2502,3 +2502,7 @@ The deposit card and the maturity card are explained part by part instead of as 
 function just like we did in space station lab"). `anatomy()` in `pages/acme_deposito.py`: the card lies flat in the middle, a line runs from each part to its words, a press or hover
 lights that part, and the buttons under the card change its state. Under 1240px the words go below the card. The pictures are the current phone screens (`A1-portfolio.html`,
 `A2-detail.html`, `A2-detail-expanded.html`, `A2b-detail-matures-soon.html`), not the option sheets. The timeline keeps its three options. The part is called "The cards, part by part".
+
+The words on this page were rewritten for a first-time reader (2026-12-31, Denny: "without underlying context about the app, this is pretty much gibberish for first time readers"). The order is
+now: what a time deposit is, what the concept tells you, what was tried, then the detail. The 713 point rule only appears in the folding part, and the text of a card or a round stands above it.
+`design/FIRST-READ-AUDIT.md` is the prompt for checking the other pages the same way.

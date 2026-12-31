@@ -33,17 +33,17 @@ def bilyet(text, alt):
 
 PHONE = [
     K.strip([("ad-list", "Every deposit, soonest first", "My deposits: Rp 945.000.000 in 12 deposits, a maturity timeline by month, and a list where the first deposit matures in 3 days and needs a decision"),
-             ("ad-january", "One month at a time", "The same list filtered to January 2027: three deposits, Rp 245 million"),
-             ("ad-detail", "One deposit", "A deposit of Rp 100.000.000: its certificate at the top, then 61 days left, day 122 of 183, the interest so far and what is paid at maturity"),
-             ("ad-due", "Three days left", "The same deposit three days before it matures, with the bar in orange and a line that asks for a decision")],
-            "Tracking time deposits shouldn't need a spreadsheet. Each deposit is one bar, from the day it is placed to the day it matures.", K.WARM),
+             ("ad-january", "Only what matures in January", "The same list filtered to January 2027: three deposits, Rp 245 million"),
+             ("ad-detail", "One deposit up close", "A deposit of Rp 100.000.000: its certificate at the top, then 61 days left, day 122 of 183, the interest so far and what is paid at maturity"),
+             ("ad-due", "Three days left, time to decide", "The same deposit three days before it matures, with the bar in orange and a line that asks for a decision")],
+            "The person in this example has 12 deposits, worth Rp 945 million. The first one matures in 3 days, so it asks for a decision.", K.WARM),
     K.fig("What a colour means",
-          K.d_tiles([("flag", "Orange", "A decision is due within 7 days, and nothing else."),
-                     ("coins", "Green", "Money earned, always with a plus sign."),
-                     ("star", "Gold", "Progress, and one main action on each screen.")], 3), ""),
+          K.d_tiles([("flag", "Orange", "You need to decide within 7 days."),
+                     ("coins", "Green", "Interest you have earned."),
+                     ("star", "Gold", "How far along a deposit is, and the main button.")], 3), ""),
     bilyet("A time deposit in Indonesia comes with a certificate, the bilyet. On screen it keeps the fine lines and small print of a security document, and its foil strip changes colour as it tilts.",
            "The certificate as a dark card with fine gold lines, tilting slowly while the strip on its right edge changes colour: Acme Bank, bilyet deposito, Rp 100.000.000, 4,25% a year for 6 months, roll over at maturity"),
-    K.shot("ad-paper", "The same deposit as a document to keep, in Indonesian.",
+    K.shot("ad-paper", "The same certificate as a PDF to keep, in Indonesian.",
            "The top of the paper certificate: Acme Bank, Bilyet Deposito, serial 0417-2606-21, Rp 100.000.000, written out as seratus juta rupiah", "sheet", "side", K.WARM),
 ]
 
@@ -57,10 +57,10 @@ def rounds(title, items, text, cols, r=48):
 </li>''' for i, (k, n, t, ok, alt) in enumerate(items))
     return f'''<figure class="ops see" style="{K.PAD}; --cols: {cols}">
 <h3>{e(title)}</h3>
+<figcaption>{e(text)}</figcaption>
 <ul tabindex="0" aria-label="{e(title)}">
 {li}
 </ul>
-<figcaption>{e(text)}</figcaption>
 </figure>'''
 
 
@@ -88,6 +88,7 @@ def anatomy(k, title, text, width, states, parts):
     pick = "\n".join(f'<label><input type="radio" name="an-{k}" value="{k}-{sk}"{"" if j else " checked"}><span>{e(n)}</span></label>' for j, (sk, n, *_) in enumerate(states))
     return f"""<figure class="an an-{k} see" style="{K.PAD}">
 <h3>{e(title)}</h3>
+<figcaption>{e(text)}</figcaption>
 <div class="an-in">
 <div class="an-card">
 {pics}
@@ -99,44 +100,43 @@ def anatomy(k, title, text, width, states, parts):
 {tags}
 </fieldset>
 </div>
-<figcaption>{e(text)}</figcaption>
 </figure>"""
 
 
 TRIED = [
-    anatomy("dep", "The deposit card", "The full card stayed on the phone. The folding phone has a compact one, because its screens are shorter.", 460, [
+    anatomy("dep", "The deposit card", "In the list, each deposit is one card. It says which deposit it is, how long is left and what it has earned.", 460, [
         ("due", "Decision due", "ad-dep-due", {}, "A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange"),
         ("run", "Still running", "ad-dep-run", {}, "A deposit of Rp 40.000.000 that matures in 19 days, with its bar in gold")], [
-        ("Serial number", "The name of the deposit, printed on its certificate too.", "l", 14, 37),
-        ("What happens next", "Roll over or pay out, always an icon with its word.", "r", 38, 58),
-        ("Status", "The days left. Orange when a decision is due.", "l", 110, 131),
-        ("The bar", "From the day it is placed to the day it matures, with the term in between.", "r", 133, 171),
-        ("Interest so far", "Before tax. Money earned is green, with a plus sign.", "l", 189, 215)]),
-    anatomy("mat", "The maturity card", "An earlier version gave the maturity date twice and split the money over two columns. Now one bar carries both.", 430, [
+        ("Serial number", "The bank's number for this deposit, also on its certificate.", "l", 14, 37),
+        ("What happens next", "At the end the money rolls over into a new deposit, or is paid out.", "r", 38, 58),
+        ("Status", "The days left. It turns orange when you need to decide.", "l", 110, 131),
+        ("The bar", "It fills from the day the money goes in to the day it matures.", "r", 133, 171),
+        ("Interest so far", "What the deposit has earned, before tax.", "l", 189, 215)]),
+    anatomy("mat", "The maturity card", "Open a deposit, and this card says how long is left and how much you will get.", 430, [
         ("run", "61 days", "ad-mat-run", {}, "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away"),
         ("due", "3 days", "ad-mat-due", {1: (0, 18), 2: (18, 18), 3: (18, 18), 4: (18, 18)}, "The same card at 3 days, in orange, with a line that asks for a decision before 20 December"),
         ("tax", "Tax open", "ad-mat-tax", {4: (0, 283)}, "The same card with tax opened: principal, gross interest, 20% tax, net interest and what is received")], [
-        ("Days left", "The largest number, so it is read first.", "l", 12, 82),
-        ("Status", "Which day it is on. Near the end, this line asks for a decision.", "r", 99, 121),
-        ("One bar, two readings", "Interest grows with time. Money is above the bar, dates are below it.", "l", 133, 221),
-        ("What you receive", "The sum after tax.", "r", 248, 294),
-        ("Tax and net interest", "Folded until you ask. Open, it adds up line by line.", "l", 314, 362)]),
+        ("Days left", "The largest number, so you read it first.", "l", 12, 82),
+        ("Status", "Which day you are on. Near the end, it asks you to decide.", "r", 99, 121),
+        ("One bar, two readings", "Interest grows with time, so one bar shows both: money above, dates below.", "l", 133, 221),
+        ("What you receive", "Your money plus the interest, after tax.", "r", 248, 294),
+        ("Tax and net interest", "Folded away until you want to see how it adds up.", "l", 314, 362)]),
     rounds("The maturity timeline", [
-        ("ad-tl1", "Lens on the left", "Slide the months under a notched frame. The future runs off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
-        ("ad-tl2", "Month bars", "Every month at once, as tall as the money it holds. Small months nearly disappear.", False, "Seven upright gold bars, one a month, with October in orange"),
-        ("ad-tl3", "One quiet row", "The shortest. A month's amount only shows once it is picked.", False, "A row of months with a count under each and one sentence below")],
-        "Claude Code drew the directions side by side, with the same data in each, and I picked. An earlier lens sat in the middle, and half of the strip stayed empty before the first month.", 3),
+        ("ad-tl1", "Lens on the left", "Slide the months, and the one in the frame is picked. Later months run off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
+        ("ad-tl2", "Month bars", "Every month at once, as tall as its money. Small months nearly disappear.", False, "Seven upright gold bars, one a month, with October in orange"),
+        ("ad-tl3", "One quiet row", "The shortest, but an amount only shows once you pick its month.", False, "A row of months with a count under each and one sentence below")],
+        "Above the list, this strip shows how much matures in each month. Pick a month to see only those deposits. Claude Code drew three versions with the same data, and I chose the first.", 3),
 ]
 
 # ---- the folding phone: pick a way to hold it. (key, name, picture, width and height in points, width the layout gets, where the fold is, sign, what happens, what the picture shows)
 POSES = [
-    ("closed", "Closed", "ad-duo-outer-list", 466, 678, 382, "", "M7 3.5h6.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7Z", "One column. The bars move to the right edge, so the list keeps its height.",
+    ("closed", "Closed", "ad-duo-outer-list", 466, 678, 382, "", "M7 3.5h6.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7Z", "One column, as on any phone. The controls sit on the right edge, so the list keeps its height.",
      "The closed phone: the deposit list in one column, with the controls in a strip down the right side"),
-    ("tent", "Tent", "ad-duo-tent", 678, 466, 594, "", "M3.5 16 10 4.5 16.5 16", "Still one column. The cards sit two in a row.", "The outer screen on its side: the total and the timeline over two columns of deposit cards"),
-    ("flat", "Open", "ad-duo-split", 951, 669, 867, "v", "M2.5 10h15M10 8.5v3", "The list stands beside the deposit, and picking a card changes the right side.", "The open phone: the deposit list on the left and one deposit on the right"),
-    ("book", "Book", "ad-duo-book", 951, 669, 867, "v on", "M3 5.5 10 14.5 17 5.5", "Two equal halves, with nothing under the fold.", "The half folded phone: list and deposit in two equal halves on either side of the fold"),
-    ("portrait", "Upright", "ad-duo-portrait", 669, 951, 669, "h", "M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V5A1.5 1.5 0 0 1 5 3.5ZM10 13.8v.1", "One column again. The bars return to the top and the bottom.", "The open phone held upright: the total and the timeline, then deposit cards in two columns"),
-    ("laptop", "Laptop", "ad-duo-laptop", 669, 951, 669, "h on", "M5.5 3.5v11h11.5", "The exception. The fold makes two screens: the deposit stands up, and the list lies flat.", "The phone folded like a laptop: one deposit on the upper half and the list on the lower half"),
+    ("tent", "Tent", "ad-duo-tent", 678, 466, 594, "", "M3.5 16 10 4.5 16.5 16", "On its side. Still one column, with the cards two in a row.", "The outer screen on its side: the total and the timeline over two columns of deposit cards"),
+    ("flat", "Open", "ad-duo-split", 951, 669, 867, "v", "M2.5 10h15M10 8.5v3", "Wide enough for both: the list on the left, and the deposit you picked on the right.", "The open phone: the deposit list on the left and one deposit on the right"),
+    ("book", "Book", "ad-duo-book", 951, 669, 867, "v on", "M3 5.5 10 14.5 17 5.5", "Half folded. Two equal halves, with nothing hidden in the fold.", "The half folded phone: list and deposit in two equal halves on either side of the fold"),
+    ("portrait", "Upright", "ad-duo-portrait", 669, 951, 669, "h", "M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V5A1.5 1.5 0 0 1 5 3.5ZM10 13.8v.1", "One column again, with the controls back at the top and the bottom.", "The open phone held upright: the total and the timeline, then deposit cards in two columns"),
+    ("laptop", "Laptop", "ad-duo-laptop", 669, 951, 669, "h on", "M5.5 3.5v11h11.5", "The exception. The deposit stands up in front of you, and the list lies flat below it.", "The phone folded like a laptop: one deposit on the upper half and the list on the lower half"),
 ]
 LO, HI, LINE = 340, 920, 713
 at = lambda w: f"{(w - LO) / (HI - LO) * 100:.2f}%"
@@ -162,7 +162,7 @@ def holds():
 </div>
 </div>
 <div class="hd-rule">
-<p>Width left beside the bars, in points</p>
+<p>Room for the layout, in points. At 713 it switches.</p>
 <div class="hd-track"><i class="hd-zone one">One column</i><i class="hd-zone two">List beside deposit</i><i class="hd-line"><span>{LINE}</span></i><i class="hd-mark">{nums}</i></div>
 </div>
 </div>
@@ -182,28 +182,28 @@ def pose_css():
 
 
 DUO = [holds(),
-       K.fig("What stays when it folds",
-             K.d_tiles([("tag", "The chosen deposit", "It is still selected on the other side of the fold."),
-                        ("cal", "The month", "A filter stays on until you clear it."),
-                        ("layers", "Your place", "The list keeps its scroll position."),
-                        ("spark", "No replay", "Folding is a resize. Nothing animates in twice.")], 4), ""),
+       K.fig("What you keep when it folds",
+             K.d_tiles([("tag", "The deposit you picked", "It is still open."),
+                        ("cal", "The month you chose", "The list stays on it until you clear it."),
+                        ("layers", "Your place in the list", "It doesn't jump back to the top."),
+                        ("spark", "A calm screen", "Folding only changes the size. Nothing animates in again.")], 4), ""),
        ]
 
 CLAUDE = [
     K.fig("My calls, written down",
-          K.d_log([("24 Oct", "The window counts as one screen", "With two panes open there is still one gold action. The deposit's own decision keeps it.", "past", 0),
-                   ("", "The first deposit is open by default", "Soonest maturity first, so a decision that is due leads.", "past", 0),
-                   ("", "An empty month keeps the last deposit", "The list explains why it is empty. The deposit beside it stays.", "past", 0),
-                   ("", "No grouped list", "One flat list at any size.", "past", 0),
-                   ("26 Oct", "Gold glass bars stay", "They follow the system's order and edge, in the concept's own material.", "past", 0),
-                   ("", "The lens moves to the left edge", "It starts right after today.", "past", 0),
-                   ("Open", "Should upright already look like laptop?", "Folding from one to the other rearranges the whole screen.", "next", 0)]),
+          K.d_log([("24 Oct", "One main button on each screen", "On a wide screen the list and a deposit are both open. Only the deposit gets the gold button.", "past", 0),
+                   ("", "Start with the next one to mature", "A wide screen always has a deposit open. The first is the one that needs you soonest.", "past", 0),
+                   ("", "An empty month keeps the deposit open", "The list says nothing matures that month. The deposit beside it stays.", "past", 0),
+                   ("", "No groups in the list", "One plain list at any size.", "past", 0),
+                   ("26 Oct", "Keep the gold glass controls", "They sit where iPhone Duo puts controls, in the look of this concept.", "past", 0),
+                   ("", "The month frame moves to the left", "In the middle, it left half of the strip empty.", "past", 0),
+                   ("Open", "Should upright already look like laptop?", "Folding from one to the other now moves everything on the screen.", "next", 0)]),
           "Dates are from 2026."),
     K.fig("The rules Claude Code works under",
-          K.d_tiles([("doc", "One spec", "It reads the written spec before it writes any code."),
+          K.d_tiles([("doc", "One spec", "It reads the written brief before it writes any code."),
                      ("layers", "One set of values", "Every colour, size and timing comes from one file. No new ones on the side."),
-                     ("check", "31 tests", "They check the sums, the layout rule and what is remembered."),
-                     ("chat", "Ask, don't guess", "When the spec doesn't cover it, the question comes to me.")], 4), ""),
+                     ("check", "31 tests", "They check the sums, the layout and what is kept after a fold."),
+                     ("chat", "Ask, don't guess", "When the brief doesn't cover it, the question comes to me.")], 4), ""),
 ]
 
 CSS = f'''
@@ -239,8 +239,8 @@ CSS = f'''
 @keyframes by-sheen{{0%,100%{{transform:translateX(-55.385%)}}50%{{transform:translateX(-6.154%)}}}}
 }}
 .an{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
-.an h3{{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
-.an figcaption{{max-width:780px;margin-top:clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}
+.an h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
+.an figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}
 .an legend{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.an fieldset{{margin:0;padding:0;border:0;min-width:0}}
 .an-in{{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);position:relative;box-sizing:border-box;display:grid;justify-items:center;gap:clamp(24px,2.4cqw,36px);padding:clamp(28px,4cqw,60px) 0 clamp(24px,3cqw,40px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}}
 .an-card{{position:relative;width:var(--w);height:calc(var(--ah) * var(--p));border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000;transition:height .5s cubic-bezier(.3,.7,.2,1)}}
@@ -268,14 +268,14 @@ CSS = f'''
 @media (prefers-reduced-motion: reduce){{.an *{{transition:none !important}}}}
 {"".join(ANATOMY)}
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
-.ops h3{{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
+.ops h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .ops ul{{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(16px,1.8cqw,28px);margin:0;padding:0;list-style:none;align-items:start}}
 .op-pic{{overflow:hidden;transition:opacity .3s ease}}.op-pic img{{display:block;width:100%;height:auto}}
 .ops li:not(.lit) .op-pic{{opacity:.5}}.ops li:not(.lit):hover .op-pic{{opacity:1}}
 .ops li.lit .op-pic{{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 24px 50px -20px #000}}
 .ops li p{{margin:16px 0 0;font-size:16px;line-height:1.45;color:{K.SOFT}}}.ops li strong{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:4px;font-size:17px;line-height:1.35;font-weight:600;color:#F4EEE4}}
 .op-ok{{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500}}.op-ok .ic{{width:17px;height:17px}}
-.ops figcaption{{max-width:780px;margin-top:clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}.ops figcaption:empty{{display:none}}
+.ops figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}.ops figcaption:empty{{display:none}}
 .proj-acme-deposito .lg time{{white-space:nowrap}}
 .hd{{margin:0;--ease:cubic-bezier(.3,.7,.2,1)}}
 .hd-in{{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,25cqw,330px);gap:clamp(24px,3.4cqw,52px);align-items:center;box-sizing:border-box;padding:clamp(20px,3cqw,44px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(60% 70% at 36% 45%,rgba(200,140,70,.17),rgba(0,0,0,0) 75%),rgba(255,255,255,.03)}}
@@ -305,22 +305,25 @@ CSS = f'''
 SPEC = {
     "slug": "acme-deposito", "name": "Acme Deposito",
     "title": "Acme Deposito, a time deposit concept for a folding phone. Denny Ryanto",
-    "desc": "A time deposit concept for a phone and iPhone Duo. The layout follows the width of the window, never the device. Designed with Claude Code.",
+    "desc": "A banking concept that shows when each time deposit matures and what you get back, on a phone and on one that folds. Designed with Claude Code.",
     "hero": ("acme-hero", K.CARDS["acme-deposito"][3], "77%"),
-    "line": "A time deposit concept that follows the window, not the device.",
+    "line": "A banking concept that shows when each time deposit ends, and what you get back.",
     "hero_w": "33cqw",
     "facts": [("What", "Concept for a fictional bank"), ("When", "October 2026"), ("Made with", "Claude Code"), ("Data", "Illustrative")],
-    "intro": "iPhone Duo folds, so one screen can be held in six ways. I used it to see how fast I could try out designs with Claude Code, and which calls still had to be mine. One rule holds it together: the layout follows the width of the window.",
-    "did_h": "What holds in every position",
-    "did": ["Below 713 points there is one column. From 713 points the list stands beside the deposit.",
-            "Each deposit is one bar, from the day it is placed to the day it matures.",
-            "Orange means a decision is due within 7 days, and nothing else.",
-            "One gold action on each screen, also when two panes are open."],
+    "intro": "A time deposit is money you leave with a bank for a set number of months, at a fixed rate. When it matures, you take it out or roll it over into a new one. Keeping track of several shouldn't need a spreadsheet, so this concept puts them all on one screen.",
+    "changed_h": "What it tells you",
+    "changed": [("When", "The day each deposit matures, with the next one on top."),
+                ("What to decide", "Which deposits need an answer this week: roll over, or pay out."),
+                ("How much", "What you receive at the end, after interest and tax.")],
+    "did_h": "What I wanted to try",
+    "did": ["Showing time and interest together. Each deposit is one bar that fills until the day it matures.",
+            "Fitting the same screens on iPhone Duo, a phone that folds.",
+            "Designing with Claude Code: how much it can draft, and which calls stay mine."],
     "css": CSS,
     "nav": ["Phone", "Cards", "Folding", "Claude Code"],
-    "parts": [("phone", "On a phone", "The list, one month of it, one deposit, and the days before it matures.", PHONE),
-              ("cards", "The cards, part by part", "Pick a part to light it up, or change the state of the card under it.", TRIED),
-              ("folding", "Six ways to hold it", "Pick one. The layout only looks at the width it is given.", DUO),
-              ("claude-code", "Working with Claude Code", "It drafts the screens. The decisions are dated and stay with me.", CLAUDE)],
+    "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top.", PHONE),
+              ("cards", "The cards, part by part", "Two cards do most of the work. Pick a part to light it up, or switch the card to another state.", TRIED),
+              ("folding", "Six ways to hold it", "iPhone Duo is a phone that folds, so the same screens have to fit six shapes. The width decides: a narrow screen gets one column, a wide one shows the list beside the open deposit.", DUO),
+              ("claude-code", "Working with Claude Code", "Claude Code drafted the screens. What to keep was my call, and each call is written down with its date.", CLAUDE)],
     "after": f'<div class="prose" style="{K.PAD}"><div><p>Acme Bank is fictional, and the deposits are made up. This is a concept, not affiliated with Apple or any bank. iPhone Duo is a product of Apple. The folding phone here was drawn for this page and uses none of Apple’s artwork.</p></div></div>',
 }

@@ -32,7 +32,7 @@ def apply(L):
 
 
 # the lab has a part of its own on the landing, between the work and the list: four builds with their pictures
-LAB = [("Acme Deposito", "A time deposit concept for a folding phone. The layout follows the window, not the device.", "img/acme-hero.jpg", "74% 60%", "acme-deposito.html",
+LAB = [("Acme Deposito", "A banking concept that keeps track of time deposits, on a phone that folds.", "img/acme-hero.jpg", "74% 60%", "acme-deposito.html",
         "The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light"),
        ("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-brief.jpg", "46% 50%", "lab.html#daily-brief",
         "The daily brief on a white e-ink panel, standing on a concrete block in morning sun"),
