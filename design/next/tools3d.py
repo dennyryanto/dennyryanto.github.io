@@ -23,7 +23,7 @@ NEW = ("git", "github")
 
 def html():
     li = "".join(f'<li><span class="t3d-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="{P[k]}"/></svg></span>{"<b>New</b>" if k in NEW else ""}<strong>{e(n)}</strong><em>{e(w)}</em></li>' for k, n, w in TOOLS)
-    return f'<div class="t3d"><canvas aria-hidden="true"></canvas><ul>{li}</ul></div>'
+    return f'<div class="t3d"><canvas aria-hidden="true"></canvas><ul aria-label="Tools">{li}</ul></div>'
 
 
 CSS = """.t3d{--t:clamp(72px,7.6cqw,108px);position:relative;padding:36px 0 4px}.t3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}

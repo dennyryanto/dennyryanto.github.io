@@ -2,13 +2,19 @@ import kit as K
 import tools3d
 from kit import e, icon
 
-YEARS = K.fig("Jul 2011 to now",
-              K.d_years([("2011-07", "2016-09", "Appsindo", "Lead UI/UX Designer at a software house", "", "#earlier-work"),
-                         ("2016-11", "2024-10", "Dash and Lumio", "Founder and director, VP of Design", "", "dash-lumio.html"),
-                         ("2021-01", None, "Dash and Lumio", "Commissioner (board)", "", "dash-lumio.html#board"),
-                         ("2021-09", "2023-06", "LinkAja", "Product Design Lead at an e-wallet", "", "linkaja.html"),
-                         ("2024-06", "2025-11", "Komunal", "Senior Manager, Product Design and PM Oversight", "", "komunal.html"),
-                         ("2025-11", None, "Independent", "Product and AI Design Consultant", "", "ai.html")], 2011, 2027), "")
+ROLES = [("Appsindo", "Lead UI/UX Designer at a software house", "Jul 2011 to Sep 2016", "#earlier-work"),
+         ("Dash and Lumio", "Founder and director, VP of Design", "Nov 2016 to Oct 2024", "dash-lumio.html"),
+         ("Dash and Lumio", "Commissioner (board)", "Jan 2021 to now", "dash-lumio.html#board"),
+         ("LinkAja", "Product Design Lead at an e-wallet", "Sep 2021 to Jun 2023", "linkaja.html"),
+         ("Komunal", "Senior Manager, Product Design and PM Oversight", "Jun 2024 to Nov 2025", "komunal.html"),
+         ("Independent", "Product and AI Design Consultant", "Nov 2025 to now", "ai.html")]
+
+
+def roles():
+    """the roles as plain rows, no bars (asked for by the owner): name, role, dates. The whole row is the link"""
+    li = "".join(f'<li style="--d: {i}"><a href="{h}"><strong>{e(n)}</strong><span class="ro-r">{e(r)}</span><span class="ro-d">{e(d)}</span>{icon("go")}</a></li>' for i, (n, r, d, h) in enumerate(ROLES))
+    return f'<div style="{K.PAD}"><ol class="ro see">{li}</ol></div>'
+
 
 OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue display, manager and mobile reservations for peak-hour demand.",
         "A tablet with a yellow screen that asks for the number of customers, beside a thermal printer with a queue ticket coming out"),
@@ -66,17 +72,24 @@ SPEC = {
     "intro": f'<img class="me" src="{K.PICS["me"]}" alt="Denny Ryanto" width="96" height="96">I have led product design for fifteen years, and founded a product company along the way. '
              "I lead with outcomes: lower cost to serve, higher conversion, and products used by tens of millions. "
              "I also like to build. With AI I now take my own ideas from Figma to a working GitHub repo, so I can test one before I ask a team to build it.",
+    "mid": tools3d.html() + tools3d.JS,      # right after "from Figma to a working GitHub repo"
     "changed_h": "In short",
     "changed": [("15+ years", "In digital product and transformation, across fintech, enterprise and consumer products."),
                 ("Four companies", "Appsindo, Dash and Lumio, LinkAja and Komunal. Independent since 2025."),
                 ("Three certificates", "From Anthropic: AI-Native SDLC Playbook, Claude Code 101, and AI Fluency: Framework and Foundations."),
                 ("B.A. Graphic Design", "Pelita Harapan University, 2004 to 2008.")],
     "nav": ["Timeline", "Earlier work", "Capabilities", "Clients"],
-    "parts": [("timeline", "Timeline", "Six roles on one scale of years. Each one opens its project.", [YEARS]),
+    "parts": [("timeline", "Timeline", "Six roles since 2011. Each one opens its project.", [roles()]),
               ("earlier-work", "Earlier work", "Appsindo Technology is a software house and agency that designs and builds apps for its clients. Four of the products I designed there, from 2011 to 2016.", [earlier()]),
-              ("capabilities", "Capabilities", "What I lead, what I design, and what I build with.", [K.fig("Three groups", caps(), ""), K.fig("Tools", tools3d.html() + tools3d.JS, "")]),
+              ("capabilities", "Capabilities", "What I lead, what I design, and how I work with AI.", [K.fig("Three groups", caps(), "")]),
               ("clients", "Clients and brands", "Brands I have designed for.", [K.fig("Twelve brands", marks(), "")])],
-    "css": tools3d.CSS + ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
+    "css": tools3d.CSS + ".lead-in .t3d{margin-top:clamp(20px,3cqw,44px)}"
+           ".ro{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(255,255,255,.14)}.ro li{border-top:1px solid rgba(255,255,255,.14)}"
+           ".ro a{display:grid;grid-template-columns:calc((100% + 24px) / 3 - 24px) minmax(0,1fr) auto 20px;column-gap:24px;align-items:baseline;padding:15px 0;color:inherit;text-decoration:none}"
+           ".ro strong{font-size:20px;line-height:1.3;font-weight:600;font-stretch:112%}.ro-r{font-size:17px;line-height:1.35}.ro-d{min-width:176px;text-align:right;font-size:16px;line-height:1.35;color:#B9B2A7}.ro .ic{align-self:center;color:#B9B2A7;transition:transform .2s ease}"
+           ".ro a:hover .ic{transform:translateX(4px);color:inherit}.ro a:hover strong{text-decoration:underline;text-underline-offset:4px}"
+           "@container (max-width: 760px){.ro a{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:12px 0}.ro strong{font-size:clamp(16px,4.9cqw,18px);white-space:nowrap}.ro-d{min-width:0;grid-column:2;grid-row:1;font-size:14px}.ro-r{grid-column:1 / -1;font-size:15.5px;color:#D9D2C7}.ro .ic{display:none}}"
+           ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
            ".ew-wrap{padding-top:clamp(36px,4.4cqw,64px);padding-bottom:clamp(36px,4.4cqw,64px)}"
            ".ew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) 24px;margin:0;padding:0;list-style:none}"
            ".ew .two{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.ew .two>.shell{margin-top:24px}.ew .two>.shell:first-child{grid-column:1/-1;margin-top:0}"

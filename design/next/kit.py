@@ -496,6 +496,7 @@ def page(S):
     did = "\n".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in S.get("did", []))
     lead = f'''<section class="lead-in" style="{PAD}" aria-label="Summary">
 <p class="lead-p">{S["intro"]}</p>
+{S.get("mid", "")}
 <div class="lead-grid">
 {f'<div class="lead-col"><h2>{e(S.get("changed_h", "What changed"))}</h2><ul class="changed">{changed}</ul></div>' if changed else ""}
 {f'<div class="lead-col"><h2>{e(S.get("did_h", "What I did"))}</h2><ul class="did">{did}</ul></div>' if did else ""}

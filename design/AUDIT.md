@@ -2552,3 +2552,6 @@ The owner, from a phone: "we can make the timeline section more compact". It was
 - **Narrow screens:** the years stand beside the name ("2016 to 2024") and the bar is a thin line. Months stay on wide screens and for screen readers.
 - **Names as on the landing:** Appsindo and Komunal. The whole row opens the project.
 - The chart on the Dash and Lumio page has the same rows and keeps its descriptions.
+
+- **Then without the bars (same day):** the owner: "make it more compact, maybe ditch the graph all together". On the About page the roles are plain rows now: name, role, dates (`roles()` in `pages/about.py`). The bars stay on the landing and on the Dash and Lumio page.
+- **The 3D tools moved up,** to right after the introduction, which ends "from Figma to a working GitHub repo". They stand on the page itself, without a card or a heading.
