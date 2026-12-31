@@ -636,14 +636,16 @@ CSS = f"""
 .fl{{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 20px;margin:0;padding:0;list-style:none}}
 .fl-step{{position:relative;box-sizing:border-box;min-width:0;padding:54px 0 0}}
 .fl-step::before{{content:"";position:absolute;left:36px;right:-20px;top:17.5px;height:1px;background:rgba(255,255,255,.24);transform-origin:0 0}}
-.fl-step:last-child::before{{display:none}}.fl-step:has(+ .lit)::before{{right:-4px}}
+.fl-step:last-child::before{{display:none}}.fl-step:has(+ .lit)::before{{right:-3px}}
 .fl-step strong{{display:block;font-stretch:125%;font-size:18px;line-height:1.25;font-weight:500}}
 .fl-step > span:last-child{{display:block;margin-top:5px;font-size:15.5px;line-height:1.4;color:{SOFT}}}
 .fl-ic{{display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:50%;background:rgba(255,255,255,.08)}}
 .fl .fl-ic{{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.24);background:#1C1B19}}
-.fl-step.lit{{margin:-14px 0 0 -16px;padding:68px 16px 18px;border-radius:{L.R["m"]}}}
+.fl-step.lit{{margin:-15px 0 0 -17px;padding:68px 16px 18px;border-radius:{L.R["m"]}}}
 .fl-step.lit .fl-ic{{left:16px;top:14px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#FFFBF4}}
 .fl-step.lit > span:last-child{{color:#E9E1D5}}
+/* the lit step is a box with room around its sign, so its line starts further in; it leaves the box and goes on to the next sign */
+.fl-step.lit::before{{left:52px;right:-21px;top:31.5px}}
 .mn-src{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}}
 .mn-src li{{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:22px;font-size:15.5px;line-height:1.2;background:rgba(255,255,255,.04)}}
 .mn svg.ic{{flex:none}}
@@ -911,10 +913,10 @@ html.js li.see{{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s 
 .side.tallshot.phone-s .ex-col,.side.tallshot .demo-col{{width:min(100%,calc(78vh * var(--r)),340px)}}
 .fl{{display:block}}
 .fl-step{{padding:0 0 26px 54px}}.fl-step:last-child{{padding-bottom:0}}
-.fl-step::before{{left:17.5px;right:auto;top:36px;bottom:0;width:1px;height:auto}}.fl-step:has(+ .lit)::before{{right:auto}}
+.fl-step::before{{left:17.5px;right:auto;top:36px;bottom:0;width:1px;height:auto}}.fl-step:has(+ .lit)::before{{right:auto;bottom:4px}}.fl-step.lit::before{{left:27.5px;right:auto;top:50px;bottom:-27px}}
 .fl-step:has(+ .bad)::before{{border-top:0;border-left:1px dashed rgba(255,255,255,.4)}}
 .fl-step strong{{padding-top:6px}}
-.fl-step.lit{{margin:-4px -4px 0 -16px;padding:16px 18px 18px 70px}}.fl-step.lit:not(:last-child){{margin-bottom:26px}}.fl-step.lit .fl-ic{{left:16px;top:14px}}.fl-step.lit strong{{padding-top:2px}}
+.fl-step.lit{{margin:-4px -10px 0 -11px;padding:16px 16px 18px 64px}}.fl-step.lit:not(:last-child){{margin-bottom:26px}}.fl-step.lit .fl-ic{{left:10px;top:14px}}.fl-step.lit strong{{padding-top:2px}}
 .mn-src{{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}.mn-src li{{padding:10px 12px;font-size:15px}}
 .mn-fan{{height:44px}}.mn-fan.w{{display:none}}.mn-fan.s{{display:block}}
 .mn-mid{{display:block;max-width:340px;margin:0 auto}}.mn-mid::before{{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto}}.mn-mid li{{margin:0 0 10px}}.mn-mid li:last-child{{margin:0}}
