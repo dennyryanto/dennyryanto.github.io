@@ -29,7 +29,7 @@ JOBS = [
    ("Advisory", "advise businesses on AI in UX strategy and design systems, and coach designers on using AI in their daily work."),
    ("Chrona", "co-founded a social calendar that finds when friends are free, and built its design system and working prototype.")]),
  ("Komunal", "Senior Manager, Product Design and PM Oversight", "Jun 2024 to Nov 2025", "A regulated Indonesian fintech, with a marketplace app for bank deposits (DepositoBPR).", [
-   ("Team", "managed a product manager and a product owner, and put Product, Engineering and Marketing on one two-week sprint with shared PRD and backlog templates."),
+   ("Team", "led 2 designers and managed a product manager and a product owner. Put Product, Engineering and Marketing on one two-week sprint, with shared PRD and backlog templates."),
    ("Funding flow", "led UX audits and a redesign that checks transfer limits before the customer pays. Deposit completion rose from about 43% to 55%."),
    ("Design system", "created the company’s first shared system of foundations, components and tokens, used by three departments."),
    ("Web delivery", "introduced Framer in place of Sanity, so design ships web pages directly. Releases went from weeks to days."),
