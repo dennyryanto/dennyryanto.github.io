@@ -24,6 +24,25 @@ expanded by default), open questions, and how the real site was built.
 
 Mockups live in `design/mockups/`.
 
+## How we work
+
+- Build in the real page, not in a moodboard. "Pull up references from ui-catalogue" means find a few, then build.
+- Each round: edit the source, `build.py`, `check.py`, look at it at 412 and 1440 wide, then update the private preview (artifact "Portfolio, new site preview").
+- Keep each change on a branch with a draft pull request. Merging to `main` puts it live, so merge only after Denny's clear yes, then compare the live pages with the files.
+- Write each decision and its reason in `design/AUDIT.md`.
+- Before a page with new words goes live, offer the `first-read-audit` skill.
+
+## Rules that hold on every page
+
+- One 3D render at most for each project page: one screen in one simple place, at the top. Elsewhere the screens are flat pictures in drawn shells. The landing and the lab sections also use renders.
+- In renders: no people or hands, and no logos except on a screen.
+- Clear glass is for the profile card and the foot of the page only. Facts cards keep the plain glass.
+- An entrance goes through `whenSeen()` in `kit.py`, so it starts when it can be seen.
+- Notes over a picture stay hidden behind the quiet "Notes" button. Nothing gets a button for one line.
+- A tag such as "AI" or "New" has the same corner radius everywhere.
+- The Genki Sushi part stays as it is.
+- Never on this site: pictures made with Apple's device files, other people's reference images, or files from private repositories that were not cleared for it.
+
 ## The DR mark
 
 Every picture made for a LinkedIn post carries the DR mark, once, small, in a corner. The files and the rules are in `design/brand/`.
