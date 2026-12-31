@@ -48,7 +48,7 @@ PHONE = [
 ]
 
 
-# ---- the rounds of options: every direction side by side, the chosen one lit
+# ---- a round of options: every direction side by side, the chosen one lit
 def rounds(title, items, text, cols, r=48):
     """an item: (picture, name, what it does, chosen, what the picture shows)"""
     li = "\n".join(f'''<li class="{"lit" if ok else ""}" style="--d: {i}">
@@ -64,23 +64,68 @@ def rounds(title, items, text, cols, r=48):
 </figure>'''
 
 
+# ---- a card and its parts: the card lies in the middle, a line runs from each part to its words, and the buttons under it change its state
+ANATOMY = []
+
+
+def anatomy(k, title, text, width, states, parts):
+    """states: (key, name, picture, {part: (moved down, grown)}, what the picture shows); parts: (name, what it does, side, top and bottom in points of the 358 wide card)"""
+    css = [f".an-{k}{{--aw:{width};" + "".join(f"--a{i}:{a};--b{i}:{b};" for i, (_, _, _, a, b) in enumerate(parts)) + "}"]
+    for j, (sk, _, pic, moved, _) in enumerate(states):
+        on = f'.an-{k}:has(input[value="{k}-{sk}"]:checked)'
+        w, h = K.SIZES[pic]
+        css.append(f"{on}{{--ah:{h / w * 358:.0f}}}{on} .an-{sk}{{opacity:1;visibility:visible}}")
+        for i, (_, _, _, a, b) in enumerate(parts):
+            d, g = moved.get(i, (0, 0))
+            css.append(f"{on}{{--a{i}:{a + d};--b{i}:{b + d + g}}}" if d or g else "")
+    for i in range(len(parts)):
+        for on in (f'.an-{k}:has(.an-p{i} input:checked)', f'.an-{k}:has(.an-p{i}:hover)'):
+            css.append(f"{on}{{--a:var(--a{i});--b:var(--b{i});--lit:1}}")
+        css.append(f".an-{k} .an-p{i}{{--y:calc((var(--a{i}) + min(var(--b{i}), var(--a{i}) + 96)) / 2)}}")
+    ANATOMY.append("".join(css))
+    pics = "\n".join(f'<img class="an-{sk}" src="{K.PICS[p]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[p][0]}" height="{K.SIZES[p][1]}">' for sk, _, p, _, alt in states)
+    tags = "\n".join(f'<label class="an-p an-p{i} {side}"><input type="radio" name="an-{k}-part" value="{i}"><strong>{e(n)}</strong><span>{e(t)}</span></label>' for i, (n, t, side, _, _) in enumerate(parts))
+    pick = "\n".join(f'<label><input type="radio" name="an-{k}" value="{k}-{sk}"{"" if j else " checked"}><span>{e(n)}</span></label>' for j, (sk, n, *_) in enumerate(states))
+    return f"""<figure class="an an-{k} see" style="{K.PAD}">
+<h3>{e(title)}</h3>
+<div class="an-in">
+<div class="an-card">
+{pics}
+<i class="an-box" aria-hidden="true"></i></div>
+<fieldset class="an-pick"><legend>State of the card</legend>
+{pick}
+</fieldset>
+<fieldset class="an-parts"><legend>Parts of the card</legend>
+{tags}
+</fieldset>
+</div>
+<figcaption>{e(text)}</figcaption>
+</figure>"""
+
+
 TRIED = [
-    rounds("The deposit card", [
-        ("ad-dep0", "Full card", "Everything about the deposit, down to the interest so far.", True, "A tall card with serial, amount, status, bar, dates and an interest line"),
-        ("ad-dep1", "Trimmed", "The interest moves up beside the amount.", False, "The same card without its last line"),
-        ("ad-dep2", "Days first", "The days left get a column of their own. Large amounts have to shrink.", False, "A card that leads with 3 days in large orange type"),
-        ("ad-dep3", "Compact rows", "Five deposits on a screen, but they stop feeling like documents.", False, "A short row with serial, amount, status and a thin bar")],
-        "The full card stayed on the phone. The folding phone has a compact one, because its screens are shorter.", 4, 32),
-    rounds("The maturity card", [
-        ("ad-mat1", "Tidied", "The same card with less repeated. Four sums still compete.", False, "A card with 61 days, a bar, and two columns of money"),
-        ("ad-mat2", "Ledger", "One receipt, always open. It is the tallest of the three.", False, "A card with 61 days and four lines of a receipt"),
-        ("ad-mat3", "One bar, two readings", "Interest grows with time, so one bar carries both: money above, dates below.", True, "A card with 61 days and one bar with money above it and dates under it")],
-        "Two sums before the details, instead of four.", 3, 32),
+    anatomy("dep", "The deposit card", "The full card stayed on the phone. The folding phone has a compact one, because its screens are shorter.", 460, [
+        ("due", "Decision due", "ad-dep-due", {}, "A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange"),
+        ("run", "Still running", "ad-dep-run", {}, "A deposit of Rp 40.000.000 that matures in 19 days, with its bar in gold")], [
+        ("Serial number", "The name of the deposit, printed on its certificate too.", "l", 14, 37),
+        ("What happens next", "Roll over or pay out, always an icon with its word.", "r", 38, 58),
+        ("Status", "The days left. Orange when a decision is due.", "l", 110, 131),
+        ("The bar", "From the day it is placed to the day it matures, with the term in between.", "r", 133, 171),
+        ("Interest so far", "Before tax. Money earned is green, with a plus sign.", "l", 189, 215)]),
+    anatomy("mat", "The maturity card", "An earlier version gave the maturity date twice and split the money over two columns. Now one bar carries both.", 430, [
+        ("run", "61 days", "ad-mat-run", {}, "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away"),
+        ("due", "3 days", "ad-mat-due", {1: (0, 18), 2: (18, 18), 3: (18, 18), 4: (18, 18)}, "The same card at 3 days, in orange, with a line that asks for a decision before 20 December"),
+        ("tax", "Tax open", "ad-mat-tax", {4: (0, 283)}, "The same card with tax opened: principal, gross interest, 20% tax, net interest and what is received")], [
+        ("Days left", "The largest number, so it is read first.", "l", 12, 82),
+        ("Status", "Which day it is on. Near the end, this line asks for a decision.", "r", 99, 121),
+        ("One bar, two readings", "Interest grows with time. Money is above the bar, dates are below it.", "l", 133, 221),
+        ("What you receive", "The sum after tax.", "r", 248, 294),
+        ("Tax and net interest", "Folded until you ask. Open, it adds up line by line.", "l", 314, 362)]),
     rounds("The maturity timeline", [
         ("ad-tl1", "Lens on the left", "Slide the months under a notched frame. The future runs off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
         ("ad-tl2", "Month bars", "Every month at once, as tall as the money it holds. Small months nearly disappear.", False, "Seven upright gold bars, one a month, with October in orange"),
         ("ad-tl3", "One quiet row", "The shortest. A month's amount only shows once it is picked.", False, "A row of months with a count under each and one sentence below")],
-        "With the lens in the middle, half of the strip stayed empty before the first month.", 3),
+        "Claude Code drew the directions side by side, with the same data in each, and I picked. An earlier lens sat in the middle, and half of the strip stayed empty before the first month.", 3),
 ]
 
 # ---- the folding phone: pick a way to hold it. (key, name, picture, width and height in points, width the layout gets, where the fold is, sign, what happens, what the picture shows)
@@ -193,6 +238,35 @@ CSS = f'''
 @keyframes by-foil{{0%,100%{{transform:translateY(-6.875%)}}50%{{transform:translateY(-61.875%)}}}}
 @keyframes by-sheen{{0%,100%{{transform:translateX(-55.385%)}}50%{{transform:translateX(-6.154%)}}}}
 }}
+.an{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
+.an h3{{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
+.an figcaption{{max-width:780px;margin-top:clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}
+.an legend{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.an fieldset{{margin:0;padding:0;border:0;min-width:0}}
+.an-in{{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);position:relative;box-sizing:border-box;display:grid;justify-items:center;gap:clamp(24px,2.4cqw,36px);padding:clamp(28px,4cqw,60px) 0 clamp(24px,3cqw,40px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}}
+.an-card{{position:relative;width:var(--w);height:calc(var(--ah) * var(--p));border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000;transition:height .5s cubic-bezier(.3,.7,.2,1)}}
+.an-card img{{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}}
+.an-box{{position:absolute;left:calc(6 * var(--p));right:calc(6 * var(--p));top:calc(var(--a,0) * var(--p));height:calc((var(--b,100) - var(--a,0)) * var(--p));border-radius:calc(9 * var(--p));box-shadow:0 0 0 1px rgba(244,238,228,.75),0 0 0 2000px rgba(8,8,8,.66);opacity:var(--lit,0);pointer-events:none;transition:opacity .25s ease,top .35s cubic-bezier(.3,.7,.2,1),height .35s cubic-bezier(.3,.7,.2,1)}}
+.an-pick{{display:flex;gap:4px;padding:4px !important;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}}
+.an-pick label{{position:relative;display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:16px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s ease}}.an-pick label:hover{{background:rgba(255,255,255,.06)}}
+.an-pick label:has(:checked){{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}
+.an input{{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}}.an label:has(:focus-visible){{outline:2px solid currentColor;outline-offset:2px}}
+.an-p{{position:relative;display:block;cursor:pointer;font-size:17px;line-height:1.4;color:{K.SOFT}}}.an-p strong{{display:block;margin-bottom:2px;font-size:18px;line-height:1.35;font-weight:600;color:#F4EEE4}}.an-p span{{display:block}}
+@container (min-width: 1240px){{
+.an-parts{{position:absolute;inset:0;pointer-events:none}}
+.an-p{{--gap:clamp(40px,4.6cqw,76px);position:absolute;top:calc(clamp(28px,4cqw,60px) + var(--y) * var(--p) - 12px);width:calc((100% - var(--w)) / 2 - var(--gap) - clamp(20px,2.4cqw,36px));pointer-events:auto;transition:top .5s cubic-bezier(.3,.7,.2,1)}}
+.an-p.l{{right:calc(50% + var(--w) / 2 + var(--gap));text-align:right}}.an-p.r{{left:calc(50% + var(--w) / 2 + var(--gap))}}
+.an-p::before{{content:"";position:absolute;top:12px;width:calc(var(--gap) - 12px);height:1px;background:currentColor;opacity:.55;transition:opacity .25s ease}}.an-p.l::before{{left:calc(100% + 12px)}}.an-p.r::before{{right:calc(100% + 12px)}}
+.an-p::after{{content:"";position:absolute;top:10px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}}.an-p.l::after{{left:calc(100% + var(--gap) - 3px)}}.an-p.r::after{{right:calc(100% + var(--gap) - 3px)}}
+.an-p:hover::before,.an-p:has(:checked)::before{{opacity:1}}
+}}
+@container (max-width: 1239.9px){{
+.an-in{{--w:min(var(--aw) * 1px, 100cqw - 2 * clamp(24px,6.7cqw,96px) - 34px);padding:16px 0 12px;gap:16px}}
+.an-parts{{width:100%;box-sizing:border-box;padding:0 6px !important}}.an-p{{padding:12px 16px;border-radius:14px}}.an-p + .an-p{{margin-top:2px}}.an-p:has(:checked){{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}}
+.an-pick label{{padding:0 14px}}
+}}
+@container (min-width: 720px) and (max-width: 1239.9px){{.an-in{{padding:32px 0 24px}}.an-parts{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 20px !important}}.an-p + .an-p{{margin:0}}}}
+@media (prefers-reduced-motion: reduce){{.an *{{transition:none !important}}}}
+{"".join(ANATOMY)}
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .ops h3{{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .ops ul{{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(16px,1.8cqw,28px);margin:0;padding:0;list-style:none;align-items:start}}
@@ -243,9 +317,9 @@ SPEC = {
             "Orange means a decision is due within 7 days, and nothing else.",
             "One gold action on each screen, also when two panes are open."],
     "css": CSS,
-    "nav": ["Phone", "Options", "Folding", "Claude Code"],
+    "nav": ["Phone", "Cards", "Folding", "Claude Code"],
     "parts": [("phone", "On a phone", "The list, one month of it, one deposit, and the days before it matures.", PHONE),
-              ("options", "Tried and chosen", "Claude Code drew the directions side by side, with the same data in each. I picked.", TRIED),
+              ("cards", "The cards, part by part", "Pick a part to light it up, or change the state of the card under it.", TRIED),
               ("folding", "Six ways to hold it", "Pick one. The layout only looks at the width it is given.", DUO),
               ("claude-code", "Working with Claude Code", "It drafts the screens. The decisions are dated and stay with me.", CLAUDE)],
     "after": f'<div class="prose" style="{K.PAD}"><div><p>Acme Bank is fictional, and the deposits are made up. This is a concept, not affiliated with Apple or any bank. iPhone Duo is a product of Apple. The folding phone here was drawn for this page and uses none of Apple’s artwork.</p></div></div>',

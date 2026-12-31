@@ -2497,3 +2497,8 @@ The text is set in Geist and Geist Mono (SIL Open Font License), cut down to the
 
 Three rounds of options, not four (2026-12-31, Denny): the round about the lens itself is gone, and the chosen timeline shows what those two rounds led to, the lens on the
 left with the notched frame and "Today" before it, as in `A1-portfolio.html`. The outline of a chosen option takes its corner from the card in the picture (`r` in `rounds()`).
+
+The deposit card and the maturity card are explained part by part instead of as rounds of options (2026-12-31, Denny: "just use the chosen cards ... explain about the anatomy or
+function just like we did in space station lab"). `anatomy()` in `pages/acme_deposito.py`: the card lies flat in the middle, a line runs from each part to its words, a press or hover
+lights that part, and the buttons under the card change its state. Under 1240px the words go below the card. The pictures are the current phone screens (`A1-portfolio.html`,
+`A2-detail.html`, `A2-detail-expanded.html`, `A2b-detail-matures-soon.html`), not the option sheets. The timeline keeps its three options. The part is called "The cards, part by part".

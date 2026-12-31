@@ -944,6 +944,35 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 @keyframes by-foil{0%,100%{transform:translateY(-6.875%)}50%{transform:translateY(-61.875%)}}
 @keyframes by-sheen{0%,100%{transform:translateX(-55.385%)}50%{transform:translateX(-6.154%)}}
 }
+.an{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}
+.an h3{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}
+.an figcaption{max-width:780px;margin-top:clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:#CFC7BB}
+.an legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.an fieldset{margin:0;padding:0;border:0;min-width:0}
+.an-in{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);position:relative;box-sizing:border-box;display:grid;justify-items:center;gap:clamp(24px,2.4cqw,36px);padding:clamp(28px,4cqw,60px) 0 clamp(24px,3cqw,40px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}
+.an-card{position:relative;width:var(--w);height:calc(var(--ah) * var(--p));border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000;transition:height .5s cubic-bezier(.3,.7,.2,1)}
+.an-card img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.an-box{position:absolute;left:calc(6 * var(--p));right:calc(6 * var(--p));top:calc(var(--a,0) * var(--p));height:calc((var(--b,100) - var(--a,0)) * var(--p));border-radius:calc(9 * var(--p));box-shadow:0 0 0 1px rgba(244,238,228,.75),0 0 0 2000px rgba(8,8,8,.66);opacity:var(--lit,0);pointer-events:none;transition:opacity .25s ease,top .35s cubic-bezier(.3,.7,.2,1),height .35s cubic-bezier(.3,.7,.2,1)}
+.an-pick{display:flex;gap:4px;padding:4px !important;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.an-pick label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:16px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s ease}.an-pick label:hover{background:rgba(255,255,255,.06)}
+.an-pick label:has(:checked){background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.an input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.an label:has(:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.an-p{position:relative;display:block;cursor:pointer;font-size:17px;line-height:1.4;color:#CFC7BB}.an-p strong{display:block;margin-bottom:2px;font-size:18px;line-height:1.35;font-weight:600;color:#F4EEE4}.an-p span{display:block}
+@container (min-width: 1240px){
+.an-parts{position:absolute;inset:0;pointer-events:none}
+.an-p{--gap:clamp(40px,4.6cqw,76px);position:absolute;top:calc(clamp(28px,4cqw,60px) + var(--y) * var(--p) - 12px);width:calc((100% - var(--w)) / 2 - var(--gap) - clamp(20px,2.4cqw,36px));pointer-events:auto;transition:top .5s cubic-bezier(.3,.7,.2,1)}
+.an-p.l{right:calc(50% + var(--w) / 2 + var(--gap));text-align:right}.an-p.r{left:calc(50% + var(--w) / 2 + var(--gap))}
+.an-p::before{content:"";position:absolute;top:12px;width:calc(var(--gap) - 12px);height:1px;background:currentColor;opacity:.55;transition:opacity .25s ease}.an-p.l::before{left:calc(100% + 12px)}.an-p.r::before{right:calc(100% + 12px)}
+.an-p::after{content:"";position:absolute;top:10px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}.an-p.l::after{left:calc(100% + var(--gap) - 3px)}.an-p.r::after{right:calc(100% + var(--gap) - 3px)}
+.an-p:hover::before,.an-p:has(:checked)::before{opacity:1}
+}
+@container (max-width: 1239.9px){
+.an-in{--w:min(var(--aw) * 1px, 100cqw - 2 * clamp(24px,6.7cqw,96px) - 34px);padding:16px 0 12px;gap:16px}
+.an-parts{width:100%;box-sizing:border-box;padding:0 6px !important}.an-p{padding:12px 16px;border-radius:14px}.an-p + .an-p{margin-top:2px}.an-p:has(:checked){background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.an-pick label{padding:0 14px}
+}
+@container (min-width: 720px) and (max-width: 1239.9px){.an-in{padding:32px 0 24px}.an-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 20px !important}.an-p + .an-p{margin:0}}
+@media (prefers-reduced-motion: reduce){.an *{transition:none !important}}
+.an-dep{--aw:460;--a0:14;--b0:37;--a1:38;--b1:58;--a2:110;--b2:131;--a3:133;--b3:171;--a4:189;--b4:215;}.an-dep:has(input[value="dep-due"]:checked){--ah:229}.an-dep:has(input[value="dep-due"]:checked) .an-due{opacity:1;visibility:visible}.an-dep:has(input[value="dep-run"]:checked){--ah:229}.an-dep:has(input[value="dep-run"]:checked) .an-run{opacity:1;visibility:visible}.an-dep:has(.an-p0 input:checked){--a:var(--a0);--b:var(--b0);--lit:1}.an-dep:has(.an-p0:hover){--a:var(--a0);--b:var(--b0);--lit:1}.an-dep .an-p0{--y:calc((var(--a0) + min(var(--b0), var(--a0) + 96)) / 2)}.an-dep:has(.an-p1 input:checked){--a:var(--a1);--b:var(--b1);--lit:1}.an-dep:has(.an-p1:hover){--a:var(--a1);--b:var(--b1);--lit:1}.an-dep .an-p1{--y:calc((var(--a1) + min(var(--b1), var(--a1) + 96)) / 2)}.an-dep:has(.an-p2 input:checked){--a:var(--a2);--b:var(--b2);--lit:1}.an-dep:has(.an-p2:hover){--a:var(--a2);--b:var(--b2);--lit:1}.an-dep .an-p2{--y:calc((var(--a2) + min(var(--b2), var(--a2) + 96)) / 2)}.an-dep:has(.an-p3 input:checked){--a:var(--a3);--b:var(--b3);--lit:1}.an-dep:has(.an-p3:hover){--a:var(--a3);--b:var(--b3);--lit:1}.an-dep .an-p3{--y:calc((var(--a3) + min(var(--b3), var(--a3) + 96)) / 2)}.an-dep:has(.an-p4 input:checked){--a:var(--a4);--b:var(--b4);--lit:1}.an-dep:has(.an-p4:hover){--a:var(--a4);--b:var(--b4);--lit:1}.an-dep .an-p4{--y:calc((var(--a4) + min(var(--b4), var(--a4) + 96)) / 2)}.an-mat{--aw:430;--a0:12;--b0:82;--a1:99;--b1:121;--a2:133;--b2:221;--a3:248;--b3:294;--a4:314;--b4:362;}.an-mat:has(input[value="mat-run"]:checked){--ah:375}.an-mat:has(input[value="mat-run"]:checked) .an-run{opacity:1;visibility:visible}.an-mat:has(input[value="mat-due"]:checked){--ah:393}.an-mat:has(input[value="mat-due"]:checked) .an-due{opacity:1;visibility:visible}.an-mat:has(input[value="mat-due"]:checked){--a1:99;--b1:139}.an-mat:has(input[value="mat-due"]:checked){--a2:151;--b2:257}.an-mat:has(input[value="mat-due"]:checked){--a3:266;--b3:330}.an-mat:has(input[value="mat-due"]:checked){--a4:332;--b4:398}.an-mat:has(input[value="mat-tax"]:checked){--ah:656}.an-mat:has(input[value="mat-tax"]:checked) .an-tax{opacity:1;visibility:visible}.an-mat:has(input[value="mat-tax"]:checked){--a4:314;--b4:645}.an-mat:has(.an-p0 input:checked){--a:var(--a0);--b:var(--b0);--lit:1}.an-mat:has(.an-p0:hover){--a:var(--a0);--b:var(--b0);--lit:1}.an-mat .an-p0{--y:calc((var(--a0) + min(var(--b0), var(--a0) + 96)) / 2)}.an-mat:has(.an-p1 input:checked){--a:var(--a1);--b:var(--b1);--lit:1}.an-mat:has(.an-p1:hover){--a:var(--a1);--b:var(--b1);--lit:1}.an-mat .an-p1{--y:calc((var(--a1) + min(var(--b1), var(--a1) + 96)) / 2)}.an-mat:has(.an-p2 input:checked){--a:var(--a2);--b:var(--b2);--lit:1}.an-mat:has(.an-p2:hover){--a:var(--a2);--b:var(--b2);--lit:1}.an-mat .an-p2{--y:calc((var(--a2) + min(var(--b2), var(--a2) + 96)) / 2)}.an-mat:has(.an-p3 input:checked){--a:var(--a3);--b:var(--b3);--lit:1}.an-mat:has(.an-p3:hover){--a:var(--a3);--b:var(--b3);--lit:1}.an-mat .an-p3{--y:calc((var(--a3) + min(var(--b3), var(--a3) + 96)) / 2)}.an-mat:has(.an-p4 input:checked){--a:var(--a4);--b:var(--b4);--lit:1}.an-mat:has(.an-p4:hover){--a:var(--a4);--b:var(--b4);--lit:1}.an-mat .an-p4{--y:calc((var(--a4) + min(var(--b4), var(--a4) + 96)) / 2)}
 .ops{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}
 .ops h3{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}
 .ops ul{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(16px,1.8cqw,28px);margin:0;padding:0;list-style:none;align-items:start}
@@ -1012,7 +1041,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <a data-glass class="g-night bar-name bar-back" href="index.html#work" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)"><svg class="ic ic-back" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>All work</span></a>
 <nav data-glass class="g-night bar-links" aria-label="Parts of this project" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)">
 <a class="s0" href="#phone" style="--k: 0">Phone</a>
-<a class="s1" href="#options" style="--k: 1">Options</a>
+<a class="s1" href="#cards" style="--k: 1">Cards</a>
 <a class="s2" href="#folding" style="--k: 2">Folding</a>
 <a class="s3" href="#claude-code" style="--k: 3">Claude Code</a>
 </nav>
@@ -1134,52 +1163,56 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </div>
 </figure>
 </section>
-<section id="options" class="part c1" aria-labelledby="options-h">
+<section id="cards" class="part c1" aria-labelledby="cards-h">
 <div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="part-head">
-<h2 id="options-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">Tried and chosen</h2>
-<p style="margin: 0">Claude Code drew the directions side by side, with the same data in each. I picked.</p>
+<h2 id="cards-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">The cards, part by part</h2>
+<p style="margin: 0">Pick a part to light it up, or change the state of the card under it.</p>
 </div>
 </div>
-<figure class="ops see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px); --cols: 4">
+<figure class="an an-dep see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <h3>The deposit card</h3>
-<ul tabindex="0" aria-label="The deposit card">
-<li class="lit" style="--d: 0">
-<div class="op-pic" style="border-radius:4.10% / 6.30%"><img src="img/ad-dep0.webp" alt="A tall card with serial, amount, status, bar, dates and an interest line" loading="lazy" width="780" height="508"></div>
-<p><strong>Full card<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>Everything about the deposit, down to the interest so far.</span></p>
-</li>
-<li class="" style="--d: 1">
-<div class="op-pic" style="border-radius:4.10% / 7.73%"><img src="img/ad-dep1.webp" alt="The same card without its last line" loading="lazy" width="780" height="414"></div>
-<p><strong>Trimmed</strong><span>The interest moves up beside the amount.</span></p>
-</li>
-<li class="" style="--d: 2">
-<div class="op-pic" style="border-radius:4.10% / 8.53%"><img src="img/ad-dep2.webp" alt="A card that leads with 3 days in large orange type" loading="lazy" width="780" height="375"></div>
-<p><strong>Days first</strong><span>The days left get a column of their own. Large amounts have to shrink.</span></p>
-</li>
-<li class="" style="--d: 3">
-<div class="op-pic" style="border-radius:4.10% / 13.39%"><img src="img/ad-dep3.webp" alt="A short row with serial, amount, status and a thin bar" loading="lazy" width="780" height="239"></div>
-<p><strong>Compact rows</strong><span>Five deposits on a screen, but they stop feeling like documents.</span></p>
-</li>
-</ul>
+<div class="an-in">
+<div class="an-card">
+<img class="an-due" src="img/ad-dep-due.webp" alt="A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange" loading="lazy" width="1074" height="687">
+<img class="an-run" src="img/ad-dep-run.webp" alt="A deposit of Rp 40.000.000 that matures in 19 days, with its bar in gold" loading="lazy" width="1074" height="687">
+<i class="an-box" aria-hidden="true"></i></div>
+<fieldset class="an-pick"><legend>State of the card</legend>
+<label><input type="radio" name="an-dep" value="dep-due" checked><span>Decision due</span></label>
+<label><input type="radio" name="an-dep" value="dep-run"><span>Still running</span></label>
+</fieldset>
+<fieldset class="an-parts"><legend>Parts of the card</legend>
+<label class="an-p an-p0 l"><input type="radio" name="an-dep-part" value="0"><strong>Serial number</strong><span>The name of the deposit, printed on its certificate too.</span></label>
+<label class="an-p an-p1 r"><input type="radio" name="an-dep-part" value="1"><strong>What happens next</strong><span>Roll over or pay out, always an icon with its word.</span></label>
+<label class="an-p an-p2 l"><input type="radio" name="an-dep-part" value="2"><strong>Status</strong><span>The days left. Orange when a decision is due.</span></label>
+<label class="an-p an-p3 r"><input type="radio" name="an-dep-part" value="3"><strong>The bar</strong><span>From the day it is placed to the day it matures, with the term in between.</span></label>
+<label class="an-p an-p4 l"><input type="radio" name="an-dep-part" value="4"><strong>Interest so far</strong><span>Before tax. Money earned is green, with a plus sign.</span></label>
+</fieldset>
+</div>
 <figcaption>The full card stayed on the phone. The folding phone has a compact one, because its screens are shorter.</figcaption>
 </figure>
-<figure class="ops see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px); --cols: 3">
+<figure class="an an-mat see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <h3>The maturity card</h3>
-<ul tabindex="0" aria-label="The maturity card">
-<li class="" style="--d: 0">
-<div class="op-pic" style="border-radius:4.10% / 3.88%"><img src="img/ad-mat1.webp" alt="A card with 61 days, a bar, and two columns of money" loading="lazy" width="780" height="824"></div>
-<p><strong>Tidied</strong><span>The same card with less repeated. Four sums still compete.</span></p>
-</li>
-<li class="" style="--d: 1">
-<div class="op-pic" style="border-radius:4.10% / 3.15%"><img src="img/ad-mat2.webp" alt="A card with 61 days and four lines of a receipt" loading="lazy" width="780" height="1015"></div>
-<p><strong>Ledger</strong><span>One receipt, always open. It is the tallest of the three.</span></p>
-</li>
-<li class="lit" style="--d: 2">
-<div class="op-pic" style="border-radius:4.10% / 3.76%"><img src="img/ad-mat3.webp" alt="A card with 61 days and one bar with money above it and dates under it" loading="lazy" width="780" height="850"></div>
-<p><strong>One bar, two readings<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>Interest grows with time, so one bar carries both: money above, dates below.</span></p>
-</li>
-</ul>
-<figcaption>Two sums before the details, instead of four.</figcaption>
+<div class="an-in">
+<div class="an-card">
+<img class="an-run" src="img/ad-mat-run.webp" alt="The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away" loading="lazy" width="1074" height="1125">
+<img class="an-due" src="img/ad-mat-due.webp" alt="The same card at 3 days, in orange, with a line that asks for a decision before 20 December" loading="lazy" width="1074" height="1179">
+<img class="an-tax" src="img/ad-mat-tax.webp" alt="The same card with tax opened: principal, gross interest, 20% tax, net interest and what is received" loading="lazy" width="1074" height="1968">
+<i class="an-box" aria-hidden="true"></i></div>
+<fieldset class="an-pick"><legend>State of the card</legend>
+<label><input type="radio" name="an-mat" value="mat-run" checked><span>61 days</span></label>
+<label><input type="radio" name="an-mat" value="mat-due"><span>3 days</span></label>
+<label><input type="radio" name="an-mat" value="mat-tax"><span>Tax open</span></label>
+</fieldset>
+<fieldset class="an-parts"><legend>Parts of the card</legend>
+<label class="an-p an-p0 l"><input type="radio" name="an-mat-part" value="0"><strong>Days left</strong><span>The largest number, so it is read first.</span></label>
+<label class="an-p an-p1 r"><input type="radio" name="an-mat-part" value="1"><strong>Status</strong><span>Which day it is on. Near the end, this line asks for a decision.</span></label>
+<label class="an-p an-p2 l"><input type="radio" name="an-mat-part" value="2"><strong>One bar, two readings</strong><span>Interest grows with time. Money is above the bar, dates are below it.</span></label>
+<label class="an-p an-p3 r"><input type="radio" name="an-mat-part" value="3"><strong>What you receive</strong><span>The sum after tax.</span></label>
+<label class="an-p an-p4 l"><input type="radio" name="an-mat-part" value="4"><strong>Tax and net interest</strong><span>Folded until you ask. Open, it adds up line by line.</span></label>
+</fieldset>
+</div>
+<figcaption>An earlier version gave the maturity date twice and split the money over two columns. Now one bar carries both.</figcaption>
 </figure>
 <figure class="ops see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px); --cols: 3">
 <h3>The maturity timeline</h3>
@@ -1197,7 +1230,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <p><strong>One quiet row</strong><span>The shortest. A month&#x27;s amount only shows once it is picked.</span></p>
 </li>
 </ul>
-<figcaption>With the lens in the middle, half of the strip stayed empty before the first month.</figcaption>
+<figcaption>Claude Code drew the directions side by side, with the same data in each, and I picked. An earlier lens sat in the middle, and half of the strip stayed empty before the first month.</figcaption>
 </figure>
 </section>
 <section id="folding" class="part c2" aria-labelledby="folding-h">
@@ -1455,6 +1488,8 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 }));
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
 document.querySelectorAll('.see').forEach((el) => io.observe(el));
+// a card with its parts: a second press on the lit part lets go of it
+document.querySelectorAll('.an-p input').forEach((r) => { let was; r.parentElement.addEventListener('pointerdown', () => { was = r.checked; }); r.addEventListener('click', (ev) => { if (was && ev.detail) r.checked = false; was = false; }); });
 // on a narrow window the part links sit at the foot of the window: they wait until the hero's words have passed above them
 const top = document.getElementById('top'), hero = document.querySelector('#top > header');
 if (top && hero && document.querySelector('.bar-project')) {

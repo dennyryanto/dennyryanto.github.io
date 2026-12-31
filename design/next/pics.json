@@ -684,11 +684,6 @@
   "w": 1588,
   "h": 866
  },
- "ad-dep0": {
-  "file": "img/ad-dep0.webp",
-  "w": 780,
-  "h": 508
- },
  "ad-dep1": {
   "file": "img/ad-dep1.webp",
   "w": 780,
@@ -773,5 +768,30 @@
   "file": "img/ad-tl1.webp",
   "w": 780,
   "h": 490
+ },
+ "ad-dep-due": {
+  "file": "img/ad-dep-due.webp",
+  "w": 1074,
+  "h": 687
+ },
+ "ad-dep-run": {
+  "file": "img/ad-dep-run.webp",
+  "w": 1074,
+  "h": 687
+ },
+ "ad-mat-run": {
+  "file": "img/ad-mat-run.webp",
+  "w": 1074,
+  "h": 1125
+ },
+ "ad-mat-due": {
+  "file": "img/ad-mat-due.webp",
+  "w": 1074,
+  "h": 1179
+ },
+ "ad-mat-tax": {
+  "file": "img/ad-mat-tax.webp",
+  "w": 1074,
+  "h": 1968
  }
 }
