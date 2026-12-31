@@ -937,6 +937,24 @@ JS = r"""
   });
 })();
 
+// the mark in the bar opens into the name: under a pointer, with the keyboard, or with a tap. On a touch screen the first tap opens it
+// and the next one follows the link; on the landing one tap does both. When the site is opened on the landing it shows the name once.
+(() => {
+  const m = document.querySelector('.bar-dr'); if (!m) return;
+  const home = !!m.closest('.bar-home'); let t = 0, was = false;
+  const set = (on, ms) => { clearTimeout(t); m.classList.toggle('open', on); if (ms) t = setTimeout(() => m.classList.remove('open'), ms); };
+  const fit = () => m.querySelectorAll('.dr-w').forEach((w) => w.style.setProperty('--w', w.firstElementChild.offsetWidth + 1 + 'px'));
+  fit(); if (document.fonts) document.fonts.ready.then(fit);
+  m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+  m.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+  m.addEventListener('focus', () => { if (m.matches(':focus-visible')) set(true); });
+  m.addEventListener('blur', () => set(false));
+  m.addEventListener('pointerdown', (e) => { was = e.pointerType === 'mouse' || m.classList.contains('open'); });
+  m.addEventListener('click', (e) => { if (e.detail === 0 || e.pointerType === 'mouse') return; if (!home && !was) e.preventDefault(); if (home || !was) set(true, 3200); });
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !m.contains(e.target)) set(false); });
+  if (home && !document.documentElement.classList.contains('came')) t = setTimeout(() => { if (!m.matches(':hover')) set(true, 2800); }, 1300);
+})();
+
 // the way back: the landing remembers where it was left, and "All work" returns there instead of to the top of the list
 (() => {
   const home = document.querySelector('.bar-home'), back = document.querySelector('.bar-back');

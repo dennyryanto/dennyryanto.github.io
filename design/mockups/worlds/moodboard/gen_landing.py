@@ -133,8 +133,12 @@ def cell(label, href, ic="go", note=""):     # the third kind: a row with its ar
     return f'<a class="cell" href="{href}"><span>{label}</span>{n}{icon(ic)}</a>'
 
 
-# the site icon, D and R as two boxes, in the colour of the text around it. The same shapes as in design/next/tools/favicon.py
-MARK = '<svg class="mark" viewBox="0 4 32 24" aria-hidden="true"><path d="M0 6A2 2 0 0 1 2 4H4A12 12 0 0 1 4 28H2A2 2 0 0 1 0 26Z"/><path d="M18 6A2 2 0 0 1 20 4H24.3A7.7 7.7 0 0 1 28 18.45L32 28H20A2 2 0 0 1 18 26Z"/></svg>'
+# the site icon, D and R as two boxes, in the colour of the text around it. The same shapes as in design/next/tools/favicon.py.
+# At rest it is the icon alone. Pointed at, tapped or reached with the keyboard, the name comes out beside it; the icon itself never changes.
+def mark(href, label):
+    return (f'<a data-glass class="g-night bar-dr" href="{href}" aria-label="{label}" style="{glass("night", 22, PILL)}; {H["name"]}">'
+            '<svg viewBox="0 4 32 24" aria-hidden="true"><path d="M0 6A2 2 0 0 1 2 4H4A12 12 0 0 1 4 28H2A2 2 0 0 1 0 26Z"/><path d="M18 6A2 2 0 0 1 20 4H24.3A7.7 7.7 0 0 1 28 18.45L32 28H20A2 2 0 0 1 18 26Z"/></svg>'
+            '<span class="dr-w" aria-hidden="true"><i>Denny Ryanto</i></span></a>')
 
 
 def bar(kind="home", links=None, signs=None):
@@ -144,10 +148,10 @@ def bar(kind="home", links=None, signs=None):
        links: (label, href) in order, link i is marked while the section with class c<i> is in the middle of the window."""
     links = links or [("Work", "#work"), ("More work", "#more"), ("Contact", "#contact")]
     a = "\n".join(f'<a class="s{i}" href="{h}" style="--k: {i}">{x}</a>' for i, (x, h) in enumerate(links))
-    name = (f'<a data-glass class="g-night bar-name" href="#top" style="{glass("night", 22, PILL)}; {H["name"]}">{MARK}<span>Denny Ryanto</span></a>' if kind == "home" else
-            # inside a project the first piece of the bar is the way back: to the list of work, at the place the reader left it. The mark before it says whose site this is, and leads to the top of the landing
-            f'<div class="bar-lead"><a data-glass class="g-night bar-mark" href="index.html" aria-label="Denny Ryanto, home" style="{glass("night", 22, PILL)}">{MARK}</a>'
-            f'<a data-glass class="g-night bar-name bar-back" href="index.html#work" style="{glass("night", 22, PILL)}">{icon("back")}<span>All work</span></a></div>')
+    # first the mark: on the landing it leads to the top, on every other page to the landing. Then, inside a project, the way back:
+    # to the list of work, at the place the reader left it
+    name = '<div class="bar-lead">' + (mark("#top", "Denny Ryanto, to the top") if kind == "home" else mark("index.html", "Denny Ryanto, home") +
+            f'<a data-glass class="g-night bar-name bar-back" href="index.html#work" aria-label="All work" style="{glass("night", 22, PILL)}">{icon("back")}<span>All work</span></a>') + "</div>"
     r = "\n".join([sign(ic, label, h) for ic, label, h in (signs or []) if kind == "home" or ic != "grid"] + ([quiet("Resume", RESUME, "save", "bar-cv")] if kind == "home" else []) + [word("Get in touch", "#contact")])
     return f'''<a class="skip" href="#{"work" if kind == "home" else "main"}">Skip to the work</a>
 <div class="bar-at" style="position: sticky; top: 0; z-index: 5; height: 0">
@@ -419,8 +423,18 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 .bar a{{text-decoration:none}}.bar a:hover{{text-decoration:none}}
 .bar-back{{gap:6px;padding:0 20px 0 12px !important;font-size:16px;font-weight:600;text-decoration:none;color:inherit}}.bar-back .ic{{transition:translate .2s ease}}.bar-back:hover .ic{{translate:-3px 0}}
 .bar-name{{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 20px;white-space:nowrap}}
-.mark{{flex:none;display:block;width:24px;height:18px;fill:currentColor}}.bar-home .bar-name{{gap:10px;padding:0 20px 0 16px}}
-.bar-lead{{justify-self:start;display:flex;gap:8px}}.bar-mark{{box-sizing:border-box;display:grid;place-content:center;width:44px;height:44px;color:inherit}}.bar-mark .mark{{width:22px;height:16.5px}}
+.bar-lead{{justify-self:start;display:flex;gap:8px}}
+.bar-dr{{box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 9px;color:inherit;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:padding var(--t)}}
+.bar-dr,.bar-dr *{{--t:.55s cubic-bezier(.3,.9,.25,1)}}
+.bar-dr svg{{flex:none;display:block;width:24px;height:18px;fill:currentColor}}
+.dr-w{{display:block;width:0;overflow-x:clip;overflow-y:visible;transition:width var(--t)}}
+.dr-w i{{display:block;width:max-content;padding-left:10px;font-style:normal;opacity:0;translate:-12px 0;transition:opacity .2s ease,translate var(--t)}}
+.bar-dr.open{{padding:0 19px 0 15px}}.bar-dr.open .dr-w{{width:var(--w,8.2em)}}.bar-dr.open .dr-w i{{opacity:1;translate:0 0;transition:opacity .35s ease .12s,translate var(--t)}}
+.bar-back > span{{display:inline-block;max-width:80px;overflow:hidden;transition:max-width var(--t,.45s),opacity .25s ease}}
+@container (max-width: 570px){{.bar-lead:has(.open) .bar-back{{gap:0;padding:0 12px !important}}.bar-lead:has(.open) .bar-back > span{{max-width:0;opacity:0}}.bar-project:has(.bar-dr.open) .bar-right .wb{{gap:0;padding:0 12px}}.bar-project:has(.bar-dr.open) .bar-right .wb > span{{max-width:0;opacity:0;overflow:hidden}}}}
+@container (max-width: 389px){{.bar-home:has(.bar-dr.open) .bar-right .wb{{gap:0;padding:0 12px}}.bar-home:has(.bar-dr.open) .bar-right .wb > span{{max-width:0;opacity:0;overflow:hidden}}}}
+@container (min-width: 1121px) and (max-width: 1180px){{.bar-lead:has(.open) .bar-back{{gap:0;padding:0 12px !important}}.bar-lead:has(.open) .bar-back > span{{max-width:0;opacity:0}}}}
+@media (prefers-reduced-motion: reduce){{.bar-dr,.bar-dr *,.bar-back > span{{transition:none !important}}}}
 .bar-links{{position:relative;box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}}
 /* the current link, once the script runs: one lens of clear glass that travels between the links (NAV_JS). Without the script the
    links keep the filled mark of the scroll timeline below. bar-gl is the same lens drawn by lens/lens.js when it has loaded */
@@ -434,7 +448,7 @@ a:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
 /* the bar arrives when a page loads: each piece fades in and settles a few pixels down, the name first */
 @media (prefers-reduced-motion: no-preference){{
 .bar > *{{animation:bar-in .7s cubic-bezier(.2,.7,.2,1) backwards}}
-.bar > :is(.bar-name,.bar-lead){{animation-delay:.15s}}.bar > .bar-links{{animation-delay:.3s}}.bar > .bar-right{{animation-delay:.45s}}
+.bar > .bar-lead{{animation-delay:.15s}}.bar > .bar-links{{animation-delay:.3s}}.bar > .bar-right{{animation-delay:.45s}}
 .bar-links a{{animation:bar-word .5s ease backwards;animation-delay:calc(.5s + var(--k,0) * 60ms)}}
 }}
 @keyframes bar-in{{from{{opacity:0;translate:0 -10px}}to{{opacity:1;translate:0 0}}}}
@@ -501,7 +515,7 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 }}
 @container (max-width: 980px){{.bar-cv{{display:none}}}}
 /* on the narrowest phones the name and the words do not fit side by side, so the mail button is a circle, as it is on a desktop */
-@container (max-width: 385px){{:is(.bar-home,.bar-project) .bar-right .wb{{gap:0;padding:0 12px}}:is(.bar-home,.bar-project) .bar-right .wb > span{{max-width:0;opacity:0;overflow:hidden}}}}
+@container (max-width: 359px){{:is(.bar-home,.bar-project) .bar-right .wb{{gap:0;padding:0 12px}}:is(.bar-home,.bar-project) .bar-right .wb > span{{max-width:0;opacity:0;overflow:hidden}}}}
 @container (max-width: 359px){{.bar-home .bar-links a{{padding:0 12px}}}}
 @container (max-width: 1120px){{
 .bar-project{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}

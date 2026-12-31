@@ -44,11 +44,11 @@ OLD_LINKS = """
 ARRIVE = """<script>try { var n = performance.getEntriesByType('navigation')[0]; if (sessionStorage.getItem('in') && n && n.type !== 'reload') document.documentElement.classList.add('came'); sessionStorage.setItem('in', '1'); } catch (e) {}</script>
 <style>
 @view-transition{navigation:auto}
-.bar-name{view-transition-name:bar-name}.bar-home .mark,.bar-mark{view-transition-name:bar-mark}.bar-right{view-transition-name:bar-right}
+.bar-name{view-transition-name:bar-name}.bar-dr{view-transition-name:bar-mark}.bar-right{view-transition-name:bar-right}
 ::view-transition-old(root){animation:vt-out .28s ease both}::view-transition-new(root){animation:vt-in .5s ease .08s both}
 ::view-transition-group(bar-name),::view-transition-group(bar-mark),::view-transition-group(bar-right){animation-duration:.4s}
 @keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
-html.came .bar > :is(.bar-name,.bar-lead),html.came .bar > .bar-right{animation:none}
+html.came .bar > .bar-lead,html.came .bar > .bar-right{animation:none}
 html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation-delay:calc(.25s + var(--k,0) * 50ms)}
 @media (prefers-reduced-motion: no-preference){
 .hero .stage .pic{animation:in-pic 1.5s cubic-bezier(.2,.7,.2,1) both}
