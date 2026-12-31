@@ -1,4 +1,4 @@
-"""The moving background behind the summary and the profile card on the landing, and at the top of the About page: a sheet of dark metal that folds slowly, with light along its
+"""The moving background behind the summary and the profile card on the landing, at the top of the About page and at the foot of every page: a sheet of dark metal that folds slowly, with light along its
    creases (option B of the board in mockups/worlds/moodboard/gen_shade.py, chosen by the owner). It fades to the page above and below and stays
    dim under the words, runs only while it can be seen, and is one still picture for people who turn motion off or have no WebGL (then: none)."""
 
@@ -21,7 +21,8 @@ CANVAS = '<canvas class="folds" aria-hidden="true"></canvas>'
 HEAD = '<canvas class="folds folds-head" aria-hidden="true"></canvas>'      # at the top of a page: it runs up under the bar and goes dim over the row of facts
 CSS = ("#about{isolation:isolate}.home-top{position:relative}"
        ".folds{position:absolute;z-index:-1;left:50%;width:100cqw;margin-left:-50cqw;top:calc(0px - clamp(64px,9cqw,136px));height:calc(100% + clamp(64px,9cqw,136px) + clamp(40px,5cqw,72px));display:block;pointer-events:none}"
-       ".hero-plain{position:relative;isolation:isolate}.folds-head{top:0;height:100%}")
+       ".hero-plain{position:relative;isolation:isolate}.folds-head{top:0;height:100%}"
+       ".closing{isolation:isolate}.folds-foot{top:0;height:100%}.closing:has(canvas.folds)::before{display:none}")
 JS = "<script>\ndocument.querySelectorAll('canvas.folds').forEach((c) => { const g = c.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!g) { c.remove(); return; }\n" \
      "const F = `" + FRAG + "`;\n" + """const still = matchMedia('(prefers-reduced-motion: reduce)').matches, box = c.parentElement, p = g.createProgram();
 [[g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'], [g.FRAGMENT_SHADER, F]].forEach(([y, x]) => { const o = g.createShader(y); g.shaderSource(o, x); g.compileShader(o); g.attachShader(p, o); });

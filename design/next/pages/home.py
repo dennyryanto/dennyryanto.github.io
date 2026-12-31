@@ -113,7 +113,7 @@ def career(K, body, glass=""):
     """the paragraph that sums up fifteen years with the profile card beside it, then the years as one line; every bar opens its page"""
     strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}</div>'
     a = body.index('<div id="about"'); p = body.index("<p", a); z = body.index("</p>", a) + len("</p>")
-    return body[:p] + '<div class="home-top">' + folds.CANVAS + '<div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:] + "\n" + folds.JS + "\n" + cardlens.JS
+    return body[:p] + '<div class="home-top">' + folds.CANVAS + '<div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:]
 
 
 SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cmask id='m'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 "
@@ -121,7 +121,7 @@ SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24'
         "stroke-linejoin='round'/%3E%3Cpath d='m8.6 12.2 2.3 2.3 4.6-4.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E"
         "%3Crect width='24' height='24' fill='white' mask='url%28%23m%29'/%3E%3C/svg%3E")
 
-CSS = (folds.CSS + cardlens.CSS +
+CSS = (""
        # six bands deep, so the strips of the lab's stack are a little lower, more so in a short window
        "#garmin-daily-brief,#shoe-tracker{background:#6B6863}#shoe-tracker{background:#6C6155}.home-lab .cascade{--S:60px;margin-bottom:0}.home-lab .band-name{padding-top:19px}"
        "@media (max-height: 860px){.home-lab .cascade{--S:52px}.home-lab .band-name{padding-top:15px}}"
