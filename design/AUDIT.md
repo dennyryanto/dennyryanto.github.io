@@ -2572,4 +2572,6 @@ at the root; the words are at the top of that file and must match the site.
 
 ## Site icon (2026-12-31)
 
-The D mark with the cut inside (owner's pick; it is the D of the Dash logo), black and cream, swapped when the browser is dark. It replaces the three slabs with the lime top, which belonged to the old site. `python3 design/next/tools/favicon.py` draws it: an SVG for tabs, a 48px PNG, and a 180px PNG for phone home screens. The files have new names (`icon*`) because browsers keep an old icon for a long time. Not used: a plain wide D ("looks like a normal alphabet"), a D cut like the corner of the room ("looks like a Peace symbol"), a bar and arc, tracks, two halves.
+D and R as two solid boxes (owner's pick and idea: make the bounding box part of the design). In a browser tab there is no square behind them: black, and cream when the browser is dark. The PNG and the phone icon have cream letters on black. It replaces the three slabs with the lime top, which belonged to the old site. `python3 design/next/tools/favicon.py` draws all three. The files have new names (`icon*`) because browsers keep an old icon for a long time.
+
+Not used: a plain wide D ("looks like a normal alphabet"), a D cut like the corner of the room ("looks like a Peace symbol"), the D of the Dash logo, a D box with a pointer, a quarter circle or a slice, and a pixel D.
