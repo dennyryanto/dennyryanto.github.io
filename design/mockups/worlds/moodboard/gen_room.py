@@ -114,11 +114,12 @@ WTAGS = [(.216, .06, "up", "l", .06, .06, "Strapped to the arm of the suit"),
 # the lines and labels over a picture are hidden until this is pressed: it sits by the picture and shows all of them at once (the press is in next/kit.py)
 def notes(what):
     return (f'<button type="button" class="nt" aria-pressed="false" aria-label="Notes on {e(what)}"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            '<path d="M10 3.6v6.2"/><circle cx="10" cy="12.4" r="1.9"/><path d="M4 3.6h12"/></svg>Notes</button>')
+            '<path d="M10 3.6v6.2"/><circle cx="10" cy="12.4" r="1.9"/><path d="M4 3.6h12"/></svg><span class="nt-s">Notes</span><span class="nt-h">Hide notes</span></button>')
 
 NOTES_CSS = """
-.nt{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;padding:0 18px 0 14px;margin:0;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.07);color:#F4EEE4;font:inherit;font-size:16px;line-height:1;font-weight:500;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:background .25s ease,color .25s ease}
-.nt:hover{background:rgba(255,255,255,.14)}.nt[aria-pressed="true"]{background:#F1EADF;border-color:#F1EADF;color:#141312}.nt:focus-visible{outline:2px solid #F4EEE4;outline-offset:3px}
+.nt{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;margin:0;border:0;background:none;color:#B5ADA1;font:inherit;font-size:16px;line-height:1;font-weight:400;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:color .25s ease}
+.nt:hover,.nt[aria-pressed="true"]{color:#F4EEE4}.nt:focus-visible{outline:2px solid #F4EEE4;outline-offset:4px;border-radius:8px}
+.nt[aria-pressed="true"] circle{fill:currentColor}.nt[aria-pressed="false"] .nt-h,.nt[aria-pressed="true"] .nt-s{display:none}
 html:not(.js) .nt{display:none}
 .wst-tag{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .wst:has(.nt[aria-pressed="true"]) .wst-tag{opacity:1;visibility:visible;transition:opacity .4s ease}
@@ -579,7 +580,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E)}}
 .wst-stage{{margin-left:calc(var(--aw) * -.078)}}
 .wst-tag{{--len:calc(var(--aw) * var(--lp))}}
 .wst-side{{display:flex;flex-direction:column;gap:22px}}
-.wst > .nt{{position:relative;top:auto;right:auto;display:flex;margin:0 auto 22px}}.wst-pages{{order:-1}}
+.wst > .nt{{position:relative;top:auto;right:auto;display:flex;margin:-18px auto 18px}}.wst-pages{{order:-1}}
 .wst-say{{font-size:21px;font-weight:400;line-height:1.35;letter-spacing:0}}
 .pg{{font-size:15px;padding:0 4px}}
 .bdg-in{{display:block;min-height:0;padding-top:0}}
