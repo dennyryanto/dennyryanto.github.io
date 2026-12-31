@@ -2518,7 +2518,7 @@ Each page was read by a fresh reader with the `first-read-audit` skill, then rew
 
 - **LinkAja:** a team of 6 product designers. The chatbot alone solves the 72%. What became self-service was identity checks (KYC), changing a phone number and moving to a new phone. The old home screen had faint gradients, thin type, and icons in several colours that took a lot of work for each new service.
 - **Komunal:** managed a product manager and a product owner. How many people left at funding before the revamp stays private. Compliance was about personal data, data governance and customer agreements.
-- **Looked up:** rural banks usually pay more interest than commercial banks, and Komunal holds ISO 27001 (depositobpr.id, its own statement; the standard's number was not named by the owner).
+- **Looked up:** rural banks usually pay more interest than commercial banks, and Komunal holds ISO 27001 (depositobpr.id, its own statement). The owner confirmed that standard, the move to a new phone, and Easycash as loans.
 - **Order:** support goes before and after, then the split, then the cost. Both openings name the problem before the results.
 - **Mistakes fixed:** the Komunal example said 6.25% where the app says 6.75%; the design system picture showed three identical cards, and now shows the three old ones above them (values from `design/sections/komunal-design-system.html`); two sprint labels overlapped on a phone.
 - **Words:** "transfer method", never "rail"; "sorted by what people need", never "intent routing"; Indonesian only inside product screens.
