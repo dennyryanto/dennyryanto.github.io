@@ -2568,3 +2568,4 @@ at the root; the words are at the top of that file and must match the site.
 - **References:** ODA (oda.services), Fons Mans (minimal invoice), Kasper (A4 invoice template), Unknown Untitled. Ideas only, nothing copied.
 - **For hiring systems:** real text in reading order, tagged, static cuts of the typeface. Two A4 pages, and LinkAja starts the second.
 - **New facts, all from the site:** 6 designers at LinkAja, a PM and a PO at Komunal, 43% to 55%, 72% by the chatbot, ISO 27001, Dash and Lumio numbers, Chrona, GitHub.
+- **Chosen from five designs (owner):** the wide name. Off-grid, super letters in blue and orange, and a standing name were drawn and not used. Two blacks, so it is not one flat tone: ink for names, headings and labels, graphite for the surname, the role under a company and the second paragraph.

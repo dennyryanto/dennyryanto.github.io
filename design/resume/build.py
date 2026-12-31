@@ -77,20 +77,20 @@ def page():
          + (f'<p class="a">{e(about)}</p>' if about else "") + "<ul>" + "".join(f"<li><b>{e(k)}:</b> {e(t)}</li>" for k, t in li) + "</ul></div></article>")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Denny Ryanto, resume</title><style>{faces}
 @page{{size:A4;margin:13mm 15mm 11mm}}*{{margin:0;padding:0;box-sizing:border-box}}
-:root{{--c:42mm;--soft:#625C54;--line:.5pt solid #CBC5BC}}
-body{{font:400 9pt/1.4 M;color:#141210;font-variant-ligatures:none;-webkit-print-color-adjust:exact}}a{{color:inherit;text-decoration:none}}b{{font-weight:600}}ul{{list-style:none}}
+:root{{--c:42mm;--ink:#0F0E0D;--gr:#57544F;--soft:#625E58;--txt:#3B3733;--line:.5pt solid #CBC5BC}}
+body{{font:400 9pt/1.4 M;color:var(--txt);font-variant-ligatures:none;-webkit-print-color-adjust:exact}}a{{color:inherit;text-decoration:none}}b,h1,h2,h3,.lead,.top a{{color:var(--ink)}}b{{font-weight:600}}ul{{list-style:none}}
 h1{{font:700 71pt/.86 X;letter-spacing:-.045em;word-spacing:.09em;white-space:nowrap;margin-left:-1.4mm}}
-.top{{display:grid;grid-template-columns:1fr auto;margin-top:7mm;padding-top:2.6mm;border-top:1pt solid #141210}}.top .lead{{font-weight:600}}.top .open{{color:var(--soft)}}.top p,.top address{{font-style:normal;line-height:1.5}}.top address{{display:grid;grid-template-columns:auto auto;column-gap:8mm}}
+h1 span{{color:var(--gr)}}.top{{display:grid;grid-template-columns:1fr auto;margin-top:7mm;padding-top:2.6mm;border-top:1pt solid #141210}}.top .lead{{font-weight:600}}.top .open{{color:var(--soft)}}.top p,.top address{{font-style:normal;line-height:1.5}}.top address{{display:grid;grid-template-columns:auto auto;column-gap:8mm}}
 h2{{font:600 9.6pt/1.35 W}}section{{margin-top:5.6mm}}
-.pro,.res,article{{display:grid;grid-template-columns:var(--c) minmax(0,1fr)}}.pro h2{{margin-top:.6mm}}.pro p{{font:300 12pt/1.36 L;letter-spacing:-.005em}}.pro p{{text-wrap:pretty}}.pro p+p{{margin-top:1.6mm}}
+.pro,.res,article{{display:grid;grid-template-columns:var(--c) minmax(0,1fr)}}.pro h2{{margin-top:.6mm}}.pro p{{font:300 12pt/1.36 L;letter-spacing:-.005em}}.pro p{{text-wrap:pretty}}.pro p{{color:var(--ink)}}.pro p+p{{margin-top:1.6mm;color:var(--gr)}}
 .res h2{{margin-top:1.9mm}}.res li{{display:grid;grid-template-columns:42mm 1fr;align-items:baseline;padding:1.2mm 0;border-top:var(--line)}}.res li:last-child{{border-bottom:var(--line)}}.res b{{font:600 12pt/1.3 W;letter-spacing:-.01em}}
 .exp>h2,.sk>h2,.edu>h2{{font-size:13pt;margin-bottom:2mm;break-after:avoid}}
 article{{padding:2.3mm 0 2.5mm;border-top:var(--line)}}article.same{{border-top:0;padding-top:0}}
-.hd{{break-after:avoid;break-inside:avoid}}h3{{font:600 11pt/1.3 W}}.r{{font-weight:600}}.d{{margin-top:.3mm;color:var(--soft)}}.same .d{{margin-top:0}}
+.hd{{break-after:avoid;break-inside:avoid}}h3{{font:600 11pt/1.3 W}}.r{{font-weight:600;color:var(--gr)}}.same .r{{color:var(--ink)}}.d{{margin-top:.3mm;color:var(--soft)}}.same .d{{margin-top:0}}
 .a{{color:var(--soft);break-after:avoid}}article li{{margin-top:.95mm;break-inside:avoid}}article ul{{margin-top:1.3mm}}
 .p2{{break-before:page;display:flex;align-items:baseline;justify-content:space-between;color:var(--soft);padding-bottom:3.5mm}}.p2 b{{font:600 9.2pt/1.4 W;color:#141210}}
-.row{{display:grid;grid-template-columns:var(--c) 1fr;padding:1.3mm 0;border-top:var(--line);break-inside:avoid}}.row>:first-child{{color:var(--soft)}}.sk .row>:first-child{{color:inherit;font-weight:600}}
-</style><header><h1>Denny Ryanto</h1><div class="top"><div><p class="lead">{e(LEAD)}</p><p class="open">{e(OPEN)}</p></div>
+.row{{display:grid;grid-template-columns:var(--c) 1fr;padding:1.3mm 0;border-top:var(--line);break-inside:avoid}}.row>:first-child{{color:var(--soft)}}.sk .row>:first-child{{color:var(--ink);font-weight:600}}
+</style><header><h1>Denny <span>Ryanto</span></h1><div class="top"><div><p class="lead">{e(LEAD)}</p><p class="open">{e(OPEN)}</p></div>
 <address><a href="mailto:denny.ryanto@gmail.com">denny.ryanto@gmail.com</a><a href="https://dennyryanto.github.io/">dennyryanto.github.io</a><a href="tel:+62818865101">+62 818 865 101</a><a href="https://www.linkedin.com/in/denny-ryanto/">linkedin.com/in/denny-ryanto</a></address></div></header>
 <section class="pro"><h2>Profile</h2><div>{"".join(f"<p>{e(p)}</p>" for p in PROFILE)}</div></section>
 <section class="res"><h2>Results</h2><ul>{"".join(f"<li><b>{e(a)}</b> <span>{e(b)}</span></li>" for a, b in RESULTS)}</ul></section>
