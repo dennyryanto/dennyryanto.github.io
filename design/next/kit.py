@@ -448,10 +448,19 @@ def door(slug):
 </footer>'''
 
 
+# the lab builds with AI inside the product itself. Every build was made with AI, so that alone does not earn the tag
+WITH_AI = {"Restaurant OS", "Space station"}
+
+
+def ai_tag(name):
+    """a small tag after the name of a build that has AI in it"""
+    return f' <span class="ai-tag">{icon("spark")}AI<span class="vh"> in the product</span></span>' if name in WITH_AI else ""
+
+
 def lab_cards(rows, cls=""):
     """picture cards that each open a build: (name, line, picture, its focus, link, what the picture shows)"""
     return f'<div class="lab-cards {cls}">\n' + "\n".join(f'''<a class="lab-card see" href="{h}" style="--d: {i}"><span class="lab-pic"><img src="{src}" alt="{e(alt)}" loading="lazy" style="object-position: {pos}"></span>
-<strong>{e(n)}</strong><span class="lab-line">{e(line)}</span></a>''' for i, (n, line, src, pos, h, alt) in enumerate(rows)) + "\n</div>"
+<strong>{e(n)}{ai_tag(n)}</strong><span class="lab-line">{e(line)}</span></a>''' for i, (n, line, src, pos, h, alt) in enumerate(rows)) + "\n</div>"
 
 
 def lead_grid(changed_h, changed, did_h, did):
@@ -805,6 +814,8 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic{{display:block;aspect-ratio:4 / 3;border-radius:14px;overflow:clip;background:#1B1B1C;margin-bottom:16px}}
 .lab-pic img{{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{{scale:1.045}}
 .lab-card strong{{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}}
+.ai-tag{{display:inline-flex;align-items:center;gap:3px;box-sizing:border-box;height:20px;margin-left:6px;padding:0 8px 0 5px;border:1px solid rgba(255,255,255,.42);border-radius:10px;vertical-align:middle;position:relative;top:-1px;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-size:12px;line-height:1;font-weight:600;letter-spacing:0;white-space:nowrap;color:#F1E9DD}}
+.ai-tag .ic{{width:14px;height:14px;flex:none;fill:currentColor}}
 .lab-line{{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}}
 .lab-cards.six{{row-gap:clamp(36px,4cqw,56px)}}
 .lab-cards.two{{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}}.lab-cards.two .lab-pic{{aspect-ratio:16 / 10}}
