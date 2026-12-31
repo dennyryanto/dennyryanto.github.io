@@ -889,6 +889,7 @@ img.ld-wait{{background:linear-gradient(100deg,rgba(255,255,255,.05) 30%,rgba(25
 img.ld-hold{{opacity:0}}img.ld-in{{animation:ld-in .55s ease both}}
 @keyframes ld-sweep{{from{{background-position:100% 0}}to{{background-position:-50% 0}}}}@keyframes ld-in{{from{{opacity:0}}}}
 @media (prefers-reduced-motion: reduce){{img.ld-wait,img.ld-in{{animation:none}}}}
+html.js .see .wait{{opacity:0 !important;transform:translateY(14px) !important}}html.js .see .wait :is(.sy-bar,.ask,svg){{animation:none !important}}
 html.js .see:not(.in) .lg li{{opacity:0;transform:translateY(10px)}}html.js .see .lg li{{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s {EASE} calc(var(--d) * 160ms + 100ms)}}
 html.js .see:not(.in) .rl-lane.ticks i.on{{transform:scaleY(.2);opacity:.3}}html.js .see .rl-lane.ticks i.on{{transform-origin:50% 100%;transition:transform .5s {EASE} calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}}
 /* the years start up once: a reading head runs down the ruler, the marks swell as it passes, and each job switches on when the head reaches its year (script) */
@@ -970,6 +971,18 @@ html.js li.see{{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s 
 }}
 """
 
+# When an entrance starts. The clear part of the window is what the bar at the top and, on a narrow window, the menu at the foot leave free. A thing starts
+# once `part` of its own height, or `most` of the clear part for something tall, stands in it; and at the latest at the very end of the page.
+SEEN = r"""<script>
+window.whenSeen = (el, go, part = .6, most = .6) => {
+  const low = innerWidth < 900 ? 132 : 24; let done = false;
+  const end = () => { if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return; const b = el.getBoundingClientRect(); if (b.bottom > 68 && b.top < innerHeight) fire(); };
+  const fire = () => { if (done) return; done = true; io.disconnect(); removeEventListener('scroll', end); go(); };
+  const io = new IntersectionObserver((xs) => { const x = xs[xs.length - 1], r = x.rootBounds; if (x.isIntersecting && x.intersectionRect.height >= Math.min(part * x.boundingClientRect.height, most * (r ? r.height : innerHeight - 200)) - 1) fire(); },
+    { rootMargin: `-68px 0px -${low}px 0px`, threshold: Array.from({ length: 51 }, (_, i) => i / 50) });
+  io.observe(el); addEventListener('scroll', end, { passive: true }); return fire;
+};
+</script>"""
 JS = r"""
 // pictures still on their way: a screen in a shell shows a slow sweep of light where it will be, and every picture fades in when it has arrived
 (() => {
@@ -1035,7 +1048,7 @@ document.querySelectorAll('.cr-wide').forEach((w) => {
 document.querySelectorAll('.cr').forEach((c) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.classList.add('up'); return; }
   const wide = c.querySelector('.cr-wide'), list = c.querySelector('.cr-list'), first = +wide.dataset.first, now = document.createElement('div'); now.setAttribute('aria-hidden', 'true');
-  let raf = 0; const up = () => { cancelAnimationFrame(raf); watch.disconnect(); c.classList.add('up'); now.style.opacity = 0; setTimeout(() => now.remove(), 400); };
+  let raf = 0; const up = () => { cancelAnimationFrame(raf); begun = true; c.classList.add('up'); now.style.opacity = 0; setTimeout(() => now.remove(), 400); };
   const run = (ms, ease, draw) => { let t0; const f = (t) => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); draw(ease(p)); if (p < 1) raf = requestAnimationFrame(f); else { now.style.opacity = 0; setTimeout(up, 900); } }; raf = requestAnimationFrame(f); };
   const start = () => { c.classList.add('go');
     if (list.offsetHeight) { // on a narrow window: down the list, with the year counting beside the head
@@ -1053,8 +1066,7 @@ document.querySelectorAll('.cr').forEach((c) => {
       rows.forEach((r, i) => { const a = +r.dataset.a, b = +r.dataset.b; if (t >= a) r.classList.add('on'); bars[i].style.setProperty('--g', Math.max(0, Math.min(1, (t - a) / (b - a))).toFixed(4)); });
       ticks.forEach((k, i) => { const d = t - first - i / 2; k.classList.toggle('lit', d >= 0); k.classList.toggle('near', d >= 0 && d < 1.2 && p < 1); });
       years.forEach((k, i) => { const d = t - first - i; k.classList.toggle('lit', d >= 0); k.classList.toggle('near', d >= 0 && d < 1 && p < 1); }); }); };
-  const watch = new IntersectionObserver(([x]) => { if (x.isIntersecting) { watch.disconnect(); start(); } }, { rootMargin: '0px 0px -12% 0px', threshold: .3 });
-  watch.observe(c); c.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !c.classList.contains('up')) up(); });
+  let begun = false; const begin = () => { if (!begun) { begun = true; start(); } }; whenSeen(c, begin, .6, list.offsetHeight ? .42 : .6); c.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !c.classList.contains('up')) up(); });
 });
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages
@@ -1098,7 +1110,15 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
   setTimeout(() => { b.classList.remove('done'); b.dataset.tip = was; b.setAttribute('aria-label', was); }, 1800);
 }));
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
-document.querySelectorAll('.see').forEach((el) => io.observe(el));
+// a drawing starts when most of it can be seen. A list that is taller than that starts with what is in view, and each part below waits until it is in view itself
+const PARTS = '.fl > li,.sp-col li,.tl li,.sf li,.yr li .yr-text,.mg-in li,.mg-mid,.mg-out,.mn-src li,.mn-mid li,.mn-end,.lg li,.ck li,.cl li,.sy';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.see').forEach((el) => { if (!el.matches('figure')) return io.observe(el);
+  const parts = calm ? [] : [...el.querySelectorAll(PARTS)].filter((p) => p.offsetHeight);
+  whenSeen(el, () => { const foot = innerHeight - (innerWidth < 900 ? 132 : 24); let late = 0, n = 0;
+    parts.filter((p) => { const b = p.getBoundingClientRect(); return b.top + Math.min(b.height * .6, 160) > foot; }).forEach((p) => { p.classList.add('wait');
+      whenSeen(p, () => { const t = performance.now(); n = t - late < 250 ? n + 1 : 0; late = t; p.style.setProperty('--d', n); p.style.transitionDelay = n * 90 + 'ms'; p.classList.remove('wait'); }, .6, .3); });
+    el.classList.add('in'); }, .6, parts.length ? .4 : .6); });
 // the notes over a picture: hidden until asked for (gen_room.py, notes())
 document.querySelectorAll('.nt').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
 // on a narrow window the part links sit at the foot of the window: they wait until the hero's words have passed above them
