@@ -36,11 +36,7 @@ PHONE = [
              ("ad-january", "Only what matures in January", "The same list filtered to January 2027: three deposits, Rp 245 million"),
              ("ad-detail", "One deposit up close", "A deposit of Rp 100.000.000: its certificate at the top, then 61 days left, day 122 of 183, the interest so far and what is paid at maturity"),
              ("ad-due", "The same deposit, three days before it ends", "The same deposit three days before it matures, with the bar in orange and a line that asks for a decision")],
-            "The person in this example has 12 deposits, worth Rp 945 million (on screen, jt means million). The first one matures in 3 days, so it asks for a decision.", K.WARM),
-    K.fig("What a colour means",
-          K.d_tiles([("flag", "Orange", "You need to decide within 7 days."),
-                     ("coins", "Green", "Interest you have earned."),
-                     ("star", "Gold", "How far along a deposit is, and the main button.")], 3), ""),
+            "The person in this example has 12 deposits, worth Rp 945 million (on screen, jt means million). The first one matures in 3 days. It is set to roll over, and you can change that until the day before.", K.WARM),
     bilyet("A time deposit in Indonesia comes with a certificate, the bilyet. On screen it keeps the fine lines and small print of a security document, and its foil strip changes colour as it tilts.",
            "The certificate as a dark card with fine gold lines, tilting slowly while the strip on its right edge changes colour: Acme Bank, bilyet deposito, Rp 100.000.000, 4,25% a year for 6 months, roll over at maturity"),
     K.shot("ad-paper", "The same certificate as a PDF to keep, in Indonesian.",
@@ -88,8 +84,12 @@ TRIED = [
     + anatomy("When you open it", "How long is left and what you get. One bar shows both the time and the interest.", "ad-mat-run",
             "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away", [
         ("One bar for time and interest", "up", 1, 186, 190, "mid"),
-        ("The tax, folded away", "down", 1, 78, 360, "mid"),
+        ("Tap to see the tax", "down", 1, 78, 360, "mid"),
         ("What you get back", "down", 1, 272, 291, "mid")]) + "</div>",
+    K.fig("What a colour means",
+          K.d_tiles([("flag", "Orange", "You need to decide within 7 days."),
+                     ("coins", "Green", "Interest you have earned."),
+                     ("star", "Gold", "How far along a deposit is, until it turns orange. Also the main button.")], 3), ""),
     pair("The maturity timeline", "Above the list, this strip shows how much money comes free each month. Pick a month, and the list below keeps only those deposits.", [
         ("ad-tl-all", "At first, all 12 deposits are in the list.", "The strip of months with All 12 in a thin gold frame, and below it the heading Active deposits"),
         ("ad-tl-jan", "With January picked, the list has three.", "The same strip with January in the frame, and below it the heading Maturing in January 2027, 3 deposits")]),
@@ -129,7 +129,7 @@ def holds():
 </div>
 </div>
 <div class="hd-rule">
-<p>A list and an open deposit need 713 points of width to stand side by side. Below that, you see one at a time.</p>
+<p>From 713 points wide, the list and an open deposit fit side by side. The dot is the width you have when the phone is held this way.</p>
 <div class="hd-track"><i class="hd-zone one">One column</i><i class="hd-zone two">List beside deposit</i><i class="hd-line"><span>{LINE}</span></i><i class="hd-mark">{nums}</i></div>
 </div>
 </div>
@@ -158,12 +158,11 @@ DUO = [holds(),
 
 CLAUDE = [
     K.fig("My calls, written down",
-          K.d_log([("24 Oct", "One main button on each screen", "On a wide screen two could be gold: New deposit, and the one that decides what happens at the end. Only the second is, because that decision comes first.", "past", 0),
-                   ("", "Start with the next one to mature", "A wide screen always has a deposit open. The first is the one that needs you soonest.", "past", 0),
-                   ("", "One list, no sections", "I dropped a version that grouped deposits by how soon they mature.", "past", 0),
+          K.d_log([("24 Oct", "The controls move to the side", "On iPhone Duo the navigation bar often sits on the side. The phone and its guide are too new for Claude Code to have learned, so its first layout was wrong. I had it redone from Apple's guide.", "past", 0),
+                   ("", "One main button on each screen", "A wide screen has room for two: New deposit, and Maturity instruction, where you choose to roll over or pay out. Only that one is gold, because it has a deadline.", "past", 0),
+                   ("", "Start with the next one to mature", "A wide screen always has a deposit open. Until you pick one, it shows the one that ends soonest.", "past", 0),
                    ("26 Oct", "My own gold buttons, in Apple's places", "They sit where iPhone Duo puts its controls, but keep the look of this concept.", "past", 0),
-                   ("", "The month frame sits on the left", "In the middle, it left an empty space after today's date.", "past", 0),
-                   ("Open", "Should the upright phone show the deposit above the list?", "Today that only happens once you half fold it, so everything on the screen moves.", "next", 0)]),
+                   ("Next", "Should an upright phone show the deposit above the list?", "Now that only happens when you half fold it, so everything on the screen moves.", "next", 0)]),
           "Dates are from 2026."),
     K.fig("The rules Claude Code works under",
           K.d_tiles([("doc", "One brief", "It reads my brief before it writes any code."),
@@ -257,7 +256,7 @@ SPEC = {
     "hero": ("acme-hero", K.CARDS["acme-deposit"][3], "77%"),
     "line": "A banking concept that shows when each time deposit ends, and what you get back.",
     "hero_w": "33cqw",
-    "facts": [("What", "Clickable concept, fictional bank"), ("When", "2026"), ("Made with", "My brief, Claude Code"), ("Data", "Illustrative")],
+    "facts": [("What", "Concept, fictional bank"), ("When", "2026"), ("Made with", "My brief, Claude Code"), ("Data", "Illustrative")],
     "intro": "A time deposit, <i lang=\"id\">deposito</i> in Indonesian, is money you leave with a bank for a set number of months, at a fixed rate. When it matures, you take it out or roll it over into a new one. Keeping track of several shouldn't need a spreadsheet, so this concept puts them all on one screen.",
     "changed_h": "What it tells you",
     "changed": [("When", "The day each deposit matures, with the next one on top."),
@@ -269,7 +268,7 @@ SPEC = {
             "Designing with Claude Code: how much it can draft, and which calls stay mine."],
     "css": CSS,
     "nav": ["Phone", "Cards", "Folding", "Claude Code"],
-    "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top. These are pictures from a clickable mockup, where you can pick a month or open a deposit.", PHONE),
+    "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top. These are pictures from a clickable mockup, which isn't public.", PHONE),
               ("cards", "Two cards", "One in the list, and one when you open a deposit. They do most of the work.", TRIED),
               ("folding", "Six ways to hold it", "iPhone Duo is a phone that folds, so the same screens have to fit six shapes. The width decides: a narrow screen gets one column, a wide one shows the list beside the open deposit.", DUO),
               ("claude-code", "Working with Claude Code", "I wrote the brief, and Claude Code drafted the screens from it. What to keep was my call, and each call is written down with its date.", CLAUDE)],
