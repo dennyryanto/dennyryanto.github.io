@@ -497,6 +497,8 @@ a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{{transform:transla
 .rest-row > .ic{{position:absolute;right:4px;top:26px;color:{MUTED}}}
 .rest-row:active,.rest-row:focus-visible{{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}
 .rest-row{{--row:rgba(255,255,255,.07);-webkit-tap-highlight-color:transparent}}
+/* the tint of a touch, in place of the blue of Android. Large picture links show none, their arrow or picture answers */
+html{{-webkit-tap-highlight-color:rgba(255,255,255,.09)}}.next-grid,.lab-card{{-webkit-tap-highlight-color:transparent}}.lab-card:active .lab-pic img{{scale:1.03}}
 @media (hover: hover){{.rest-row:hover{{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}}}
 .bar-do:hover{{color:var(--solidInk)}}.bar-quiet:hover{{color:var(--on)}}
 .c0{{view-timeline-name:--c0}}.c1{{view-timeline-name:--c1}}.c2{{view-timeline-name:--c2}}.c3{{view-timeline-name:--c3}}.c4{{view-timeline-name:--c4}}
@@ -622,11 +624,14 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 @supports (animation-timeline: view()){{
 @media (prefers-reduced-motion: no-preference){{
 .pic.arrive{{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 78%;will-change:filter,transform}}
+/* on a phone the next project's picture only settles into place: a live blur of 30px is too much to ask of it */
+@media (max-width: 720px){{.pic.arrive{{animation-name:settle;will-change:transform}}}}
 /* a band opens sharp; its picture goes out of focus as the next band slides over it, so the strip that is left reads as a label.
    The soft picture is a small copy that is already blurred and only fades in (build.py): five live blurs at once made a phone stutter */
 .band > .band-soft{{animation:fold cubic-bezier(.2,.6,.4,1) both;animation-timeline:var(--ft);animation-range:entry 45% cover 52%}}
 }}
 }}
+@keyframes settle{{from{{transform:scale(1.09)}}to{{transform:scale(1)}}}}
 @keyframes fold{{to{{opacity:1}}}}
 @keyframes arrive{{from{{filter:blur(30px) brightness(.62) saturate(.8);transform:scale(1.09)}}60%{{filter:blur(7px) brightness(.9) saturate(.95);transform:scale(1.03)}}to{{filter:blur(0) brightness(1) saturate(1);transform:scale(1)}}}}
 @media (prefers-reduced-motion: reduce){{*{{transition:none !important}}}}
