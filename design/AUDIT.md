@@ -2572,4 +2572,4 @@ at the root; the words are at the top of that file and must match the site.
 
 ## Site icon (2026-12-31)
 
-The D of the name in the wide cut of Mona Sans, black and cream, swapped when the browser is dark. It replaces the three slabs with the lime top, which belonged to the old site. `python3 design/next/tools/favicon.py` draws it: an SVG for tabs, a 48px PNG, and a 180px PNG for phone home screens. The files have new names (`icon*`) because browsers keep an old icon for a long time. DR, a cropped D and a small dr were drawn and not used.
+The D mark with the cut inside (owner's pick; it is the D of the Dash logo), black and cream, swapped when the browser is dark. It replaces the three slabs with the lime top, which belonged to the old site. `python3 design/next/tools/favicon.py` draws it: an SVG for tabs, a 48px PNG, and a 180px PNG for phone home screens. The files have new names (`icon*`) because browsers keep an old icon for a long time. Not used: a plain wide D ("looks like a normal alphabet"), a D cut like the corner of the room ("looks like a Peace symbol"), a bar and arc, tracks, two halves.
