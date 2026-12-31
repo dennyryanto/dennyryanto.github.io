@@ -1058,7 +1058,7 @@ g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) { console.error(
 g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
 const at = g.getAttribLocation(p, 'a'), U = {}; g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0); 'rmtvf'.split('').forEach((n) => U[n] = g.getUniformLocation(p, n));
 let on = false, raf = 0, t = 20, last = 0, v = still ? 1 : 0, mx = .72, my = .5, tx = .72, ty = .5;
-const draw = () => { g.viewport(0, 0, c.width, c.height); g.uniform2f(U.r, c.width, c.height); g.uniform2f(U.m, mx, my); g.uniform1f(U.t, t); g.uniform1f(U.v, v); g.uniform1f(U.f, c.classList.contains('folds-head') ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); };
+const draw = () => { g.viewport(0, 0, c.width, c.height); g.uniform2f(U.r, c.width, c.height); g.uniform2f(U.m, mx, my); g.uniform1f(U.t, t); g.uniform1f(U.v, v); g.uniform1f(U.f, c.classList.contains('folds-head') ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); c.at = [t, mx, my, v]; if (c.glass) c.glass(...c.at); };
 const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5) * .7, w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; draw(); } };
 const step = (n) => { const d = Math.min(50, n - (last || n)) / 1000; last = n; t += d; v += (1 - v) * (1 - Math.exp(-d * 1.6)); mx += (tx - mx) * (1 - Math.exp(-d * 3)); my += (ty - my) * (1 - Math.exp(-d * 3)); draw(); raf = on ? requestAnimationFrame(step) : 0; };
 new ResizeObserver(size).observe(c); size(); if (still) return;

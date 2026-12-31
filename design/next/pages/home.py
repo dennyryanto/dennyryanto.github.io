@@ -1,5 +1,5 @@
 """The landing: what the moodboard generator draws, with the links and the list of work of a real site."""
-import folds
+import folds, cardlens
 
 DASH = ("Dash and Lumio", "dash", "night", "left", "58%", "The product company I founded. Restaurant ordering across 30+ chains, and signage screens across 150+ locations.",
         "Founder and director, VP of Design, 2016 to 2024", "The Dash table menu on a tablet, leaning on a concrete wall above a bench, in warm evening light")
@@ -98,23 +98,12 @@ def seal(i):
 
 
 def card(glass=""):
-    """the profile card of the live site as a staff badge laid flat: a plate of this site's glass on a lanyard, with a slot, a clip and a soft glare"""
+    """the profile card; cardlens.py draws its glass"""
     certs = "".join(f"<li>{seal(i)}{c}</li>" for i, c in enumerate(CERTS))
     rows = [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"),
             ("Board", "Commissioner, Dash and Lumio")]
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
-    # the lanyard: two woven ribbons meet in a crimp, a swivel ring hangs from it and a clasp goes through the badge's slot
-    strap = ('<svg class="me-strap" viewBox="0 0 200 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>'
-             '<pattern id="ms-w" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#77716A"/><rect width="2" height="4" fill="#6A655E"/></pattern>'
-             '<linearGradient id="ms-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.2)"/><stop offset=".3" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.34)"/></linearGradient>'
-             '<linearGradient id="ms-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F2EC"/><stop offset=".45" stop-color="#A9A39A"/><stop offset=".6" stop-color="#E4DED5"/><stop offset="1" stop-color="#8D877E"/></linearGradient></defs>'
-             '<g><path id="ms-b" d="M150 0 L172 0 L111 172 L91 164 Z" fill="url(#ms-w)"/><path d="M150 0 L172 0 L111 172 L91 164 Z" fill="rgba(0,0,0,.3)"/>'
-             '<path d="M28 0 L50 0 L109 164 L89 172 Z" fill="url(#ms-w)"/><path d="M28 0 L50 0 L109 164 L89 172 Z" fill="url(#ms-s)"/>'
-             '<path d="M31 0 L92 170 M47 0 L107 165" stroke="rgba(255,255,255,.22)" stroke-width=".8" stroke-dasharray="2.5 2.5" fill="none"/></g>'
-             '<rect x="86" y="158" width="28" height="22" rx="3.5" fill="url(#ms-m)"/><path d="M86 165.5h28M86 172.5h28" stroke="rgba(0,0,0,.28)" stroke-width="1"/>'
-             '<circle cx="100" cy="188" r="6.5" fill="none" stroke="url(#ms-m)" stroke-width="3"/>'
-             '<path d="M95 197 h10 a3 3 0 0 1 3 3 v14 a8 8 0 0 1 -16 0 v-14 a3 3 0 0 1 3 -3 Z" fill="url(#ms-m)"/><path d="M96.5 203 h7 v11 a3.5 3.5 0 0 1 -7 0 Z" fill="#0D0D0E"/></svg>')
-    return (f'<div class="me-badge see"><aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}"><i class="me-glare" aria-hidden="true"></i>'
+    return (f'<div class="me-badge see"><aside class="me-card g-night" data-glass aria-label="Profile" style="{glass}">'
             '<div class="me-top"><img src="img/me.webp" alt="Denny Ryanto" width="116" height="116">'
             '<p><strong>Denny Ryanto</strong><span>Product design leader, Jakarta</span></p></div>'
             f'<dl>{rows}<div><dt>Certified</dt><dd><ul>{certs}</ul><p class="me-by">{MARK}<span>2026</span></p></dd></div></dl></aside></div>')
@@ -124,7 +113,7 @@ def career(K, body, glass=""):
     """the paragraph that sums up fifteen years with the profile card beside it, then the years as one line; every bar opens its page"""
     strip = f'<div class="see home-years">{K.d_career(CAREER, 2011, 2027)}</div>'
     a = body.index('<div id="about"'); p = body.index("<p", a); z = body.index("</p>", a) + len("</p>")
-    return body[:p] + '<div class="home-top">' + folds.CANVAS + '<div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:] + "\n" + folds.JS
+    return body[:p] + '<div class="home-top">' + folds.CANVAS + '<div>' + body[p:z] + f'<p class="home-more"><a href="about.html"><span>About me</span>{K.icon("go")}</a></p></div>' + card(glass) + "</div>\n" + strip + body[z:] + "\n" + folds.JS + "\n" + cardlens.JS
 
 
 SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cmask id='m'%3E%3Cpath d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 "
@@ -132,7 +121,7 @@ SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24'
         "stroke-linejoin='round'/%3E%3Cpath d='m8.6 12.2 2.3 2.3 4.6-4.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E"
         "%3Crect width='24' height='24' fill='white' mask='url%28%23m%29'/%3E%3C/svg%3E")
 
-CSS = (folds.CSS +
+CSS = (folds.CSS + cardlens.CSS +
        # six bands deep, so the strips of the lab's stack are a little lower, more so in a short window
        "#garmin-daily-brief,#shoe-tracker{background:#6B6863}#shoe-tracker{background:#6C6155}.home-lab .cascade{--S:60px;margin-bottom:0}.home-lab .band-name{padding-top:19px}"
        "@media (max-height: 860px){.home-lab .cascade{--S:52px}.home-lab .band-name{padding-top:15px}}"
@@ -152,14 +141,11 @@ CSS = (folds.CSS +
        "@container (max-width: 860px){.lab-head{grid-template-columns:minmax(0,1fr);row-gap:16px}}"
        ".home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,392px);gap:clamp(32px,6cqw,104px);align-items:start}"
        ".me-badge{position:relative}"
-       ".me-strap{position:absolute;left:0;right:0;top:0;width:100%;height:230px;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);mask-image:linear-gradient(rgba(0,0,0,0),#000 38%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:1;pointer-events:none}"
-       ".me-card{position:relative;box-sizing:border-box;padding:22px 24px 18px;border-radius:18px !important;overflow:hidden}"
-       ".me-slot{position:absolute;left:50%;top:13px;width:58px;height:13px;margin-left:-29px;border-radius:7px;background:#0D0D0E;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}"
-       ".me-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 43%,rgba(255,255,255,.015) 52%,rgba(255,255,255,0) 60%)}"
-       ".me-top{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:18px;margin:0 0 18px}.me-top img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 0 5px rgba(255,255,255,.06)}"
+       ".me-card{position:relative;box-sizing:border-box;padding:24px 26px 22px;border-radius:34px !important}"
+       ".me-top{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:18px;margin:0 0 18px}.me-top img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.28)}"
        ".me-top p{margin:0;display:grid;gap:6px}.me-top strong{font-stretch:125%;font-weight:600;font-size:23px;line-height:1.1}"
        ".me-top span{font-size:15px;line-height:1.3;color:#E8E0D4}"
-       ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}"
+       ".me-card dl{margin:0}.me-card dl > div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.13)}.me-card dl > div:first-child{border-top:0}"
        ".me-card dl > div:last-child{padding-bottom:4px}"
        ".me-card dt{font-size:15px;line-height:1.45;color:#E8E0D4}.me-card dd{margin:0;font-size:15px;line-height:1.45;font-weight:600}"
        ".me-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.me-card li{display:flex;align-items:center;gap:9px;line-height:1.3}"
@@ -175,12 +161,8 @@ CSS = (folds.CSS +
        ".gold-seal > .gs-front,.gold-seal > .gs-back{animation:gold-shimmer 3.2s ease-in-out infinite}}"
        "@keyframes gold-shimmer{0%{background-position:100% 0}55%,100%{background-position:0% 0}}"
        "@keyframes gold-spin{0%{transform:perspective(80px) rotateY(0deg)}34%,100%{transform:perspective(80px) rotateY(360deg)}}"
-       "@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:392px;margin:0 auto}}"
-       # the badge slides in from the side as the page is scrolled: its place follows the scroll, and it is home once a third of it shows
+       "@container (max-width: 560px){.me-card{padding:22px 22px 20px}.me-top{gap:16px}.me-top span{font-size:14.5px}}@container (max-width: 980px){.home-top{grid-template-columns:minmax(0,1fr)}.me-badge{max-width:392px;margin:0 auto}}"
        "#about{overflow-x:clip}"
-       "@media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){"
-       "html.js .me-badge{opacity:1;transform:none;animation:badge-slide linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}"
-       "@keyframes badge-slide{0%{opacity:0;translate:min(46cqw,420px) 0;rotate:5deg}35%{opacity:1}100%{opacity:1;translate:0 0;rotate:0deg}}"
        # a teaser picture for each row of the list of more work. Where there is a pointer it slides in from the right as the row is
        # pointed at, across the whole width behind the row's words, coming out of a blur; the row keeps its height; on a touch screen or a narrow window it is a small picture beside the name
        ".rest-pic{flex:0 0 92px;order:-1;align-self:center;height:60px;border-radius:10px;overflow:hidden;background:#1B1A19;box-shadow:0 0 0 1px rgba(255,255,255,.12)}"
