@@ -212,7 +212,7 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 @keyframes focus{from{opacity:0;filter:blur(22px)}to{opacity:1;filter:blur(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .cascade{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}
-.band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
+.band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;-webkit-tap-highlight-color:transparent;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
 .band:hover{color:var(--on);text-decoration:none}
 .band:focus-visible{outline-offset:-4px}
 .band > .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
@@ -258,6 +258,9 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 .band-who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:16px;white-space:normal}
 .band-what{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}
 .band > .rb{right:12px}
+/* on a phone a band is one drawing: picture, shade, words and arrow together, with nothing in it that fades. With a soft picture fading in
+   between them the words were a layer of their own, and a phone left them out for a few frames as the last band docked */
+.band{will-change:transform}
 /* no live glass behind the arrows of the stack on a phone: six at once, and what is behind them is soft already */
 .band > .rb{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
