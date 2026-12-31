@@ -25,15 +25,15 @@ def html():
     return f'<div class="t3d"><canvas aria-hidden="true"></canvas><ul aria-label="Tools">{li}</ul></div>'
 
 
-CSS = """.t3d{--t:clamp(72px,7.6cqw,108px);position:relative;padding:36px 0 4px}.t3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}
-.t3d ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:52px;margin:0;padding:0;list-style:none}
-.t3d li{position:relative;display:grid;align-content:start;justify-items:center;text-align:center}
+CSS = """.t3d{--t:clamp(50px,4.2cqw,60px);position:relative;padding:22px 0 4px}.t3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.t3d ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 12px;max-width:1040px;margin:0;padding:0;list-style:none}
+.t3d li{position:relative;display:grid;align-content:start;justify-items:start}
 .t3d-m{display:block;width:var(--t);height:var(--t);color:#D9D2C7}.t3d-m svg{display:block;width:100%;height:100%}
-.t3d b{position:absolute;left:calc(50% + var(--t) * .34);top:-12px;padding:4px 9px;border-radius:99px;background:#F1EADF;color:#171513;font-size:13px;font-weight:600;line-height:1.2;will-change:transform}
-.t3d strong{margin-top:46px;font-size:18px;font-weight:600;line-height:1.25}.t3d em{font-style:normal;margin-top:4px;color:#B9B2A7;font-size:15px;line-height:1.35}
+.t3d b{position:absolute;left:calc(var(--t) * .86);top:-10px;padding:3px 7px;border-radius:99px;background:#F1EADF;color:#171513;font-size:11.5px;font-weight:600;line-height:1.2;will-change:transform}
+.t3d strong{margin-top:26px;font-size:16px;font-weight:600;line-height:1.25}.t3d em{font-style:normal;margin-top:2px;color:#B9B2A7;font-size:14px;line-height:1.35}
 .t3d.gl canvas{opacity:1}.t3d.gl .t3d-m svg{visibility:hidden}
-@container (max-width: 1000px){.t3d ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container (max-width: 640px){.t3d{--t:clamp(48px,18cqw,84px);padding-top:20px}.t3d ul{row-gap:42px}.t3d strong{margin-top:34px;font-size:15px}.t3d em{display:none}.t3d b{left:calc(50% + var(--t) * .3);top:-11px;padding:3px 7px;font-size:11px}}"""
+@container (max-width: 900px){.t3d em{display:none}}
+@container (max-width: 640px){.t3d{--t:46px;padding-top:16px}.t3d ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.t3d strong{margin-top:20px;font-size:15px}}"""
 
 FRAG = """precision highp float;
 uniform vec2 c;uniform float s,a,b,h,px,v;uniform sampler2D A;
