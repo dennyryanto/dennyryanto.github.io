@@ -2555,3 +2555,4 @@ The owner, from a phone: "we can make the timeline section more compact". It was
 
 - **Then without the bars (same day):** the owner: "make it more compact, maybe ditch the graph all together". On the About page the roles are plain rows now: name, role, dates (`roles()` in `pages/about.py`). The bars stay on the landing and on the Dash and Lumio page.
 - **The 3D tools moved up,** to right after the introduction, which ends "from Figma to a working GitHub repo". They stand on the page itself, without a card or a heading.
+- **Git left out (same day, owner):** six tools now, one row on wide screens and two rows of three on narrow ones. The "New" badge and the hop are on Claude Code and GitHub.

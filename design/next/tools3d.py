@@ -1,5 +1,5 @@
 """The tools on the About page: each logo is a solid piece of glass that floats, bobs and spins (asked for by the owner: "a 3D version", spinning "like my profile card gold
-   coin", "like items in mario kart"; no tile behind it). All seven are the same glass; the newest (NEW) carry
+   coin", "like items in mario kart"; no tile behind it). All six are the same glass; the newest (NEW) carry
    a small badge and hop once after each spin. Empty NEW when they are not new any more.
    A shader draws them: the outline of each logo becomes a distance field, the field is given depth, and light is followed into the glass and out again.
    The spin has the time of the gold seals: one turn, then a rest facing the reader. It runs only while it can be seen. With reduced motion it is one still picture, and
@@ -12,13 +12,12 @@ P = {
     "sketch": "M12 1.25l6.75 6.637V2L12 1.25zm0 0l-6.05 7h12.1l-6.05-7zm0 0L5.25 2v5.887L12 1.25zM5.25 2L0 9l4.416-.68L5.25 2zM0 9l11.959 13.703.008-.014L4.443 9H0zm18.75-7l.834 6.32L24 9l-5.25-7zM24 9h-4.506l-7.523 13.69.029.06L24 9zM12 22.75l-.031-.057-.008.012.039.045zM5.436 9l6.533 13.686L18.564 9H5.436Z",
     "framer": "M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z",
     "claudecode": "M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z",
-    "git": "M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z",
     "github": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
 }
 TOOLS = [("figma", "Figma", "Product design"), ("adobe", "Adobe suite", "Graphics and images"), ("sketch", "Sketch", "Interface design"), ("framer", "Framer", "Interactive prototypes"),
-         ("claudecode", "Claude Code", "Building with AI"), ("git", "Git", "Version history"), ("github", "GitHub", "Reviews and releases")]
+         ("claudecode", "Claude Code", "Building with AI"), ("github", "GitHub", "Reviews and releases")]
 
-NEW = ("git", "github")
+NEW = ("claudecode", "github")
 
 
 def html():
@@ -27,14 +26,14 @@ def html():
 
 
 CSS = """.t3d{--t:clamp(72px,7.6cqw,108px);position:relative;padding:36px 0 4px}.t3d canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}
-.t3d ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:52px;margin:0;padding:0;list-style:none}
+.t3d ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:52px;margin:0;padding:0;list-style:none}
 .t3d li{position:relative;display:grid;align-content:start;justify-items:center;text-align:center}
 .t3d-m{display:block;width:var(--t);height:var(--t);color:#D9D2C7}.t3d-m svg{display:block;width:100%;height:100%}
 .t3d b{position:absolute;left:calc(50% + var(--t) * .34);top:-12px;padding:4px 9px;border-radius:99px;background:#F1EADF;color:#171513;font-size:13px;font-weight:600;line-height:1.2;will-change:transform}
 .t3d strong{margin-top:46px;font-size:18px;font-weight:600;line-height:1.25}.t3d em{font-style:normal;margin-top:4px;color:#B9B2A7;font-size:15px;line-height:1.35}
 .t3d.gl canvas{opacity:1}.t3d.gl .t3d-m svg{visibility:hidden}
-@container (max-width: 1000px){.t3d ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@container (max-width: 640px){.t3d{--t:clamp(40px,15cqw,68px);padding-top:20px}.t3d ul{row-gap:42px}.t3d strong{margin-top:28px;font-size:15px}.t3d em{display:none}.t3d b{left:calc(50% + var(--t) * .2);top:-13px;padding:3px 7px;font-size:11px}}"""
+@container (max-width: 1000px){.t3d ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width: 640px){.t3d{--t:clamp(48px,18cqw,84px);padding-top:20px}.t3d ul{row-gap:42px}.t3d strong{margin-top:34px;font-size:15px}.t3d em{display:none}.t3d b{left:calc(50% + var(--t) * .3);top:-11px;padding:3px 7px;font-size:11px}}"""
 
 FRAG = """precision highp float;
 uniform vec2 c;uniform float s,a,b,h,px,v;uniform sampler2D A;
