@@ -42,9 +42,9 @@ LAB = [("Acme Deposit", "A banking concept that keeps track of time deposits, on
         "The cockpit concept's home screen on a phone, leaning on a concrete pier")]
 
 
-# the same four as bands of the cascade: name, picture, its focus on a phone, the year beside the name, how wide the words run, how far the wall under them is darkened
-STACK = [("Acme Deposit", "acme-hero", "74%", "2026", "38cqw", ".3"), ("Garmin daily brief", "lab-brief", "46%", "2026", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "2026", "38cqw", ".2"),
-         ("Cockpit", "cockpit", "50%", "2026", "38cqw", "0")]
+# the same four as bands of the cascade: name, picture, its focus on a phone, what it is and its year, beside the name, how wide the words run, how far the wall under them is darkened
+STACK = [("Acme Deposit", "acme-hero", "74%", "Mobile banking concept, 2026", "38cqw", ".3"), ("Garmin daily brief", "lab-brief", "46%", "Training and recovery at a glance, 2026", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "Running shoe mileage and wear, 2026", "38cqw", ".2"),
+         ("Cockpit", "cockpit", "50%", "Garmin Connect redesign concept, 2026", "38cqw", "0")]
 
 
 def lab(K, body):
@@ -55,7 +55,8 @@ def lab(K, body):
     n = body.count('<a class="band '); m = 2 + len(STACK)
     body = body.replace(f"--n: {n + 2};", f"--n: {n};").replace(f"--ft: --f{n}", "--ft: --none")
     for i in range(2): bands = bands.replace(f"--i: {n + i}; --n: {n + 2};", f"--i: {i}; --n: {m};")
-    bands = bands.replace('<span class="band-who">Lab</span>', '<span class="band-who">2026</span>')
+    for who in ("AI that helps run a restaurant, 2026", "Crew status and health screens, 2026"):
+        bands = bands.replace('<span class="band-who">Lab</span>', f'<span class="band-who">{who}</span>', 1)
     for i, ((name, pic, px, who, tw, veil), row) in enumerate(zip(STACK, LAB), 2):
         L.BAND[pic], L.VEIL[pic] = tw, veil; slug = name.lower().replace(" ", "-")
         b = L.band(n + i, n + m, name, pic, "night", "left", px, row[1], who, row[5])
