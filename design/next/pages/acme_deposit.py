@@ -70,7 +70,7 @@ def anatomy(title, text, pic, alt, notes):
     li = "\n".join(f'''<li class="{side} {sit}" style="--x:{x / 358 * 100:.2f}%;--r:{row};--in:{y if side == "up" else ah - y:.0f}"><span>{e(t)}</span></li>''' for t, side, row, x, y, sit in notes)
     rows = lambda side: max([n[2] for n in notes if n[1] == side], default=0)
     return f"""<figure class="an see" style="--up:{rows("up")};--down:{rows("down")}">
-<h3>{e(title)}</h3>
+<div class="an-h"><h3>{e(title)}</h3>{K.R.notes("the card")}</div>
 <figcaption>{e(text)}</figcaption>
 <div class="an-in"><div class="an-card"><img src="{K.PICS[pic]}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}">
 <ul>
@@ -80,12 +80,12 @@ def anatomy(title, text, pic, alt, notes):
 
 
 TRIED = [
-    f'<div class="an-two" style="{K.PAD}">' + anatomy("In the list", "Which deposit it is, how long is left and what it has earned.", "ad-dep-due",
+    f'<div class="an-two" style="{K.PAD}">' + anatomy("In the list", "Which deposit it is, how long is left and what it has earned. It turns orange when you need to decide.", "ad-dep-due",
             "A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange", [
         ("What happens at the end", "up", 2, 172, 47, "mid"),
         ("Orange: decide now", "up", 1, 266, 120, "mid"),
         ("Fills until the last day", "down", 1, 128, 141, "mid")])
-    + anatomy("When you open it", "How long is left and what you get.", "ad-mat-run",
+    + anatomy("When you open it", "How long is left and what you get. One bar shows both the time and the interest.", "ad-mat-run",
             "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away", [
         ("One bar for time and interest", "up", 1, 186, 190, "mid"),
         ("The tax, folded away", "down", 1, 78, 360, "mid"),
@@ -206,7 +206,9 @@ CSS = f'''
 }}
 .an-two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4cqw,64px);padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .an{{margin:0;padding:0}}.an h3{{margin:0 0 6px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}.an figcaption{{margin:0;font-size:18px;line-height:1.45;color:{K.SOFT}}}
-.an-in{{--row:28px;container-type:inline-size;max-width:460px;padding:calc(var(--up) * var(--row) + 38px) 0 calc(var(--down) * var(--row) + 8px)}}
+.an-in{{--row:28px;container-type:inline-size;max-width:460px;padding:22px 0 0;transition:padding .5s cubic-bezier(.3,.7,.2,1)}}.an:has(.nt[aria-pressed="true"]) .an-in{{padding:calc(var(--up) * var(--row) + 34px) 0 calc(var(--down) * var(--row) + 8px)}}
+{K.R.NOTES_CSS}
+.an-h{{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:460px;margin-bottom:6px}}.an .an-h h3{{margin:0}}.an figcaption{{max-width:460px}}
 .an-card{{--p:calc(100cqw / 358);position:relative}}.an-card img{{display:block;width:100%;height:auto;border-radius:calc(16 * var(--p));box-shadow:0 30px 60px -24px #000}}
 .an ul{{margin:0;padding:0;list-style:none}}
 .an li{{position:absolute;left:var(--x);width:1px;height:calc(var(--r) * var(--row) - 8px + var(--in) * var(--p));background:rgba(244,238,228,.8)}}.an li.up{{top:calc(8px - var(--r) * var(--row))}}.an li.down{{bottom:calc(8px - var(--r) * var(--row))}}
@@ -214,7 +216,9 @@ CSS = f'''
 .an li span{{position:absolute;font-size:16px;line-height:20px;white-space:nowrap;color:#F4EEE4}}.an li.up span{{bottom:calc(100% + 2px)}}.an li.down span{{top:calc(100% + 2px)}}
 .an li.mid span{{left:50%;translate:-50% 0}}
 @container (max-width: 719.9px){{.an-two{{grid-template-columns:minmax(0,1fr);gap:44px}}}}
-@media (prefers-reduced-motion: no-preference){{.an li{{clip-path:inset(-40px -240px 100% -240px);transition:clip-path .9s cubic-bezier(.3,.7,.2,1) .35s}}.an li.down{{clip-path:inset(100% -240px -40px -240px)}}.an.in li{{clip-path:inset(-40px -240px -40px -240px)}}}}
+.an li{{opacity:0;visibility:hidden;clip-path:inset(-40px -240px 100% -240px);transition:opacity .25s ease,visibility 0s .5s,clip-path 0s .3s}}.an li.down{{clip-path:inset(100% -240px -40px -240px)}}
+.an:has(.nt[aria-pressed="true"]) li{{opacity:1;visibility:visible;clip-path:inset(-40px -240px -40px -240px);transition:opacity .3s ease .2s,clip-path .8s cubic-bezier(.3,.7,.2,1) .2s}}
+@media (prefers-reduced-motion: reduce){{.an :is(li,.an-in){{transition:none !important}}}}
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .ops h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .ops ul{{display:grid;grid-template-columns:repeat(2,minmax(0,450px));gap:clamp(20px,2.4cqw,36px);margin:0;padding:0;list-style:none}}
