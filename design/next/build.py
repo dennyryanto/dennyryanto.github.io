@@ -122,11 +122,30 @@ def write(path, title, desc, style, body, pic="img/share.jpg"):
     print(f"{path:22} {len(html) // 1024} KB")
 
 
+def soften(body):
+    """after the pictures of each band, their soft copies: small, blurred and a little darker, inside the page itself"""
+    import base64, io, re
+    from PIL import Image, ImageEnhance, ImageFilter
+    def copy(m):
+        out = ""
+        for kind, src, px in ((k, re.search(r'src="([^"]+)"', t)[1], re.search(r'--px: ([^";]+)', t)) for k, t in (("wide", m[1]), ("tall", m[2]))):
+            w, sigma = (240, 2.6) if kind == "wide" else (128, 2.4)
+            im = Image.open(os.path.join(SITE, src)).convert("RGB"); im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
+            im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(sigma))).enhance(.82); f = io.BytesIO(); im.save(f, "WEBP", quality=88, method=6)
+            style = f' style="--px: {px[1]}"' if px else ""
+            out += f'\n<img class="pic band-{kind} band-soft" src="data:image/webp;base64,{base64.b64encode(f.getvalue()).decode()}" alt=""{style}>'
+        return m[0] + out
+    body, n = re.subn(r'(<img class="pic band-wide"[^>]*>)\s*(<img class="pic band-tall"[^>]*>)', copy, body)
+    assert n == body.count('<a class="band '), n
+    return body
+
+
 def landing():
     import pages.home as H
     H.apply(L)
     # About is the third link of the bar and another page, so the closing is the fourth part the bar follows
     body = H.lab(K, H.career(K, L.page(), L.glass("night"))).replace('class="c2 closing', 'class="c3 closing').replace("timeline-scope: --c0, --c1, --c2", "timeline-scope: --c0, --c1, --c2, --c3", 1)
+    body = soften(body)
     write("index.html", "Denny Ryanto, product design leader in Jakarta", L.SAY, L.STYLE.replace("</style>", K.CSS + H.CSS + "</style>"), body)
 
 
