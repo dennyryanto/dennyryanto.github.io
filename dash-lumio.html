@@ -148,6 +148,8 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:transl
 .closing{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}
 }
 @container (max-width: 980px){.bar-cv{display:none}}
+/* on the narrowest phones the name and the words do not fit side by side, so the mail button is a circle, as it is on a desktop */
+@container (max-width: 359px){.bar-home .bar-links a{padding:0 12px}.bar-home .bar-right .wb{gap:0;padding:0 12px}.bar-home .bar-right .wb > span{max-width:0;opacity:0;overflow:hidden}}
 @container (max-width: 1120px){
 .bar-project{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}
 .bar-project .bar-links{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 88px);top:calc(min(100dvh, 215cqw) - 88px - env(safe-area-inset-bottom, 0px));max-width:calc(100cqw - 24px)}
@@ -793,6 +795,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}
 .lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}
 .lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}
+.lab-cards.six{row-gap:clamp(36px,4cqw,56px)}
 .lab-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}.lab-cards.two .lab-pic{aspect-ratio:16 / 10}
 @container (max-width: 860px){.lab-cards,.lab-cards.two{grid-template-columns:minmax(0,1fr);gap:36px}.lab-cards .lab-pic,.lab-cards.two .lab-pic{aspect-ratio:3 / 2}}
 .cr-wide{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:28px}.cr-rows{border-bottom:1px solid #2B2927}
@@ -1140,7 +1143,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="fc-plate see">
 <div class="fc-say"><p style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(26px, 3.5cqw, 50px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance">Open to a Head or AVP of Product Design role in Jakarta.</p><p class="fc-why">A role where design owns outcomes, across fintech, platform or consumer products.</p></div>
 <nav aria-label="All pages" class="fc-nav"><ul class="ft-cols">
-<li><p>Work</p><ul><li><a href="linkaja.html">LinkAja</a></li><li><a href="komunal.html">Komunal</a></li><li><a href="dash-lumio.html">Dash and Lumio</a></li><li><a href="ai.html">Decision desk</a></li><li><a href="chrona.html">Chrona</a></li></ul></li><li><p>Lab</p><ul><li><a href="restaurant-os.html">Restaurant OS</a></li><li><a href="space-station.html">Space station</a></li><li><a href="lab.html">All builds</a></li></ul></li><li><p>About</p><ul><li><a href="about.html#timeline">Timeline</a></li><li><a href="about.html#earlier-work">Earlier work</a></li><li><a href="about.html#capabilities">Capabilities</a></li><li><a href="about.html#clients">Clients</a></li></ul></li>
+<li><p>Work</p><ul><li><a href="linkaja.html">LinkAja</a></li><li><a href="komunal.html">Komunal</a></li><li><a href="dash-lumio.html">Dash and Lumio</a></li><li><a href="ai.html">Decision desk</a></li><li><a href="chrona.html">Chrona</a></li></ul></li><li><p>Lab</p><ul><li><a href="restaurant-os.html">Restaurant OS</a></li><li><a href="space-station.html">Space station</a></li><li><a href="acme-deposit.html">Acme Deposit</a></li><li><a href="lab.html">All builds</a></li></ul></li><li><p>About</p><ul><li><a href="about.html#timeline">Timeline</a></li><li><a href="about.html#earlier-work">Earlier work</a></li><li><a href="about.html#capabilities">Capabilities</a></li><li><a href="about.html#clients">Clients</a></li></ul></li>
 </ul></nav>
 <div class="fc-ways"><div class="fc-mail"><a class="fc-way" href="mailto:denny.ryanto@gmail.com"><span class="fc-n">Email</span><span class="fc-note">denny.ryanto@gmail.com</span><svg class="ic ic-mail" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3"/></svg></a><button type="button" class="rb ft-copy" data-copy="denny.ryanto@gmail.com" aria-label="Copy the address" data-tip="Copy the address"><svg class="ic ic-copy" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h6A1.5 1.5 0 0 1 16 8.5v6a1.5 1.5 0 0 1-1.500 1.500h-6A1.5 1.5 0 0 1 7 14.500v-6A1.5 1.5 0 0 1 8.500 7ZM4 12.500v-7A1.5 1.5 0 0 1 5.500 4h7"/></svg><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></button></div><a class="fc-way" href="https://linkedin.com/in/denny-ryanto"><span class="fc-n">LinkedIn</span><span class="fc-note">denny-ryanto</span><svg class="ic ic-out" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></a><a class="fc-way" href="https://dennyryanto.github.io/denny-ryanto-resume.pdf"><span class="fc-n">Resume</span><span class="fc-note">PDF</span><svg class="ic ic-save" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9M6.2 8.8 10 12.5l3.8-3.7M4 13.5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2"/></svg></a></div>
 </div>
@@ -1149,7 +1152,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <dialog class="zoom" aria-label="The screen at full size"><div class="zoom-pan"><img alt=""></div><div class="zoom-ctl"><button type="button" class="rb" data-z="out" aria-label="Smaller"><svg class="ic ic-minus" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/></svg></button><button type="button" class="rb" data-z="in" aria-label="Larger"><svg class="ic ic-plus" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button><form method="dialog"><button class="rb" aria-label="Close"><svg class="ic ic-x" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg></button></form></div></dialog>
 </div>
 <script>
-window.SS = {"js": "stageshow/stageshow-aeecd0519e.js", "css": "stageshow/stageshow-6dc00fef2f.css"};
+window.SS = {"js": "stageshow/stageshow-ceae6333c1.js", "css": "stageshow/stageshow-6dc00fef2f.css"};
 (() => { const S = { raf: 0 };
 const sc = () => {
 if (S.sraf || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
@@ -1265,6 +1268,8 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 }));
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
 document.querySelectorAll('.see').forEach((el) => io.observe(el));
+// a card with its parts: a second press on the lit part lets go of it
+document.querySelectorAll('.an-p input').forEach((r) => { let was; r.parentElement.addEventListener('pointerdown', () => { was = r.checked; }); r.addEventListener('click', (ev) => { if (was && ev.detail) r.checked = false; was = false; }); });
 // on a narrow window the part links sit at the foot of the window: they wait until the hero's words have passed above them
 const top = document.getElementById('top'), hero = document.querySelector('#top > header');
 if (top && hero && document.querySelector('.bar-project')) {
