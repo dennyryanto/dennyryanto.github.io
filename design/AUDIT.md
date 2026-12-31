@@ -2511,3 +2511,15 @@ lights that part, and the buttons under the card change its state. Under 1240px 
 The words on this page were rewritten for a first-time reader (2026-12-31, Denny: "without underlying context about the app, this is pretty much gibberish for first time readers"). The order is
 now: what a time deposit is, what the concept tells you, what was tried, then the detail. The 713 point rule only appears in the folding part, and the text of a card or a round stands above it.
 The skill `first-read-audit` (`.claude/skills/first-read-audit/`) checks the other pages the same way. It only reports.
+
+## First-read audit: LinkAja and Komunal (2026-12-31)
+
+Each page was read by a fresh reader with the `first-read-audit` skill, then rewritten from the owner's answers. Facts that came from the owner that day:
+
+- **LinkAja:** a team of 6 product designers. The chatbot alone solves the 72%. What became self-service was identity checks (KYC), changing a phone number and moving to a new phone. The old home screen had faint gradients, thin type, and icons in several colours that took a lot of work for each new service.
+- **Komunal:** managed a product manager and a product owner. How many people left at funding before the revamp stays private. Compliance was about personal data, data governance and customer agreements.
+- **Looked up:** rural banks usually pay more interest than commercial banks, and Komunal holds ISO 27001 (depositobpr.id, its own statement; the standard's number was not named by the owner).
+- **Order:** support goes before and after, then the split, then the cost. Both openings name the problem before the results.
+- **Mistakes fixed:** the Komunal example said 6.25% where the app says 6.75%; the design system picture showed three identical cards, and now shows the three old ones above them (values from `design/sections/komunal-design-system.html`); two sprint labels overlapped on a phone.
+- **Words:** "transfer method", never "rail"; "sorted by what people need", never "intent routing"; Indonesian only inside product screens.
+- The Komunal demo's two step lines changed, so its bundle and wide poster were rebuilt.
