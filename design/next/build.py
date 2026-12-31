@@ -122,20 +122,31 @@ def write(path, title, desc, style, body, pic="img/share.jpg"):
     print(f"{path:22} {len(html) // 1024} KB")
 
 
+# how much of its band the picture takes on a phone, from the styles in pages/home.py: the others take all of it
+TALL = {"garmin-daily-brief": .8, "shoe-tracker": .8, "dash-and-lumio": .76, "komunal": .89}
+
+
 def soften(body):
-    """after the pictures of each band, their soft copies: small, blurred and a little darker, inside the page itself"""
-    import base64, io, re
+    """The pictures of the bands, made light for a phone. The tall one is cut to the part a phone shows, so it takes a quarter of the memory:
+    six whole ones on one screen made phones glitch. After them come their soft copies: small, blurred and a little darker, inside the page"""
+    import base64, io
     from PIL import Image, ImageEnhance, ImageFilter
-    def copy(m):
-        out = ""
-        for kind, src, px in ((k, re.search(r'src="([^"]+)"', t)[1], re.search(r'--px: ([^";]+)', t)) for k, t in (("wide", m[1]), ("tall", m[2]))):
-            w, sigma = (240, 2.6) if kind == "wide" else (128, 2.4)
-            im = Image.open(os.path.join(SITE, src)).convert("RGB"); im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
-            im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(sigma))).enhance(.82); f = io.BytesIO(); im.save(f, "WEBP", quality=88, method=6)
-            style = f' style="--px: {px[1]}"' if px else ""
-            out += f'\n<img class="pic band-{kind} band-soft" src="data:image/webp;base64,{base64.b64encode(f.getvalue()).decode()}" alt=""{style}>'
-        return m[0] + out
-    body, n = re.subn(r'(<img class="pic band-wide"[^>]*>)\s*(<img class="pic band-tall"[^>]*>)', copy, body)
+
+    def soft(im, kind, w, sigma):
+        im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(sigma)); f = io.BytesIO()
+        ImageEnhance.Brightness(im).enhance(.82).save(f, "WEBP", quality=88, method=6)
+        return f'\n<img class="pic band-{kind} band-soft" src="data:image/webp;base64,{base64.b64encode(f.getvalue()).decode()}" alt="">'
+
+    def light(m):
+        slug, wide, tall = m[2], m[4], m[6]
+        src, px = re.search(r'src="([^"]+)"', tall)[1], float(re.search(r"--px: ([\d.]+)%", tall)[1]) / 100
+        im = Image.open(os.path.join(SITE, src)).convert("RGB")
+        w = min(im.width, round(im.height / (1.28 * TALL.get(slug, 1)))); x = round((im.width - w) * px)
+        im = im.crop((x, 0, x + w, im.height)); h = min(im.height, 1440); im = im.resize((round(w * h / im.height), h), Image.LANCZOS)
+        out = "img/tall-" + os.path.basename(src); im.save(os.path.join(SITE, out), quality=84, optimize=True, progressive=True)
+        big = Image.open(os.path.join(SITE, re.search(r'src="([^"]+)"', wide)[1])).convert("RGB")
+        return m[1] + m[3] + wide + m[5] + tall.replace(src, out) + soft(big, "wide", 240, 2.6) + soft(im, "tall", 96, 3.7)
+    body, n = re.subn(r'(<a class="band [^>]*id="([^"]+)")([^>]*>\s*)(<img class="pic band-wide"[^>]*>)(\s*)(<img class="pic band-tall"[^>]*>)', light, body)
     assert n == body.count('<a class="band '), n
     return body
 

@@ -610,6 +610,8 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 .band-who{{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:16px;white-space:normal}}
 .band-what{{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}}
 .band > .rb{{right:12px}}
+/* no live glass behind the arrows of the stack on a phone: six at once, and what is behind them is soft already */
+.band > .rb{{-webkit-backdrop-filter:none;backdrop-filter:none}}
 }}
 @container (max-width: 600px){{
 .stage.wide{{height:80cqw !important}}
