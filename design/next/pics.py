@@ -47,7 +47,7 @@ I = "../images/lab/"
 ADD.update({
     # Acme Deposit: its phone screens, option rounds and folding phone screens, from its own repository, and its room
     "acme-hero": W + "room-acmeside.jpg", "band-acme-hero": W + "band-acme.jpg",
-    **{f"ad-{k}": f"shots/acme/{k}.webp" for k in ("list january detail due paper dep-due dep-run mat-run mat-due mat-tax tl1 tl2 tl3 "
+    **{f"ad-{k}": f"shots/acme/{k}.webp" for k in ("list january detail due paper dep-due dep-run mat-run mat-due mat-tax tl-all tl-jan "
                                                    "duo-outer-list duo-tent duo-split duo-book duo-portrait duo-laptop").split()},
     # Restaurant OS: the dashboard and the menu from design/images/lab, the kitchen screen flat from the lab's own page
     "ro-plan": I + "os-plan.webp", "ro-plan-m": I + "os-plan-m.webp", "ro-insight": I + "os-insight.webp", "ro-live": I + "os-live.webp",

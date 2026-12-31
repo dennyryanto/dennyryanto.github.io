@@ -48,17 +48,14 @@ PHONE = [
 ]
 
 
-# ---- a round of options: every direction side by side, the chosen one lit
-def rounds(title, items, text, cols, r=48):
-    """an item: (picture, name, what it does, chosen, what the picture shows)"""
-    li = "\n".join(f'''<li class="{"lit" if ok else ""}" style="--d: {i}">
-<div class="op-pic" style="border-radius:{r / K.SIZES[k][0] * 100:.2f}% / {r / K.SIZES[k][1] * 100:.2f}%"><img src="{K.PICS[k]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[k][0]}" height="{K.SIZES[k][1]}"></div>
-<p><strong>{e(n)}{f'<span class="op-ok">{K.icon("check")}Chosen</span>' if ok else ""}</strong><span>{e(t)}</span></p>
-</li>''' for i, (k, n, t, ok, alt) in enumerate(items))
-    return f'''<figure class="ops see" style="{K.PAD}; --cols: {cols}">
+# ---- one thing before and after, side by side: nothing to choose
+def pair(title, text, items):
+    """an item: (picture, what it is, what the picture shows)"""
+    li = "\n".join(f'''<li><img src="{K.PICS[k]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[k][0]}" height="{K.SIZES[k][1]}"><p>{e(t)}</p></li>''' for k, t, alt in items)
+    return f'''<figure class="ops see" style="{K.PAD}">
 <h3>{e(title)}</h3>
 <figcaption>{e(text)}</figcaption>
-<ul tabindex="0" aria-label="{e(title)}">
+<ul>
 {li}
 </ul>
 </figure>'''
@@ -68,8 +65,9 @@ def rounds(title, items, text, cols, r=48):
 ANATOMY = []
 
 
-def anatomy(k, title, text, width, states, parts):
-    """states: (key, name, picture, {part: (moved down, grown)}, what the picture shows); parts: (name, what it does, side, top and bottom in points of the 358 wide card)"""
+def anatomy(k, title, text, width, states, parts, opens={}):
+    """states: (key, name, picture, {part: (moved down, grown)}, what the picture shows); parts: (name, what it does, side, top and bottom in points of the 358 wide card);
+    opens: {part: state}, the state a part needs on a phone, where the words come one at a time"""
     css = [f".an-{k}{{--aw:{width};" + "".join(f"--a{i}:{a};--b{i}:{b};" for i, (_, _, _, a, b) in enumerate(parts)) + "}"]
     for j, (sk, _, pic, moved, _) in enumerate(states):
         on = f'.an-{k}:has(input[value="{k}-{sk}"]:checked)'
@@ -80,11 +78,19 @@ def anatomy(k, title, text, width, states, parts):
             css.append(f"{on}{{--a{i}:{a + d};--b{i}:{b + d + g}}}" if d or g else "")
     for i in range(len(parts)):
         for on in (f'.an-{k}:has(.an-p{i} input:checked)', f'.an-{k}:has(.an-p{i}:hover)'):
-            css.append(f"{on}{{--a:var(--a{i});--b:var(--b{i});--lit:1}}")
+            rule = f"{on}{{--a:var(--a{i});--b:var(--b{i});--lit:1}}"
+            css.append(f"@media (hover: hover){{{rule}}}" if "hover" in on else rule)
         css.append(f".an-{k} .an-p{i}{{--y:calc((var(--a{i}) + min(var(--b{i}), var(--a{i}) + 96)) / 2)}}")
+    # on a phone a state that is much taller than the first one slides up inside the same card, so the words under it stay in sight
+    tall = lambda pic: K.SIZES[pic][1] / K.SIZES[pic][0] * 358
+    base = tall(states[0][2])
+    for sk, _, pic, *_ in states:
+        if tall(pic) > base + 100:
+            css.append(f'@container (max-width: 719.9px){{.an-{k}:has(input[value="{k}-{sk}"]:checked){{--ah:{base:.0f};--up:{tall(pic) - base:.0f}}}.an-{k} label:has([value="{k}-{sk}"]){{display:none}}'
+                       f'.an-{k}:has(input[value="{k}-{sk}"]:checked) .an-pick label:first-of-type{{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}}}')
     ANATOMY.append("".join(css))
     pics = "\n".join(f'<img class="an-{sk}" src="{K.PICS[p]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[p][0]}" height="{K.SIZES[p][1]}">' for sk, _, p, _, alt in states)
-    tags = "\n".join(f'<label class="an-p an-p{i} {side}"><input type="radio" name="an-{k}-part" value="{i}"><strong>{e(n)}</strong><span>{e(t)}</span></label>' for i, (n, t, side, _, _) in enumerate(parts))
+    tags = "\n".join(f'<label class="an-p an-p{i} {side}"><input type="radio" name="an-{k}-part" value="{i}"{f' data-opens="{k}-{opens[i]}"' if i in opens else ""}><strong>{e(n)}</strong><span>{e(t)}</span></label>' for i, (n, t, side, _, _) in enumerate(parts))
     pick = "\n".join(f'<label><input type="radio" name="an-{k}" value="{k}-{sk}"{"" if j else " checked"}><span>{e(n)}</span></label>' for j, (sk, n, *_) in enumerate(states))
     return f"""<figure class="an an-{k} see" style="{K.PAD}">
 <h3>{e(title)}</h3>
@@ -96,9 +102,9 @@ def anatomy(k, title, text, width, states, parts):
 <fieldset class="an-pick"><legend>State of the card</legend>
 {pick}
 </fieldset>
-<fieldset class="an-parts"><legend>Parts of the card</legend>
+<div class="an-parts" role="radiogroup" aria-label="Parts of the card">
 {tags}
-</fieldset>
+</div>
 </div>
 </figure>"""
 
@@ -120,12 +126,10 @@ TRIED = [
         ("Status", "Which day you are on. Near the end, it asks you to decide.", "r", 99, 121),
         ("One bar, two readings", "Interest grows with time, so one bar shows both: money above, dates below.", "l", 133, 221),
         ("What you receive", "Your money plus the interest, after tax.", "r", 248, 294),
-        ("Tax and net interest", "Folded away until you want to see how it adds up.", "l", 314, 362)]),
-    rounds("The maturity timeline", [
-        ("ad-tl1", "Sliding months", "Slide the months, and the one in the frame is picked. Later months run off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
-        ("ad-tl2", "Month bars", "Every month at once, as tall as its money. Small months nearly disappear.", False, "Seven upright gold bars, one a month, with October in orange"),
-        ("ad-tl3", "One quiet row", "The shortest, but an amount only shows once you pick its month.", False, "A row of months with a count under each and one sentence below")],
-        "Above the list, this strip shows how much matures in each month. Pick a month to see only those deposits. Claude Code drew three versions with the same data, and I chose the first.", 3),
+        ("Tax and net interest", "Folded away at first. Open it to see how it adds up.", "l", 314, 362)], {4: "tax"}),
+    pair("The maturity timeline", "Above the list, this strip shows how much money comes free each month. Pick a month, and the list below keeps only those deposits.", [
+        ("ad-tl-all", "At first, all 12 deposits are in the list.", "The strip of months with All 12 in a thin gold frame, and below it the heading Active deposits"),
+        ("ad-tl-jan", "With January picked, the list has three.", "The same strip with January in the frame, and below it the heading Maturing in January 2027, 3 deposits")]),
 ]
 
 # ---- the folding phone: pick a way to hold it. (key, name, picture, width and height in points, width the layout gets, where the fold is, sign, what happens, what the picture shows)
@@ -243,8 +247,8 @@ CSS = f'''
 .an legend{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.an fieldset{{margin:0;padding:0;border:0;min-width:0}}
 .an-in{{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);position:relative;box-sizing:border-box;display:grid;justify-items:center;gap:clamp(24px,2.4cqw,36px);padding:clamp(28px,4cqw,60px) 0 clamp(24px,3cqw,40px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}}
 .an-card{{position:relative;width:var(--w);height:calc(var(--ah) * var(--p));border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000;transition:height .5s cubic-bezier(.3,.7,.2,1)}}
-.an-card img{{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}}
-.an-box{{position:absolute;left:calc(6 * var(--p));right:calc(6 * var(--p));top:calc(var(--a,0) * var(--p));height:calc((var(--b,100) - var(--a,0)) * var(--p));border-radius:calc(9 * var(--p));box-shadow:0 0 0 1px rgba(244,238,228,.75),0 0 0 2000px rgba(8,8,8,.66);opacity:var(--lit,0);pointer-events:none;transition:opacity .25s ease,top .35s cubic-bezier(.3,.7,.2,1),height .35s cubic-bezier(.3,.7,.2,1)}}
+.an-card img{{position:absolute;left:0;top:0;width:100%;height:auto;translate:0 calc(var(--up,0) * -1 * var(--p));opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}}
+.an-box{{position:absolute;left:calc(6 * var(--p));right:calc(6 * var(--p));top:calc((var(--a,0) - var(--up,0)) * var(--p));height:calc((var(--b,100) - var(--a,0)) * var(--p));border-radius:calc(9 * var(--p));box-shadow:0 0 0 1px rgba(244,238,228,.75),0 0 0 2000px rgba(8,8,8,.66);opacity:var(--lit,0);pointer-events:none;transition:opacity .25s ease,top .35s cubic-bezier(.3,.7,.2,1),height .35s cubic-bezier(.3,.7,.2,1)}}
 .an-pick{{display:flex;gap:4px;padding:4px !important;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}}
 .an-pick label{{position:relative;display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:16px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s ease}}.an-pick label:hover{{background:rgba(255,255,255,.06)}}
 .an-pick label:has(:checked){{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}
@@ -259,22 +263,24 @@ CSS = f'''
 .an-p:hover::before,.an-p:has(:checked)::before{{opacity:1}}
 }}
 @container (max-width: 1239.9px){{
-.an-in{{--w:min(var(--aw) * 1px, 100cqw - 2 * clamp(24px,6.7cqw,96px) - 34px);padding:16px 0 12px;gap:16px}}
-.an-parts{{width:100%;box-sizing:border-box;padding:0 6px !important}}.an-p{{padding:12px 16px;border-radius:14px}}.an-p + .an-p{{margin-top:2px}}.an-p:has(:checked){{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}}
+.an-p{{box-sizing:border-box;padding:12px 16px;border-radius:14px}}.an-p:has(:checked){{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}}
 .an-pick label{{padding:0 14px}}
 }}
-@container (min-width: 720px) and (max-width: 1239.9px){{.an-in{{padding:32px 0 24px}}.an-parts{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 20px !important}}.an-p + .an-p{{margin:0}}}}
+/* a tablet: the card on the left, its words beside it */
+@container (min-width: 720px) and (max-width: 1239.9px){{.an-in{{--w:min(var(--aw) * 1px, 43cqw);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:20px 24px;padding:28px}}.an-parts{{grid-area:1 / 2 / span 2 / 3}}}}
+/* a phone: the words are one row to swipe right under the card, and the part they are about lights up (kit.py) */
+@container (max-width: 719.9px){{
+.an-in{{--w:min(var(--aw) * 1px, 100cqw - 2 * clamp(24px,6.7cqw,96px) - 34px);grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 0 14px}}
+.an-parts{{order:1;display:flex;gap:8px;width:100%;box-sizing:border-box;padding:1px 12% !important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}.an-parts::-webkit-scrollbar{{display:none}}
+.an-p{{flex:none;width:100%;scroll-snap-align:center}}.an-pick{{order:2}}
+}}
 @media (prefers-reduced-motion: reduce){{.an *{{transition:none !important}}}}
 {"".join(ANATOMY)}
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .ops h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
-.ops ul{{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(16px,1.8cqw,28px);margin:0;padding:0;list-style:none;align-items:start}}
-.op-pic{{overflow:hidden;transition:opacity .3s ease}}.op-pic img{{display:block;width:100%;height:auto}}
-.ops li:not(.lit) .op-pic{{opacity:.5}}.ops li:not(.lit):hover .op-pic{{opacity:1}}
-.ops li.lit .op-pic{{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 24px 50px -20px #000}}
-.ops li p{{margin:16px 0 0;font-size:16px;line-height:1.45;color:{K.SOFT}}}.ops li strong{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:4px;font-size:17px;line-height:1.35;font-weight:600;color:#F4EEE4}}
-.op-ok{{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500}}.op-ok .ic{{width:17px;height:17px}}
-.ops figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}.ops figcaption:empty{{display:none}}
+.ops ul{{display:grid;grid-template-columns:repeat(2,minmax(0,450px));gap:clamp(20px,2.4cqw,36px);margin:0;padding:0;list-style:none}}
+.ops li img{{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}}.ops li p{{margin:14px 0 0;font-size:17px;line-height:1.45;color:{K.SOFT}}}
+.ops figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}
 .proj-acme-deposit .lg time{{white-space:nowrap}}
 .hd{{margin:0;--ease:cubic-bezier(.3,.7,.2,1)}}
 .hd-in{{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,25cqw,330px);gap:clamp(24px,3.4cqw,52px);align-items:center;box-sizing:border-box;padding:clamp(20px,3cqw,44px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(60% 70% at 36% 45%,rgba(200,140,70,.17),rgba(0,0,0,0) 75%),rgba(255,255,255,.03)}}
@@ -297,7 +303,7 @@ CSS = f'''
 {pose_css()}
 @container (max-width: 980px){{.hd-in{{grid-template-columns:minmax(0,1fr)}}.hd-pick{{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}.hd-l{{justify-content:center;gap:10px;padding:0 8px}}}}
 @container (max-width: 720px){{.hd-in{{padding:20px 16px}}.hd-l{{flex-direction:column;gap:4px;min-height:64px;font-size:16px}}.hd-zone{{font-size:15px;align-items:flex-start;padding-top:14px}}.lg time{{font-size:16px;padding-top:5px}}
-.ops ul{{display:flex;margin:0 calc(0px - min(6.7cqw,96px));padding:4px min(6.7cqw,96px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}.ops ul::-webkit-scrollbar{{display:none}}.ops li{{flex:none;width:min(76cqw,330px);scroll-snap-align:center}}}}
+.ops ul{{grid-template-columns:minmax(0,1fr)}}}}
 @media (prefers-reduced-motion: reduce){{.hd *{{transition:none !important}}}}
 '''
 
@@ -321,7 +327,7 @@ SPEC = {
     "css": CSS,
     "nav": ["Phone", "Cards", "Folding", "Claude Code"],
     "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top. These are pictures from a clickable mockup, where you can pick a month or open a deposit.", PHONE),
-              ("cards", "The cards, part by part", "Two cards do most of the work. Pick a part to light it up, or switch the card to another state.", TRIED),
+              ("cards", "The cards, part by part", "Two cards do most of the work. This is what each part of them is for.", TRIED),
               ("folding", "Six ways to hold it", "iPhone Duo is a phone that folds, so the same screens have to fit six shapes. The width decides: a narrow screen gets one column, a wide one shows the list beside the open deposit.", DUO),
               ("claude-code", "Working with Claude Code", "I wrote the brief, and Claude Code drafted the screens from it. What to keep was my call, and each call is written down with its date.", CLAUDE)],
     "after": f'<div class="prose" style="{K.PAD}"><div><p>Acme Bank is fictional, and the deposits are made up. This is a concept, not affiliated with Apple or any bank. iPhone Duo is a product of Apple. The folding phone here was drawn for this page and uses none of Apple’s artwork.</p></div></div>',
