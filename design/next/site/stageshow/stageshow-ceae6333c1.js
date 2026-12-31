@@ -7645,8 +7645,8 @@ function _d() {
 }
 const $d = { step: 0, cover: !1, focus: !1, n: 0, warn: !1, rails: !1, cta: !1, sec: 17112, found: !1, total: 0 }, ef = { step: 2, cover: !0, focus: !0, n: 9, warn: !0, rails: !0, cta: !0, sec: 17108, found: !0, total: 7905e5 }, Ti = { wide: { x: 620, y: 650 }, compact: { x: 200, y: 690 } }, tf = "750000000", nf = [
   ["Pick a product", "A tap on the 12-month product of BPR Artha Sejahtera opens the amount screen."],
-  ["Enter the amount", "It is checked as it is typed: over Rp500 jt raises a warning."],
-  ["One rail recommended", "RTGS fits Rp750 jt and the other three drop out. Nothing is locked while it waits for the funds."],
+  ["Enter the amount", "It is checked as it is typed: over Rp500 million raises a warning."],
+  ["One method recommended", "RTGS fits Rp750 million and the other three drop out. Nothing is locked while it waits for the funds."],
   ["Deposit active", "The funds are detected on their own and the deposit starts."]
 ], rf = (a) => a.found || a.cover ? 3 : a.step === 2 ? 2 : a.step === 1 ? 1 : 0, Qo = (a) => a.replace(/\B(?=(\d{3})+(?!\d))/g, "."), lf = (a) => String(a).padStart(2, "0");
 async function sf(a) {

@@ -148,6 +148,8 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:transl
 .closing{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}
 }
 @container (max-width: 980px){.bar-cv{display:none}}
+/* on the narrowest phones the name and the words do not fit side by side, so the mail button is a circle, as it is on a desktop */
+@container (max-width: 359px){.bar-home .bar-links a{padding:0 12px}.bar-home .bar-right .wb{gap:0;padding:0 12px}.bar-home .bar-right .wb > span{max-width:0;opacity:0;overflow:hidden}}
 @container (max-width: 1120px){
 .bar-project{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}
 .bar-project .bar-links{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 88px);top:calc(min(100dvh, 215cqw) - 88px - env(safe-area-inset-bottom, 0px));max-width:calc(100cqw - 24px)}
@@ -793,6 +795,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}
 .lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}
 .lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}
+.lab-cards.six{row-gap:clamp(36px,4cqw,56px)}
 .lab-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}.lab-cards.two .lab-pic{aspect-ratio:16 / 10}
 @container (max-width: 860px){.lab-cards,.lab-cards.two{grid-template-columns:minmax(0,1fr);gap:36px}.lab-cards .lab-pic,.lab-cards.two .lab-pic{aspect-ratio:3 / 2}}
 .cr-wide{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:28px}.cr-rows{border-bottom:1px solid #2B2927}
@@ -979,15 +982,15 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </div>
 <div style="padding: 4px 0">
 <dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">Product</dt>
-<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">An e-wallet and payments app used by 70M+ people</dd>
+<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">An Indonesian e-wallet and payments app used by 70M+ people</dd>
 </div>
 <div style="padding: 4px 0">
 <dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">Scope</dt>
 <dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Support, home screen, MyPaylater, chatbot, loyalty</dd>
 </div>
 <div style="padding: 4px 0">
-<dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">Recognition</dt>
-<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">Customer Champion Award</dd>
+<dt style="font-size: 15px; line-height: 1.3; color: #E8E0D4">Team</dt>
+<dd style="margin: 4px 0 0; font-size: 17px; font-weight: 600; line-height: 1.35">6 product designers</dd>
 </div>
 </dl>
 </div>
@@ -996,16 +999,17 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </header>
 <main id="main">
 <section class="lead-in" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)" aria-label="Summary">
-<p class="lead-p">Security and account issues could only be fixed by an agent, so support cost grew with every new user. Self-service flows and intent routing broke that link.</p>
+<p class="lead-p">Identity checks, phone number changes and other account issues could only be fixed by an agent, so support cost grew with every new user. Now people fix the common ones in the app, and only complex or sensitive cases go to an agent.</p>
 <div class="lead-grid">
 <div class="lead-col"><h2>What changed</h2><ul class="changed"><li class="see" style="--d: 0"><strong>Up to 80% lower</strong><span>Customer-service cost, after self-service replaced agent tickets.</span></li>
-<li class="see" style="--d: 1"><strong>About 72%</strong><span>Of support cases are now solved in the app, without an agent.</span></li>
-<li class="see" style="--d: 2"><strong>70M+ people</strong><span>Reached by the redesigned home screen.</span></li></ul></div>
-<div class="lead-col"><h2>What I did</h2><ul class="did"><li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Led the Customer Touch Point revamp. Self-service security and account flows replaced agent tickets.</span></li>
-<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Co-led the home screen redesign, driven by dashboards and research.</span></li>
-<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Shipped MyPaylater, a revamp of the conversational AI chatbot and the loyalty programs.</span></li>
+<li class="see" style="--d: 1"><strong>About 72%</strong><span>Of support cases are solved by the chatbot, without an agent.</span></li>
+<li class="see" style="--d: 2"><strong>70M+ people</strong><span>Reached by the redesigned home screen, which is still in the app today.</span></li></ul></div>
+<div class="lead-col"><h2>What I did</h2><ul class="did"><li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Led the customer support redesign. Identity checks (KYC), phone number changes and moving to a new phone became self-service.</span></li>
+<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Co-led the home screen redesign, guided by dashboards and research.</span></li>
+<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Shipped three things: MyPaylater, a revamp of the AI chatbot, and improvements to the loyalty programs.</span></li>
 <li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Served as UX writer, to keep the brand voice consistent.</span></li>
-<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Led designers across features, and bridged PMs, business, engineering and research.</span></li></ul></div>
+<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Led 6 product designers, and worked between product, business, engineering and research.</span></li>
+<li><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg><span>Won the Customer Champion Award, for keeping new features from distracting people from what the app is for.</span></li></ul></div>
 </div>
 </section>
 
@@ -1013,9 +1017,27 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="part-head">
 <h2 id="support-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">Support</h2>
-<p style="margin: 0">Every issue waited on a person, so cost grew with every new user. I mapped the cases by intent and moved the common ones into the app.</p>
+<p style="margin: 0">Every issue waited on a person, so cost grew with every new user. I sorted the cases by what people needed, gave the common ones to a chatbot and turned account changes into self-service.</p>
 </div>
 </div>
+<figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
+<div class="fig-in">
+<h3>The support model, before and after</h3>
+<div class="sp "><div class="sp-col"><p class="sp-label">Before</p><p class="sp-name">One queue of agents for everything</p><ul><li style="--d: 0"><svg class="ic ic-chat" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h11A1.5 1.5 0 0 1 17 6v6a1.5 1.5 0 0 1-1.5 1.5H9L5.5 16.5v-3h-1A1.5 1.5 0 0 1 3 12V6a1.5 1.5 0 0 1 1.5-1.5Z"/></svg><span>Every support request went to the same queue.</span></li>
+<li style="--d: 1"><svg class="ic ic-clock" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM10 6v4l2.5 2"/></svg><span>Every issue, simple or complex, waited on a person.</span></li>
+<li style="--d: 2"><svg class="ic ic-chart" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V4M4 16h12M7 13l3-4 2.5 2L16 6"/></svg><span>Ticket volume grew with users, and so did the cost to serve.</span></li></ul></div><div class="sp-go" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></div><div class="sp-col lit"><p class="sp-label">After</p><p class="sp-name">Sorted by what people need</p><ul><li style="--d: 2"><svg class="ic ic-layers" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 3.5 7 10 10.5 16.5 7ZM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5"/></svg><span>Thousands of past tickets, grouped by what people asked for.</span></li>
+<li style="--d: 3"><svg class="ic ic-bot" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v2.5M5.5 5.5h9A1.5 1.5 0 0 1 16 7v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 13V7a1.5 1.5 0 0 1 1.5-1.5ZM7.5 9.5v1.5M12.5 9.5v1.5"/></svg><span>The chatbot solves the common cases.</span></li>
+<li style="--d: 4"><svg class="ic ic-agent" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11V9.5a5.5 5.5 0 0 1 11 0V11M4.5 11h2v4h-2zM13.5 11h2v4h-2zM15.5 15v.5a2 2 0 0 1-2 2H11"/></svg><span>Complex and sensitive cases reach the right agent, with the history attached.</span></li></ul></div></div>
+
+</div>
+</figure>
+<figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
+<div class="fig-in">
+<h3>Where a support request ends up</h3>
+<div class="sh"><div class="sh-bar"><div class="sh-part lit" style="flex: 72 1 0; --d: 0"><strong>72%</strong></div><div class="sh-part" style="flex: 28 1 0; --d: 1"><strong>28%</strong></div></div><div class="sh-cols"><div class="sh-col" style="flex: 72 1 0"><svg class="ic ic-bot" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v2.5M5.5 5.5h9A1.5 1.5 0 0 1 16 7v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 13V7a1.5 1.5 0 0 1 1.5-1.5ZM7.5 9.5v1.5M12.5 9.5v1.5"/></svg><p class="sh-name">Solved by the chatbot, at once</p><ul><li>Activation</li><li>Limits</li><li>Bills</li><li>General questions</li></ul></div><div class="sh-col" style="flex: 34 1 0"><svg class="ic ic-agent" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11V9.5a5.5 5.5 0 0 1 11 0V11M4.5 11h2v4h-2zM13.5 11h2v4h-2zM15.5 15v.5a2 2 0 0 1-2 2H11"/></svg><p class="sh-name">Passed to an agent</p><ul><li>Disputes</li><li>Suspected fraud</li><li>Special cases</li></ul></div></div></div>
+<figcaption>The chatbot alone solves about 72% of cases. The other 28% are complex or sensitive, and they go to a person.</figcaption>
+</div>
+</figure>
 <figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="fig-in">
 <h3>Customer-service cost over twelve months, indexed</h3>
@@ -1035,24 +1057,6 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <figcaption>Customer-service operating cost, indexed to the first month. The first and last months are the figures. The line between them is drawn to show the direction, not the months in between.</figcaption>
 </div>
 </figure>
-<figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
-<div class="fig-in">
-<h3>The support model, before and after</h3>
-<div class="sp "><div class="sp-col"><p class="sp-label">Before</p><p class="sp-name">One queue of agents for everything</p><ul><li style="--d: 0"><svg class="ic ic-chat" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h11A1.5 1.5 0 0 1 17 6v6a1.5 1.5 0 0 1-1.5 1.5H9L5.5 16.5v-3h-1A1.5 1.5 0 0 1 3 12V6a1.5 1.5 0 0 1 1.5-1.5Z"/></svg><span>Every support request went to the same queue.</span></li>
-<li style="--d: 1"><svg class="ic ic-clock" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM10 6v4l2.5 2"/></svg><span>Every issue, simple or complex, waited on a person.</span></li>
-<li style="--d: 2"><svg class="ic ic-chart" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V4M4 16h12M7 13l3-4 2.5 2L16 6"/></svg><span>Ticket volume grew with users, and so did the cost to serve.</span></li></ul></div><div class="sp-go" aria-hidden="true"><svg class="ic ic-go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></div><div class="sp-col lit"><p class="sp-label">After</p><p class="sp-name">Cases mapped by intent, then routed</p><ul><li style="--d: 2"><svg class="ic ic-layers" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 3.5 7 10 10.5 16.5 7ZM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5"/></svg><span>Thousands of past tickets clustered by intent.</span></li>
-<li style="--d: 3"><svg class="ic ic-bot" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v2.5M5.5 5.5h9A1.5 1.5 0 0 1 16 7v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 13V7a1.5 1.5 0 0 1 1.5-1.5ZM7.5 9.5v1.5M12.5 9.5v1.5"/></svg><span>Mapped, high-frequency cases are solved in the app.</span></li>
-<li style="--d: 4"><svg class="ic ic-agent" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11V9.5a5.5 5.5 0 0 1 11 0V11M4.5 11h2v4h-2zM13.5 11h2v4h-2zM15.5 15v.5a2 2 0 0 1-2 2H11"/></svg><span>Complex and sensitive cases reach the right agent, with the history attached.</span></li></ul><p class="sp-foot">Routed by intent, not a blanket bot.</p></div></div>
-
-</div>
-</figure>
-<figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
-<div class="fig-in">
-<h3>Where a support request ends up</h3>
-<div class="sh"><div class="sh-bar"><div class="sh-part lit" style="flex: 72 1 0; --d: 0"><strong>72%</strong></div><div class="sh-part" style="flex: 28 1 0; --d: 1"><strong>28%</strong></div></div><div class="sh-cols"><div class="sh-col" style="flex: 72 1 0"><svg class="ic ic-bot" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v2.5M5.5 5.5h9A1.5 1.5 0 0 1 16 7v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 13V7a1.5 1.5 0 0 1 1.5-1.5ZM7.5 9.5v1.5M12.5 9.5v1.5"/></svg><p class="sh-name">Solved by the chatbot, at once</p><ul><li>Aktivasi</li><li>Limit</li><li>Tagihan</li><li>FAQ umum</li></ul></div><div class="sh-col" style="flex: 34 1 0"><svg class="ic ic-agent" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11V9.5a5.5 5.5 0 0 1 11 0V11M4.5 11h2v4h-2zM13.5 11h2v4h-2zM15.5 15v.5a2 2 0 0 1-2 2H11"/></svg><p class="sh-name">Escalated to an agent</p><ul><li>Sengketa</li><li>Indikasi fraud</li><li>Kasus khusus</li></ul></div></div></div>
-<figcaption>About 72% of cases are mapped and frequent, and the app solves them. About 28% are complex or sensitive, and they go to a person.</figcaption>
-</div>
-</figure>
 <figure class="ex demo" style="margin: 0; --glow: rgba(226, 48, 38, 0.3)">
 <style>[data-ss="linkaja-routing"] .ss-frame{max-width:598px;aspect-ratio:598 / 470}@container (max-width: 559.98px){[data-ss="linkaja-routing"] .ss-frame{max-width:358px;aspect-ratio:358 / 450}[data-ss="linkaja-routing"] .ss-poster-wide{display:none}[data-ss="linkaja-routing"] .ss-poster-compact{display:block}}[data-ss="linkaja-routing"] .ss-stage{background:transparent !important}[data-ss="linkaja-routing"] > *{-webkit-mask-image:linear-gradient(#000 calc(100% - 88px),rgba(0,0,0,0));mask-image:linear-gradient(#000 calc(100% - 88px),rgba(0,0,0,0))}.demo-plate:has(> [data-ss="linkaja-routing"]){box-shadow:none}</style>
 <div class="ex-wall par-far" aria-hidden="true"></div>
@@ -1060,7 +1064,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="ex-col demo-col" style="--r: 1.2723; --dw: 598px">
 <div class="demo-plate"><div class="ss-mount" data-ss="linkaja-routing" role="img" aria-label="The LinkAja support chat offers its options as an inline card. A tap on a transaction complaint is routed to an agent and lands in the agent queue"><div class="ss-frame"><img class="ss-poster ss-poster-wide" alt="" loading="lazy" src="stageshow/posters/linkaja-routing-wide.webp"><img class="ss-poster ss-poster-compact" alt="" loading="lazy" src="stageshow/posters/linkaja-routing-compact.webp"></div></div></div>
 </div>
-<figcaption class="par-cap">The support chat offers its options as an inline card. One tap is classified, and the case reaches the right agent with the history attached.<span class="demo-note">The chat is as in the app. The agent queue beside it is drawn to show where the case lands.</span></figcaption>
+<figcaption class="par-cap">One of the 28%: a case that needs a person. The customer taps what it is about, and it reaches the right agent with the chat history attached.<span class="demo-note">The chat is as in the app. On a wide screen, the agent queue beside it is drawn to show where the case lands.</span></figcaption>
 </div>
 </figure>
 </section>
@@ -1068,7 +1072,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="part-head">
 <h2 id="paylater-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">MyPaylater</h2>
-<p style="margin: 0">Self-service screens that absorb the volume.</p>
+<p style="margin: 0">MyPaylater lets people buy now and pay in instalments, without a card. These screens answer the common questions, so people don&#x27;t need an agent.</p>
 </div>
 </div>
 <figure class="ex strip " style="margin: 0; --glow: rgba(226, 48, 38, 0.3); --n: 4">
@@ -1092,7 +1096,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <p>Self-service questions</p>
 </li>
 </ul>
-<figcaption>Activating, checking a limit, following an application and finding an answer each have a screen of their own, so none of them needs a ticket.</figcaption>
+<figcaption>Turning it on, checking the limit, following an application and finding an answer each have a screen of their own.</figcaption>
 </div>
 </figure>
 </section>
@@ -1100,7 +1104,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="part-head">
 <h2 id="home-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">Home screen</h2>
-<p style="margin: 0">The home screen revamp I co-led for 70M+ users. It is still the design in the app today.</p>
+<p style="margin: 0">The old home screen had faint gradients, thin type and icons that took a lot of work to extend. I co-led its revamp for 70M+ users.</p>
 </div>
 </div>
 <figure class="ex strip pairshot" style="margin: 0; --glow: rgba(226, 48, 38, 0.3); --n: 2">
@@ -1116,17 +1120,17 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <p>After, from the live app</p>
 </li>
 </ul>
-<figcaption>The home screen before and after the revamp. The one on the right is still the design in the app today.</figcaption>
+<figcaption>The home screen before and after the revamp.</figcaption>
 </div>
 </figure>
 <figure class="fig see " style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="fig-in">
 <h3>What changed on the home screen</h3>
-<ul class="tl " style="--cols: 5"><li class="" style="--d: 0"><svg class="ic ic-coins" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9c3 0 5.5-1 5.5-2.5S13 4 10 4 4.5 5 4.5 6.5 7 9 10 9ZM4.5 6.5V10c0 1.5 2.5 2.5 5.5 2.5s5.5-1 5.5-2.5V6.5M4.5 10v3.5C4.5 15 7 16 10 16s5.5-1 5.5-2.5V10"/></svg><strong>Three balances, one glance</strong><span>One balance line on red became three equal cards you can tap: Saldo, bonus and Easycash.</span></li>
-<li class="" style="--d: 1"><svg class="ic ic-eye" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10S5.3 5 10 5s7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5ZM10 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><strong>Actions you can see</strong><span>Thin white outlines on red became solid red tiles on white.</span></li>
-<li class="" style="--d: 2"><svg class="ic ic-layers" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 3.5 7 10 10.5 16.5 7ZM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5"/></svg><strong>One icon system</strong><span>Glyphs in a single gradient became tiles coloured by family.</span></li>
+<ul class="tl " style="--cols: 5"><li class="" style="--d: 0"><svg class="ic ic-coins" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9c3 0 5.5-1 5.5-2.5S13 4 10 4 4.5 5 4.5 6.5 7 9 10 9ZM4.5 6.5V10c0 1.5 2.5 2.5 5.5 2.5s5.5-1 5.5-2.5V6.5M4.5 10v3.5C4.5 15 7 16 10 16s5.5-1 5.5-2.5V10"/></svg><strong>Three balances, one glance</strong><span>One line of text became three cards you can tap: your balance, your bonus and Easycash loans.</span></li>
+<li class="" style="--d: 1"><svg class="ic ic-eye" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10S5.3 5 10 5s7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5ZM10 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><strong>Actions you can see</strong><span>Thin type and faint gradients were hard to read on red. The actions are now solid red tiles on white.</span></li>
+<li class="" style="--d: 2"><svg class="ic ic-layers" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 3.5 7 10 10.5 16.5 7ZM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5"/></svg><strong>One icon system</strong><span>Each icon mixed several colours, so every new service took a lot of drawing. Now each group of services has one colour.</span></li>
 <li class="" style="--d: 3"><svg class="ic ic-x" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg><strong>Nothing in the way</strong><span>The payment-method prompt between the balance and the services is gone.</span></li>
-<li class="" style="--d: 4"><svg class="ic ic-tag" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5l7.5 7 5.5-5.5-7-7.5h-5ZM6.8 7.3h.1"/></svg><strong>QRIS, front and centre</strong><span>A generic QR glyph on the pay button became the national QRIS mark.</span></li></ul>
+<li class="" style="--d: 4"><svg class="ic ic-tag" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5v5l7.5 7 5.5-5.5-7-7.5h-5ZM6.8 7.3h.1"/></svg><strong>QRIS, front and centre</strong><span>The pay button now carries the mark of QRIS, Indonesia's national QR payment standard, instead of a generic code.</span></li></ul>
 
 </div>
 </figure>
@@ -1135,7 +1139,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="part-head">
 <h2 id="icons-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">Icon set</h2>
-<p style="margin: 0">53 services in one system.</p>
+<p style="margin: 0">53 services in one system. The colour tells you the group.</p>
 </div>
 </div>
 <figure class="ex" style="margin: 0; --k: 0; --glow: rgba(150, 190, 255, 0.13)">
@@ -1144,7 +1148,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="ex-col" style="--r: 1.0520">
 <div class="shell sheet par-near"><div class="shot"><img src="img/la-icons.webp" alt="A sheet of LinkAja service icons: eight in one colour at the top, then seven rows of tiles, each row in its own colour" style="display: block; width: 100%; aspect-ratio: 1780 / 1692"></div></div>
 </div>
-<figcaption class="par-cap">The home screen icons before, in one gradient, and the set after, coloured by family: Telekomunikasi, Beli/Bayar Tagihan, Transportasi, Keuangan, Aktivitas Seru, Dana Sosial and Pajak.</figcaption>
+<figcaption class="par-cap">The home screen icons before, each a gradient of several colours, and the set after, with one colour for each group: telecom, top-ups and bills, transport, finance, fun activities, donations and tax.</figcaption>
 </div>
 </figure>
 </section>
@@ -1167,7 +1171,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="fc-plate see">
 <div class="fc-say"><p style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(26px, 3.5cqw, 50px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance">Open to a Head or AVP of Product Design role in Jakarta.</p><p class="fc-why">A role where design owns outcomes, across fintech, platform or consumer products.</p></div>
 <nav aria-label="All pages" class="fc-nav"><ul class="ft-cols">
-<li><p>Work</p><ul><li><a href="linkaja.html">LinkAja</a></li><li><a href="komunal.html">Komunal</a></li><li><a href="dash-lumio.html">Dash and Lumio</a></li><li><a href="ai.html">Decision desk</a></li><li><a href="chrona.html">Chrona</a></li></ul></li><li><p>Lab</p><ul><li><a href="restaurant-os.html">Restaurant OS</a></li><li><a href="space-station.html">Space station</a></li><li><a href="lab.html">All builds</a></li></ul></li><li><p>About</p><ul><li><a href="about.html#timeline">Timeline</a></li><li><a href="about.html#earlier-work">Earlier work</a></li><li><a href="about.html#capabilities">Capabilities</a></li><li><a href="about.html#clients">Clients</a></li></ul></li>
+<li><p>Work</p><ul><li><a href="linkaja.html">LinkAja</a></li><li><a href="komunal.html">Komunal</a></li><li><a href="dash-lumio.html">Dash and Lumio</a></li><li><a href="ai.html">Decision desk</a></li><li><a href="chrona.html">Chrona</a></li></ul></li><li><p>Lab</p><ul><li><a href="restaurant-os.html">Restaurant OS</a></li><li><a href="space-station.html">Space station</a></li><li><a href="acme-deposit.html">Acme Deposit</a></li><li><a href="lab.html">All builds</a></li></ul></li><li><p>About</p><ul><li><a href="about.html#timeline">Timeline</a></li><li><a href="about.html#earlier-work">Earlier work</a></li><li><a href="about.html#capabilities">Capabilities</a></li><li><a href="about.html#clients">Clients</a></li></ul></li>
 </ul></nav>
 <div class="fc-ways"><div class="fc-mail"><a class="fc-way" href="mailto:denny.ryanto@gmail.com"><span class="fc-n">Email</span><span class="fc-note">denny.ryanto@gmail.com</span><svg class="ic ic-mail" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5h11A1.5 1.5 0 0 1 17 6.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5ZM3.6 6.7 10 11l6.4-4.3"/></svg></a><button type="button" class="rb ft-copy" data-copy="denny.ryanto@gmail.com" aria-label="Copy the address" data-tip="Copy the address"><svg class="ic ic-copy" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h6A1.5 1.5 0 0 1 16 8.5v6a1.5 1.5 0 0 1-1.500 1.500h-6A1.5 1.5 0 0 1 7 14.500v-6A1.5 1.5 0 0 1 8.500 7ZM4 12.500v-7A1.5 1.5 0 0 1 5.500 4h7"/></svg><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg></button></div><a class="fc-way" href="https://linkedin.com/in/denny-ryanto"><span class="fc-n">LinkedIn</span><span class="fc-note">denny-ryanto</span><svg class="ic ic-out" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></a><a class="fc-way" href="https://dennyryanto.github.io/denny-ryanto-resume.pdf"><span class="fc-n">Resume</span><span class="fc-note">PDF</span><svg class="ic ic-save" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9M6.2 8.8 10 12.5l3.8-3.7M4 13.5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2"/></svg></a></div>
 </div>
@@ -1176,7 +1180,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <dialog class="zoom" aria-label="The screen at full size"><div class="zoom-pan"><img alt=""></div><div class="zoom-ctl"><button type="button" class="rb" data-z="out" aria-label="Smaller"><svg class="ic ic-minus" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/></svg></button><button type="button" class="rb" data-z="in" aria-label="Larger"><svg class="ic ic-plus" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></button><form method="dialog"><button class="rb" aria-label="Close"><svg class="ic ic-x" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg></button></form></div></dialog>
 </div>
 <script>
-window.SS = {"js": "stageshow/stageshow-aeecd0519e.js", "css": "stageshow/stageshow-6dc00fef2f.css"};
+window.SS = {"js": "stageshow/stageshow-ceae6333c1.js", "css": "stageshow/stageshow-6dc00fef2f.css"};
 (() => { const S = { raf: 0 };
 const sc = () => {
 if (S.sraf || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
@@ -1292,6 +1296,8 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 }));
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
 document.querySelectorAll('.see').forEach((el) => io.observe(el));
+// a card with its parts: a second press on the lit part lets go of it
+document.querySelectorAll('.an-p input').forEach((r) => { let was; r.parentElement.addEventListener('pointerdown', () => { was = r.checked; }); r.addEventListener('click', (ev) => { if (was && ev.detail) r.checked = false; was = false; }); });
 // on a narrow window the part links sit at the foot of the window: they wait until the hero's words have passed above them
 const top = document.getElementById('top'), hero = document.querySelector('#top > header');
 if (top && hero && document.querySelector('.bar-project')) {

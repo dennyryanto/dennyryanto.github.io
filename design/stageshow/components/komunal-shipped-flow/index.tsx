@@ -9,7 +9,7 @@ export const meta: Meta = {
   title: 'Shipped deposit flow',
   head: 'SHIPPED SCREEN + FLOW',
   note: 'DEPOSITOBPR · PRODUCT',
-  lead: 'As shipped: the app recommends the one rail that works for this amount, bank and time.',
+  lead: 'As shipped: the app recommends the one transfer method that works for this amount, bank and time.',
   layout: 'full',
   stageWidth: 820,
   sizes: { wide: [820, 750], compact: [358, 736], below: 620 },
@@ -60,8 +60,8 @@ const DIGITS = '750000000'
 // The flow's four beats, beside the phone on the wide design: each lights up as the demo reaches it and the last (the outcome) is lime
 const STEPS = [
   ['Pick a product', 'A tap on the 12-month product of BPR Artha Sejahtera opens the amount screen.'],
-  ['Enter the amount', 'It is checked as it is typed: over Rp500 jt raises a warning.'],
-  ['One rail recommended', 'RTGS fits Rp750 jt and the other three drop out. Nothing is locked while it waits for the funds.'],
+  ['Enter the amount', 'It is checked as it is typed: over Rp500 million raises a warning.'],
+  ['One method recommended', 'RTGS fits Rp750 million and the other three drop out. Nothing is locked while it waits for the funds.'],
   ['Deposit active', 'The funds are detected on their own and the deposit starts.'],
 ]
 const activeStep = (s: S) => (s.found || s.cover ? 3 : s.step === 2 ? 2 : s.step === 1 ? 1 : 0)

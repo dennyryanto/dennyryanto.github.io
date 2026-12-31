@@ -3,10 +3,11 @@ from kit import e, icon
 
 
 # the same offer card, as each of the three teams ships it: a specimen in the product's own colours
-def offer(team, where):
-    return f"""<li class="see" style="--d: {('Product', 'Engineering', 'Marketing').index(team)}">
+def offer(team, where, own=""):
+    promo = '<span class="ds-promo">Promo</span>' if team == "Marketing" and own else ""
+    return f"""<li class="see{" ds-own ds-" + team.lower() if own else ""}" style="--d: {('Product', 'Engineering', 'Marketing').index(team)}">
 <p class="ds-team"><strong>{team}</strong><span>{where}</span></p>
-<div class="ds-card" aria-hidden="true">
+<div class="ds-card" aria-hidden="true">{promo}
 <p class="ds-bank">{icon("bank")}BPR Artha Sejahtera</p>
 <p class="ds-amt">Rp10.000.000</p>
 <p class="ds-min">minimum penempatan</p>
@@ -14,11 +15,18 @@ def offer(team, where):
 <div class="ds-tags"><span>E-Deposito</span><span>ARO</span></div>
 <p class="ds-btn">Ajukan deposito</p>
 </div>
-<p class="ds-tok">type/heading + body<br>primary/600<br>radius/lg</p>
+{f'<p class="ds-tok">{own}</p>' if own else ""}
 </li>"""
 
 
 DS = f"""<div class="ds">
+<p class="sp-label ds-when">Before</p>
+<ul class="ds-three">
+{offer("Product", "App", "Its own blue and corners")}
+{offer("Engineering", "Web app", "A darker blue, sharper corners")}
+{offer("Marketing", "Website", "A purple, a gradient and a pink tag")}
+</ul>
+<p class="sp-label ds-when">After</p>
 <ul class="ds-three">
 {offer("Product", "App")}
 {offer("Engineering", "Web app")}
@@ -66,41 +74,41 @@ SHIFTS = [
           K.d_shift([("layers", "Design system", "Three versions of the same parts", "One library"),
                      ("bolt", "Delivery", "Web releases took weeks", "Days"),
                      ("people", "Operating model", "One of three teams ran sprints", "Three in sync"),
-                     ("coins", "Product", "The funnel leaked at funding", "About 12 points up")]),
-          "ISO and OJK compliance was kept in step throughout."),
+                     ("coins", "Product", "People left at the payment step", "About 12 points up")]),
+          "Throughout, personal data, data governance and customer agreements were kept in line with ISO 27001 and the rules of OJK, Indonesia's financial regulator."),
 ]
 
-PLACE = "A placement of Rp750,000,000 in a 12-month Deposito BPR, sent from Mandiri at 10:15."
+PLACE = "The example is a 12-month deposit of Rp750,000,000, sent from Mandiri bank at 10:15."
 FUNDING = [
     K.fig("Before: lock first, then wait",
-          K.d_flow([("doc", "Virtual account issued", "At checkout, the amount and the payment method are locked in.", False),
+          K.d_flow([("doc", "Virtual account issued", "Checkout gives the customer a one-time account number to pay into. The amount and the payment method are locked in.", False),
                     ("bank", "Transfer rejected", "In the bank app, the amount is over this account's transfer limit.", False),
-                    ("clock", "Funds never arrive", "The listener keeps waiting on the virtual account, for three days or more.", False),
+                    ("clock", "Funds never arrive", "The system keeps waiting for the money, for three days or more.", False),
                     ("lock", "Locked out", "No new deposit until customer service steps in. The customer drops off.", "bad")]),
           PLACE + " Checkout locked the amount and the method, then waited for money that a transfer limit could block."),
-    K.fig("After: check every rail first",
-          K.d_check([("Permata VA", "Interbank payments are capped at Rp25M", False), ("Xendit Mandiri VA", "The app caps a virtual account at Rp30M a day", False),
-                     ("BI-FAST", "At most Rp250M a transfer", False), ("RTGS", "Rp100M and up, before 15:00", True)])
+    K.fig("After: check every way to pay first",
+          K.d_check([("Virtual account, Permata bank", "Interbank payments are capped at Rp25M", False), ("Virtual account, Mandiri bank", "The app caps a virtual account at Rp30M a day", False),
+                     ("BI-FAST, instant transfer", "At most Rp250M a transfer", False), ("RTGS, large same-day transfer", "Rp100M and up, before 15:00", True)])
           + '<div style="height: 20px"></div>'
-          + K.d_flow([("route", "Route check", "Amount, bank and time are checked against every rail. Nothing is locked.", False),
+          + K.d_flow([("route", "Route check", "Amount, bank and time are checked against every way to pay. Nothing is locked.", False),
                       ("go", "One clear step", "Send via RTGS before 15:00, and it lands the same day.", False),
                       ("check", "Funds received", "Matched to this placement, the same day, before the cut-off.", False),
-                      ("coins", "Deposit active", "Rp750,000,000 at 6.25% a year.", True)]),
-          "The same placement after the revamp. The app recommends the one rail that works for this amount, bank and time, and locks nothing until the funds land. Limits follow published bank rules and change over time."),
-    K.demo("komunal-shipped-flow", "As shipped: a product is picked, the amount is checked as it is typed, one rail is recommended, and the deposit starts when the funds are detected.",
+                      ("coins", "Deposit active", "Rp750,000,000 at 6.75% a year.", True)]),
+          "The same placement after the revamp. The app recommends the one transfer method that works for this amount, bank and time, and locks nothing until the funds land. Limits follow published bank rules and change over time."),
+    K.demo("komunal-shipped-flow", "As shipped: a product is picked, the amount is checked as it is typed, one transfer method is recommended, and the deposit starts when the funds are detected.",
            "lead", K.BLUE),
     K.fig("Deposit placement funnel, DepositoBPR, a representative 30 days",
-          K.d_cols([("Open app", 100, "100%", "12,840", False), ("Register", 84, "84%", "10,790", False), ("Verify KYC", 71, "71%", "9,120", False),
+          K.d_cols([("Open app", 100, "100%", "12,840", False), ("Register", 84, "84%", "10,790", False), ("Verify identity", 71, "71%", "9,120", False),
                     ("Fund", 61, "61%", "7,830", False), ("Complete", 55, "55%", "7,060", True)], ["84%", "85%", "86%", "90%"]),
-          "End-to-end completion rose from about 43% to 55% after the revamp. That 12-point lift is actual. The volumes and the step rates are illustrative, under NDA."),
+          "The share of people who reach each step after the revamp. The rise from about 43% to 55% is actual. The volumes and the step rates are illustrative, and the steps before the revamp are under NDA."),
     K.fig("Placement volume after the revamp, indexed to launch",
           K.d_line([100, 103, 106, 109, 113, 116], ["Month 1", "Month 6"], "Month 1: index 100", "Month 6: 116", [100, 110], base=92),
           "Placement volume grew by about 3% a month, 16% over six months. The index is illustrative, under NDA."),
 ]
 
 SYSTEM = [
-    K.fig("The same offer card, shipped by three teams", DS,
-          "One library now publishes the tokens all three build from: one type scale, one palette and one radius scale. The card is drawn here to show the idea."),
+    K.fig("The same offer card, before and after one library", DS,
+          "All three teams now build from one library, with one type scale, one palette and one set of corners. The cards are drawn here to show the idea."),
 ]
 
 DELIVERY = [
@@ -116,6 +124,8 @@ CSS = """
 .ds-team{display:flex;justify-content:space-between;gap:8px;max-width:300px;margin:0 0 10px;font-size:16px;line-height:1.3}.ds-team span{color:#CFC7BB}
 .ds-card{box-sizing:border-box;max-width:300px;padding:16px;border-radius:16px;background:#fff;color:#14233F;font-size:13px;line-height:1.3}
 .ds-card p{margin:0}
+.ds-when{margin:0 0 14px !important}.ds-three + .ds-when{margin-top:36px !important}
+.ds-card{position:relative}.ds-promo{position:absolute;top:-9px;right:14px;padding:3px 9px;border-radius:999px;background:#C93A60;color:#fff;font-size:12px;font-weight:700}
 .ds-bank{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13.5px}.ds-bank .ic{width:16px;height:16px;color:#2B7BEE}
 .ds-amt{margin-top:12px !important;font-weight:700;font-size:21px;color:#2B7BEE}
 .ds-min{color:#6B7689;font-size:12.5px}
@@ -123,6 +133,8 @@ CSS = """
 .ds-tags{display:flex;gap:6px;margin-top:10px}.ds-tags span,.ds-tag{padding:3px 9px;border-radius:999px;background:#E9EFFD;color:#2B7BEE;font-size:12px;font-weight:600}
 .ds-btn{margin-top:12px !important;padding:9px 12px;border-radius:10px;background:#2B7BEE;color:#fff;font-size:13px;font-weight:600;text-align:center}
 .ds-tok{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:#CFC7BB;font-variant-numeric:tabular-nums}
+.ds-own .ds-card{border-radius:var(--r)}.ds-own :is(.ds-amt,.ds-bank .ic,.ds-tags span){color:var(--c)}.ds-own .ds-btn{background:var(--b,var(--c));border-radius:var(--br,var(--r))}.ds-own .ds-tags span{border-radius:var(--br,var(--r))}
+.ds-product{--c:#2468C4;--r:8px}.ds-engineering{--c:#1F45B0;--r:4px}.ds-engineering .ds-amt{font-weight:800}.ds-marketing{--c:#5061CC;--r:26px;--br:999px;--b:linear-gradient(90deg,#5061CC,#C93A60)}
 .ds-join{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2cqw,28px);height:34px}
 .ds-join i{margin-left:150px;width:1px;height:100%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.5))}
 .ds-lib{display:grid;grid-template-columns:minmax(0,3fr) repeat(4,minmax(0,2fr));gap:20px;align-items:center;box-sizing:border-box;padding:20px 22px;border-radius:12px;background:#F1E9DD;color:#141312}
@@ -163,7 +175,7 @@ html.js .see.in .sy:not(.lit) .ask{animation:askpulse 2.4s ease-in-out 1.4s infi
 @container (max-width: 600px){
 .ds-three{display:flex;gap:12px;margin:0 -16px;padding:0 16px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ds-three li{flex:none;width:68%;scroll-snap-align:center}
-.ds-join{display:none}.ds-lib{margin-top:18px}
+.ds-three{padding-top:10px}.ds-join{display:none}.sy.lit .sy-marks{height:46px}.sy.lit .sy-m span:last-child{top:26px}.ds-lib{margin-top:18px}
 .sy-head,.sy ol li,.sy-marks{grid-template-columns:86px 0 minmax(0,1fr) 26px;column-gap:6px}.sy-in,.sy-head span:nth-child(2){visibility:hidden}
 .sy-days span:not(:first-child):not(:nth-child(6)){visibility:hidden}
 }
@@ -172,24 +184,24 @@ html.js .see.in .sy:not(.lit) .ask{animation:askpulse 2.4s ease-in-out 1.4s infi
 SPEC = {
     "slug": "komunal", "name": "Komunal Indonesia",
     "title": "Komunal, three teams on one design system and one sprint. Denny Ryanto",
-    "desc": "As Senior Manager of Product Design at Komunal I moved Product, Engineering and Marketing onto one design system, one release platform and one sprint, and deposit completion rose by about 12 points.",
+    "desc": "As Senior Manager of Product Design at Komunal I moved Product, Engineering and Marketing onto one design system and one sprint, and deposit completion rose by about 12 points.",
     "hero": ("komunal", K.CARDS["komunal"][3], "64%"),
     "line": "Three teams on one design system and one sprint. Deposit completion rose from about 43% to 55%.",
     "hero_w": "41cqw",
-    "facts": [("Role", "Senior Manager, Product Design and PM oversight"), ("When", "Jun 2024 to Nov 2025"), ("Company", "A regulated fintech. DepositoBPR places deposits with rural banks"),
-              ("Scope", "Design system, web delivery, sprint, funding flow"), ("Compliance", "ISO and OJK, kept in step")],
-    "intro": "In 17 months I moved Product, Engineering and Marketing onto one design system, one release platform and one sprint. I used that footing to lift deposit completion by about 12 points.",
-    "changed": [("43% to 55%", "Deposit completion, end to end, after route-first funding and UX audits."),
+    "facts": [("Role", "Senior Manager, Product Design and PM oversight"), ("When", "Jun 2024 to Nov 2025"), ("Company", "A regulated Indonesian fintech, with a marketplace app for deposits"),
+              ("Scope", "Design system, web delivery, sprint, funding flow"), ("Also managed", "A product manager and a product owner")],
+    "intro": "Komunal's app, DepositoBPR, lets people open time deposits at rural banks, which usually pay more interest than commercial banks. Large transfers hit bank limits, and customers were locked out. In 17 months I redesigned that flow, and moved three teams onto one design system and one sprint.",
+    "changed": [("43% to 55%", "The share of people who open the app and finish a deposit. It now checks transfer limits first."),
                 ("Weeks to days", "Web releases, now shipped by design in Framer."),
                 ("One system", "Shared by Product, Engineering and Marketing."),
                 ("One sprint", "Two weeks long, for three departments.")],
     "did": ["Created the company's first shared design system: one source of foundations, components and tokens for Product, Engineering and Marketing.",
             "Championed the move from the legacy Sanity platform to Framer for web components, which cut release cycles from weeks to days.",
-            "Put Marketing, Product and Engineering on one two-week sprint, with one request form, one cut-off and shared ceremonies.",
+            "Managed a product manager and a product owner, and put Marketing, Product and Engineering on one two-week sprint, with one request form, one cut-off and shared ceremonies.",
             "Led UX audits and a redesign of the funding flow, which lifted DepositoBPR deposit completion by about 12 percentage points."],
     "nav": ["Shifts", "Funding", "System", "Delivery"],
-    "parts": [("shifts", "Four shifts", "The same 17 months changed the system, the delivery, the way three teams plan and the product itself.", SHIFTS),
-              ("funding", "Funding flow", "Checkout used to lock the amount and the method, then wait for money that a transfer limit could block. The revamp checks every rail first.", FUNDING),
+    "parts": [("shifts", "Four shifts", "What was wrong in each area, and what it became.", SHIFTS),
+              ("funding", "Funding flow", "Checkout used to lock the amount and the method, then wait for money that a transfer limit could block. The revamp first checks which transfer methods can carry the amount.", FUNDING),
               ("system", "Design system", "The company's first shared system. Three teams had been drawing the same parts three ways.", SYSTEM),
               ("delivery", "Delivery", "A faster way to ship the website, and one sprint for the three departments.", DELIVERY)],
     "css": CSS,

@@ -2469,3 +2469,57 @@ Owner: "Let's ship it". `design/next/tools/golive.py` copies `design/next/site/`
   terminal with the rabbit (`design/sections/egg-matrix.html`), the crab at the footer (`build_hifi.py`). The sources are kept to build from.
 - Old section links that are pages now go to them: `#ai`, `#board`, `#background`, `#lab-ui` (`OLD_LINKS` in `build.py`).
 - Shared links show `img/share.jpg`, 1200 by 630, taken from the landing by `tools/share.js`.
+
+## Acme Deposit in the Lab (2026-12-30)
+
+Called Acme Deposit since 2026-12-31, by request, and the page is `acme-deposit.html`. The repository it comes from is still `acme-deposito`, and "Bilyet Deposito" on the certificate is the real Indonesian name.
+Beside its name, every band of the Lab cascade says in a few words what it is, then the year ("2026 is repeating and bears no additional context"), in the same form as the work bands' role and years.
+The words have to make sense on a closed band and must not repeat the sentence under them.
+The Lab dates from 2026 only (the owner started with Claude Code that year), so its page says 2026. Under 360px the landing's mail button is a circle, because the name and the words did not fit side by side.
+
+Built from the brief in pull request 39 (`design/lab-acme-deposito.md` on its own branch), in the new site's system. Page: `design/next/pages/acme_deposit.py`.
+
+- **Where it shows:** a page of its own (`acme-deposit.html`), a card on the Lab page, the third band of the landing's Lab cascade, the footer, and
+  the round of doors (after Space station, before Lab). The Lab now counts six builds; its cards are two rows of three.
+- **Story:** the layout follows the width of the window, never the device. Four parts: on a phone, the rounds of options with the chosen one lit, six ways
+  to hold a folding phone, and working with Claude Code (dated decisions and the rules it works under).
+- **Six ways to hold it** is one drawn device that changes shape, with radio buttons and no script. A ruler under it shows the width left beside the bars
+  (382, 594, 669 or 867 points) against the line at 713. Laptop is the exception to the rule and the page says so.
+- **Pictures:** screens only, never sources or documents. The phone screens and option tiles are captures of the mockups in `acme-deposito`; the status bar
+  above the phone screens is drawn here. The folding phone's screens come from the finished boards (`design/duo-carousel/screens`). Those carry slivers of
+  a device frame and a camera in their corners, so `python3 next/tools/acme.py <acme-deposito folder>` masks them out first. Run it before using a new one.
+- **Not used:** the 3D renders made with Apple's iPhone Duo model, Apple's frames and guideline pictures, and the cover with hands. The render on this page is
+  a plain folding phone modelled in `worlds.py` (`book()`, shots `room-acmeside` and `band-acme`): two leaves, a hinge, no logo and no camera.
+- **Claims:** it is called a concept. No design time is given, because the git history does not show it. "31 tests" is the number that `npm test` ran in that
+  repository on 2026-12-30. The certificate is cut above its bracketed placeholders.
+- **References (ui-catalogue):** the row of device positions under a folding phone by Davyd NRB (x.com/tell_me_mur/status/2101388475513631145), and a panel whose
+  layout follows its width by Alvish (x.com/alvishbaldha/status/2105538797970809133).
+
+The certificate on this page is live, not a picture (2026-12-31, Denny's request: "animated just like the one on the mockup"). It loops, which is an exception to
+"one entrance, not continuous". `bilyet()` in `pages/acme_deposit.py` rebuilds the card from the mockup's `A2-detail.html`: tilt, foil strip and sheen share one 6 second loop.
+Foil and sheen move by transform, not background position, with the same start and end. It has no enlarge button, and holds still when the visitor asks for less motion.
+The text is set in Geist and Geist Mono (SIL Open Font License), cut down to the characters on the card; they are part of the card, not of the site's type.
+
+Three rounds of options, not four (2026-12-31, Denny): the round about the lens itself is gone, and the chosen timeline shows what those two rounds led to, the lens on the
+left with the notched frame and "Today" before it, as in `A1-portfolio.html`. The outline of a chosen option takes its corner from the card in the picture (`r` in `rounds()`).
+
+The deposit card and the maturity card are explained part by part instead of as rounds of options (2026-12-31, Denny: "just use the chosen cards ... explain about the anatomy or
+function just like we did in space station lab"). `anatomy()` in `pages/acme_deposit.py`: the card lies flat in the middle, a line runs from each part to its words, a press or hover
+lights that part, and the buttons under the card change its state. Under 1240px the words go below the card. The pictures are the current phone screens (`A1-portfolio.html`,
+`A2-detail.html`, `A2-detail-expanded.html`, `A2b-detail-matures-soon.html`), not the option sheets. The timeline keeps its three options. The part is called "The cards, part by part".
+
+The words on this page were rewritten for a first-time reader (2026-12-31, Denny: "without underlying context about the app, this is pretty much gibberish for first time readers"). The order is
+now: what a time deposit is, what the concept tells you, what was tried, then the detail. The 713 point rule only appears in the folding part, and the text of a card or a round stands above it.
+The skill `first-read-audit` (`.claude/skills/first-read-audit/`) checks the other pages the same way. It only reports.
+
+## First-read audit: LinkAja and Komunal (2026-12-31)
+
+Each page was read by a fresh reader with the `first-read-audit` skill, then rewritten from the owner's answers. Facts that came from the owner that day:
+
+- **LinkAja:** a team of 6 product designers. The chatbot alone solves the 72%. What became self-service was identity checks (KYC), changing a phone number and moving to a new phone. The old home screen had faint gradients, thin type, and icons in several colours that took a lot of work for each new service.
+- **Komunal:** managed a product manager and a product owner. How many people left at funding before the revamp stays private. Compliance was about personal data, data governance and customer agreements.
+- **Looked up:** rural banks usually pay more interest than commercial banks, and Komunal holds ISO 27001 (depositobpr.id, its own statement). The owner confirmed that standard, the move to a new phone, and Easycash as loans.
+- **Order:** support goes before and after, then the split, then the cost. Both openings name the problem before the results.
+- **Mistakes fixed:** the Komunal example said 6.25% where the app says 6.75%; the design system picture showed three identical cards, and now shows the three old ones above them (values from `design/sections/komunal-design-system.html`); two sprint labels overlapped on a phone.
+- **Words:** "transfer method", never "rail"; "sorted by what people need", never "intent routing"; Indonesian only inside product screens.
+- The Komunal demo's two step lines changed, so its bundle and wide poster were rebuilt.

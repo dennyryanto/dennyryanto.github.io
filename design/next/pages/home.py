@@ -31,8 +31,10 @@ def apply(L):
         L.REST[:] = [r for r in L.REST if r[0] == "Dash and Lumio"] + REST
 
 
-# the lab has a part of its own on the landing, between the work and the list: three builds with their pictures
-LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-brief.jpg", "46% 50%", "lab.html#daily-brief",
+# the lab has a part of its own on the landing, between the work and the list: four builds with their pictures
+LAB = [("Acme Deposit", "A banking concept that keeps track of time deposits, on a phone that folds.", "img/acme-hero.jpg", "74% 60%", "acme-deposit.html",
+        "The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light"),
+       ("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-brief.jpg", "46% 50%", "lab.html#daily-brief",
         "The daily brief on a white e-ink panel, standing on a concrete block in morning sun"),
        ("Shoe tracker", "One e-ink shelf label per running shoe: mileage, life used and last run.", "img/lab-shoe.jpg", "56% 50%", "lab.html#shoe-tracker",
         "A small white e-ink label standing on a concrete ledge, showing 342 km for one pair of shoes"),
@@ -40,20 +42,21 @@ LAB = [("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand,
         "The cockpit concept's home screen on a phone, leaning on a concrete pier")]
 
 
-# the same three as bands of the cascade: name, picture, its focus on a phone, the small word beside the name, how wide the words run, how far the wall under them is darkened
-STACK = [("Garmin daily brief", "lab-brief", "46%", "E-ink panel", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "E-ink label", "38cqw", ".2"),
-         ("Cockpit", "cockpit", "50%", "Concept", "38cqw", "0")]
+# the same four as bands of the cascade: name, picture, its focus on a phone, what it is and its year, beside the name, how wide the words run, how far the wall under them is darkened
+STACK = [("Acme Deposit", "acme-hero", "74%", "Mobile banking concept, 2026", "38cqw", ".3"), ("Garmin daily brief", "lab-brief", "46%", "Training and recovery at a glance, 2026", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "Running shoe mileage and wear, 2026", "38cqw", ".2"),
+         ("Cockpit", "cockpit", "50%", "Garmin Connect redesign concept, 2026", "38cqw", "0")]
 
 
 def lab(K, body):
-    """all five builds as one cascade under the Lab heading: the two with a page of their own, then the three told on the lab page"""
+    """all six builds as one cascade under the Lab heading: the three with a page of their own, then the three told on the lab page"""
     import gen_landing as L
     a = body.index('<a class="band g-night" id="restaurant-os"'); z = body.index("</a>", body.index('id="space-station"')) + 4
     bands = body[a:z]; body = body[:a] + body[z:]
     n = body.count('<a class="band '); m = 2 + len(STACK)
     body = body.replace(f"--n: {n + 2};", f"--n: {n};").replace(f"--ft: --f{n}", "--ft: --none")
     for i in range(2): bands = bands.replace(f"--i: {n + i}; --n: {n + 2};", f"--i: {i}; --n: {m};")
-    bands = bands.replace('<span class="band-who">Lab</span>', '<span class="band-who">2026</span>')
+    for who in ("AI that helps run a restaurant, 2026", "Crew status and health screens, 2026"):
+        bands = bands.replace('<span class="band-who">Lab</span>', f'<span class="band-who">{who}</span>', 1)
     for i, ((name, pic, px, who, tw, veil), row) in enumerate(zip(STACK, LAB), 2):
         L.BAND[pic], L.VEIL[pic] = tw, veil; slug = name.lower().replace(" ", "-")
         b = L.band(n + i, n + m, name, pic, "night", "left", px, row[1], who, row[5])
@@ -127,9 +130,9 @@ SEAL = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24'
         "%3Crect width='24' height='24' fill='white' mask='url%28%23m%29'/%3E%3C/svg%3E")
 
 CSS = (folds.CSS +
-       # five bands deep, so the strips of the lab's stack are a little lower, more so in a short window
-       "#garmin-daily-brief,#shoe-tracker{background:#6B6863}#shoe-tracker{background:#6C6155}.home-lab .cascade{--S:64px;margin-bottom:0}.home-lab .band-name{padding-top:21px}"
-       "@media (max-height: 860px){.home-lab .cascade{--S:56px}.home-lab .band-name{padding-top:17px}}"
+       # six bands deep, so the strips of the lab's stack are a little lower, more so in a short window
+       "#garmin-daily-brief,#shoe-tracker{background:#6B6863}#shoe-tracker{background:#6C6155}.home-lab .cascade{--S:60px;margin-bottom:0}.home-lab .band-name{padding-top:19px}"
+       "@media (max-height: 860px){.home-lab .cascade{--S:52px}.home-lab .band-name{padding-top:15px}}"
        "@container (max-width: 1100px){.home-lab .cascade{--S:60px}.home-lab .band-name{padding-top:8px}}@container (max-width: 720px){.home-lab .cascade{--S:56px}.home-lab .band-name{padding-top:7px}}"
        "@container (min-width: 721px){.home-lab .band-veil{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,21,20,var(--veil,0)) 0,rgba(22,21,20,var(--veil,0)) calc(var(--tw) - 8%),rgba(22,21,20,0) calc(var(--tw) + 14%))}}"
        "@container (max-width: 720px){:is(#garmin-daily-brief,#shoe-tracker) > .band-tall{top:20%;height:80%}#garmin-daily-brief{--g:109,108,106}#shoe-tracker{--g:113,102,89}"

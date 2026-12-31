@@ -1,6 +1,6 @@
 # dennyryanto.github.io
 
-Denny Ryanto's portfolio, served by GitHub Pages from the root of `main`: ten `.html` pages with `img/`, `js/` and `stageshow/`.
+Denny Ryanto's portfolio, served by GitHub Pages from the root of `main`: eleven `.html` pages with `img/`, `js/` and `stageshow/`.
 All of it is **generated**: don't edit it by hand. The source is `design/next/`. From that folder:
 
     python3 pics.py            # only when a picture changed

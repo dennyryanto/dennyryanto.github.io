@@ -33,7 +33,7 @@ SIZE = (2400, 1500)
 BAND = (3600, 1200)
 BANDS = {"kitchen": (56, -.17, 0), "crew": (60, -.22, -.05), "linkaja": (60, -.12, -.03), "komunal": (61, -.14, 0),
          "dash": (45, -.16, .017), "brief": (58, -.255, -.02), "shoe": (74, -.185, -.02), "cockpit": (61, -.20, 0),
-         "chrona": (61, -.20, 0)}
+         "chrona": (61, -.20, 0), "acme": (62, -.215, 0)}
 # name: file, width, height (units), corner radius of the glass
 SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4, 1.654, .0),
           "komunal": ("komunal-done", .71, 1.536, .088), "kitchen": ("kitchen-pass", 2.206, 1.654, .0),     # the flat pass screen, taken from the lab's own page at 1366 by 1024
@@ -44,6 +44,7 @@ SCREEN = {"phone": ("linkaja-home", .71, 1.536, .088), "wide": ("crew-wall", 2.4
           # e-ink: no light of its own, ink on paper that the room lights (paper below); drawn by design/next/tools/eink.py
           "brief": ("brief-1", 2.0, 1.2, .0), "shoe": ("shoe-label", 1.3, .78, .0)}
 PAPER = {"brief", "shoe"}
+SCREEN["acme"] = ("acme-book", 1.58, 1.112, .118)          # Acme Deposito on a folding phone, half folded like a book: two halves, each half of the picture
 SCREEN["cmagic"] = ("chrona-magic", .71, 1.581, .088)     # Chrona, its Today screen in a magic moment, from the mockup
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -110,9 +111,13 @@ def outline(w, h, r, n=12):
             a = math.radians(a0 + 90 * i / n); pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
     return pts
 
-def plate(w, h, r, y0, y1, mat, bevel=0.0, seg=3, name="plate", parent=None, z=0.0, x=0.0):
+def leaf(w, h, r, side, n=12):
+    """half of a rounded rectangle, left (-1) or right (1): round at its outer corners, square at the fold (x = 0)"""
+    return [(min(px, 0) if side < 0 else max(px, 0), pz) for px, pz in outline(w, h, r, n)]
+
+def plate(w, h, r, y0, y1, mat, bevel=0.0, seg=3, name="plate", parent=None, z=0.0, x=0.0, side=0):
     """a rounded plate that stands in x and z, from y0 (front) to y1"""
-    bm = bmesh.new(); f = bm.faces.new([bm.verts.new((px + x, y0, pz + z)) for px, pz in outline(w, h, r)])
+    bm = bmesh.new(); f = bm.faces.new([bm.verts.new((px + x, y0, pz + z)) for px, pz in dict.fromkeys(leaf(w, h, r, side) if side else outline(w, h, r))])
     e = bmesh.ops.extrude_face_region(bm, geom=[f])
     for v in [g for g in e["geom"] if isinstance(g, bmesh.types.BMVert)]: v.co.y = y1
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -139,12 +144,12 @@ def cut(o, tools, op="DIFFERENCE"):
         if "b" in o.modifiers: o.modifiers.move(len(o.modifiers) - 1, 0)
 
 SCREENS = []
-def screen(kind, y, z, parent=None, border=0.0, spill=1.2):
+def screen(kind, y, z, parent=None, border=0.0, spill=1.2, side=0):
     """the screen's glass: dark glass to the camera in the first pass, its own light in the second"""
     shot, w, h, r = SCREEN[kind]
     if border: plate(w + 2 * border, h + 2 * border, .03, y + .0006, y + .02, GLASSBLACK, name="edge", parent=parent, z=z)
     bm = bmesh.new(); uv = bm.loops.layers.uv.new()
-    f = bm.faces.new([bm.verts.new((px, y, pz + z)) for px, pz in outline(w, h, r)])
+    f = bm.faces.new([bm.verts.new((px, y, pz + z)) for px, pz in dict.fromkeys(leaf(w, h, r, side) if side else outline(w, h, r))])
     for lp in f.loops: lp[uv].uv = (lp.vert.co.x / w + .5, (lp.vert.co.z - z) / h + .5)
     bm.normal_update()
     if f.normal.y > 0: f.normal_flip()
@@ -209,6 +214,17 @@ def panel(kind, edge, lean=7.0, rest=0.0):
     screen(kind, -T - .0022, H / 2, root)
     mid = Vector((0, root.location.y + H / 2 * math.sin(th) - T, H / 2 * math.cos(th)))
     return root, mid, H
+
+def book(kind, edge, fold=24.0):
+    """a plain folding phone standing on its lower edge, half folded: two leaves, each turned forward by fold degrees at the hinge"""
+    _, w, h, r = SCREEN[kind]; e, T = .026, .048; W, H = w + 2 * e, h + 2 * e; root = empty()
+    for side in (-1, 1):
+        lf = empty((0, 0, 0), (0, 0, math.radians(-fold * side))); lf.parent = root
+        plate(W, H, r + e, -T, 0, edge, .010, 3, "panel", lf, z=H / 2, side=side)
+        plate(W - .012, H - .012, r + e - .006, -T - .0015, -T + .01, GLASSBLACK, name="face", parent=lf, z=H / 2, side=side)
+        screen(kind, -T - .0022, H / 2, lf, side=side)
+    cylinder((0, -.012, H / 2), .02, H - .03, edge, "Z", .004, 40, root)
+    return root, Vector((0, -.2, H / 2)), H
 
 def camera(kind, mid, side=-1.9):
     """the same view in every world: a little from the left, a little from above"""
@@ -436,13 +452,13 @@ def window(d, patch, far=90):
 # "off", "to" and "lens" stand the camera somewhere else
 VIEWS = {"kitchenside": ("kitchen", dict(shift=(-.2, 0))), "dashside": ("dash", dict(shift=(-.12, 0))),
          "deskside": ("desk", dict(shift=(-.2, 0))), "cockpitside": ("cockpit", dict(shift=(-.13, 0))),
-         "chronaside": ("chrona", dict(shift=(-.13, 0)))}
+         "chronaside": ("chrona", dict(shift=(-.13, 0))), "acmeside": ("acme", dict(shift=(-.17, .01)))}
 ROOMS = {  # scene: the screen it shows, and whether it is day
     "linkaja": ("phone", True), "komunal": ("komunal", True), "kitchen": ("kitchen", False), "crew": ("wide", False),
     "medic": ("medic", False), "suit": ("suit", False),                           # the same long wall as crew, the camera moves
     "fire": ("fire", False),                                                      # the crew wall in an alarm: same spot, same camera, the warm light turned low
     "door": (None, False), "doorday": (None, True),
-    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False), "brief": ("brief", True), "shoe": ("shoe", False), "chrona": ("cmagic", True),   # on the table, on the bench, against the pier
+    "dash": ("dash", False), "desk": ("desk", False), "cockpit": ("cockpit", False), "brief": ("brief", True), "shoe": ("shoe", False), "chrona": ("cmagic", True), "acme": ("acme", False),   # on the table, on the bench, against the pier
     # places with no work in them yet, to show the set: where each remaining project will stand
     "bench": (None, True), "pier": (None, True), "steps": (None, True), "table": (None, True), "recesses": (None, True),
     "doorstep": (None, True)}
@@ -459,6 +475,7 @@ def room(kind):
     dash = on the table under one warm lamp, seen from the right and above; desk = on the seat of a long bench, leaning on its
     back, in a band of moonlight, seen low from the left; cockpit = against the pier, a warm light on the wall behind it,
     seen from the right and near the floor;
+    acme = half open on broad steps, under a warm lamp;
     bench, pier, steps, table, recesses, doorstep = places with no work in them yet;
     door, doorday = no work at all: the wall and a doorway of light, for a landing page"""
     global GLASSBLACK
@@ -516,12 +533,17 @@ def room(kind):
     if kind == "chrona":                                                          # a free-standing block in front of the wall, the phone leaning on the wall behind it
         box(-1.5, 1.5, -1.5, -.03, 0, .72, WALL, .014, 2, "block"); up, lean = .72, 9
     root = mid = None; w = 2.4
+    if kind == "acme":                                                            # broad steps along the wall; the phone stands open on one of them
+        for i in range(6): box(-2.35 + i * 3.7, 40, -3.4, 0, i * .42, (i + 1) * .42, WALL, .012, 2, "step")
+        rest, up, x = -1.7, .42, -.35
     if k:
-        root, mid, H = panel(k, GRAPHITE, lean, rest); root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
+        root, mid, H = book(k, GRAPHITE) if kind == "acme" else panel(k, GRAPHITE, lean, rest)
+        if kind == "acme": root.location.y, mid.y = rest, mid.y + rest
+        root.location.x = x; root.location.z += up; mid = mid + Vector((x, 0, up)); w = SCREEN[k][1]
     cams = {"linkaja": ((5.4, -9.0, -.55), 70), "komunal": ((-5.0, -8.6, 1.9), 70), "kitchen": ((2.4, -13.5, .7), 84), "crew": ((-9.5, -12.5, -.62), 62),
             "medic": ((6.2, -8.6, 2.0), 70), "suit": ((-1.6, -11.5, -.1), 84),
             "dash": ((5.4, -10.6, 2.7), 70), "desk": ((-6.4, -12.0, 1.3), 62), "cockpit": ((4.0, -8.9, .55), 70),
-            "brief": ((-4.6, -9.4, 1.5), 90), "chrona": ((4.6, -8.8, 1.1), 80), "shoe": ((3.7, -8.4, 1.15), 104)}
+            "brief": ((-4.6, -9.4, 1.5), 90), "chrona": ((4.6, -8.8, 1.1), 80), "acme": ((-2.6, -9.6, 1.5), 84), "shoe": ((3.7, -8.4, 1.15), 104)}
     cams["fire"] = cams["crew"]
     if k:
         off, lens = cams[kind]; target = mid + Vector((0, 0, .1 if kind == "crew" else 0))
@@ -564,7 +586,7 @@ def room(kind):
         return dict(cam, expo=1.0, bloom=.0)
     bg.inputs[1].default_value = 0
     warm = (1, .74, .48)
-    strip = {"dash": 120, "desk": 140, "cockpit": 110, "shoe": 150}.get(kind, 420 if not door else 520)
+    strip = {"dash": 120, "desk": 140, "cockpit": 110, "shoe": 150, "acme": 90}.get(kind, 420 if not door else 520)
     area((0, -.9, 9.4), (0, -.05, 0), 44, .35, strip, (.9, .94, 1), 34)      # a hidden strip in the ceiling grazes the wall
     area((7, -14, 6), (0, 0, 1), 10, 7, 40, (.82, .90, 1))
     if kind == "kitchen":
@@ -583,6 +605,13 @@ def room(kind):
         o = bpy.data.objects.new("lamp", d); S.collection.objects.link(o); o.location = (-2.6, -3.0, 6.6)
         o.rotation_euler = (Vector((.1, -.3, 1.2)) - o.location).to_track_quat("-Z", "Y").to_euler()
         area((-4.5, -9, 3.0), (0, -.2, 1.3), 3, 2, 190, (.90, .94, 1))
+    if kind == "acme":                                                            # a warm lamp over the steps, and its wash low on the wall behind the phone
+        d = bpy.data.lights.new("lamp", "SPOT"); d.energy, d.color = 1500, (1, .66, .36)
+        d.spot_size, d.spot_blend, d.shadow_soft_size = math.radians(50), .85, .3
+        o = bpy.data.objects.new("lamp", d); S.collection.objects.link(o); o.location = (2.6, -3.6, 7.0)
+        o.rotation_euler = (Vector((-.3, -.9, .6)) - o.location).to_track_quat("-Z", "Y").to_euler()
+        area((x, rest + .5, .62), (x, 0, 1.5), 1.1, .3, 90, (1, .66, .36), 150)       # hidden behind the phone, so its dark edge stands clear of the wall
+        area((-9, -8, 4), (-2, -1, 0), 5, 4, 130, (1, .84, .68))                     # the near end of the steps is not left black
     if kind == "desk":                                                            # moonlight through a high opening: one cool slanting band
         d = Vector((.45, .60, -.66)).normalized(); sun(d, 2.6, (.60, .74, 1), 1.0)
         window(d, [(.2, -9), (4.4, -9), (6.6, 4.4), (2.4, 4.4)])

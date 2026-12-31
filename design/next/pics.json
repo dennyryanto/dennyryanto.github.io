@@ -658,5 +658,140 @@
   "file": "img/ap-mata2.jpg",
   "w": 3000,
   "h": 1680
+ },
+ "ad-list": {
+  "file": "img/ad-list.webp",
+  "w": 900,
+  "h": 1948
+ },
+ "ad-january": {
+  "file": "img/ad-january.webp",
+  "w": 900,
+  "h": 1948
+ },
+ "ad-detail": {
+  "file": "img/ad-detail.webp",
+  "w": 900,
+  "h": 1948
+ },
+ "ad-due": {
+  "file": "img/ad-due.webp",
+  "w": 900,
+  "h": 1948
+ },
+ "ad-paper": {
+  "file": "img/ad-paper.webp",
+  "w": 1588,
+  "h": 866
+ },
+ "ad-dep1": {
+  "file": "img/ad-dep1.webp",
+  "w": 780,
+  "h": 414
+ },
+ "ad-dep2": {
+  "file": "img/ad-dep2.webp",
+  "w": 780,
+  "h": 375
+ },
+ "ad-dep3": {
+  "file": "img/ad-dep3.webp",
+  "w": 780,
+  "h": 239
+ },
+ "ad-mat1": {
+  "file": "img/ad-mat1.webp",
+  "w": 780,
+  "h": 824
+ },
+ "ad-mat2": {
+  "file": "img/ad-mat2.webp",
+  "w": 780,
+  "h": 1015
+ },
+ "ad-mat3": {
+  "file": "img/ad-mat3.webp",
+  "w": 780,
+  "h": 850
+ },
+ "ad-tl2": {
+  "file": "img/ad-tl2.webp",
+  "w": 780,
+  "h": 508
+ },
+ "ad-tl3": {
+  "file": "img/ad-tl3.webp",
+  "w": 780,
+  "h": 428
+ },
+ "ad-duo-outer-list": {
+  "file": "img/ad-duo-outer-list.webp",
+  "w": 1000,
+  "h": 1455
+ },
+ "ad-duo-tent": {
+  "file": "img/ad-duo-tent.webp",
+  "w": 1456,
+  "h": 1001
+ },
+ "ad-duo-split": {
+  "file": "img/ad-duo-split.webp",
+  "w": 1902,
+  "h": 1339
+ },
+ "ad-duo-book": {
+  "file": "img/ad-duo-book.webp",
+  "w": 1902,
+  "h": 1339
+ },
+ "ad-duo-portrait": {
+  "file": "img/ad-duo-portrait.webp",
+  "w": 1339,
+  "h": 1902
+ },
+ "ad-duo-laptop": {
+  "file": "img/ad-duo-laptop.webp",
+  "w": 1339,
+  "h": 1902
+ },
+ "acme-hero": {
+  "file": "img/acme-hero.jpg",
+  "w": 3200,
+  "h": 2000
+ },
+ "band-acme-hero": {
+  "file": "img/band-acme-hero.jpg",
+  "w": 3600,
+  "h": 1200
+ },
+ "ad-tl1": {
+  "file": "img/ad-tl1.webp",
+  "w": 780,
+  "h": 490
+ },
+ "ad-dep-due": {
+  "file": "img/ad-dep-due.webp",
+  "w": 1074,
+  "h": 687
+ },
+ "ad-dep-run": {
+  "file": "img/ad-dep-run.webp",
+  "w": 1074,
+  "h": 687
+ },
+ "ad-mat-run": {
+  "file": "img/ad-mat-run.webp",
+  "w": 1074,
+  "h": 1125
+ },
+ "ad-mat-due": {
+  "file": "img/ad-mat-due.webp",
+  "w": 1074,
+  "h": 1179
+ },
+ "ad-mat-tax": {
+  "file": "img/ad-mat-tax.webp",
+  "w": 1074,
+  "h": 1968
  }
 }
