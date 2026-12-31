@@ -35,8 +35,8 @@ PHONE = [
     K.strip([("ad-list", "Every deposit, soonest first", "My deposits: Rp 945.000.000 in 12 deposits, a maturity timeline by month, and a list where the first deposit matures in 3 days and needs a decision"),
              ("ad-january", "Only what matures in January", "The same list filtered to January 2027: three deposits, Rp 245 million"),
              ("ad-detail", "One deposit up close", "A deposit of Rp 100.000.000: its certificate at the top, then 61 days left, day 122 of 183, the interest so far and what is paid at maturity"),
-             ("ad-due", "Three days left, time to decide", "The same deposit three days before it matures, with the bar in orange and a line that asks for a decision")],
-            "The person in this example has 12 deposits, worth Rp 945 million. The first one matures in 3 days, so it asks for a decision.", K.WARM),
+             ("ad-due", "The same deposit, three days before it ends", "The same deposit three days before it matures, with the bar in orange and a line that asks for a decision")],
+            "The person in this example has 12 deposits, worth Rp 945 million (on screen, jt means million). The first one matures in 3 days, so it asks for a decision.", K.WARM),
     K.fig("What a colour means",
           K.d_tiles([("flag", "Orange", "You need to decide within 7 days."),
                      ("coins", "Green", "Interest you have earned."),
@@ -122,7 +122,7 @@ TRIED = [
         ("What you receive", "Your money plus the interest, after tax.", "r", 248, 294),
         ("Tax and net interest", "Folded away until you want to see how it adds up.", "l", 314, 362)]),
     rounds("The maturity timeline", [
-        ("ad-tl1", "Lens on the left", "Slide the months, and the one in the frame is picked. Later months run off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
+        ("ad-tl1", "Sliding months", "Slide the months, and the one in the frame is picked. Later months run off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
         ("ad-tl2", "Month bars", "Every month at once, as tall as its money. Small months nearly disappear.", False, "Seven upright gold bars, one a month, with October in orange"),
         ("ad-tl3", "One quiet row", "The shortest, but an amount only shows once you pick its month.", False, "A row of months with a count under each and one sentence below")],
         "Above the list, this strip shows how much matures in each month. Pick a month to see only those deposits. Claude Code drew three versions with the same data, and I chose the first.", 3),
@@ -162,7 +162,7 @@ def holds():
 </div>
 </div>
 <div class="hd-rule">
-<p>Room for the layout, in points. At 713 it switches.</p>
+<p>A list and an open deposit need 713 points of width to stand side by side. Below that, you see one at a time.</p>
 <div class="hd-track"><i class="hd-zone one">One column</i><i class="hd-zone two">List beside deposit</i><i class="hd-line"><span>{LINE}</span></i><i class="hd-mark">{nums}</i></div>
 </div>
 </div>
@@ -191,13 +191,12 @@ DUO = [holds(),
 
 CLAUDE = [
     K.fig("My calls, written down",
-          K.d_log([("24 Oct", "One main button on each screen", "On a wide screen the list and a deposit are both open. Only the deposit gets the gold button.", "past", 0),
+          K.d_log([("24 Oct", "One main button on each screen", "On a wide screen two could be gold: New deposit, and the one that decides what happens at the end. Only the second is, because that decision comes first.", "past", 0),
                    ("", "Start with the next one to mature", "A wide screen always has a deposit open. The first is the one that needs you soonest.", "past", 0),
-                   ("", "An empty month keeps the deposit open", "The list says nothing matures that month. The deposit beside it stays.", "past", 0),
-                   ("", "No groups in the list", "One plain list at any size.", "past", 0),
-                   ("26 Oct", "Keep the gold glass controls", "They sit where iPhone Duo puts controls, in the look of this concept.", "past", 0),
-                   ("", "The month frame moves to the left", "In the middle, it left half of the strip empty.", "past", 0),
-                   ("Open", "Should upright already look like laptop?", "Folding from one to the other now moves everything on the screen.", "next", 0)]),
+                   ("", "One list, no sections", "I dropped a version that grouped deposits by how soon they mature.", "past", 0),
+                   ("26 Oct", "My own gold buttons, in Apple's places", "They sit where iPhone Duo puts its controls, but keep the look of this concept.", "past", 0),
+                   ("", "The month frame sits on the left", "In the middle, it left an empty space after today's date.", "past", 0),
+                   ("Open", "Should the upright phone show the deposit above the list?", "Today that only happens once you half fold it, so everything on the screen moves.", "next", 0)]),
           "Dates are from 2026."),
     K.fig("The rules Claude Code works under",
           K.d_tiles([("doc", "One spec", "It reads the written brief before it writes any code."),
@@ -310,7 +309,7 @@ SPEC = {
     "line": "A banking concept that shows when each time deposit ends, and what you get back.",
     "hero_w": "33cqw",
     "facts": [("What", "Concept for a fictional bank"), ("When", "October 2026"), ("Made with", "Claude Code"), ("Data", "Illustrative")],
-    "intro": "A time deposit is money you leave with a bank for a set number of months, at a fixed rate. When it matures, you take it out or roll it over into a new one. Keeping track of several shouldn't need a spreadsheet, so this concept puts them all on one screen.",
+    "intro": "A time deposit, <i lang=\"id\">deposito</i> in Indonesian, is money you leave with a bank for a set number of months, at a fixed rate. When it matures, you take it out or roll it over into a new one. Keeping track of several shouldn't need a spreadsheet, so this concept puts them all on one screen.",
     "changed_h": "What it tells you",
     "changed": [("When", "The day each deposit matures, with the next one on top."),
                 ("What to decide", "Which deposits need an answer this week: roll over, or pay out."),
