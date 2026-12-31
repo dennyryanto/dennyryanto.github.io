@@ -61,41 +61,35 @@ def pair(title, text, items):
 </figure>'''
 
 
-# ---- a card and its parts, to read and nothing to press. On a wide window the card lies in the middle with a line from each part to its words.
-# On anything narrower the card is pulled apart: each piece of it sits with its own words
-def anatomy(title, text, width, pic, alt, parts):
-    """parts: (name, what it does, side, top and bottom in points of the 358 wide card). Side "m" is only shown where the card is pulled apart"""
+# ---- a card and what to notice on it, the way the space station page shows the wrist computer: the card stays whole, and a few short labels on thin lines point at
+# what is not obvious. Nothing to press
+def anatomy(title, text, pic, alt, notes):
+    """notes: (words, above or below the card, row counted from the card, across and down in points of the 358 wide card, how the words sit on the line)"""
     w, h = K.SIZES[pic]
-    img = lambda t: f'<img src="{K.PICS[pic]}" alt="{e(t)}" loading="lazy" width="{w}" height="{h}">'
-    li = "\n".join(f'''<li class="an-p {side}" style="--y:{(a + min(b, a + 96)) / 2:g};--c:{a};--d:{b - a}"><span class="an-cut" aria-hidden="true"><i>{img("")}</i></span><p><strong>{e(n)}</strong> {e(t)}</p></li>''' for i, (n, t, side, a, b) in enumerate(parts))
-    return f"""<figure class="an see" style="{K.PAD};--aw:{width}">
+    ah = h / w * 358
+    li = "\n".join(f'''<li class="{side} {sit}" style="--x:{x / 358 * 100:.2f}%;--r:{row};--in:{y if side == "up" else ah - y:.0f}"><span>{e(t)}</span></li>''' for t, side, row, x, y, sit in notes)
+    rows = lambda side: max([n[2] for n in notes if n[1] == side], default=0)
+    return f"""<figure class="an see" style="--up:{rows("up")};--down:{rows("down")}">
 <h3>{e(title)}</h3>
 <figcaption>{e(text)}</figcaption>
-<div class="an-in">
-<div class="an-card">{img(alt)}</div>
-<ul class="an-parts">
+<div class="an-in"><div class="an-card"><img src="{K.PICS[pic]}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}">
+<ul>
 {li}
-</ul>
-</div>
+</ul></div></div>
 </figure>"""
 
 
 TRIED = [
-    anatomy("The deposit card", "In the list, each deposit is one card. It says which deposit it is, how long is left and what it has earned.", 460, "ad-dep-due",
+    f'<div class="an-two" style="{K.PAD}">' + anatomy("In the list", "Which deposit it is, how long is left and what it has earned.", "ad-dep-due",
             "A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange", [
-        ("Serial number", "The bank's number for this deposit, also on its certificate.", "l", 14, 37),
-        ("What happens next", "At the end the money rolls over into a new deposit, or is paid out.", "r", 38, 58),
-        ("The amount", "What you put in, in rupiah.", "m", 66, 104),
-        ("Status", "The days left. It turns orange when you need to decide.", "l", 110, 131),
-        ("The bar", "It fills from the day the money goes in to the day it matures.", "r", 133, 171),
-        ("Interest so far", "What the deposit has earned, before tax.", "l", 189, 215)]),
-    anatomy("The maturity card", "Open a deposit, and this card says how long is left and how much you will get.", 430, "ad-mat-run",
+        ("What happens at the end", "up", 2, 172, 47, "mid"),
+        ("Orange: decide now", "up", 1, 266, 120, "mid"),
+        ("Fills until the last day", "down", 1, 128, 141, "mid")])
+    + anatomy("When you open it", "How long is left and what you get.", "ad-mat-run",
             "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away", [
-        ("Days left", "The largest number, so you read it first.", "l", 14, 80),
-        ("Status", "Which day you are on. Near the end, it asks you to decide.", "r", 99, 121),
-        ("One bar, two readings", "Interest grows with time, so one bar shows both: money above, dates below.", "l", 133, 221),
-        ("What you receive", "Your money plus the interest, after tax.", "r", 248, 294),
-        ("Tax and net interest", "Folded away, for when you want to see how it adds up.", "l", 314, 362)]),
+        ("One bar for time and interest", "up", 1, 186, 190, "mid"),
+        ("The tax, folded away", "down", 1, 78, 360, "mid"),
+        ("What you get back", "down", 1, 272, 291, "mid")]) + "</div>",
     pair("The maturity timeline", "Above the list, this strip shows how much money comes free each month. Pick a month, and the list below keeps only those deposits.", [
         ("ad-tl-all", "At first, all 12 deposits are in the list.", "The strip of months with All 12 in a thin gold frame, and below it the heading Active deposits"),
         ("ad-tl-jan", "With January picked, the list has three.", "The same strip with January in the frame, and below it the heading Maturing in January 2027, 3 deposits")]),
@@ -210,25 +204,17 @@ CSS = f'''
 @keyframes by-foil{{0%,100%{{transform:translateY(-6.875%)}}50%{{transform:translateY(-61.875%)}}}}
 @keyframes by-sheen{{0%,100%{{transform:translateX(-55.385%)}}50%{{transform:translateX(-6.154%)}}}}
 }}
-.an{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
-.an h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
-.an figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}
-.an-parts{{margin:0;padding:0;list-style:none}}.an-p p{{margin:0;font-size:17px;line-height:1.4;color:{K.SOFT}}}.an-p strong{{display:block;margin-bottom:2px;font-size:18px;line-height:1.35;font-weight:600;color:#F4EEE4}}
-.an img{{display:block;width:100%;height:auto}}
-@container (min-width: 1240px){{
-.an-in{{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);--top:clamp(28px,4cqw,60px);position:relative;box-sizing:border-box;display:grid;justify-items:center;padding:var(--top) 0;border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}}
-.an-card{{width:var(--w);border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000}}.an-cut,.an-p.m{{display:none}}
-.an-p{{--gap:clamp(40px,4.6cqw,76px);position:absolute;top:calc(var(--top) + var(--y) * var(--p) - 12px);width:calc((100% - var(--w)) / 2 - var(--gap) - clamp(20px,2.4cqw,36px))}}
-.an-p.l{{right:calc(50% + var(--w) / 2 + var(--gap));text-align:right}}.an-p.r{{left:calc(50% + var(--w) / 2 + var(--gap))}}
-.an-p::before{{content:"";position:absolute;top:12px;width:calc(var(--gap) - 12px);height:1px;background:currentColor;opacity:.55}}.an-p.l::before{{left:calc(100% + 12px)}}.an-p.r::before{{right:calc(100% + 12px)}}
-.an-p::after{{content:"";position:absolute;top:10px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}}.an-p.l::after{{left:calc(100% + var(--gap) - 3px)}}.an-p.r::after{{right:calc(100% + var(--gap) - 3px)}}
-}}
-@container (max-width: 1239.9px){{
-.an-card{{display:none}}.an-parts{{display:grid;gap:20px}}.an-p{{display:grid;gap:8px}}.an-p p{{padding:0 4px}}
-.an-cut{{display:block;padding:8px 0;overflow:hidden;border-radius:14px;background:#141310;box-shadow:0 0 0 1px rgba(255,255,255,.13)}}
-.an-cut i{{display:block;position:relative;overflow:hidden;aspect-ratio:350 / var(--d)}}.an-cut img{{position:absolute;left:-1.14%;width:102.28%;top:calc(var(--c) / var(--d) * -100%)}}
-}}
-@container (min-width: 720px) and (max-width: 1239.9px){{.an-parts{{gap:14px}}.an-p{{grid-template-columns:min(var(--aw) * 1px,50cqw) minmax(0,1fr);gap:28px;align-items:center}}}}
+.an-two{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4cqw,64px);padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
+.an{{margin:0;padding:0}}.an h3{{margin:0 0 6px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}.an figcaption{{margin:0;font-size:18px;line-height:1.45;color:{K.SOFT}}}
+.an-in{{--row:28px;container-type:inline-size;max-width:460px;padding:calc(var(--up) * var(--row) + 38px) 0 calc(var(--down) * var(--row) + 8px)}}
+.an-card{{--p:calc(100cqw / 358);position:relative}}.an-card img{{display:block;width:100%;height:auto;border-radius:calc(16 * var(--p));box-shadow:0 30px 60px -24px #000}}
+.an ul{{margin:0;padding:0;list-style:none}}
+.an li{{position:absolute;left:var(--x);width:1px;height:calc(var(--r) * var(--row) - 8px + var(--in) * var(--p));background:rgba(244,238,228,.8)}}.an li.up{{top:calc(8px - var(--r) * var(--row))}}.an li.down{{bottom:calc(8px - var(--r) * var(--row))}}
+.an li::after{{content:"";position:absolute;left:-2px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}}.an li.up::after{{bottom:-2px}}.an li.down::after{{top:-2px}}
+.an li span{{position:absolute;font-size:16px;line-height:20px;white-space:nowrap;color:#F4EEE4}}.an li.up span{{bottom:calc(100% + 2px)}}.an li.down span{{top:calc(100% + 2px)}}
+.an li.mid span{{left:50%;translate:-50% 0}}
+@container (max-width: 719.9px){{.an-two{{grid-template-columns:minmax(0,1fr);gap:44px}}}}
+@media (prefers-reduced-motion: no-preference){{.an li{{clip-path:inset(-40px -240px 100% -240px);transition:clip-path .9s cubic-bezier(.3,.7,.2,1) .35s}}.an li.down{{clip-path:inset(100% -240px -40px -240px)}}.an.in li{{clip-path:inset(-40px -240px -40px -240px)}}}}
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .ops h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .ops ul{{display:grid;grid-template-columns:repeat(2,minmax(0,450px));gap:clamp(20px,2.4cqw,36px);margin:0;padding:0;list-style:none}}
@@ -256,8 +242,7 @@ CSS = f'''
 {pose_css()}
 @container (max-width: 980px){{.hd-in{{grid-template-columns:minmax(0,1fr)}}.hd-pick{{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}.hd-l{{justify-content:center;gap:10px;padding:0 8px}}}}
 @container (max-width: 720px){{.hd-in{{padding:20px 16px}}.hd-l{{flex-direction:column;gap:4px;min-height:64px;font-size:16px}}.hd-zone{{font-size:15px;align-items:flex-start;padding-top:14px}}.lg time{{font-size:16px;padding-top:5px}}
-.ops ul{{grid-template-columns:minmax(0,1fr)}}.ops li:first-child{{display:none}}
-.an-p strong{{display:inline}}.an-p strong::after{{content:"."}}}}
+.ops ul{{grid-template-columns:minmax(0,1fr)}}.ops li:first-child{{display:none}}}}
 @media (prefers-reduced-motion: reduce){{.hd *{{transition:none !important}}}}
 '''
 
@@ -281,7 +266,7 @@ SPEC = {
     "css": CSS,
     "nav": ["Phone", "Cards", "Folding", "Claude Code"],
     "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top. These are pictures from a clickable mockup, where you can pick a month or open a deposit.", PHONE),
-              ("cards", "The cards, part by part", "Two cards do most of the work. This is what each part of them is for.", TRIED),
+              ("cards", "Two cards", "One in the list, and one when you open a deposit. They do most of the work.", TRIED),
               ("folding", "Six ways to hold it", "iPhone Duo is a phone that folds, so the same screens have to fit six shapes. The width decides: a narrow screen gets one column, a wide one shows the list beside the open deposit.", DUO),
               ("claude-code", "Working with Claude Code", "I wrote the brief, and Claude Code drafted the screens from it. What to keep was my call, and each call is written down with its date.", CLAUDE)],
     "after": f'<div class="prose" style="{K.PAD}"><div><p>Acme Bank is fictional, and the deposits are made up. This is a concept, not affiliated with Apple or any bank. iPhone Duo is a product of Apple. The folding phone here was drawn for this page and uses none of Apple’s artwork.</p></div></div>',

@@ -1010,25 +1010,17 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 @keyframes by-foil{0%,100%{transform:translateY(-6.875%)}50%{transform:translateY(-61.875%)}}
 @keyframes by-sheen{0%,100%{transform:translateX(-55.385%)}50%{transform:translateX(-6.154%)}}
 }
-.an{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}
-.an h3{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}
-.an figcaption{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:#CFC7BB}
-.an-parts{margin:0;padding:0;list-style:none}.an-p p{margin:0;font-size:17px;line-height:1.4;color:#CFC7BB}.an-p strong{display:block;margin-bottom:2px;font-size:18px;line-height:1.35;font-weight:600;color:#F4EEE4}
-.an img{display:block;width:100%;height:auto}
-@container (min-width: 1240px){
-.an-in{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);--top:clamp(28px,4cqw,60px);position:relative;box-sizing:border-box;display:grid;justify-items:center;padding:var(--top) 0;border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}
-.an-card{width:var(--w);border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000}.an-cut,.an-p.m{display:none}
-.an-p{--gap:clamp(40px,4.6cqw,76px);position:absolute;top:calc(var(--top) + var(--y) * var(--p) - 12px);width:calc((100% - var(--w)) / 2 - var(--gap) - clamp(20px,2.4cqw,36px))}
-.an-p.l{right:calc(50% + var(--w) / 2 + var(--gap));text-align:right}.an-p.r{left:calc(50% + var(--w) / 2 + var(--gap))}
-.an-p::before{content:"";position:absolute;top:12px;width:calc(var(--gap) - 12px);height:1px;background:currentColor;opacity:.55}.an-p.l::before{left:calc(100% + 12px)}.an-p.r::before{right:calc(100% + 12px)}
-.an-p::after{content:"";position:absolute;top:10px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}.an-p.l::after{left:calc(100% + var(--gap) - 3px)}.an-p.r::after{right:calc(100% + var(--gap) - 3px)}
-}
-@container (max-width: 1239.9px){
-.an-card{display:none}.an-parts{display:grid;gap:20px}.an-p{display:grid;gap:8px}.an-p p{padding:0 4px}
-.an-cut{display:block;padding:8px 0;overflow:hidden;border-radius:14px;background:#141310;box-shadow:0 0 0 1px rgba(255,255,255,.13)}
-.an-cut i{display:block;position:relative;overflow:hidden;aspect-ratio:350 / var(--d)}.an-cut img{position:absolute;left:-1.14%;width:102.28%;top:calc(var(--c) / var(--d) * -100%)}
-}
-@container (min-width: 720px) and (max-width: 1239.9px){.an-parts{gap:14px}.an-p{grid-template-columns:min(var(--aw) * 1px,50cqw) minmax(0,1fr);gap:28px;align-items:center}}
+.an-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4cqw,64px);padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}
+.an{margin:0;padding:0}.an h3{margin:0 0 6px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}.an figcaption{margin:0;font-size:18px;line-height:1.45;color:#CFC7BB}
+.an-in{--row:28px;container-type:inline-size;max-width:460px;padding:calc(var(--up) * var(--row) + 38px) 0 calc(var(--down) * var(--row) + 8px)}
+.an-card{--p:calc(100cqw / 358);position:relative}.an-card img{display:block;width:100%;height:auto;border-radius:calc(16 * var(--p));box-shadow:0 30px 60px -24px #000}
+.an ul{margin:0;padding:0;list-style:none}
+.an li{position:absolute;left:var(--x);width:1px;height:calc(var(--r) * var(--row) - 8px + var(--in) * var(--p));background:rgba(244,238,228,.8)}.an li.up{top:calc(8px - var(--r) * var(--row))}.an li.down{bottom:calc(8px - var(--r) * var(--row))}
+.an li::after{content:"";position:absolute;left:-2px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}.an li.up::after{bottom:-2px}.an li.down::after{top:-2px}
+.an li span{position:absolute;font-size:16px;line-height:20px;white-space:nowrap;color:#F4EEE4}.an li.up span{bottom:calc(100% + 2px)}.an li.down span{top:calc(100% + 2px)}
+.an li.mid span{left:50%;translate:-50% 0}
+@container (max-width: 719.9px){.an-two{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media (prefers-reduced-motion: no-preference){.an li{clip-path:inset(-40px -240px 100% -240px);transition:clip-path .9s cubic-bezier(.3,.7,.2,1) .35s}.an li.down{clip-path:inset(100% -240px -40px -240px)}.an.in li{clip-path:inset(-40px -240px -40px -240px)}}
 .ops{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}
 .ops h3{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}
 .ops ul{display:grid;grid-template-columns:repeat(2,minmax(0,450px));gap:clamp(20px,2.4cqw,36px);margin:0;padding:0;list-style:none}
@@ -1056,8 +1048,7 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 .hd:has(input[value="closed"]:checked){--w:466;--h:678;--at:7.24%;--r0:16;--r1:95;--r2:95;--r3:16;}.hd:has(input[value="closed"]:checked) .hd-closed{opacity:1;visibility:visible}.hd:has(input[value="tent"]:checked){--w:678;--h:466;--at:43.79%;--r0:16;--r1:16;--r2:95;--r3:95;}.hd:has(input[value="tent"]:checked) .hd-tent{opacity:1;visibility:visible}.hd:has(input[value="flat"]:checked){--w:951;--h:669;--at:90.86%;--r0:82;--r1:82;--r2:82;--r3:82;}.hd:has(input[value="flat"]:checked) .hd-flat{opacity:1;visibility:visible}.hd:has(input[value="flat"]:checked) .hd-fold{opacity:0.3;background:linear-gradient(90deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 49.6%,rgba(255,255,255,.12) 50.2%,rgba(255,255,255,0) 54%)}.hd:has(input[value="book"]:checked){--w:951;--h:669;--at:90.86%;--r0:82;--r1:82;--r2:82;--r3:82;}.hd:has(input[value="book"]:checked) .hd-book{opacity:1;visibility:visible}.hd:has(input[value="book"]:checked) .hd-fold{opacity:0.7;background:linear-gradient(90deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 49.6%,rgba(255,255,255,.12) 50.2%,rgba(255,255,255,0) 54%)}.hd:has(input[value="portrait"]:checked){--w:669;--h:951;--at:56.72%;--r0:82;--r1:82;--r2:82;--r3:82;}.hd:has(input[value="portrait"]:checked) .hd-portrait{opacity:1;visibility:visible}.hd:has(input[value="portrait"]:checked) .hd-fold{opacity:0.3;background:linear-gradient(180deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 49.6%,rgba(255,255,255,.12) 50.2%,rgba(255,255,255,0) 54%)}.hd:has(input[value="laptop"]:checked){--w:669;--h:951;--at:56.72%;--r0:82;--r1:82;--r2:82;--r3:82;}.hd:has(input[value="laptop"]:checked) .hd-laptop{opacity:1;visibility:visible}.hd:has(input[value="laptop"]:checked) .hd-fold{opacity:0.7;background:linear-gradient(180deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 49.6%,rgba(255,255,255,.12) 50.2%,rgba(255,255,255,0) 54%)}
 @container (max-width: 980px){.hd-in{grid-template-columns:minmax(0,1fr)}.hd-pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hd-l{justify-content:center;gap:10px;padding:0 8px}}
 @container (max-width: 720px){.hd-in{padding:20px 16px}.hd-l{flex-direction:column;gap:4px;min-height:64px;font-size:16px}.hd-zone{font-size:15px;align-items:flex-start;padding-top:14px}.lg time{font-size:16px;padding-top:5px}
-.ops ul{grid-template-columns:minmax(0,1fr)}.ops li:first-child{display:none}
-.an-p strong{display:inline}.an-p strong::after{content:"."}}
+.ops ul{grid-template-columns:minmax(0,1fr)}.ops li:first-child{display:none}}
 @media (prefers-reduced-motion: reduce){.hd *{transition:none !important}}
 #about{isolation:isolate}.home-top{position:relative}.folds{position:absolute;z-index:-1;left:50%;width:100cqw;margin-left:-50cqw;top:calc(0px - clamp(64px,9cqw,136px));height:calc(100% + clamp(64px,9cqw,136px) + clamp(40px,5cqw,72px));display:block;pointer-events:none}.hero-plain{position:relative;isolation:isolate}.folds-head{top:0;height:100%}.closing{isolation:isolate}.folds-foot{top:0;height:100%}.closing:has(canvas.folds)::before{display:none}
 .me-gl{position:absolute;left:-56px;top:-56px;width:calc(100% + 112px);height:calc(100% + 112px);pointer-events:none}
@@ -1232,39 +1223,29 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <section id="cards" class="part c1" aria-labelledby="cards-h">
 <div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <div class="part-head">
-<h2 id="cards-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">The cards, part by part</h2>
-<p style="margin: 0">Two cards do most of the work. This is what each part of them is for.</p>
+<h2 id="cards-h" style="margin: 0; font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-size: clamp(24px, 2.4cqw, 35px); line-height: 1.18; letter-spacing: -0.008em">Two cards</h2>
+<p style="margin: 0">One in the list, and one when you open a deposit. They do most of the work.</p>
 </div>
 </div>
-<figure class="an see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px);--aw:460">
-<h3>The deposit card</h3>
-<figcaption>In the list, each deposit is one card. It says which deposit it is, how long is left and what it has earned.</figcaption>
-<div class="an-in">
-<div class="an-card"><img src="img/ad-dep-due.webp" alt="A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange" loading="lazy" width="1074" height="687"></div>
-<ul class="an-parts">
-<li class="an-p l" style="--y:25.5;--c:14;--d:23"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-dep-due.webp" alt="" loading="lazy" width="1074" height="687"></i></span><p><strong>Serial number</strong> The bank&#x27;s number for this deposit, also on its certificate.</p></li>
-<li class="an-p r" style="--y:48;--c:38;--d:20"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-dep-due.webp" alt="" loading="lazy" width="1074" height="687"></i></span><p><strong>What happens next</strong> At the end the money rolls over into a new deposit, or is paid out.</p></li>
-<li class="an-p m" style="--y:85;--c:66;--d:38"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-dep-due.webp" alt="" loading="lazy" width="1074" height="687"></i></span><p><strong>The amount</strong> What you put in, in rupiah.</p></li>
-<li class="an-p l" style="--y:120.5;--c:110;--d:21"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-dep-due.webp" alt="" loading="lazy" width="1074" height="687"></i></span><p><strong>Status</strong> The days left. It turns orange when you need to decide.</p></li>
-<li class="an-p r" style="--y:152;--c:133;--d:38"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-dep-due.webp" alt="" loading="lazy" width="1074" height="687"></i></span><p><strong>The bar</strong> It fills from the day the money goes in to the day it matures.</p></li>
-<li class="an-p l" style="--y:202;--c:189;--d:26"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-dep-due.webp" alt="" loading="lazy" width="1074" height="687"></i></span><p><strong>Interest so far</strong> What the deposit has earned, before tax.</p></li>
-</ul>
-</div>
-</figure>
-<figure class="an see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px);--aw:430">
-<h3>The maturity card</h3>
-<figcaption>Open a deposit, and this card says how long is left and how much you will get.</figcaption>
-<div class="an-in">
-<div class="an-card"><img src="img/ad-mat-run.webp" alt="The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away" loading="lazy" width="1074" height="1125"></div>
-<ul class="an-parts">
-<li class="an-p l" style="--y:47;--c:14;--d:66"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-mat-run.webp" alt="" loading="lazy" width="1074" height="1125"></i></span><p><strong>Days left</strong> The largest number, so you read it first.</p></li>
-<li class="an-p r" style="--y:110;--c:99;--d:22"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-mat-run.webp" alt="" loading="lazy" width="1074" height="1125"></i></span><p><strong>Status</strong> Which day you are on. Near the end, it asks you to decide.</p></li>
-<li class="an-p l" style="--y:177;--c:133;--d:88"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-mat-run.webp" alt="" loading="lazy" width="1074" height="1125"></i></span><p><strong>One bar, two readings</strong> Interest grows with time, so one bar shows both: money above, dates below.</p></li>
-<li class="an-p r" style="--y:271;--c:248;--d:46"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-mat-run.webp" alt="" loading="lazy" width="1074" height="1125"></i></span><p><strong>What you receive</strong> Your money plus the interest, after tax.</p></li>
-<li class="an-p l" style="--y:338;--c:314;--d:48"><span class="an-cut" aria-hidden="true"><i><img src="img/ad-mat-run.webp" alt="" loading="lazy" width="1074" height="1125"></i></span><p><strong>Tax and net interest</strong> Folded away, for when you want to see how it adds up.</p></li>
-</ul>
-</div>
-</figure>
+<div class="an-two" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)"><figure class="an see" style="--up:2;--down:1">
+<h3>In the list</h3>
+<figcaption>Which deposit it is, how long is left and what it has earned.</figcaption>
+<div class="an-in"><div class="an-card"><img src="img/ad-dep-due.webp" alt="A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange" loading="lazy" width="1074" height="687">
+<ul>
+<li class="up mid" style="--x:48.04%;--r:2;--in:47"><span>What happens at the end</span></li>
+<li class="up mid" style="--x:74.30%;--r:1;--in:120"><span>Orange: decide now</span></li>
+<li class="down mid" style="--x:35.75%;--r:1;--in:88"><span>Fills until the last day</span></li>
+</ul></div></div>
+</figure><figure class="an see" style="--up:1;--down:1">
+<h3>When you open it</h3>
+<figcaption>How long is left and what you get.</figcaption>
+<div class="an-in"><div class="an-card"><img src="img/ad-mat-run.webp" alt="The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away" loading="lazy" width="1074" height="1125">
+<ul>
+<li class="up mid" style="--x:51.96%;--r:1;--in:190"><span>One bar for time and interest</span></li>
+<li class="down mid" style="--x:21.79%;--r:1;--in:15"><span>The tax, folded away</span></li>
+<li class="down mid" style="--x:75.98%;--r:1;--in:84"><span>What you get back</span></li>
+</ul></div></div>
+</figure></div>
 <figure class="ops see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)">
 <h3>The maturity timeline</h3>
 <figcaption>Above the list, this strip shows how much money comes free each month. Pick a month, and the list below keeps only those deposits.</figcaption>
