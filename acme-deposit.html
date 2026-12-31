@@ -701,7 +701,7 @@ linear-gradient(180deg,#1D1C1A,#131312 70%,#0F0F0E);animation:reelwall linear bo
 .yr-scale > div{grid-column:2;position:relative;height:22px;font-size:14px;line-height:22px;color:#CFC7BB}
 .yr-scale span{position:absolute;transform:translateX(-50%)}.yr-scale span:first-child{transform:none}
 .yr ol{margin:0;padding:0;list-style:none}
-.yr li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.yr li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}.yr-short{display:none}.yr li{position:relative}.yr-name a::after{content:"";position:absolute;inset:0;z-index:1}
 .yr-name{margin:0;font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400;font-weight:600;font-size:22px;line-height:1.2}
 .yr-name a{display:inline-flex;gap:8px;align-items:center;color:inherit;text-decoration:none}.yr-name a:hover{text-decoration:underline;text-underline-offset:4px}
 .yr-role{margin:4px 0 0;font-size:16.5px;line-height:1.35}
@@ -894,8 +894,9 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 .lp-back{display:none}
 .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sf li{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);row-gap:10px}.sf-area{grid-column:1 / -1}
-.yr li,.yr-scale{grid-template-columns:minmax(0,1fr)}.yr-scale > div{grid-column:1}.yr li{row-gap:12px}
-.yr-track{height:62px}.yr li.inside .yr-track i{top:16px}.yr-track span,.yr li.inside .yr-track span{left:var(--a);right:auto;top:38px;color:#CFC7BB}.yr li.late .yr-track span{left:auto;right:calc(100% - var(--a) - var(--w))}
+.yr li,.yr-scale{grid-template-columns:minmax(0,1fr)}.yr-scale > div{grid-column:1}.yr li{row-gap:9px;padding:13px 0 14px}.yr li:last-child{padding-bottom:0}
+.yr-track{height:14px}.yr-track i,.yr li.inside .yr-track i{top:3px;height:8px}.yr-track span{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.yr-name{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(16.5px,5.4cqw,19px)}.yr-short{display:block;flex:none;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-weight:400;font-size:14px;letter-spacing:0;color:#CFC7BB}.yr-role{margin-top:2px;font-size:15.5px}
 .strip-row{display:flex;max-width:none;margin:0 calc(0px - clamp(20px,6.7cqw,96px));padding:28px clamp(20px,6.7cqw,96px) 28px;margin-top:-28px;margin-bottom:-20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px}
 .strip-row::-webkit-scrollbar{display:none}
 .strip-row li{flex:none;width:min(64cqw,280px);scroll-snap-align:center}
@@ -1090,6 +1091,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <main id="main">
 <section class="lead-in" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px)" aria-label="Summary">
 <p class="lead-p">A time deposit, <i lang="id">deposito</i> in Indonesian, is money you leave with a bank for a set number of months, at a fixed rate. When it matures, you take it out or roll it over into a new one. Keeping track of several shouldn't need a spreadsheet, so this concept puts them all on one screen.</p>
+
 <div class="lead-grid">
 <div class="lead-col"><h2>What it tells you</h2><ul class="changed"><li class="see" style="--d: 0"><strong>When</strong><span>The day each deposit matures, with the next one on top.</span></li>
 <li class="see" style="--d: 1"><strong>What to decide</strong><span>Which deposits need an answer this week: roll over, or pay out.</span></li>
