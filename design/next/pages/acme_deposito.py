@@ -320,7 +320,7 @@ SPEC = {
             "Designing with Claude Code: how much it can draft, and which calls stay mine."],
     "css": CSS,
     "nav": ["Phone", "Cards", "Folding", "Claude Code"],
-    "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top. These screens are a clickable mockup: you can pick a month, open a deposit and unfold the tax.", PHONE),
+    "parts": [("phone", "On a phone", "Every deposit on one screen, with the next one to mature on top. These are pictures from a clickable mockup, where you can pick a month or open a deposit.", PHONE),
               ("cards", "The cards, part by part", "Two cards do most of the work. Pick a part to light it up, or switch the card to another state.", TRIED),
               ("folding", "Six ways to hold it", "iPhone Duo is a phone that folds, so the same screens have to fit six shapes. The width decides: a narrow screen gets one column, a wide one shows the list beside the open deposit.", DUO),
               ("claude-code", "Working with Claude Code", "I wrote the brief, and Claude Code drafted the screens from it. What to keep was my call, and each call is written down with its date.", CLAUDE)],
