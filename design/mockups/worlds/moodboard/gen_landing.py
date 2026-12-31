@@ -253,7 +253,7 @@ def page():
 {hero()}
 <main id="main">
 <div id="about" style="{PAD}; padding-top: clamp(64px, 9cqw, 136px); padding-bottom: clamp(16px, 3cqw, 40px)">
-<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Fifteen years across four companies: a software house, the product company I founded, an e-wallet used by 70M+ people and a regulated fintech. I sit on the board of the company I founded, and since 2025 I consult on product and AI design, and I build my own ideas with Claude Code.</p>
+<p style="margin: 0; max-width: 1040px; font-weight: 300; font-size: clamp(26px, 2.9cqw, 42px); line-height: 1.25; letter-spacing: -0.01em">Fifteen years across four companies: a software house, the product company I founded, an e-wallet used by 70M+ people and a regulated fintech. I sit on the board of the company I founded, and since 2025 I consult on product and AI design, and I build my own ideas too.</p>
 </div>
 <div id="work" class="c0 cascade">
 {rooms}

@@ -2528,6 +2528,7 @@ Each page was read by a fresh reader with the `first-read-audit` skill, then rew
 
 The owner asked to bring "a designer and builder at heart" into the About page, because AI took them from Figma to a GitHub repo.
 
-- **Landing headline kept:** "I lead design that moves the numbers." The roles they want are about leading people and results, so that comes first. "Builder" is in the line under it, and the About section ends with building with Claude Code.
+- **Landing headline kept:** "I lead design that moves the numbers." The roles they want are about leading people and results, so that comes first. "Builder" is in the line under it, and the About section ends with building their own ideas.
 - **About headline:** "A designer and builder at heart." The old one repeated the timeline; the years and companies are still in "In short".
-- **Facts from the owner:** for most of those years others built the work, Claude Code started in 2026, and ideas are tested before a team is asked to build. The page says "In 2026", never "this year".
+- **Not a Claude Code story (same day):** the owner: "don't lean too much into Claude Code narrative". The introduction leads with leadership and outcomes, then two sentences on building, and names AI but no tool. The tool stays where it is a plain fact: the Lab, the certificates and the list of tools.
+- **Facts from the owner:** for most of those years others built the work, and ideas are tested before a team is asked to build.

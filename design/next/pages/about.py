@@ -64,9 +64,8 @@ SPEC = {
     "facts": [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"), ("Board", "Commissioner, Dash and Lumio"),
               ("Education", "B.A. Graphic Design, Pelita Harapan University"), ("Open to", "Head or AVP roles in Jakarta")],
     "intro": f'<img class="me" src="{K.PICS["me"]}" alt="Denny Ryanto" width="96" height="96">I have led product design for fifteen years, and founded a product company along the way. '
-             "For most of that time my work ended in a Figma file, and someone else built it. In 2026 I started using Claude Code. Now my ideas end up in a GitHub repo, "
-             "as things that run, and I can test one before I ask a team to build it. "
-             "I still lead with outcomes: lower cost to serve, higher conversion, and products used by tens of millions.",
+             "I lead with outcomes: lower cost to serve, higher conversion, and products used by tens of millions. "
+             "I also like to build. With AI I now take my own ideas from Figma to a working GitHub repo, so I can test one before I ask a team to build it.",
     "changed_h": "In short",
     "changed": [("15+ years", "In digital product and transformation, across fintech, enterprise and consumer products."),
                 ("Four companies", "Appsindo, Dash and Lumio, LinkAja and Komunal. Independent since 2025."),
