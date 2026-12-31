@@ -145,6 +145,8 @@ a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{transform:translat
 .rest-row > .ic{position:absolute;right:4px;top:26px;color:#A69E93}
 .rest-row:active,.rest-row:focus-visible{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}
 .rest-row{--row:rgba(255,255,255,.07);-webkit-tap-highlight-color:transparent}
+/* the tint of a touch, in place of the blue of Android. Large picture links show none, their arrow or picture answers */
+html{-webkit-tap-highlight-color:rgba(255,255,255,.09)}.next-grid,.lab-card{-webkit-tap-highlight-color:transparent}.lab-card:active .lab-pic img{scale:1.03}
 @media (hover: hover){.rest-row:hover{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}
 .bar-do:hover{color:var(--solidInk)}.bar-quiet:hover{color:var(--on)}
 .c0{view-timeline-name:--c0}.c1{view-timeline-name:--c1}.c2{view-timeline-name:--c2}.c3{view-timeline-name:--c3}.c4{view-timeline-name:--c4}
@@ -212,10 +214,11 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 @keyframes focus{from{opacity:0;filter:blur(22px)}to{opacity:1;filter:blur(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .cascade{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}
-.band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
+.band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;-webkit-tap-highlight-color:transparent;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
 .band:hover{color:var(--on);text-decoration:none}
 .band:focus-visible{outline-offset:-4px}
 .band > .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.band > .band-soft{opacity:0;pointer-events:none}
 .band > .band-tall,.band-veil{display:none}
 .band.g-day .band-veil{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(238,234,228,var(--veil,0)) 0,rgba(238,234,228,var(--veil,0)) calc(var(--tw) + 6%),rgba(238,234,228,0) calc(var(--tw) + 26%))}
 .band-text{position:absolute;left:clamp(24px,6.7%,96px);top:0;width:var(--tw)}
@@ -257,6 +260,11 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 .band-who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:16px;white-space:normal}
 .band-what{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}
 .band > .rb{right:12px}
+/* on a phone a band is one drawing: picture, shade, words and arrow together, with nothing in it that fades. With a soft picture fading in
+   between them the words were a layer of their own, and a phone left them out for a few frames as the last band docked */
+.band{will-change:transform}
+/* no live glass behind the arrows of the stack on a phone: six at once, and what is behind them is soft already */
+.band > .rb{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @container (max-width: 600px){
 .stage.wide{height:80cqw !important}
@@ -264,11 +272,15 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 @supports (animation-timeline: view()){
 @media (prefers-reduced-motion: no-preference){
 .pic.arrive{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 78%;will-change:filter,transform}
-/* a band opens sharp; its picture goes out of focus as the next band slides over it, so the strip that is left reads as a label */
-.band > .pic{animation:fold linear both;animation-timeline:var(--ft);animation-range:entry 45% cover 52%}
+/* on a phone the next project's picture only settles into place: a live blur of 30px is too much to ask of it */
+@media (max-width: 720px){.pic.arrive{animation-name:settle;will-change:transform}}
+/* a band opens sharp; its picture goes out of focus as the next band slides over it, so the strip that is left reads as a label.
+   The soft picture is a small copy that is already blurred and only fades in (build.py): five live blurs at once made a phone stutter */
+.band > .band-soft{animation:fold cubic-bezier(.2,.6,.4,1) both;animation-timeline:var(--ft);animation-range:entry 45% cover 52%}
 }
 }
-@keyframes fold{from{filter:blur(0) brightness(1);transform:scale(1)}to{filter:blur(16px) brightness(.82);transform:scale(1.05)}}
+@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes fold{to{opacity:1}}
 @keyframes arrive{from{filter:blur(30px) brightness(.62) saturate(.8);transform:scale(1.09)}60%{filter:blur(7px) brightness(.9) saturate(.95);transform:scale(1.03)}to{filter:blur(0) brightness(1) saturate(1);transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 
@@ -537,6 +549,10 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic{display:block;aspect-ratio:4 / 3;border-radius:14px;overflow:clip;background:#1B1B1C;margin-bottom:16px}
 .lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}
 .lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}
+/* the same measures as the "New" badge on the tools (tools3d.py), so both have the same round ends; the one pixel of outline is taken off the room inside */
+.ai-tag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:3px 8px 3px 6px;border:1px solid rgba(255,255,255,.42);border-radius:99px;vertical-align:middle;position:relative;top:-1px;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:0;white-space:nowrap;color:#F1E9DD}
+.ai-tag .ic{width:14px;height:14px;flex:none;fill:currentColor}
+@container (max-width: 640px){.ai-tag{padding:2px 6px 2px 4px;font-size:11px}.ai-tag .ic{width:12px;height:12px}}
 .lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}
 .lab-cards.six{row-gap:clamp(36px,4cqw,56px)}
 .lab-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}.lab-cards.two .lab-pic{aspect-ratio:16 / 10}
@@ -754,7 +770,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div id="work" class="c0 cascade">
 <a class="band g-day" id="linkaja" href="linkaja.html" style="--i: 0; --n: 4; --tw: 42cqw; --veil: .2; view-timeline-name: --f0; --ft: --f1">
 <img class="pic band-wide" src="img/band-linkaja.jpg" alt="The LinkAja home screen on a phone, leaning on a concrete wall above a ledge, in daylight">
-<img class="pic band-tall" src="img/linkaja.jpg" alt="" loading="lazy" style="--px: 68%">
+<img class="pic band-tall" src="img/tall-linkaja.jpg" alt="" loading="lazy" style="--px: 68%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRoACAABXRUJQVlA4IHQCAAAwGACdASrwAFAAPj0ejUSiIaGSy7QQIAPEtKIljArQXAR3/7pcwOX20kSZslcm2d/NLdMvSSPWzMuILgS/gPxc0dZ7WZw8H0FEl5owdWThbTYaWoMbnhe897o/+BEL3PCS3EUV4sqJokqhhN3zszEF8pZVmTt6dZY4YYwM6OUaKi8CKNuFYotwfBaNEp+Sw//OTH7rkmy2w8AxusnB+YeU6nMva2XjwEu3Vv2//lCd8goOzWDsp1FV/U2N7ZyQX0mCVsJnVnvQ/owAAP7fJRU/e5aKv/tAQehvJG6B0/z9+VoCCCAKXoMFwODlyiq/kZ6/XqwOZoQO/exmj4DqC4eGRD9dmyurE5eolE2SPeT3PNcl1bGrc44lo24UqPMsrbRvMdxmBZBDBgzHEFlQL4y+kn9+fkTfjGt214VCA+8QiFVJbXZpRPpi6JkVD3GLG/gKyo58lkbZq0n63DiGTabu/Er7g/d2ojrzgpeBpiwanITPcmtKp2BJzyl/vml/6pFv3MY2FPK895NOyRFMP2AZoPHFr7Idu/5zDDx7riwD75bdLyG9u6+vmdTqL+sN7U52jaDoCo/4cbq3SlvcwamdshT91Tj915q5AT8IwEZc1vSZWCyWdxskCoASipO2xAYUnap9hUo6/SAkArTvFDrn3h7CC84/lRzVQpiTrd+7Fqw2eTvbsi5TjenMKn2/dLhprnRwPAARljEgFI0f2h08yL5KbS9WUzcAs6zxknkq2uRaG9hIp2D6Harc5b5RnTp7uAzPQeTBRBveaHe/ruWcB7ybYl6VS53H7uABnQySGgxDh7psSfPITXhhZigULMRnQAAA" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">LinkAja</span> <span class="band-who">Product Design Lead, 2021 to 2023</span></h2>
@@ -765,7 +782,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-day" id="komunal" href="komunal.html" style="--i: 1; --n: 4; --tw: 42cqw; --veil: .52; view-timeline-name: --f1; --ft: --f2">
 <img class="pic band-wide" src="img/band-komunal.jpg" alt="The Komunal deposit screen on a phone, standing in the corner of two concrete walls, in daylight">
-<img class="pic band-tall" src="img/komunal.jpg" alt="" loading="lazy" style="--px: 64%">
+<img class="pic band-tall" src="img/tall-komunal.jpg" alt="" loading="lazy" style="--px: 64%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRvoCAABXRUJQVlA4IO4CAAAQHQCdASrwAFAAPj0ei0SiIYllOnQQAeJZwb4hQQtSrNU2iaS/7GY+oFlwgiikYOW0NNUAj7objhDSD5bqpjOQNuYvQJA+R49D6yLxLuXZFBgmo2pNe8vvXuya1sNL8QUTASIHG8wwmvipJmOdlSEh3VF4rVrfWDqwkDEUkRQOxNsXHogghvnKkGVwEpH1PRR0G8vZYeg3cxTd2Fy7XjEAAe/qmBfM0xykta16KUoGgXNo2dOY1huMfkrZXWr93qf20nuuxrjD/LxWszIgCAix3QzcogrcUNMTJZoUG7PLgX4SKPdPZ78MdDFJipGxDTwAAP7ue4/zc7Tyf8VISALx19rn6uCRbtEqBQ6Hh8KnQzlffc9pvSo2xHFxbUkn+4TW51UUpqaTtH4h2Y/uvncjQwxHMcnv36DhrAhlo4LkuqNAVSijnB9h3JqwmpdKF5fJY7FZJqRmBRu34wIwbmLSXN3bg6rUHT4w8dkL1zIt4gw8NfVAgXuZHagfw0oO+grEJ86RWVmay2Aq/uz0DlMpYmXGUaAT7mYNP7KdItq9JKDKQtiwyaUs4mYGKWlKAxzGGiH0Og0Pk5q0nX+TrNNZ+cT8plw60xlM9PHEPk78WarRB/Ij61UI65cqlcDQ442rwcnEQPcXJWLhlpBliGc2UneGonAuW90ruYwMfJvxlc5FfMqtKe4LW0SSuFxtC9n9eOrh0lYME4ACCNUFlK9F4ZZmkgr7zBIRJWH7ZjrDe+H3osmuR+CBd3yfexf1xxr+cwkT0NuYNUaSFYKxygsR7km38/978MJCKYkeDJSZWLW+CDanx30iYVHhgAfWLjSzdx7kIQfO6gByMgiz20CO/mA94rDnY9nT3h1/EkKCuWMLOud0HuYE5WcOGfM+H9HFzPj9/DHypLyANI2CohId/gJ1oQ/Ha8ibpHp1qJhmPhiqNBujZKZ4gTuXx59azTFvL1rT8yPQmRee77HfBBjXbIdgju16g2iAHjbYAAA=" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Komunal</span> <span class="band-who">Senior Manager, Product Design and PM oversight, 2024 to 2025</span></h2>
@@ -776,7 +794,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-night" id="dash-and-lumio" href="dash-lumio.html" style="--i: 2; --n: 4; --tw: 34cqw; --veil: 0; view-timeline-name: --f2; --ft: --f3">
 <img class="pic band-wide" src="img/band-dash.jpg" alt="The Dash table menu on a tablet, leaning on a concrete wall above a bench, in warm evening light">
-<img class="pic band-tall" src="img/dash.jpg" alt="" loading="lazy" style="--px: 58%">
+<img class="pic band-tall" src="img/tall-dash.jpg" alt="" loading="lazy" style="--px: 58%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRo4DAABXRUJQVlA4IIIDAADQJACdASrwAFAAPj0aikOiIaEWPlTcIAPEtIBrFGEDnP3SV0jS4Ev51SNLrIgyfF9YyilJhaESCEBNMFTaF9QZxlNV/5kZ+G6gHrlNd9vXq2spQRwSkbnteW67ZLcH6xz/zRm9HakNOI+XKvvbOpSoYgchOzAGYMXOTMaBjFd0MSSJNWIGQwPxLEix+Of0QmToJtxII2EiNekEvEisImjrJGdZtLPis26WH+FErH3/c12937UxFyXaMhWmoPyj7rBko918MSJuGtyhdpnWTP+kG4oEtnvAODErf/pjy+gkUGsCAhVZV2O+w6QsyZQyJrnXuNu2GhN9wm5NkfINYzcObSzsz1GjBAV7btQc9fQ8nkhEM5gpto0OYqkk0veomvODB0ekHslgxYxExdeaN6AA/v0yhYNnYHS8n2ava2D/0V/M1YSc4RSZ1msmZNH4oweHidBBSlIlLQ5F7ybV1EiYbfO8LghBeSOOgVqk8yhqeCEL95kVUXPiUzYByRTqozZqZwjTlenm6hs3No5yWLxisgtRSxSD7L7X7lXoT4wuexoKUuGaiv0/eX7Ijh7diTWFq4gyruhp73GaiqqtJXEd3Y8zdZVaWt5bAsxmpjwT8U/B/lHlPGdI1wYjeHqModAN6xYFM91oSAjR7/Eul1TS0MeV1o16FZGQW1iy/hCKhE70PzlJOvtVVvOpjOK8xBB1EGEgm2E7QCc4WSOMpwB4/SMzvKIa/CgtwywDqVgqNYXUV9oFE2ucA9hwAkaRHzpcP9mY2ll2CVejbSTBVmjQ6zvtH/hDalYcEL/PQKVDskbJYZjKeLO+/LLeW4yPUKBV+pS2c4Oa0WxX1Vw16Zo1wdC8Lx7SOZpEY0shj8n1pHae0PPrcqZ2pn0wzgfRzDYXELcL6fz8izvoLA6hJFoRLh3uFdd7Eq96jdfQ93/4W55kVvvr4gRwillhqDgdJcOMq5KEyijbMkmDrRJ8IqUjxjtdGjpxKdK2E2kWhjao79DkxpuuGXhzFT8vd8QgU2wqooOXAsOiKquOl3JtUNF+dmwNrgeKGieMI4y7Lbxd5ST4XlOBcrsULOejlAIwG+5UJn26FzGGoC+1QMQuXSKt3d0KPu6rK+5teaCM3wy1Re3LIpaQK/40JX5q3hKhPWmhnibmopvyGHTPgmwMP0MqMy8utyYSpjZ8PAMJZjXdywAA" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Dash and Lumio</span> <span class="band-who">Founder and director, VP of Design, 2016 to 2024</span></h2>
@@ -787,7 +806,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-day" id="chrona" href="chrona.html" style="--i: 3; --n: 4; --tw: 40cqw; --veil: .4; view-timeline-name: --f3; --ft: --none">
 <img class="pic band-wide" src="img/band-chrona-hero.jpg" alt="The Chrona day view on a phone, with a suggested birthday brunch at the top, leaning on a concrete wall above a block, in late sun">
-<img class="pic band-tall" src="img/chrona-hero.jpg" alt="" loading="lazy" style="--px: 62%">
+<img class="pic band-tall" src="img/tall-chrona-hero.jpg" alt="" loading="lazy" style="--px: 62%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRqwCAABXRUJQVlA4IKACAAAQHACdASrwAFAAPj0ci0QiIaEVLfxkIAPEtIN8c1ptfZG/+HXll/NOhl8zvx2Ht03T/m1Yqx5D1oCzJRyDne14ripB9O0sqhmF44C1jh5P7JDjODZhlP+eNsA1ibfJTRPLS8OI7m6HUbvnB55M72g7ep0UuiRjpZOOjD5hZ2gKMzN49sZtbii8J4sm+LjcR/6eIdPyGKuYVeOwQK/SGuqRDgxDsZ7Fj0tr7x8d/TkwEYgHBJfc3XAp17+SeTNgiWq9dxLc8g6yQADLD6B1Y33m2kPQtPiRYsUDt+4S4NaCy+H1mXUysYnRMAD+8ztSTTduvJfo1MOIMOEqFGH4LSZwxBWaZJivCr3vR0e/1dRvHkQLJ+P/cKB+//MtyhhBUkcf+COsJKsdiR2R8ogONCGC+f5QTzB9lN1JkVMvvE6v93TKqebA2gH+3jzdVCJemsaDesI1Xo4QCbQK2tMmzzykPPEPpS40fqGS23Ram46yckzY4K2wCuPZi0Hi2IySc1aExRggdtoEA2cSQqyMQqqA7Goz+MJZLXkUk6XCrxAPM6IVIwL7loSgPL0Z+z9se7j2mH9uy9bEuwFOat+sfNi52sc3SJK3Dh+uRKH9dmipN536Iz3Z2QKZgzUCF7PrpSbmUfIgozuNpaT9CXE9+reNNNt65MSPyPcL9ARMhThRl9dBSV2rP7F2RMlZLstoKaO/HDFbbXsQdjuVMSqHjjOxZJs4oJnZG5uTINwX07NcDMS+9Wj9kAWBLsPZY5RC7egBdMCU6K6PKrBu5vcKuALS14t83PPur2UPsvxRb1epoPRYIByYEdD4En0HdQ5S8bYpzU0AVmTNIXXPS8O4LYAILk5MaXDvhinFh++Tg0swn1/k4Mw2xOJOx0ncvvJAAAA=" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Chrona</span> <span class="band-who">Co-founder, 2025 to now</span></h2>
@@ -805,10 +825,11 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="cascade">
 <a class="band g-night" id="restaurant-os" href="restaurant-os.html" style="--i: 0; --n: 6; --tw: 32cqw; --veil: 0; view-timeline-name: --f4; --ft: --f5">
 <img class="pic band-wide" src="img/band-kitchen.jpg" alt="A kitchen order screen standing in a lit niche in a dark concrete wall">
-<img class="pic band-tall" src="img/kitchen.jpg" alt="" loading="lazy" style="--px: 47%">
+<img class="pic band-tall" src="img/tall-kitchen.jpg" alt="" loading="lazy" style="--px: 47%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRiYDAABXRUJQVlA4IBoDAACQHwCdASrwAFAAPj0YikMpIyEXTeSUkAPEtIM4BrNEuj59KtfsGAFK+QCI2yHwo5hPvRCxldUQ5u48ypbmRhnVkncSwZuUsLK4H4J3k/OMo+cB+PDtgYy4X1L8OD4c7E9Z4bwSbECbLJS6yXzYjxeFoBzYhuedkDZbJCY74AAfrJTBZmRUnzKRxrBjSOfAQplR5gHthvVL9zb7R3Ew/znEj3IR7okBTvIWPde3MuefiKJhjpfjf2TqhuG+JzCtwzr/MmVmfRUnvlVDdp8inSPDhK+PlGD6yFeUAL+XeFUua3OY5VFlEYt+FVwtVUHD6p0E8JsuUAclyl0lWA2Q50jd/48pHZAA/vtbwwKVB+NRk8rYgLUri/PFZmcUXWq03h4X+qMgZ1c1GPNoGwO2N72LmLEdWYD7w9VqnaVN6x0+uy3hwgZiQTCsOMv4ficDMklJoQfo6bUzZ+xiKI2AtRLGnnXpdKg98mWiafKKmhFl768oTyOz6wA2aWkrjuitSSXmF3pKh92Pz+M1xieLCmyHX13lRrGztaFNpyeJfEfCNV0hyp+1nIk58Hl17lkLL1ftikM2SgzI6P8Nq5GIKr0ACiJ2o6eKv1mXB5YZhf1W1VrGwoIWO/wmFQ8NQVMaEOsVWYa6x+CgrpvIBjiBacZt7lT3csMxRh1cz3a8eSQAaWm9FCn7felk2pG4Z71mxFrFXEXeoTH5Dxc5zmqT0IfgIf4/kYrlwtY8e0N7KaErj5DX5Zin/fUbLVjMCcd2vRKqeBye41oPjpVN3RT6P2WBAAdZKpZUGZLInQG/U7ATSpzUODPKIIRFLOx1aBXZw42Y1KefCN6cFPIlbE0LoJiqSUXjUItX2s5C1v360V/GrWE00wjGYZ08zbTbhSIdKeaJlHpF4579USOr9osX23Yz5wXppss2bIzfcIuaJjrH9ArUz+XxHyHBKeHw/NjNnnkWATqg/cKehK5HhHDOsHlfzzLK2DH3BCYjVwoyaWV1gtvmvQuB4SRpNszlL0lEYAcHUOhy9IscQil4sZpUjstPV3tYi9uXj+AAAA==" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
-<h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Restaurant OS</span> <span class="band-who">AI that helps run a restaurant, 2026</span></h2>
+<h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Restaurant OS <span class="ai-tag"><svg class="ic ic-spark" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.6 8.4 16.5 10l-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6Z"/></svg>AI<span class="vh"> in the product</span></span></span> <span class="band-who">AI that helps run a restaurant, 2026</span></h2>
 <p class="band-what">One restaurant on three screens. The AI proposes, and a person decides.</p>
 <span class="vh">Read the case study</span>
 </div>
@@ -816,10 +837,11 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-night" id="space-station" href="space-station.html" style="--i: 1; --n: 6; --tw: 34cqw; --veil: 0; view-timeline-name: --f5; --ft: --f6">
 <img class="pic band-wide" src="img/band-crew.jpg" alt="A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall">
-<img class="pic band-tall" src="img/crew.jpg" alt="" loading="lazy" style="--px: 29%">
+<img class="pic band-tall" src="img/tall-crew.jpg" alt="" loading="lazy" style="--px: 29%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRmgDAABXRUJQVlA4IFwDAAAQJACdASrwAFAAPj0aikOiIaEUTmVgIAPEtLaqL9YGJ5Muq1Xlp9gPJmnYHvwjKZqoooHpAGe4uUvlSE0tc4oqGdexTuXAYIIr+f26YmIJ8oyCDS23f/H/g8XdNY5tt7B8lo7LK1bKQZMBPpe1RF6EvaUCQXNyOjbVjzGwcYmyE0X0hLaV8IKD/cOEsQiObzlopixh02z3lq37p0g9+0BvS0HoJCnxAFzx3TUoMbnn9ivR1hNx7XPii3+XsA2zVeZfi4xoKUyntrTsrvO/8AcR86xw8PuDG2MiUzyTG4TabnVS7p7zd6LJhOgwqKbr8V7SM9tCxq6SiqQ3qDVlQN//X/KYSFCfzXcg1z7aBM6ioxgvYU24EO7qtXiQPQ5xzcO6u0SeNczX1mAA/vqfj8B+9bciSodpWlbZ955dirGDc6ezUsxLxwRMHm6oxo3BGandZWiA11+HWShjU/ny04OznnEgtCNiCv7RgMUdsIA7WmNR0Yp0PkJl1W0XIAXGdwMAuliYf1LGW9o3R/txW8fRv9GD3/wIhyMs/FFLqieymuRVr4i9TyDCMIgIY77JaUv5pcwtsfqnrxMf1Sryji0oj52PI/LkDdEF8w7lM8XMfHNogcrYC0t5yhvG8xWYn11cf4uGf5KJMYesrtO3qV4XRrJFZD2o5gPgA+0c0gJBy7Z2t0XVHctykzh9Z6l/FV2OTEh43ysd7cX44rX7Bn2FolTOSoRUC1vPaNUSh1jQ9p/vsY6NvuCwS6UNUNhyt/o+ZOVWd18l7fLc7PuzSFt4x4+yhwRiVCuWGcfFKooLubAINU9zHulwYxHLDiz36T60+W4TtHez+yNN/bVl3c3OMCHSb1N5hC4AHGx4D4GUR8cnH4FiX7N7J8GWwbYvpzvhnHHMC0TgKOOF0hWXY+DZBVMEonQRjWxo7TQhoYu/5J2hWFIUQgnysvln9QaAwT9qGijQ+BqaSVWrToJ5mPVs9ocpb/5DnV8Ju1GUfV12Ws0S10+//74S0IlfoiD/fU4brtugWyp8R/ihjB4ku+4ryUTz/MCNo7sYZnnWyQlUhTY4SZ8b5epXqftlL7qAUr0aMBeuA2KDjhF5McePjgrHVugriJTG7+8l4izlHF7I5ObsjJGPyFpieKAAAA==" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
-<h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Space station</span> <span class="band-who">Crew status and health screens, 2026</span></h2>
+<h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Space station <span class="ai-tag"><svg class="ic ic-spark" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.6 8.4 16.5 10l-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6Z"/></svg>AI<span class="vh"> in the product</span></span></span> <span class="band-who">Crew status and health screens, 2026</span></h2>
 <p class="band-what">Screens for a crew of seven. Each person chooses what the others see.</p>
 <span class="vh">Read the case study</span>
 </div>
@@ -827,7 +849,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-night" id="acme-deposit" href="acme-deposit.html" style="--i: 2; --n: 6; --tw: 38cqw; --veil: .3; view-timeline-name: --f6; --ft: --f7">
 <img class="pic band-wide" src="img/band-acme-hero.jpg" alt="The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light">
-<img class="pic band-tall" src="img/acme-hero.jpg" alt="" loading="lazy" style="--px: 74%">
+<img class="pic band-tall" src="img/tall-acme-hero.jpg" alt="" loading="lazy" style="--px: 74%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRk4DAABXRUJQVlA4IEIDAAAwJQCdASrwAFAAPj0aikMjoaUVjiYcUAPEtIBjdpizJaQ5/Dtkqksoc1BGyxjYPr8Xo/8RX97xf0oZIPiho7zpv6kiTtiGq0I82wjbr9zkQd8n7ODxofj9hotQJpEloAaEIqIMrtuWUTeBdEw0IqoHUxIev9Bpbu4/LNxCh7oFn5om6DSwS5j3G3WaVBFX7AsDFNj3jLgiEkYEiagV8x4D6dApB1Nx3XV2fQI82chPZYooYLo4n/IoVs6pivD88RcJPssVYZ4+UB1FU3TxKRaanlK53Sd5uHx9TytTL9yaTQ+mCAv3IgePldLUSVz6+Xj8eHKdjH6SWk3+8tJ1QFVyHb2onpMTmIcohgalh3DU+rbQaQPjpOsdCmIYe0bwx5uCXEcj2a224xnoL8xKw4FS3QAA/vvGGxi61IR6eJNBIIZtQaHOtpFRxVfbVQqW8yVIs8PUABo7Gu6g7KpHdlmKtWuYpcyuF3iVotJytnBrB8zn3PrBTn6ORUukRIxWVB2AaHxpmtCS16XUQ7ejD1xZkHf4X7+rxOWjuCnk8oriElTg0DNM2mHfLAVY7RrtWPcTaowMMTCh0tmXBi1ps9A3Je1vy4WEMnSXTIR5A37XlF47mLBOcnjESvt1yzXxp5cBpTrq/WBHV7KK1W9IeuA0djq8GmdYcstNRBBQX/qcxEKyXpJC76jZq5JbFU1DmkO0dSiKyZoxZj/u/IBoBwd5B1hHVrg54+rAe0L782zCAr8vodbzcglOwENg69+iFYIS72iL3rAZ6oUdAdNU1Vt5dt8BIWBlP+OR1U/NB9bvJ1a2IoJ3jNrEEP14l9c5qT/vnAOg0AyDZCOBY1pylUysCtXhjPOzP9I5g6BlPAWgUUK8yAezK2Ygzg1pbGBOupPzJmWhppVGCy/qaAhfSBYpHEwwfszLBTxL6gqKL8yxD49iQnw51gZwC3UnMzP+5EEanNZ4SbFIT1DTOWC4DaCcIFMOVzN579IAHYMYQabT4kS07hkNZLOUfqcXOMgfP2siSLnm+l8qm7/4LTOkg6AGK2c22BI/0j5jEao64IRrGkXd9C8TZwj6SOukmOhjP5sqISsK9u1tTleW7o7TYB+QAAA=" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Acme Deposit</span> <span class="band-who">Mobile banking concept, 2026</span></h2>
@@ -838,7 +861,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-night" id="garmin-daily-brief" href="lab.html#daily-brief" style="--i: 3; --n: 6; --tw: 40cqw; --veil: .5; view-timeline-name: --f7; --ft: --f8">
 <img class="pic band-wide" src="img/band-lab-brief.jpg" alt="The daily brief on a white e-ink panel, standing on a concrete block in morning sun">
-<img class="pic band-tall" src="img/lab-brief.jpg" alt="" loading="lazy" style="--px: 46%">
+<img class="pic band-tall" src="img/tall-lab-brief.jpg" alt="" loading="lazy" style="--px: 46%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRqoCAABXRUJQVlA4IJ4CAAAwHACdASrwAFAAPj0ci0QiIaEUHDUAIAPEtIN8DlLTrktd+IJrtFvXJb/9/LndVd1N+McuE3WykYCffG1zi+ESCRd85FWbLG39aLl/d4GU+1UiWXgatB9cRev4HhimXfuPnb/0WImbGSomEoftyaqUGMg12ZrNkXES5MJ819tq+B48YG4kzx31FSC7w7f1cdMaJAsI+xZnmEEbcL2+EBu55py9IKqPvuW3YpExCkxznv9BObC8AHZpgIQ0snKx65TyQjXzqYTj9/nWq/HttwVDqKI+FMVoU6yadYT2YGjWCBf9MNdC0z/+6gAA/vDvQRi6muuSuhpmybzo2jT1lF3IUx6DD2QkkAn9JnySBBOxVn0tS12thqbpymubs4rLmqDts+qEZL6a283JrKHv1fu0K/d98ufi7PLS809dhKpJR/eNy66LbqzJoYcVZv59Pq4X774rjfO1dv+wEdvHjpHvrsnQqqH4vBl6HVX89vyFkneUiHLT5f1SofRD/uS/Yio1XUjt7o/LMU+xuEvjqNO9pHtZBpWDj/c8k532D5zbOvE4Z9EDuGS717tFO0JmC7RB4gAM8bEch4FZ+QNryhOzmH/oNEtPASub8vMCZFfAu8XuO39/ppEt/2hCPxGFmr+FOpLJaSfm6qxCghbPUDewh3XjL5mE/QoHbeQGpeylh6qtaMpyjL5VJDyH5Ea3zsbfHClgi7yhL6/joAG8qp2B4RQDaacWtYOLcDp06oKvK+6cKAEkmadgI51j5tOxqKvFPBg5uFWVbmmGWaZ0PdofdmMLT8WzRD6mNo7HA0tM/9YuB1elkAsJNWIhRQEVX5t9PEtzlIso5tjUZk0B3OyK2eBdoudIFyLCp4Lzcpg87nkTXCdJ8xb9cBj6CAAA" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Garmin daily brief</span> <span class="band-who">Training and recovery at a glance, 2026</span></h2>
@@ -849,7 +873,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-night" id="shoe-tracker" href="lab.html#shoe-tracker" style="--i: 4; --n: 6; --tw: 38cqw; --veil: .2; view-timeline-name: --f8; --ft: --f9">
 <img class="pic band-wide" src="img/band-lab-shoe.jpg" alt="A small white e-ink label standing on a concrete ledge, showing 342 km for one pair of shoes">
-<img class="pic band-tall" src="img/lab-shoe.jpg" alt="" loading="lazy" style="--px: 56%">
+<img class="pic band-tall" src="img/tall-lab-shoe.jpg" alt="" loading="lazy" style="--px: 56%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRpQCAABXRUJQVlA4IIgCAAAwHgCdASrwAFAAPj0ai0QiIaQUvAU0QAPEtIN8OEAhELT/7R2OZazWsPc9h1L/JfpZldvbA7c/+oJaSBZ+Bdq0XKvEUZc/181CTI3WupM3tkRWx90Gz4RkcNEAgORk+bDYgdeDE/BHTDWaUEnXimhpm/gbMX5C7Bxk94NDWtkowjyxh6kDB6imjlvojr28fMQ9LQDS1F/nx9cMR8b/etfrINCLtpMmKbkdZWa2z/gBIz4ZR5r1xO8zypSgqwW9a7uG/zPWH0MQncYepX1TlH8T3CNuG9nnx3HYve7aDQok8bDF34ijUL9kvWiPxHXQilfjfMm9Tuc3E2VqAP76ax6kDYIYbimAmAusUS2IrYFZYLFwrxca3+Nhpyi7GoBtTtFsBJ2mmtPa9sBRBMMbm2B8c1XE6n7iyqq+2J1D1qWKMqwUb7Pwi84BL6lbBBSncBfG51QY9nEpFtWblhlbWx7wMNlClC/r3zd7ImD73gbuw57B8NYaFWxnsXrjzQlqN6v3/mLT+7I1jajSBNPIgHO/V2kqYaEyQTrZMD6ZoAI8o2VhMfbNcl00WaVTYG7FaVxQiwWSNCDRYKus3wbPz3mudQ4kEnk0r3f/j9hf80TAPIBYuftDQdgJXJczh/GG4ZIbFnOO42JKcYpQmou+tllqqJGZWM+g0exgIFp8PUwOit6cqynxOpstqMMERfqZdtRm5X/haijsoeFfQbRgcKJVSol70ymuC34woL3M7JiCa5ZIcCERUIxue62YMpUSBlNG6zVr9hgsvVBL0Z162ZcPf1LTeDutnuI2PE5kqHc0niAhypMBMPeal+O4txEtaI3fivm3YhLXGVQyNl2IvmkGE6v4vLsAAAA=" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Shoe tracker</span> <span class="band-who">Running shoe mileage and wear, 2026</span></h2>
@@ -860,7 +885,8 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 </a>
 <a class="band g-night" id="cockpit" href="lab.html#cockpit" style="--i: 5; --n: 6; --tw: 38cqw; --veil: 0; view-timeline-name: --f9; --ft: --f10">
 <img class="pic band-wide" src="img/band-cockpit.jpg" alt="The cockpit concept&#x27;s home screen on a phone, leaning on a concrete pier">
-<img class="pic band-tall" src="img/cockpit.jpg" alt="" loading="lazy" style="--px: 50%">
+<img class="pic band-tall" src="img/tall-cockpit.jpg" alt="" loading="lazy" style="--px: 50%">
+<img class="pic band-wide band-soft" src="data:image/webp;base64,UklGRnYCAABXRUJQVlA4IGoCAACwGwCdASrwAFAAPj0ei0SiIaESnKy0IAPEtIN8coDrqNqxX5f3T4FsGwXvx7Nqa2vRvyg+pJMstICDmIpWY5x3ZsNjsTvEBqZg2fgMYA20KbbzkrTriZWKgfUNIydc6+dnzTl8TlY4XHX58hTAmY6rLvrBC1vFQMHKSgvbTNiZKm8kn1VilpKHFPOz67W5wNJgNNwFi9UvlGqVejl56dYXfmPbUUUCeBF1buol+EYZ7cpMfBU7TWAhbgqtYYi2VjS281PC5nLMU05t6J7TprOPDJDtVmQ6hC1skgI2PV3AwlhFN1cfAAD+/OkfC+PbvgZwAJe+N6d0B+QvqUU8YbBXm2qX9eD9o2YFyxiDUDgU5c1l0CWgVb7AXtArtQ0D6EnEi7oN/5oqlieYMAHh8lyvO0WHi39E9RcqjHN3xNlCcM3Nyh4duYoFE5U9sApYtlSGFB1rwMWZmGm+s6wABBh49Ad+Z+YFM2zgkABLJ9h8y7A1wqfqUS1J+mdJwoyd+kTtGnhQDpEPVz8q9kUCc3Q7YivI0bczvlPfMAJ2fzmJYeT653e+3wNGYs/uGGUssJ0uikJ4i7DRiKh74XR00Lf4Hv/GGdrUJdfdQrq35x/NOZsO3V8B+s7PdeXvwtbySAn7b8O94T3f+1sS9zDaObFqrIARb+LOCvCKh4jJ3/DDHxUlOsFf8xCS8ZIJTeqck+fXK4akVcKbEjMyEJFLbPqu4SwB6IP3iby5P09XlTSmAfc7tjYg68rNuYJwh+VmQM1yn5F7y8uqjLtY1fPnc21OJm692oDDC5wwKxxTJz2Iy0BUOPXtfy4eOAA=" alt="">
 <span class="band-veil"></span>
 <div class="band-text">
 <h2 class="band-name"><span style="font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600">Cockpit</span> <span class="band-who">Garmin Connect redesign concept, 2026</span></h2>

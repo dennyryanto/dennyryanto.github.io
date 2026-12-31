@@ -145,6 +145,8 @@ a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{transform:translat
 .rest-row > .ic{position:absolute;right:4px;top:26px;color:#A69E93}
 .rest-row:active,.rest-row:focus-visible{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}
 .rest-row{--row:rgba(255,255,255,.07);-webkit-tap-highlight-color:transparent}
+/* the tint of a touch, in place of the blue of Android. Large picture links show none, their arrow or picture answers */
+html{-webkit-tap-highlight-color:rgba(255,255,255,.09)}.next-grid,.lab-card{-webkit-tap-highlight-color:transparent}.lab-card:active .lab-pic img{scale:1.03}
 @media (hover: hover){.rest-row:hover{background:var(--row);box-shadow:0 0 0 100vmax var(--row);clip-path:inset(0 -100vmax)}}
 .bar-do:hover{color:var(--solidInk)}.bar-quiet:hover{color:var(--on)}
 .c0{view-timeline-name:--c0}.c1{view-timeline-name:--c1}.c2{view-timeline-name:--c2}.c3{view-timeline-name:--c3}.c4{view-timeline-name:--c4}
@@ -212,10 +214,11 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 @keyframes focus{from{opacity:0;filter:blur(22px)}to{opacity:1;filter:blur(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .cascade{--S:72px;--T:76px;--B:33.3333cqw;margin-top:clamp(48px,8cqw,120px)}
-.band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
+.band{position:relative;display:block;height:var(--B);overflow:clip;background:#1A1918;color:var(--on);text-decoration:none;-webkit-tap-highlight-color:transparent;box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -14px 36px rgba(0,0,0,.3)}
 .band:hover{color:var(--on);text-decoration:none}
 .band:focus-visible{outline-offset:-4px}
 .band > .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.band > .band-soft{opacity:0;pointer-events:none}
 .band > .band-tall,.band-veil{display:none}
 .band.g-day .band-veil{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(238,234,228,var(--veil,0)) 0,rgba(238,234,228,var(--veil,0)) calc(var(--tw) + 6%),rgba(238,234,228,0) calc(var(--tw) + 26%))}
 .band-text{position:absolute;left:clamp(24px,6.7%,96px);top:0;width:var(--tw)}
@@ -257,6 +260,11 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 .band-who{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:16px;white-space:normal}
 .band-what{margin:4px -40px 0 0;font-size:19px;line-height:1.22;text-wrap:wrap}
 .band > .rb{right:12px}
+/* on a phone a band is one drawing: picture, shade, words and arrow together, with nothing in it that fades. With a soft picture fading in
+   between them the words were a layer of their own, and a phone left them out for a few frames as the last band docked */
+.band{will-change:transform}
+/* no live glass behind the arrows of the stack on a phone: six at once, and what is behind them is soft already */
+.band > .rb{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @container (max-width: 600px){
 .stage.wide{height:80cqw !important}
@@ -264,11 +272,15 @@ background-position:calc(var(--sx) - 95cqw*var(--sc,0)) 0,0 0,calc(var(--bx) - 3
 @supports (animation-timeline: view()){
 @media (prefers-reduced-motion: no-preference){
 .pic.arrive{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 78%;will-change:filter,transform}
-/* a band opens sharp; its picture goes out of focus as the next band slides over it, so the strip that is left reads as a label */
-.band > .pic{animation:fold linear both;animation-timeline:var(--ft);animation-range:entry 45% cover 52%}
+/* on a phone the next project's picture only settles into place: a live blur of 30px is too much to ask of it */
+@media (max-width: 720px){.pic.arrive{animation-name:settle;will-change:transform}}
+/* a band opens sharp; its picture goes out of focus as the next band slides over it, so the strip that is left reads as a label.
+   The soft picture is a small copy that is already blurred and only fades in (build.py): five live blurs at once made a phone stutter */
+.band > .band-soft{animation:fold cubic-bezier(.2,.6,.4,1) both;animation-timeline:var(--ft);animation-range:entry 45% cover 52%}
 }
 }
-@keyframes fold{from{filter:blur(0) brightness(1);transform:scale(1)}to{filter:blur(16px) brightness(.82);transform:scale(1.05)}}
+@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes fold{to{opacity:1}}
 @keyframes arrive{from{filter:blur(30px) brightness(.62) saturate(.8);transform:scale(1.09)}60%{filter:blur(7px) brightness(.9) saturate(.95);transform:scale(1.03)}to{filter:blur(0) brightness(1) saturate(1);transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 
@@ -811,6 +823,10 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic{display:block;aspect-ratio:4 / 3;border-radius:14px;overflow:clip;background:#1B1B1C;margin-bottom:16px}
 .lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}
 .lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}
+/* the same measures as the "New" badge on the tools (tools3d.py), so both have the same round ends; the one pixel of outline is taken off the room inside */
+.ai-tag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:3px 8px 3px 6px;border:1px solid rgba(255,255,255,.42);border-radius:99px;vertical-align:middle;position:relative;top:-1px;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:0;white-space:nowrap;color:#F1E9DD}
+.ai-tag .ic{width:14px;height:14px;flex:none;fill:currentColor}
+@container (max-width: 640px){.ai-tag{padding:2px 6px 2px 4px;font-size:11px}.ai-tag .ic{width:12px;height:12px}}
 .lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}
 .lab-cards.six{row-gap:clamp(36px,4cqw,56px)}
 .lab-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}.lab-cards.two .lab-pic{aspect-ratio:16 / 10}
@@ -1044,9 +1060,9 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <h2 id="builds-h" class="vh">All lab builds</h2>
 <div class="lab-cards six">
 <a class="lab-card see" href="restaurant-os.html" style="--d: 0"><span class="lab-pic"><img src="img/kitchen.jpg" alt="A kitchen order screen standing in a lit niche in a dark concrete wall" loading="lazy" style="object-position: 50% 60%"></span>
-<strong>Restaurant OS</strong><span class="lab-line">One restaurant on three screens. The AI proposes, and a person decides.</span></a>
+<strong>Restaurant OS <span class="ai-tag"><svg class="ic ic-spark" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.6 8.4 16.5 10l-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6Z"/></svg>AI<span class="vh"> in the product</span></span></strong><span class="lab-line">One restaurant on three screens. The AI proposes, and a person decides.</span></a>
 <a class="lab-card see" href="space-station.html" style="--d: 1"><span class="lab-pic"><img src="img/crew.jpg" alt="A crew status screen leaning on a long concrete wall at night, seen from low down, with one warm light across the wall" loading="lazy" style="object-position: 20% 90%"></span>
-<strong>Space station</strong><span class="lab-line">Screens for a crew of seven. Each person chooses what the others see.</span></a>
+<strong>Space station <span class="ai-tag"><svg class="ic ic-spark" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.6 8.4 16.5 10l-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6Z"/></svg>AI<span class="vh"> in the product</span></span></strong><span class="lab-line">Screens for a crew of seven. Each person chooses what the others see.</span></a>
 <a class="lab-card see" href="acme-deposit.html" style="--d: 2"><span class="lab-pic"><img src="img/acme-hero.jpg" alt="The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light" loading="lazy" style="object-position: 74% 60%"></span>
 <strong>Acme Deposit</strong><span class="lab-line">A banking concept that keeps track of time deposits, on a phone that folds.</span></a>
 <a class="lab-card see" href="#daily-brief" style="--d: 3"><span class="lab-pic"><img src="img/lab-brief.jpg" alt="The daily brief on a white e-ink panel, standing on a concrete block in morning sun" loading="lazy" style="object-position: 46% 50%"></span>

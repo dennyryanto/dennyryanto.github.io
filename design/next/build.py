@@ -122,11 +122,45 @@ def write(path, title, desc, style, body, pic="img/share.jpg"):
     print(f"{path:22} {len(html) // 1024} KB")
 
 
+# how much of its band the picture takes on a phone, from the styles in pages/home.py: the others take all of it
+TALL = {"garmin-daily-brief": .8, "shoe-tracker": .8, "dash-and-lumio": .76, "komunal": .89}
+
+
+def soften(body):
+    """The pictures of the bands, made light for a phone. The tall one is cut to the part a phone shows, so it takes a quarter of the memory:
+    six whole ones on one screen are heavy.
+    After them comes the soft copy of the wide one: small, blurred and a little darker, inside the page. A phone gets none, see gen_landing.py"""
+    import base64, io
+    from PIL import Image, ImageEnhance, ImageFilter
+
+    def soft(im, w, sigma):
+        im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(sigma)); f = io.BytesIO()
+        ImageEnhance.Brightness(im).enhance(.82).save(f, "WEBP", quality=88, method=6)
+        return f'\n<img class="pic band-wide band-soft" src="data:image/webp;base64,{base64.b64encode(f.getvalue()).decode()}" alt="">'
+
+    def light(m):
+        slug, wide, tall = m[2], m[4], m[6]
+        src, px = re.search(r'src="([^"]+)"', tall)[1], float(re.search(r"--px: ([\d.]+)%", tall)[1]) / 100
+        im = Image.open(os.path.join(SITE, src)).convert("RGB")
+        w = min(im.width, round(im.height / (1.28 * TALL.get(slug, 1)))); x = round((im.width - w) * px)
+        im = im.crop((x, 0, x + w, im.height)); h = min(im.height, 1440); im = im.resize((round(w * h / im.height), h), Image.LANCZOS)
+        if slug not in TALL:     # the wall behind the name is soft in the picture itself, so the strip that is left when the band folds is calm
+            ease = Image.new("L", (1, h)); ease.putdata([round(255 * min(1, max(0, (.22 - y / h) / .08))) for y in range(h)])
+            im.paste(im.filter(ImageFilter.GaussianBlur(im.width / 26)), (0, 0), ease.resize(im.size))
+        out = "img/tall-" + os.path.basename(src); im.save(os.path.join(SITE, out), quality=84, optimize=True, progressive=True)
+        big = Image.open(os.path.join(SITE, re.search(r'src="([^"]+)"', wide)[1])).convert("RGB")
+        return m[1] + m[3] + wide + m[5] + tall.replace(src, out) + soft(big, 240, 2.6)
+    body, n = re.subn(r'(<a class="band [^>]*id="([^"]+)")([^>]*>\s*)(<img class="pic band-wide"[^>]*>)(\s*)(<img class="pic band-tall"[^>]*>)', light, body)
+    assert n == body.count('<a class="band '), n
+    return body
+
+
 def landing():
     import pages.home as H
     H.apply(L)
     # About is the third link of the bar and another page, so the closing is the fourth part the bar follows
     body = H.lab(K, H.career(K, L.page(), L.glass("night"))).replace('class="c2 closing', 'class="c3 closing').replace("timeline-scope: --c0, --c1, --c2", "timeline-scope: --c0, --c1, --c2, --c3", 1)
+    body = soften(body)
     write("index.html", "Denny Ryanto, product design leader in Jakarta", L.SAY, L.STYLE.replace("</style>", K.CSS + H.CSS + "</style>"), body)
 
 

@@ -57,6 +57,9 @@ def lab(K, body):
     for i in range(2): bands = bands.replace(f"--i: {n + i}; --n: {n + 2};", f"--i: {i}; --n: {m};")
     for who in ("AI that helps run a restaurant, 2026", "Crew status and health screens, 2026"):
         bands = bands.replace('<span class="band-who">Lab</span>', f'<span class="band-who">{who}</span>', 1)
+    for name in K.WITH_AI:
+        assert f"{name}</span> <span class=\"band-who\">" in bands, name
+        bands = bands.replace(f'{name}</span> <span class="band-who">', f'{name}{K.ai_tag(name)}</span> <span class="band-who">', 1)
     for i, ((name, pic, px, who, tw, veil), row) in enumerate(zip(STACK, LAB), 2):
         L.BAND[pic], L.VEIL[pic] = tw, veil; slug = name.lower().replace(" ", "-")
         b = L.band(n + i, n + m, name, pic, "night", "left", px, row[1], who, row[5])
