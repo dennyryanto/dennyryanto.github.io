@@ -77,11 +77,12 @@ const D = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2, Math.max(1, Math.sqrt
 const s = still ? 9 : seen ? (performance.now() - t0) / 1000 : 0, k = (.955 + .045 * spring(s, 9, .75)) / 2, W = cb.width - 112, H = cb.height - 112;
 lx += (wx - lx) * .07; ly += (wy - ly) * .07; const an = Math.atan2(ly, lx) + (1 - Math.min(1, s / 1.5)) ** 3 * 3.6;
 g.uniform2f(U.S, cb.width, cb.height); g.uniform2f(U.O, cb.left - fb.left, cb.top - fb.top); g.uniform2f(U.R, fb.width, fb.height); g.uniform2f(U.m, mx, my); g.uniform2f(U.L, Math.cos(an), Math.sin(an));
-g.uniform4f(U.A, cb.width / 2, cb.height / 2, W * k, H * k); g.uniform1f(U.t, t); g.uniform1f(U.v, v); g.uniform1f(U.on, Math.min(1, s * 2.6)); g.uniform1f(U.bend, 120 * spring(s - .1, 6.5, .42)); g.uniform1f(U.D, D); g.uniform1f(U.keep, keep);
+g.uniform4f(U.A, cb.width / 2, cb.height / 2, W * k, H * k); g.uniform1f(U.t, t); g.uniform1f(U.v, v); g.uniform1f(U.on, still ? 1 : .3 + .7 * Math.min(1, s * 2.6)); g.uniform1f(U.bend, 120 * spring(s - .1, 6.5, .42)); g.uniform1f(U.D, D); g.uniform1f(U.keep, keep);
 g.drawArrays(g.TRIANGLES, 0, 3); };
 if (fold.at) fold.glass(...fold.at);
 if (still) { badge.classList.add('there'); return; }
-const io = new IntersectionObserver((x) => { if (!x[x.length - 1].isIntersecting) return; io.disconnect(); seen = true; t0 = performance.now(); badge.classList.add('there'); }, { threshold: .3 }); io.observe(card);
+// it lies there unlit until most of it is in clear view, then it lights up: the reader is past the words above it by then
+whenSeen(card, () => { seen = true; t0 = performance.now(); badge.classList.add('there'); }, .85);
 // the light on the rim comes from where the pointer is, or on a touch screen from how far the card has come up the window
 if (touch) addEventListener('scroll', () => { const b = card.getBoundingClientRect(), a = -2.1 + 1.6 * ((b.top + b.height / 2) / innerHeight - .5); wx = Math.cos(a); wy = Math.sin(a); }, { passive: true });
 else addEventListener('pointermove', (e) => { const b = card.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2, l = Math.hypot(x, y) || 1; wx = x / l; wy = y / l; }, { passive: true });

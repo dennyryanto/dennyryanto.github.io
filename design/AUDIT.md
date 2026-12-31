@@ -2607,3 +2607,14 @@ Read by a fresh reader with the `first-read-audit` skill, then fixed from the ow
 Facts from the owner that day: the mockup is a showcase and visitors can't open it, so the page says it "isn't public"; the grouped list was dropped only because this is a showcase, so that line is gone; Claude Code got the
 layout of iPhone Duo's navigation bar wrong at first, because the phone and its guide are newer than its training. The project's handoff (section 12, points 6 and 7) dates the redo from Apple's guide to 24 October.
 The colour key moved from the phone part to the cards it explains. The month frame's position is no longer in the log: it was the smallest call.
+
+## An entrance waits until it can be seen (2026-12-31)
+
+The owner, on the profile card on a phone: "there's a long paragraph before the card. The user opening my website for the first time would miss the start-up animation. Scan the website for more of this pattern."
+The scan found it everywhere: every diagram on the project pages started with 1 to 8% of itself in clear view on a phone, because it started at 12% and the menu at the foot covered most of that.
+
+- **One rule, `whenSeen()` in `kit.py` (`SEEN`).** The clear part of the window is what the bar and the phone's menu leave free. A drawing starts when 60% of it, or 60% of the clear part, stands there. At the end of a page whatever is in view starts.
+- **The profile card and the plate at the foot** wait for 85%, or 60% of the clear part. Until then they lie there as unlit glass, so the place is not empty.
+- **A list taller than the window** starts at 40%, and each part below waits (`.wait`) until it is in clear view itself.
+- **The years on a phone** start at 42% of the clear part, because they draw from the top down and leave the space black until then.
+- **Plain cards that only fade in** keep the early start: late, they would leave holes.
