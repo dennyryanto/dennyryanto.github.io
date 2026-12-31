@@ -2523,3 +2523,38 @@ Each page was read by a fresh reader with the `first-read-audit` skill, then rew
 - **Mistakes fixed:** the Komunal example said 6.25% where the app says 6.75%; the design system picture showed three identical cards, and now shows the three old ones above them (values from `design/sections/komunal-design-system.html`); two sprint labels overlapped on a phone.
 - **Words:** "transfer method", never "rail"; "sorted by what people need", never "intent routing"; Indonesian only inside product screens.
 - The Komunal demo's two step lines changed, so its bundle and wide poster were rebuilt.
+
+## Designer and builder (2026-12-31)
+
+The owner asked to bring "a designer and builder at heart" into the About page, because AI took them from Figma to a GitHub repo.
+
+- **Landing headline kept:** "I lead design that moves the numbers." The roles they want are about leading people and results, so that comes first. "Builder" is in the line under it, and the About section ends with building their own ideas.
+- **About headline:** "A designer and builder at heart." The old one repeated the timeline; the years and companies are still in "In short".
+- **Not a Claude Code story (same day):** the owner: "don't lean too much into Claude Code narrative". The introduction leads with leadership and outcomes, then two sentences on building, and names AI but no tool. The tool stays where it is a plain fact: the Lab, the certificates and the list of tools.
+- **Facts from the owner:** for most of those years others built the work, and ideas are tested before a team is asked to build.
+
+### The tools in 3D (2026-12-31)
+
+The owner wanted Git and GitHub to show beside Figma and the Adobe suite. Tried first: a stitched tool belt with glass patches. The owner: "don't put them inside a square, just make a 3D version", spinning "like my profile card gold coin", "like items in mario kart".
+
+- **Now (`next/tools3d.py`):** each logo is a solid piece that floats, bobs and spins over a soft pool of light. All seven are the same clear glass: Git and GitHub were ivory at first, to mark them as the newest, and the owner saw a mismatch. What marks them now, by the owner's idea, is a small "New" badge and a hop once after each spin. Empty `NEW` in the file when they are not new any more. It replaces the Tools list under Capabilities.
+- **The spin** has the time of the gold seals (one turn in 1.9 s, then a rest, 5.6 s in all), so the logos face the reader most of the time. This loops by request, like the seals.
+- **How:** one WebGL 2 shader, no library. It runs only in view; reduced motion gets a still picture; without WebGL 2 the logos are flat SVG. Class names start with `t3d` (`tl` belongs to the timeline).
+- **No certificate look:** gold stays with the Anthropic certificates.
+- **Not used:** a graph of the merged pull requests, and one large badge.
+- **Logos:** Simple Icons (CC0), one colour. The branching lines of neon.tech (in ui-catalogue) were looked at for the graph.
+
+### The years chart, compact (2026-12-31)
+
+The owner, from a phone: "we can make the timeline section more compact". It was 1,543 px tall at 390 and 1,095 at 1440.
+
+- **One tight row for each role:** name, role and bar. The descriptions went, because each project page says it; "at a software house" and "at an e-wallet" keep the context for a first reader.
+- **Narrow screens:** the years stand beside the name ("2016 to 2024") and the bar is a thin line. Months stay on wide screens and for screen readers.
+- **Names as on the landing:** Appsindo and Komunal. The whole row opens the project.
+- The chart on the Dash and Lumio page has the same rows and keeps its descriptions.
+
+- **Then without the bars (same day):** the owner: "make it more compact, maybe ditch the graph all together". On the About page the roles are plain rows now: name, role, dates (`roles()` in `pages/about.py`). The bars stay on the landing and on the Dash and Lumio page.
+- **The 3D tools moved up,** to right after the introduction, which ends "from Figma to a working GitHub repo". They stand on the page itself, without a card or a heading.
+- **Git left out (same day, owner):** six tools now, one row on wide screens and two rows of three on narrow ones. The "New" badge and the hop are on Claude Code and GitHub.
+- **Dates under the role on phones (same day, owner):** name, role, then dates, all on one left edge so the eye runs straight down. Wide screens keep the columns. The underline is for a mouse only; on a phone it stayed on after a tap.
+- **Dash and Lumio named once (same day, chosen by the owner from three layouts):** the board role sits under the founder role without a line between them. Each still has its own link.

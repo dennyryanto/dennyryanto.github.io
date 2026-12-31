@@ -373,15 +373,16 @@ def d_shift(rows):
 
 
 def d_years(rows, first, last):
-    """jobs on one scale of years. A row: (from, to or None for now, name, role, line, link or None); a time is a year or "YYYY-MM" """
+    """jobs on one scale of years. A row: (from, to or None for now, name, role, line or "", link or None); a time is a year or "YYYY-MM" """
     span = last - first
     out = []
     for i, (a, b, name, role, line, href) in enumerate(rows):
+        ys = f'{str(a)[:4]} to {str(b)[:4] if b else "now"}'      # on a narrow screen the years stand beside the name
         (a, an), (end, bn) = when(a), when(b) if b else (last, "now")
         nm = f'<a href="{href}">{e(name)}{icon("go")}</a>' if href else e(name)
         left, right = (a - first) / span, (last - end) / span      # the dates go after the bar, or before it, or inside it: wherever there is room
         out.append(f'''<li class="{"" if right >= .3 else "late" if left >= .3 else "late inside"}" style="--a: {(a - first) / span * 100:.2f}%; --w: {(end - a) / span * 100:.2f}%; --d: {i}">
-<div class="yr-text"><p class="yr-name">{nm}</p><p class="yr-role">{e(role)}</p><p class="yr-line">{e(line)}</p></div>
+<div class="yr-text"><p class="yr-name">{nm}<span class="yr-short" aria-hidden="true">{ys}</span></p><p class="yr-role">{e(role)}</p>{f"""<p class="yr-line">{e(line)}</p>""" if line else ""}</div>
 <div class="yr-track"><i class="{"open" if b is None else ""}"></i><span>{an} to {bn}</span></div>
 </li>''')
     ticks = "".join(f'<span style="left: {(y - first) / span * 100:.2f}%">{y}</span>' for y in range(first, last + 1) if (y - first) % 3 == 0)
@@ -495,6 +496,7 @@ def page(S):
     did = "\n".join(f'<li>{icon("check")}<span>{t}</span></li>' for t in S.get("did", []))
     lead = f'''<section class="lead-in" style="{PAD}" aria-label="Summary">
 <p class="lead-p">{S["intro"]}</p>
+{S.get("mid", "")}
 <div class="lead-grid">
 {f'<div class="lead-col"><h2>{e(S.get("changed_h", "What changed"))}</h2><ul class="changed">{changed}</ul></div>' if changed else ""}
 {f'<div class="lead-col"><h2>{e(S.get("did_h", "What I did"))}</h2><ul class="did">{did}</ul></div>' if did else ""}
@@ -708,7 +710,7 @@ CSS = f"""
 .yr-scale > div{{grid-column:2;position:relative;height:22px;font-size:14px;line-height:22px;color:{SOFT}}}
 .yr-scale span{{position:absolute;transform:translateX(-50%)}}.yr-scale span:first-child{{transform:none}}
 .yr ol{{margin:0;padding:0;list-style:none}}
-.yr li{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}}
+.yr li{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}}.yr-short{{display:none}}.yr li{{position:relative}}.yr-name a::after{{content:"";position:absolute;inset:0;z-index:1}}
 .yr-name{{margin:0;{L.HEAD};font-weight:600;font-size:22px;line-height:1.2}}
 .yr-name a{{display:inline-flex;gap:8px;align-items:center;color:inherit;text-decoration:none}}.yr-name a:hover{{text-decoration:underline;text-underline-offset:4px}}
 .yr-role{{margin:4px 0 0;font-size:16.5px;line-height:1.35}}
@@ -901,8 +903,9 @@ html.js li.see{{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s 
 .lp-back{{display:none}}
 .tl{{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sf li{{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);row-gap:10px}}.sf-area{{grid-column:1 / -1}}
-.yr li,.yr-scale{{grid-template-columns:minmax(0,1fr)}}.yr-scale > div{{grid-column:1}}.yr li{{row-gap:12px}}
-.yr-track{{height:62px}}.yr li.inside .yr-track i{{top:16px}}.yr-track span,.yr li.inside .yr-track span{{left:var(--a);right:auto;top:38px;color:{SOFT}}}.yr li.late .yr-track span{{left:auto;right:calc(100% - var(--a) - var(--w))}}
+.yr li,.yr-scale{{grid-template-columns:minmax(0,1fr)}}.yr-scale > div{{grid-column:1}}.yr li{{row-gap:9px;padding:13px 0 14px}}.yr li:last-child{{padding-bottom:0}}
+.yr-track{{height:14px}}.yr-track i,.yr li.inside .yr-track i{{top:3px;height:8px}}.yr-track span{{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.yr-name{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:clamp(16.5px,5.4cqw,19px)}}.yr-short{{display:block;flex:none;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-weight:400;font-size:14px;letter-spacing:0;color:{SOFT}}}.yr-role{{margin-top:2px;font-size:15.5px}}
 .strip-row{{display:flex;max-width:none;margin:0 calc(0px - clamp(20px,6.7cqw,96px));padding:28px clamp(20px,6.7cqw,96px) 28px;margin-top:-28px;margin-bottom:-20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px}}
 .strip-row::-webkit-scrollbar{{display:none}}
 .strip-row li{{flex:none;width:min(64cqw,280px);scroll-snap-align:center}}

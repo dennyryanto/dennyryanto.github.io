@@ -1,13 +1,22 @@
 import kit as K
+import tools3d
 from kit import e, icon
 
-YEARS = K.fig("Jul 2011 to now",
-              K.d_years([("2011-07", "2016-09", "Appsindo Technology", "Lead UI/UX Designer", "A software house and agency building apps for retail, F&B and entertainment brands.", "#earlier-work"),
-                         ("2016-11", "2024-10", "Dash and Lumio", "Founder and director, VP of Design", "The B2B product company I founded: Dash for restaurant ordering, Lumio for turning signage screens into revenue.", "dash-lumio.html"),
-                         ("2021-01", None, "Dash and Lumio", "Commissioner (board)", "My board seat: strategy, governance, financial health and risk.", "dash-lumio.html#board"),
-                         ("2021-09", "2023-06", "LinkAja", "Product Design Lead", "An Indonesian digital payments and e-wallet app used by 70M+ people.", "linkaja.html"),
-                         ("2024-06", "2025-11", "Komunal Indonesia", "Senior Manager, Product Design and PM Oversight", "A regulated fintech whose DepositoBPR platform lets people place deposits with rural banks. I led its design and delivery transformation.", "komunal.html"),
-                         ("2025-11", None, "Independent", "Product and AI Design Consultant", "Product and AI design consulting for businesses and design teams.", "ai.html")], 2011, 2027), "")
+ROLES = [("Appsindo", "Lead UI/UX Designer at a software house", "Jul 2011 to Sep 2016", "#earlier-work"),
+         ("Dash and Lumio", "Founder and director, VP of Design", "Nov 2016 to Oct 2024", "dash-lumio.html"),
+         ("Dash and Lumio", "Commissioner (board)", "Jan 2021 to now", "dash-lumio.html#board"),
+         ("LinkAja", "Product Design Lead at an e-wallet", "Sep 2021 to Jun 2023", "linkaja.html"),
+         ("Komunal", "Senior Manager, Product Design and PM Oversight", "Jun 2024 to Nov 2025", "komunal.html"),
+         ("Independent", "Product and AI Design Consultant", "Nov 2025 to now", "ai.html")]
+
+
+def roles():
+    """the roles as plain rows, no bars (asked for by the owner): name, role, dates. The whole row is the link"""
+    # a second role at the same company sits under the first one, and its name is there for screen readers only
+    same = lambda i: ' class="ro-same"' if i and ROLES[i][0] == ROLES[i - 1][0] else ""
+    li = "".join(f'<li{same(i)} style="--d: {i}"><a href="{h}"><strong>{e(n)}</strong><span class="ro-r">{e(r)}</span><span class="ro-d">{e(d)}</span>{icon("go")}</a></li>' for i, (n, r, d, h) in enumerate(ROLES))
+    return f'<div style="{K.PAD}"><ol class="ro see">{li}</ol></div>'
+
 
 OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue display, manager and mobile reservations for peak-hour demand.",
         "A tablet with a yellow screen that asks for the number of customers, beside a thermal printer with a queue ticket coming out"),
@@ -37,8 +46,7 @@ CAPS = [("flag", "Leadership", ["Transformation leadership", "Product strategy a
                                 "Stakeholder management", "Corporate governance", "Business development", "Mentoring"]),
         ("pen", "Design", ["Design systems", "UX strategy and audits", "Information architecture", "User research", "Prototyping", "Accessibility", "UI and UX design"]),
         ("spark", "AI and emerging tech", ["Agentic orchestration", "Agentic workflows and automation", "AI-native SDLC", "AI feature strategy", "AI-assisted prototyping",
-                                           "Prompt engineering", "Model Context Protocol (MCP)"]),
-        ("tool", "Tools", ["Claude Code", "Figma", "Framer", "Sketch", "Adobe Creative Suite"])]
+                                           "Prompt engineering", "Model Context Protocol (MCP)"])]
 
 
 def caps():
@@ -60,23 +68,30 @@ SPEC = {
     "title": "About Denny Ryanto, product design leader in Jakarta",
     "desc": "Fifteen years across four companies: Appsindo, Dash and Lumio, LinkAja and Komunal. Now a product and AI design consultant, open to a Head or AVP of Product Design role in Jakarta.",
     "hero": None,
-    "line": "Fifteen years across four companies.",
+    "line": "A designer and builder at heart.",
     "facts": [("Experience", "15+ years in digital product and transformation"), ("Now", "Product and AI design consultant"), ("Board", "Commissioner, Dash and Lumio"),
               ("Education", "B.A. Graphic Design, Pelita Harapan University"), ("Open to", "Head or AVP roles in Jakarta")],
-    "intro": f'<img class="me" src="{K.PICS["me"]}" alt="Denny Ryanto" width="96" height="96">I lead product design and the transformations that make it stick. '
-             "Across fintech, enterprise and consumer platforms I have turned design strategy into P&amp;L results and rebuilt how teams design, plan and ship: "
-             "lower cost to serve, higher conversion, and platforms used by tens of millions.",
+    "intro": f'<img class="me" src="{K.PICS["me"]}" alt="Denny Ryanto" width="96" height="96">I have led product design for fifteen years, and founded a product company along the way. '
+             "I lead with outcomes: lower cost to serve, higher conversion, and products used by tens of millions. "
+             "I also like to build. With AI I now take my own ideas from Figma to a working GitHub repo, so I can test one before I ask a team to build it.",
+    "mid": tools3d.html() + tools3d.JS,      # right after "from Figma to a working GitHub repo"
     "changed_h": "In short",
     "changed": [("15+ years", "In digital product and transformation, across fintech, enterprise and consumer products."),
                 ("Four companies", "Appsindo, Dash and Lumio, LinkAja and Komunal. Independent since 2025."),
                 ("Three certificates", "From Anthropic: AI-Native SDLC Playbook, Claude Code 101, and AI Fluency: Framework and Foundations."),
                 ("B.A. Graphic Design", "Pelita Harapan University, 2004 to 2008.")],
     "nav": ["Timeline", "Earlier work", "Capabilities", "Clients"],
-    "parts": [("timeline", "Timeline", "Six roles on one scale of years. Each one opens its project.", [YEARS]),
+    "parts": [("timeline", "Timeline", "Six roles since 2011. Each one opens its project.", [roles()]),
               ("earlier-work", "Earlier work", "Appsindo Technology is a software house and agency that designs and builds apps for its clients. Four of the products I designed there, from 2011 to 2016.", [earlier()]),
-              ("capabilities", "Capabilities", "What I lead, what I design, and what I build with.", [K.fig("Four groups", caps(), "")]),
+              ("capabilities", "Capabilities", "What I lead, what I design, and how I work with AI.", [K.fig("Three groups", caps(), "")]),
               ("clients", "Clients and brands", "Brands I have designed for.", [K.fig("Twelve brands", marks(), "")])],
-    "css": ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
+    "css": tools3d.CSS + ".lead-in .t3d{margin-top:clamp(20px,3cqw,44px)}"
+           ".ro{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(255,255,255,.14)}.ro li{border-top:1px solid rgba(255,255,255,.14)}"
+           ".ro a{display:grid;grid-template-columns:calc((100% + 24px) / 3 - 24px) minmax(0,1fr) auto 20px;column-gap:24px;align-items:baseline;padding:15px 0;color:inherit;text-decoration:none}"
+           ".ro strong{font-size:20px;line-height:1.3;font-weight:600;font-stretch:112%}.ro-r{font-size:17px;line-height:1.35}.ro-d{min-width:176px;text-align:right;font-size:16px;line-height:1.35;color:#B9B2A7}.ro .ic{align-self:center;color:#B9B2A7;transition:transform .2s ease}"
+           ".ro li.ro-same{border-top:0}.ro-same a{position:relative;padding-top:0}.ro-same strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ro-r{grid-column:2}@media (hover:hover){.ro a:hover .ic{transform:translateX(4px);color:inherit}.ro a:hover strong{text-decoration:underline;text-underline-offset:4px}.ro-same a:hover .ro-r{text-decoration:underline;text-underline-offset:4px}}"
+           "@container (max-width: 760px){.ro a{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:12px 0}.ro .ro-same a{padding-top:0}.ro strong{font-size:18px}.ro-d{min-width:0;text-align:left;font-size:14px}.ro-r{grid-column:1;font-size:15.5px;color:#D9D2C7}.ro .ic{display:none}}"
+           ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
            ".ew-wrap{padding-top:clamp(36px,4.4cqw,64px);padding-bottom:clamp(36px,4.4cqw,64px)}"
            ".ew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) 24px;margin:0;padding:0;list-style:none}"
            ".ew .two{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.ew .two>.shell{margin-top:24px}.ew .two>.shell:first-child{grid-column:1/-1;margin-top:0}"
@@ -91,7 +106,7 @@ SPEC = {
            "@keyframes mk-logo{0%{opacity:0;scale:.72;filter:brightness(0) invert(1) blur(10px)}45%{opacity:1;scale:1;filter:brightness(0) invert(1) blur(0)}65%{opacity:1}}"
            ".mk li,.mk img{transition:border-color .2s ease,opacity .2s ease}"
            ".mk li:hover{border-color:rgba(255,255,255,.34)}.mk li:hover img{opacity:1}"
-           ".cp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}"
+           ".cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}"
            ".cp-h{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:18px;line-height:1.3}.cp-h strong{font-weight:600}.cp-h .ic{color:#B9B2A7}"
            ".cp ul{margin:0;padding:0;list-style:none}.cp ul li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16.5px;line-height:1.35;color:#D9D2C7}"
            ".mk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}"
