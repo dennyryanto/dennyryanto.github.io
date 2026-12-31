@@ -49,10 +49,10 @@ PHONE = [
 
 
 # ---- the rounds of options: every direction side by side, the chosen one lit
-def rounds(title, items, text, cols):
+def rounds(title, items, text, cols, r=48):
     """an item: (picture, name, what it does, chosen, what the picture shows)"""
     li = "\n".join(f'''<li class="{"lit" if ok else ""}" style="--d: {i}">
-<div class="op-pic"><img src="{K.PICS[k]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[k][0]}" height="{K.SIZES[k][1]}"></div>
+<div class="op-pic" style="border-radius:{r / K.SIZES[k][0] * 100:.2f}% / {r / K.SIZES[k][1] * 100:.2f}%"><img src="{K.PICS[k]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[k][0]}" height="{K.SIZES[k][1]}"></div>
 <p><strong>{e(n)}{f'<span class="op-ok">{K.icon("check")}Chosen</span>' if ok else ""}</strong><span>{e(t)}</span></p>
 </li>''' for i, (k, n, t, ok, alt) in enumerate(items))
     return f'''<figure class="ops see" style="{K.PAD}; --cols: {cols}">
@@ -70,23 +70,17 @@ TRIED = [
         ("ad-dep1", "Trimmed", "The interest moves up beside the amount.", False, "The same card without its last line"),
         ("ad-dep2", "Days first", "The days left get a column of their own. Large amounts have to shrink.", False, "A card that leads with 3 days in large orange type"),
         ("ad-dep3", "Compact rows", "Five deposits on a screen, but they stop feeling like documents.", False, "A short row with serial, amount, status and a thin bar")],
-        "The full card stayed on the phone. The folding phone has a compact one, because its screens are shorter.", 4),
+        "The full card stayed on the phone. The folding phone has a compact one, because its screens are shorter.", 4, 32),
     rounds("The maturity card", [
         ("ad-mat1", "Tidied", "The same card with less repeated. Four sums still compete.", False, "A card with 61 days, a bar, and two columns of money"),
         ("ad-mat2", "Ledger", "One receipt, always open. It is the tallest of the three.", False, "A card with 61 days and four lines of a receipt"),
         ("ad-mat3", "One bar, two readings", "Interest grows with time, so one bar carries both: money above, dates below.", True, "A card with 61 days and one bar with money above it and dates under it")],
-        "Two sums before the details, instead of four.", 3),
+        "Two sums before the details, instead of four.", 3, 32),
     rounds("The maturity timeline", [
-        ("ad-tl1", "Lens on the left", "Slide the months under a frame. The future runs off to the right.", True, "A strip of months with All 12 in a gold frame on the left"),
+        ("ad-tl1", "Lens on the left", "Slide the months under a notched frame. The future runs off to the right.", True, "Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top"),
         ("ad-tl2", "Month bars", "Every month at once, as tall as the money it holds. Small months nearly disappear.", False, "Seven upright gold bars, one a month, with October in orange"),
         ("ad-tl3", "One quiet row", "The shortest. A month's amount only shows once it is picked.", False, "A row of months with a count under each and one sentence below")],
         "With the lens in the middle, half of the strip stayed empty before the first month.", 3),
-    rounds("The lens itself", [
-        ("ad-lens1", "Notched frame", "One hairline. The pointer is cut into the frame.", True, "A thin gold frame with a small notch at the top"),
-        ("ad-lens2", "Print marks", "Crop marks from the certificate. Decorative without it.", False, "Corner marks around the chosen month"),
-        ("ad-lens3", "Dial", "Ruler ticks turn under a needle. One motif too many.", False, "Ruler ticks with a gold needle over the chosen month"),
-        ("ad-lens4", "Quiet well", "The calmest, and the least clear that it moves.", False, "The chosen month in a darker sunken box")],
-        "", 4),
 ]
 
 # ---- the folding phone: pick a way to hold it. (key, name, picture, width and height in points, width the layout gets, where the fold is, sign, what happens, what the picture shows)
@@ -202,7 +196,7 @@ CSS = f'''
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .ops h3{{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .ops ul{{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(16px,1.8cqw,28px);margin:0;padding:0;list-style:none;align-items:start}}
-.op-pic{{border-radius:clamp(10px,1.1cqw,18px);overflow:hidden;transition:opacity .3s ease}}.op-pic img{{display:block;width:100%;height:auto}}
+.op-pic{{overflow:hidden;transition:opacity .3s ease}}.op-pic img{{display:block;width:100%;height:auto}}
 .ops li:not(.lit) .op-pic{{opacity:.5}}.ops li:not(.lit):hover .op-pic{{opacity:1}}
 .ops li.lit .op-pic{{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 24px 50px -20px #000}}
 .ops li p{{margin:16px 0 0;font-size:16px;line-height:1.45;color:{K.SOFT}}}.ops li strong{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:4px;font-size:17px;line-height:1.35;font-weight:600;color:#F4EEE4}}

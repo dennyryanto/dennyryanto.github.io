@@ -947,7 +947,7 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 .ops{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}
 .ops h3{margin:0 0 clamp(18px,2cqw,28px);font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}
 .ops ul{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(16px,1.8cqw,28px);margin:0;padding:0;list-style:none;align-items:start}
-.op-pic{border-radius:clamp(10px,1.1cqw,18px);overflow:hidden;transition:opacity .3s ease}.op-pic img{display:block;width:100%;height:auto}
+.op-pic{overflow:hidden;transition:opacity .3s ease}.op-pic img{display:block;width:100%;height:auto}
 .ops li:not(.lit) .op-pic{opacity:.5}.ops li:not(.lit):hover .op-pic{opacity:1}
 .ops li.lit .op-pic{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 24px 50px -20px #000}
 .ops li p{margin:16px 0 0;font-size:16px;line-height:1.45;color:#CFC7BB}.ops li strong{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:4px;font-size:17px;line-height:1.35;font-weight:600;color:#F4EEE4}
@@ -1145,19 +1145,19 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <h3>The deposit card</h3>
 <ul tabindex="0" aria-label="The deposit card">
 <li class="lit" style="--d: 0">
-<div class="op-pic"><img src="img/ad-dep0.webp" alt="A tall card with serial, amount, status, bar, dates and an interest line" loading="lazy" width="780" height="508"></div>
+<div class="op-pic" style="border-radius:4.10% / 6.30%"><img src="img/ad-dep0.webp" alt="A tall card with serial, amount, status, bar, dates and an interest line" loading="lazy" width="780" height="508"></div>
 <p><strong>Full card<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>Everything about the deposit, down to the interest so far.</span></p>
 </li>
 <li class="" style="--d: 1">
-<div class="op-pic"><img src="img/ad-dep1.webp" alt="The same card without its last line" loading="lazy" width="780" height="414"></div>
+<div class="op-pic" style="border-radius:4.10% / 7.73%"><img src="img/ad-dep1.webp" alt="The same card without its last line" loading="lazy" width="780" height="414"></div>
 <p><strong>Trimmed</strong><span>The interest moves up beside the amount.</span></p>
 </li>
 <li class="" style="--d: 2">
-<div class="op-pic"><img src="img/ad-dep2.webp" alt="A card that leads with 3 days in large orange type" loading="lazy" width="780" height="375"></div>
+<div class="op-pic" style="border-radius:4.10% / 8.53%"><img src="img/ad-dep2.webp" alt="A card that leads with 3 days in large orange type" loading="lazy" width="780" height="375"></div>
 <p><strong>Days first</strong><span>The days left get a column of their own. Large amounts have to shrink.</span></p>
 </li>
 <li class="" style="--d: 3">
-<div class="op-pic"><img src="img/ad-dep3.webp" alt="A short row with serial, amount, status and a thin bar" loading="lazy" width="780" height="239"></div>
+<div class="op-pic" style="border-radius:4.10% / 13.39%"><img src="img/ad-dep3.webp" alt="A short row with serial, amount, status and a thin bar" loading="lazy" width="780" height="239"></div>
 <p><strong>Compact rows</strong><span>Five deposits on a screen, but they stop feeling like documents.</span></p>
 </li>
 </ul>
@@ -1167,15 +1167,15 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <h3>The maturity card</h3>
 <ul tabindex="0" aria-label="The maturity card">
 <li class="" style="--d: 0">
-<div class="op-pic"><img src="img/ad-mat1.webp" alt="A card with 61 days, a bar, and two columns of money" loading="lazy" width="780" height="824"></div>
+<div class="op-pic" style="border-radius:4.10% / 3.88%"><img src="img/ad-mat1.webp" alt="A card with 61 days, a bar, and two columns of money" loading="lazy" width="780" height="824"></div>
 <p><strong>Tidied</strong><span>The same card with less repeated. Four sums still compete.</span></p>
 </li>
 <li class="" style="--d: 1">
-<div class="op-pic"><img src="img/ad-mat2.webp" alt="A card with 61 days and four lines of a receipt" loading="lazy" width="780" height="1015"></div>
+<div class="op-pic" style="border-radius:4.10% / 3.15%"><img src="img/ad-mat2.webp" alt="A card with 61 days and four lines of a receipt" loading="lazy" width="780" height="1015"></div>
 <p><strong>Ledger</strong><span>One receipt, always open. It is the tallest of the three.</span></p>
 </li>
 <li class="lit" style="--d: 2">
-<div class="op-pic"><img src="img/ad-mat3.webp" alt="A card with 61 days and one bar with money above it and dates under it" loading="lazy" width="780" height="850"></div>
+<div class="op-pic" style="border-radius:4.10% / 3.76%"><img src="img/ad-mat3.webp" alt="A card with 61 days and one bar with money above it and dates under it" loading="lazy" width="780" height="850"></div>
 <p><strong>One bar, two readings<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>Interest grows with time, so one bar carries both: money above, dates below.</span></p>
 </li>
 </ul>
@@ -1185,41 +1185,19 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <h3>The maturity timeline</h3>
 <ul tabindex="0" aria-label="The maturity timeline">
 <li class="lit" style="--d: 0">
-<div class="op-pic"><img src="img/ad-tl1.webp" alt="A strip of months with All 12 in a gold frame on the left" loading="lazy" width="780" height="490"></div>
-<p><strong>Lens on the left<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>Slide the months under a frame. The future runs off to the right.</span></p>
+<div class="op-pic" style="border-radius:6.15% / 9.80%"><img src="img/ad-tl1.webp" alt="Today, 21 October, then a strip of months with All 12 in a thin gold frame with a small notch at the top" loading="lazy" width="780" height="490"></div>
+<p><strong>Lens on the left<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>Slide the months under a notched frame. The future runs off to the right.</span></p>
 </li>
 <li class="" style="--d: 1">
-<div class="op-pic"><img src="img/ad-tl2.webp" alt="Seven upright gold bars, one a month, with October in orange" loading="lazy" width="780" height="508"></div>
+<div class="op-pic" style="border-radius:6.15% / 9.45%"><img src="img/ad-tl2.webp" alt="Seven upright gold bars, one a month, with October in orange" loading="lazy" width="780" height="508"></div>
 <p><strong>Month bars</strong><span>Every month at once, as tall as the money it holds. Small months nearly disappear.</span></p>
 </li>
 <li class="" style="--d: 2">
-<div class="op-pic"><img src="img/ad-tl3.webp" alt="A row of months with a count under each and one sentence below" loading="lazy" width="780" height="428"></div>
+<div class="op-pic" style="border-radius:6.15% / 11.21%"><img src="img/ad-tl3.webp" alt="A row of months with a count under each and one sentence below" loading="lazy" width="780" height="428"></div>
 <p><strong>One quiet row</strong><span>The shortest. A month&#x27;s amount only shows once it is picked.</span></p>
 </li>
 </ul>
 <figcaption>With the lens in the middle, half of the strip stayed empty before the first month.</figcaption>
-</figure>
-<figure class="ops see" style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding-left: clamp(20px, 6.7%, 96px); padding-right: clamp(20px, 6.7%, 96px); --cols: 4">
-<h3>The lens itself</h3>
-<ul tabindex="0" aria-label="The lens itself">
-<li class="lit" style="--d: 0">
-<div class="op-pic"><img src="img/ad-lens1.webp" alt="A thin gold frame with a small notch at the top" loading="lazy" width="780" height="494"></div>
-<p><strong>Notched frame<span class="op-ok"><svg class="ic ic-check" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6"/></svg>Chosen</span></strong><span>One hairline. The pointer is cut into the frame.</span></p>
-</li>
-<li class="" style="--d: 1">
-<div class="op-pic"><img src="img/ad-lens2.webp" alt="Corner marks around the chosen month" loading="lazy" width="780" height="510"></div>
-<p><strong>Print marks</strong><span>Crop marks from the certificate. Decorative without it.</span></p>
-</li>
-<li class="" style="--d: 2">
-<div class="op-pic"><img src="img/ad-lens3.webp" alt="Ruler ticks with a gold needle over the chosen month" loading="lazy" width="780" height="494"></div>
-<p><strong>Dial</strong><span>Ruler ticks turn under a needle. One motif too many.</span></p>
-</li>
-<li class="" style="--d: 3">
-<div class="op-pic"><img src="img/ad-lens4.webp" alt="The chosen month in a darker sunken box" loading="lazy" width="780" height="494"></div>
-<p><strong>Quiet well</strong><span>The calmest, and the least clear that it moves.</span></p>
-</li>
-</ul>
-<figcaption></figcaption>
 </figure>
 </section>
 <section id="folding" class="part c2" aria-labelledby="folding-h">

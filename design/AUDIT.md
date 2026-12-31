@@ -2494,3 +2494,6 @@ The certificate on this page is live, not a picture (2026-12-31, Denny's request
 "one entrance, not continuous". `bilyet()` in `pages/acme_deposito.py` rebuilds the card from the mockup's `A2-detail.html`: tilt, foil strip and sheen share one 6 second loop.
 Foil and sheen move by transform, not background position, with the same start and end. It has no enlarge button, and holds still when the visitor asks for less motion.
 The text is set in Geist and Geist Mono (SIL Open Font License), cut down to the characters on the card; they are part of the card, not of the site's type.
+
+Three rounds of options, not four (2026-12-31, Denny): the round about the lens itself is gone, and the chosen timeline shows what those two rounds led to, the lens on the
+left with the notched frame and "Today" before it, as in `A1-portfolio.html`. The outline of a chosen option takes its corner from the card in the picture (`r` in `rounds()`).

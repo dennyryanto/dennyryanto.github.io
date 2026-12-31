@@ -719,11 +719,6 @@
   "w": 780,
   "h": 850
  },
- "ad-tl1": {
-  "file": "img/ad-tl1.webp",
-  "w": 780,
-  "h": 490
- },
  "ad-tl2": {
   "file": "img/ad-tl2.webp",
   "w": 780,
@@ -733,26 +728,6 @@
   "file": "img/ad-tl3.webp",
   "w": 780,
   "h": 428
- },
- "ad-lens1": {
-  "file": "img/ad-lens1.webp",
-  "w": 780,
-  "h": 494
- },
- "ad-lens2": {
-  "file": "img/ad-lens2.webp",
-  "w": 780,
-  "h": 510
- },
- "ad-lens3": {
-  "file": "img/ad-lens3.webp",
-  "w": 780,
-  "h": 494
- },
- "ad-lens4": {
-  "file": "img/ad-lens4.webp",
-  "w": 780,
-  "h": 494
  },
  "ad-duo-outer-list": {
   "file": "img/ad-duo-outer-list.webp",
@@ -793,5 +768,10 @@
   "file": "img/band-acme-hero.jpg",
   "w": 3600,
   "h": 1200
+ },
+ "ad-tl1": {
+  "file": "img/ad-tl1.webp",
+  "w": 780,
+  "h": 490
  }
 }
