@@ -20,6 +20,7 @@ class Page(HTMLParser):
         a = dict(a)
         if "id" in a: self.ids.append(a["id"])
         if tag == "a" and "href" in a: self.links.append(a["href"])
+        if tag == "link" and "icon" in a.get("rel", ""): self.links.append(a["href"])
         if tag == "img": self.imgs.append((a.get("src", ""), a.get("alt")))
         if tag in ("h1", "h2", "h3"): self.h.append(tag)
         if tag in ("script", "style"): self.skip += 1
