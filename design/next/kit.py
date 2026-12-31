@@ -340,7 +340,7 @@ def d_career(rows, first, last, cls=""):
         bars.append(f'<a class="cr-row" href="{href}" data-a="{a:.3f}" data-b="{end:.3f}" style="--a: {at(a)}; --w: {(end - a) / span * 100:.3f}%; --d: {i}">'
                     f'<span class="cr-name"><strong>{e(name)}</strong><span>{e(role)}</span></span>'
                     f'<span class="cr-track"><i class="cr-bar{" open" if b is None else ""}"></i></span><time>{say}</time>{icon("go")}</a>')
-        items.append(f'<li><i class="cr-yr">{int(a)}</i><a href="{href}"><span><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}</a></li>')
+        items.append(f'<li style="--d: {i}"><i class="cr-yr">{int(a)}</i><a href="{href}"><span><strong>{e(name)}</strong><span>{e(role)}</span><time>{say}</time></span>{icon("go")}</a></li>')
     ticks = "".join(f'<i class="{"y" if q % 2 == 0 else ""}" style="top: {at(first + q / 2)}"></i>' for q in range(int(span * 2) + 1))
     years = "".join(f'<b class="{"" if (y - first) % 4 == 0 else "q"}" style="top: {at(y)}">{y}</b>' for y in range(first, int(last) + 1))
     return (f'<div class="cr {cls}" style="--step: {4 / span * 100:.4f}%"><div class="cr-wide" data-first="{first}"><div class="cr-ruler" aria-hidden="true">{ticks}{years}<u></u></div>'
@@ -868,7 +868,28 @@ img.ld-hold{{opacity:0}}img.ld-in{{animation:ld-in .55s ease both}}
 @media (prefers-reduced-motion: reduce){{img.ld-wait,img.ld-in{{animation:none}}}}
 html.js .see:not(.in) .lg li{{opacity:0;transform:translateY(10px)}}html.js .see .lg li{{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s {EASE} calc(var(--d) * 160ms + 100ms)}}
 html.js .see:not(.in) .rl-lane.ticks i.on{{transform:scaleY(.2);opacity:.3}}html.js .see .rl-lane.ticks i.on{{transform-origin:50% 100%;transition:transform .5s {EASE} calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}}
-html.js .see:not(.in) .cr-bar{{clip-path:inset(0 100% 0 0)}}html.js .see .cr-bar{{transition:clip-path .9s {EASE} calc(var(--d) * 110ms + 100ms),background .2s ease,scale .3s ease}}html.js .see.in .cr-bar{{clip-path:inset(0)}}
+/* the years start up once: a reading head runs down the ruler, the marks swell as it passes, and each job switches on when the head reaches its year (script) */
+{MOVE}{{
+html.js .home-years.see{{opacity:1;transform:none}}
+html.js .cr:not(.up) :is(.cr-row,.cr-list a){{border-color:transparent;position:relative}}
+html.js .cr:not(.up) :is(.cr-row,.cr-list a)::before{{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:{L.RULE};transform:scaleX(0);transform-origin:0 50%}}
+html.js .cr.go :is(.cr-row,.cr-list a)::before{{transition:transform .8s {EASE} calc(var(--d) * 60ms)}}html.js .cr.go :is(.cr-row,.cr-list a)::before{{transform:none}}
+html.js .cr:not(.up) :is(.cr-name > *,.cr-row time,.cr-row > .ic,.cr-list a > span > *,.cr-list .ic,.cr-yr){{opacity:0;transition:opacity .4s ease,translate .6s {EASE}}}
+html.js .cr:not(.up) :is(.cr-name > *,.cr-row time,.cr-list a > span > *){{translate:-10px 0}}
+html.js .cr:not(.up) .on :is(.cr-name > *,.cr-row time,.cr-row > .ic,.cr-list a > span > *,.cr-list .ic){{opacity:1;translate:0 0}}html.js .cr:not(.up) .cr-list li.on a > span > time{{opacity:.8}}
+html.js .cr:not(.up) .on .cr-yr{{opacity:1;transition:none}}
+html.js .cr:not(.up) .on :is(.cr-name > :nth-child(2),.cr-list a > span > :nth-child(2)){{transition-delay:.08s}}html.js .cr:not(.up) .on time{{transition-delay:.16s}}html.js .cr:not(.up) .on .ic{{transition-delay:.24s}}
+html.js .cr:not(.up) .cr-bar{{clip-path:inset(0 calc(100% - var(--g,0) * 100%) 0 0);transition:none}}html.js .cr:not(.up,.go) .cr-track{{opacity:0}}html.js .cr.go .cr-track{{transition:opacity .6s ease}}
+html.js .cr:not(.up) .cr-ruler i{{opacity:0}}html.js .cr:not(.up) .cr-ruler i.lit{{opacity:1}}html.js .cr:not(.up) .cr-ruler i.near{{width:15px;background:#fff}}html.js .cr:not(.up) .cr-ruler i.y.near{{width:22px}}
+html.js .cr:not(.up) .cr-ruler b{{opacity:0;transition:opacity .3s ease,color .4s ease}}html.js .cr:not(.up) .cr-ruler b.lit:not(.q){{opacity:1}}html.js .cr:not(.up) .cr-ruler b.near{{opacity:1;color:#fff}}
+html.js .cr:not(.up) .cr-list li::after{{transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s {EASE}}}html.js .cr:not(.up) .cr-list li.on::after{{transform:none}}
+html.js .cr:not(.up) .cr-list li::before{{background:repeating-linear-gradient(#fff 0 1px,transparent 1px 9px);
+-webkit-mask:linear-gradient(rgba(0,0,0,.34) calc(var(--y,-99px) - 110px),#000 var(--y,-99px),transparent var(--y,-99px)) 100% 0 / 10px 100% no-repeat,radial-gradient(22px 46px at 100% var(--y,-99px),#000 45%,transparent) no-repeat;
+mask:linear-gradient(rgba(0,0,0,.34) calc(var(--y,-99px) - 110px),#000 var(--y,-99px),transparent var(--y,-99px)) 100% 0 / 10px 100% no-repeat,radial-gradient(22px 46px at 100% var(--y,-99px),#000 45%,transparent) no-repeat}}
+}}
+.cr{{position:relative}}.cr-now,.cr-line{{position:absolute;pointer-events:none;opacity:0;transition:opacity .35s ease}}
+.cr-now{{left:0;top:-10px;font-size:15px;line-height:20px;font-weight:500;color:#fff}}.cr-now::after{{content:"";position:absolute;left:46px;top:10px;width:22px;height:1px;background:#fff}}
+.cr-line{{top:0;bottom:0;left:0;width:1px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75) 12%,rgba(255,255,255,.75) 88%,rgba(255,255,255,0))}}
 html.js .see:not(.in) .cl li svg{{clip-path:inset(0 100% 0 0)}}html.js .see.in .cl li svg{{clip-path:inset(0 0 0 0)}}
 html.js .see .cl li svg{{transition:clip-path .3s linear calc(var(--d) * 300ms + 150ms)}}
 html.js .see:not(.in) :is(.cl-top,.cl-between li,.ck li){{opacity:0}}
@@ -985,6 +1006,32 @@ document.querySelectorAll('.cr-wide').forEach((w) => {
     const ends = [Math.floor(a), Math.max(Math.floor(b), Math.floor(a) + 1)]; years.forEach((y, i) => y.classList.toggle('in', ends.includes(first + i))); };
   rows.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') on(e.target.closest('.cr-row')); }); rows.addEventListener('pointerleave', () => on(null));
   rows.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) on(e.target.closest('.cr-row')); }); rows.addEventListener('focusout', () => on(null));
+});
+
+// the years start up once, when a good part of them is on the screen: the head runs from the first year to now and switches on what it passes
+document.querySelectorAll('.cr').forEach((c) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.classList.add('up'); return; }
+  const wide = c.querySelector('.cr-wide'), list = c.querySelector('.cr-list'), first = +wide.dataset.first, now = document.createElement('div'); now.setAttribute('aria-hidden', 'true');
+  let raf = 0; const up = () => { cancelAnimationFrame(raf); watch.disconnect(); c.classList.add('up'); now.style.opacity = 0; setTimeout(() => now.remove(), 400); };
+  const run = (ms, ease, draw) => { let t0; const f = (t) => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); draw(ease(p)); if (p < 1) raf = requestAnimationFrame(f); else { now.style.opacity = 0; setTimeout(up, 900); } }; raf = requestAnimationFrame(f); };
+  const start = () => { c.classList.add('go');
+    if (list.offsetHeight) { // on a narrow window: down the list, with the year counting beside the head
+      const li = [...list.children], y = li.map((l) => l.offsetTop - list.offsetTop), H = list.offsetHeight, yr = li.map((l) => +l.querySelector('.cr-yr').textContent), last = new Date().getFullYear();
+      now.className = 'cr-now'; list.after(now); now.style.opacity = 1; yr.push(last); y.push(H);
+      run(2300, (p) => p < .5 ? 2 * p * p * .6 + p * .4 : 1 - (2 * (1 - p) ** 2 * .6 + (1 - p) * .4), (p) => { const h = p * H; let k = 0;
+        li.forEach((l, i) => { l.style.setProperty('--y', (h - y[i]).toFixed(1) + 'px'); if (h >= y[i]) { l.classList.add('on'); k = i; } });
+        now.style.transform = `translateY(${h.toFixed(1)}px)`; const near = Math.min(h - y[k], p < 1 ? 99 : 0);
+        now.textContent = near < 20 || h > H - 12 ? '' : Math.floor(yr[k] + (yr[k + 1] - yr[k]) * (h - y[k]) / (y[k + 1] - y[k])); });
+      return; }
+    const rows = [...c.querySelectorAll('.cr-row')], bars = rows.map((r) => r.querySelector('.cr-bar')), ticks = [...c.querySelectorAll('.cr-ruler i')], years = [...c.querySelectorAll('.cr-ruler b')];
+    const box = c.querySelector('.cr-rows').getBoundingClientRect(), tr = rows[0].querySelector('.cr-track').getBoundingClientRect(), N = years.length - 1;
+    now.className = 'cr-line'; c.querySelector('.cr-rows').style.position = 'relative'; c.querySelector('.cr-rows').append(now); now.style.opacity = 1;
+    run(2600, (p) => p * .55 + (1 - (1 - p) ** 2) * .45, (p) => { const t = first + p * N; now.style.transform = `translateX(${(tr.left - box.left + p * tr.width).toFixed(1)}px)`;
+      rows.forEach((r, i) => { const a = +r.dataset.a, b = +r.dataset.b; if (t >= a) r.classList.add('on'); bars[i].style.setProperty('--g', Math.max(0, Math.min(1, (t - a) / (b - a))).toFixed(4)); });
+      ticks.forEach((k, i) => { const d = t - first - i / 2; k.classList.toggle('lit', d >= 0); k.classList.toggle('near', d >= 0 && d < 1.2 && p < 1); });
+      years.forEach((k, i) => { const d = t - first - i; k.classList.toggle('lit', d >= 0); k.classList.toggle('near', d >= 0 && d < 1 && p < 1); }); }); };
+  const watch = new IntersectionObserver(([x]) => { if (x.isIntersecting) { watch.disconnect(); start(); } }, { rootMargin: '0px 0px -12% 0px', threshold: .3 });
+  watch.observe(c); c.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !c.classList.contains('up')) up(); });
 });
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages

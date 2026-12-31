@@ -482,7 +482,7 @@ a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{{transform:transla
 .bar-do.bar-quiet{{padding:0 18px 0 10px}}
 .bar-do .ic{{width:18px;height:18px}}
 .ic{{flex:none;transition:transform .18s ease-out}}
-a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:translateX(-3px)}}a:hover > .ic-down{{transform:translateY(3px)}}a:hover > .ic-out{{transform:translate(2px,-2px)}}
+@media (hover: hover){{a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:translateX(3px)}}a:hover > .ic-back{{transform:translateX(-3px)}}a:hover > .ic-down{{transform:translateY(3px)}}a:hover > .ic-out{{transform:translate(2px,-2px)}}}}
 .btn,.lnk,.cell{{box-sizing:border-box;align-items:center;font:600 17px 'Mona Sans',sans-serif;text-decoration:none}}
 .btn:hover,.lnk:hover,.cell:hover,.rest-row:hover{{text-decoration:none}}
 .btn{{display:inline-flex;gap:10px;min-height:48px;padding:0 14px 0 20px;border-radius:{R["m"]};background:var(--solid);color:var(--solidInk)}}
