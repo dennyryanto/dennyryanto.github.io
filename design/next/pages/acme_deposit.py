@@ -61,72 +61,41 @@ def pair(title, text, items):
 </figure>'''
 
 
-# ---- a card and its parts: the card lies in the middle, a line runs from each part to its words, and the buttons under it change its state
-ANATOMY = []
-
-
-def anatomy(k, title, text, width, states, parts, opens={}):
-    """states: (key, name, picture, {part: (moved down, grown)}, what the picture shows); parts: (name, what it does, side, top and bottom in points of the 358 wide card);
-    opens: {part: state}, the state a part needs on a phone, where the words come one at a time"""
-    css = [f".an-{k}{{--aw:{width};" + "".join(f"--a{i}:{a};--b{i}:{b};" for i, (_, _, _, a, b) in enumerate(parts)) + "}"]
-    for j, (sk, _, pic, moved, _) in enumerate(states):
-        on = f'.an-{k}:has(input[value="{k}-{sk}"]:checked)'
-        w, h = K.SIZES[pic]
-        css.append(f"{on}{{--ah:{h / w * 358:.0f}}}{on} .an-{sk}{{opacity:1;visibility:visible}}")
-        for i, (_, _, _, a, b) in enumerate(parts):
-            d, g = moved.get(i, (0, 0))
-            css.append(f"{on}{{--a{i}:{a + d};--b{i}:{b + d + g}}}" if d or g else "")
-    for i in range(len(parts)):
-        for on in (f'.an-{k}:has(.an-p{i} input:checked)', f'.an-{k}:has(.an-p{i}:hover)'):
-            rule = f"{on}{{--a:var(--a{i});--b:var(--b{i});--lit:1}}"
-            css.append(f"@media (hover: hover){{{rule}}}" if "hover" in on else rule)
-        css.append(f".an-{k} .an-p{i}{{--y:calc((var(--a{i}) + min(var(--b{i}), var(--a{i}) + 96)) / 2)}}")
-    # on a phone a state that is much taller than the first one slides up inside the same card, so the words under it stay in sight
-    tall = lambda pic: K.SIZES[pic][1] / K.SIZES[pic][0] * 358
-    base = tall(states[0][2])
-    for sk, _, pic, *_ in states:
-        if tall(pic) > base + 100:
-            css.append(f'@container (max-width: 719.9px){{.an-{k}:has(input[value="{k}-{sk}"]:checked){{--ah:{base:.0f};--up:{tall(pic) - base:.0f}}}.an-{k} label:has([value="{k}-{sk}"]){{display:none}}'
-                       f'.an-{k}:has(input[value="{k}-{sk}"]:checked) .an-pick label:first-of-type{{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}}}')
-    ANATOMY.append("".join(css))
-    pics = "\n".join(f'<img class="an-{sk}" src="{K.PICS[p]}" alt="{e(alt)}" loading="lazy" width="{K.SIZES[p][0]}" height="{K.SIZES[p][1]}">' for sk, _, p, _, alt in states)
-    tags = "\n".join(f'<label class="an-p an-p{i} {side}"><input type="radio" name="an-{k}-part" value="{i}"{f' data-opens="{k}-{opens[i]}"' if i in opens else ""}><strong>{e(n)}</strong><span>{e(t)}</span></label>' for i, (n, t, side, _, _) in enumerate(parts))
-    pick = "\n".join(f'<label><input type="radio" name="an-{k}" value="{k}-{sk}"{"" if j else " checked"}><span>{e(n)}</span></label>' for j, (sk, n, *_) in enumerate(states))
-    return f"""<figure class="an an-{k} see" style="{K.PAD}">
+# ---- a card and its parts, to read and nothing to press. On a wide window the card lies in the middle with a line from each part to its words.
+# On anything narrower the card is pulled apart: each piece of it sits with its own words
+def anatomy(title, text, width, pic, alt, parts):
+    """parts: (name, what it does, side, top and bottom in points of the 358 wide card). Side "m" is only shown where the card is pulled apart"""
+    w, h = K.SIZES[pic]
+    img = lambda t: f'<img src="{K.PICS[pic]}" alt="{e(t)}" loading="lazy" width="{w}" height="{h}">'
+    li = "\n".join(f'''<li class="an-p {side}" style="--y:{(a + min(b, a + 96)) / 2:g};--c:{a};--d:{b - a}"><span class="an-cut" aria-hidden="true"><i>{img("")}</i></span><p><strong>{e(n)}</strong> {e(t)}</p></li>''' for i, (n, t, side, a, b) in enumerate(parts))
+    return f"""<figure class="an see" style="{K.PAD};--aw:{width}">
 <h3>{e(title)}</h3>
 <figcaption>{e(text)}</figcaption>
 <div class="an-in">
-<div class="an-card">
-{pics}
-<i class="an-box" aria-hidden="true"></i></div>
-<fieldset class="an-pick"><legend>State of the card</legend>
-{pick}
-</fieldset>
-<div class="an-parts" role="radiogroup" aria-label="Parts of the card">
-{tags}
-</div>
+<div class="an-card">{img(alt)}</div>
+<ul class="an-parts">
+{li}
+</ul>
 </div>
 </figure>"""
 
 
 TRIED = [
-    anatomy("dep", "The deposit card", "In the list, each deposit is one card. It says which deposit it is, how long is left and what it has earned.", 460, [
-        ("due", "Decision due", "ad-dep-due", {}, "A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange"),
-        ("run", "Still running", "ad-dep-run", {}, "A deposit of Rp 40.000.000 that matures in 19 days, with its bar in gold")], [
+    anatomy("The deposit card", "In the list, each deposit is one card. It says which deposit it is, how long is left and what it has earned.", 460, "ad-dep-due",
+            "A deposit of Rp 50.000.000 that matures in 3 days, with its status and bar in orange", [
         ("Serial number", "The bank's number for this deposit, also on its certificate.", "l", 14, 37),
         ("What happens next", "At the end the money rolls over into a new deposit, or is paid out.", "r", 38, 58),
+        ("The amount", "What you put in, in rupiah.", "m", 66, 104),
         ("Status", "The days left. It turns orange when you need to decide.", "l", 110, 131),
         ("The bar", "It fills from the day the money goes in to the day it matures.", "r", 133, 171),
         ("Interest so far", "What the deposit has earned, before tax.", "l", 189, 215)]),
-    anatomy("mat", "The maturity card", "Open a deposit, and this card says how long is left and how much you will get.", 430, [
-        ("run", "61 days", "ad-mat-run", {}, "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away"),
-        ("due", "3 days", "ad-mat-due", {1: (0, 18), 2: (18, 18), 3: (18, 18), 4: (18, 18)}, "The same card at 3 days, in orange, with a line that asks for a decision before 20 December"),
-        ("tax", "Tax open", "ad-mat-tax", {4: (0, 283)}, "The same card with tax opened: principal, gross interest, 20% tax, net interest and what is received")], [
-        ("Days left", "The largest number, so you read it first.", "l", 12, 82),
+    anatomy("The maturity card", "Open a deposit, and this card says how long is left and how much you will get.", 430, "ad-mat-run",
+            "The maturity card at 61 days: day 122 of 183, interest so far, what is paid at maturity, and tax folded away", [
+        ("Days left", "The largest number, so you read it first.", "l", 14, 80),
         ("Status", "Which day you are on. Near the end, it asks you to decide.", "r", 99, 121),
         ("One bar, two readings", "Interest grows with time, so one bar shows both: money above, dates below.", "l", 133, 221),
         ("What you receive", "Your money plus the interest, after tax.", "r", 248, 294),
-        ("Tax and net interest", "Folded away at first. Open it to see how it adds up.", "l", 314, 362)], {4: "tax"}),
+        ("Tax and net interest", "Folded away, for when you want to see how it adds up.", "l", 314, 362)]),
     pair("The maturity timeline", "Above the list, this strip shows how much money comes free each month. Pick a month, and the list below keeps only those deposits.", [
         ("ad-tl-all", "At first, all 12 deposits are in the list.", "The strip of months with All 12 in a thin gold frame, and below it the heading Active deposits"),
         ("ad-tl-jan", "With January picked, the list has three.", "The same strip with January in the frame, and below it the heading Maturing in January 2027, 3 deposits")]),
@@ -244,38 +213,22 @@ CSS = f'''
 .an{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .an h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .an figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}
-.an legend{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.an fieldset{{margin:0;padding:0;border:0;min-width:0}}
-.an-in{{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);position:relative;box-sizing:border-box;display:grid;justify-items:center;gap:clamp(24px,2.4cqw,36px);padding:clamp(28px,4cqw,60px) 0 clamp(24px,3cqw,40px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}}
-.an-card{{position:relative;width:var(--w);height:calc(var(--ah) * var(--p));border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000;transition:height .5s cubic-bezier(.3,.7,.2,1)}}
-.an-card img{{position:absolute;left:0;top:0;width:100%;height:auto;translate:0 calc(var(--up,0) * -1 * var(--p));opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}}
-.an-box{{position:absolute;left:calc(6 * var(--p));right:calc(6 * var(--p));top:calc((var(--a,0) - var(--up,0)) * var(--p));height:calc((var(--b,100) - var(--a,0)) * var(--p));border-radius:calc(9 * var(--p));box-shadow:0 0 0 1px rgba(244,238,228,.75),0 0 0 2000px rgba(8,8,8,.66);opacity:var(--lit,0);pointer-events:none;transition:opacity .25s ease,top .35s cubic-bezier(.3,.7,.2,1),height .35s cubic-bezier(.3,.7,.2,1)}}
-.an-pick{{display:flex;gap:4px;padding:4px !important;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}}
-.an-pick label{{position:relative;display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:16px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s ease}}.an-pick label:hover{{background:rgba(255,255,255,.06)}}
-.an-pick label:has(:checked){{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}}
-.an input{{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}}.an label:has(:focus-visible){{outline:2px solid currentColor;outline-offset:2px}}
-.an-p{{position:relative;display:block;cursor:pointer;font-size:17px;line-height:1.4;color:{K.SOFT}}}.an-p strong{{display:block;margin-bottom:2px;font-size:18px;line-height:1.35;font-weight:600;color:#F4EEE4}}.an-p span{{display:block}}
+.an-parts{{margin:0;padding:0;list-style:none}}.an-p p{{margin:0;font-size:17px;line-height:1.4;color:{K.SOFT}}}.an-p strong{{display:block;margin-bottom:2px;font-size:18px;line-height:1.35;font-weight:600;color:#F4EEE4}}
+.an img{{display:block;width:100%;height:auto}}
 @container (min-width: 1240px){{
-.an-parts{{position:absolute;inset:0;pointer-events:none}}
-.an-p{{--gap:clamp(40px,4.6cqw,76px);position:absolute;top:calc(clamp(28px,4cqw,60px) + var(--y) * var(--p) - 12px);width:calc((100% - var(--w)) / 2 - var(--gap) - clamp(20px,2.4cqw,36px));pointer-events:auto;transition:top .5s cubic-bezier(.3,.7,.2,1)}}
+.an-in{{--w:min(var(--aw) * 1px, 33cqw);--p:calc(var(--w) / 358);--top:clamp(28px,4cqw,60px);position:relative;box-sizing:border-box;display:grid;justify-items:center;padding:var(--top) 0;border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,240,215,.07),rgba(255,255,255,.015))}}
+.an-card{{width:var(--w);border-radius:calc(16 * var(--p));overflow:hidden;box-shadow:0 30px 60px -24px #000}}.an-cut,.an-p.m{{display:none}}
+.an-p{{--gap:clamp(40px,4.6cqw,76px);position:absolute;top:calc(var(--top) + var(--y) * var(--p) - 12px);width:calc((100% - var(--w)) / 2 - var(--gap) - clamp(20px,2.4cqw,36px))}}
 .an-p.l{{right:calc(50% + var(--w) / 2 + var(--gap));text-align:right}}.an-p.r{{left:calc(50% + var(--w) / 2 + var(--gap))}}
-.an-p::before{{content:"";position:absolute;top:12px;width:calc(var(--gap) - 12px);height:1px;background:currentColor;opacity:.55;transition:opacity .25s ease}}.an-p.l::before{{left:calc(100% + 12px)}}.an-p.r::before{{right:calc(100% + 12px)}}
+.an-p::before{{content:"";position:absolute;top:12px;width:calc(var(--gap) - 12px);height:1px;background:currentColor;opacity:.55}}.an-p.l::before{{left:calc(100% + 12px)}}.an-p.r::before{{right:calc(100% + 12px)}}
 .an-p::after{{content:"";position:absolute;top:10px;width:5px;height:5px;border-radius:50%;background:#F4EEE4}}.an-p.l::after{{left:calc(100% + var(--gap) - 3px)}}.an-p.r::after{{right:calc(100% + var(--gap) - 3px)}}
-.an-p:hover::before,.an-p:has(:checked)::before{{opacity:1}}
 }}
 @container (max-width: 1239.9px){{
-.an-p{{box-sizing:border-box;padding:12px 16px;border-radius:14px}}.an-p:has(:checked){{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}}
-.an-pick label{{padding:0 14px}}
+.an-card{{display:none}}.an-parts{{display:grid;gap:20px}}.an-p{{display:grid;gap:8px}}.an-p p{{padding:0 4px}}
+.an-cut{{display:block;padding:8px 0;overflow:hidden;border-radius:14px;background:#141310;box-shadow:0 0 0 1px rgba(255,255,255,.13)}}
+.an-cut i{{display:block;position:relative;overflow:hidden;aspect-ratio:350 / var(--d)}}.an-cut img{{position:absolute;left:-1.14%;width:102.28%;top:calc(var(--c) / var(--d) * -100%)}}
 }}
-/* a tablet: the card on the left, its words beside it */
-@container (min-width: 720px) and (max-width: 1239.9px){{.an-in{{--w:min(var(--aw) * 1px, 43cqw);grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:20px 24px;padding:28px}}.an-parts{{grid-area:1 / 2 / span 2 / 3}}}}
-/* a phone: the words are one row to swipe right under the card, and the part they are about lights up (kit.py) */
-@container (max-width: 719.9px){{
-.an-in{{--w:min(var(--aw) * 1px, 100cqw - 2 * clamp(24px,6.7cqw,96px) - 34px);grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 0 14px}}
-.an-parts{{order:1;display:flex;gap:8px;width:100%;box-sizing:border-box;padding:1px 12% !important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}.an-parts::-webkit-scrollbar{{display:none}}
-.an-p{{flex:none;width:100%;scroll-snap-align:center}}.an-pick{{order:2}}
-}}
-@media (prefers-reduced-motion: reduce){{.an *{{transition:none !important}}}}
-{"".join(ANATOMY)}
+@container (min-width: 720px) and (max-width: 1239.9px){{.an-parts{{gap:14px}}.an-p{{grid-template-columns:min(var(--aw) * 1px,50cqw) minmax(0,1fr);gap:28px;align-items:center}}}}
 .ops{{margin:0;padding-top:clamp(28px,3.4cqw,52px);padding-bottom:clamp(28px,3.4cqw,52px)}}
 .ops h3{{margin:0 0 8px;font-size:clamp(20px,1.7cqw,25px);line-height:1.25;font-weight:600}}
 .ops ul{{display:grid;grid-template-columns:repeat(2,minmax(0,450px));gap:clamp(20px,2.4cqw,36px);margin:0;padding:0;list-style:none}}
@@ -303,7 +256,8 @@ CSS = f'''
 {pose_css()}
 @container (max-width: 980px){{.hd-in{{grid-template-columns:minmax(0,1fr)}}.hd-pick{{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}.hd-l{{justify-content:center;gap:10px;padding:0 8px}}}}
 @container (max-width: 720px){{.hd-in{{padding:20px 16px}}.hd-l{{flex-direction:column;gap:4px;min-height:64px;font-size:16px}}.hd-zone{{font-size:15px;align-items:flex-start;padding-top:14px}}.lg time{{font-size:16px;padding-top:5px}}
-.ops ul{{grid-template-columns:minmax(0,1fr)}}}}
+.ops ul{{grid-template-columns:minmax(0,1fr)}}.ops li:first-child{{display:none}}
+.an-p strong{{display:inline}}.an-p strong::after{{content:"."}}}}
 @media (prefers-reduced-motion: reduce){{.hd *{{transition:none !important}}}}
 '''
 

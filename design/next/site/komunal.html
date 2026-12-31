@@ -1713,45 +1713,6 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 }));
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .12 });
 document.querySelectorAll('.see').forEach((el) => io.observe(el));
-// a card with its parts. On a phone the words are a row to swipe: the one in the middle lights its part. A press on the card itself finds the part too.
-document.querySelectorAll('.an').forEach((an) => {
-  const row = an.querySelector('.an-parts'), card = an.querySelector('.an-card'), parts = [...row.querySelectorAll('.an-p input')], states = [...an.querySelectorAll('.an-pick input')];
-  const swipes = () => row.scrollWidth > row.clientWidth + 8;
-  let hold = 0, was = null, q = 0;
-  const light = (r) => {
-    r.checked = true;
-    if (!swipes()) return;
-    const need = r.dataset.opens && states.find((s) => s.value === r.dataset.opens), now = states.find((s) => s.checked);
-    if (need && now !== need) { was = now; need.checked = true; } else if (!need && was) { was.checked = true; was = null; }
-  };
-  const go = (r) => {
-    light(r);
-    if (!swipes()) return;
-    const p = r.parentElement; hold = Date.now() + 700;
-    row.scrollTo({ left: p.offsetLeft - row.offsetLeft - (row.clientWidth - p.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  const middle = () => {
-    q = 0;
-    if (!swipes() || Date.now() < hold) return;
-    const b = row.getBoundingClientRect(), m = b.left + b.width / 2, off = (r) => { const p = r.parentElement.getBoundingClientRect(); return Math.abs(p.left + p.width / 2 - m); };
-    const near = parts.reduce((a, r) => off(r) < off(a) ? r : a);
-    if (!near.checked) light(near);
-  };
-  row.addEventListener('scroll', () => { q = q || requestAnimationFrame(middle); }, { passive: true });
-  middle(); addEventListener('resize', middle);
-  // choosing a state by hand while the tax is open goes back to the first part
-  states.forEach((s) => s.addEventListener('change', () => { const on = parts.find((r) => r.checked); if (swipes() && on && on.dataset.opens) { was = null; go(parts[0]); } }));
-  parts.forEach((r) => {
-    let lit; r.parentElement.addEventListener('pointerdown', () => { lit = r.checked; });
-    r.addEventListener('change', () => go(r));
-    r.addEventListener('click', (ev) => { if (lit && ev.detail && !swipes()) r.checked = false; lit = false; });      // a second press lets go of the part
-  });
-  card.addEventListener('click', (ev) => {
-    const b = card.getBoundingClientRect(), v = (n) => parseFloat(getComputedStyle(an).getPropertyValue(n)) || 0, y = (ev.clientY - b.top) / b.width * 358 + v('--up');
-    const far = (i) => Math.max(v('--a' + i) - y, y - v('--b' + i), 0);
-    go(parts[parts.reduce((a, _, i) => far(i) < far(a) ? i : a, 0)]);
-  });
-});
 // on a narrow window the part links sit at the foot of the window: they wait until the hero's words have passed above them
 const top = document.getElementById('top'), hero = document.querySelector('#top > header');
 if (top && hero && document.querySelector('.bar-project')) {
