@@ -2569,3 +2569,7 @@ at the root; the words are at the top of that file and must match the site.
 - **For hiring systems:** real text in reading order, tagged, static cuts of the typeface. Two A4 pages, and LinkAja starts the second.
 - **New facts, from the site unless noted:** 6 designers at LinkAja, 2 designers (from the owner, also on the Komunal page now), a PM and a PO at Komunal, 43% to 55%, 72% by the chatbot, ISO 27001, Dash and Lumio numbers, Chrona, GitHub.
 - **Chosen from five designs (owner):** the wide name. Off-grid, super letters in blue and orange, and a standing name were drawn and not used. All black, with the space in the name: two shades of black, and the name in one piece, were tried and dropped. Without the space, hiring systems read "DennyRyanto".
+
+## Site icon (2026-12-31)
+
+The D of the name in the wide cut of Mona Sans, black and cream, swapped when the browser is dark. It replaces the three slabs with the lime top, which belonged to the old site. `python3 design/next/tools/favicon.py` draws it: an SVG for tabs, a 48px PNG, and a 180px PNG for phone home screens. The files have new names (`icon*`) because browsers keep an old icon for a long time. DR, a cropped D and a small dr were drawn and not used.

@@ -94,7 +94,9 @@ def head(title, desc, style, path, pic="img/share.jpg"):
 <meta property="og:site_name" content="Denny Ryanto">
 <meta property="og:image" content="{SITE_URL}{pic}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="img/icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 {FONT}
 {style}
 {ARRIVE}{OLD_LINKS if path == "index.html" else ""}
