@@ -2557,3 +2557,4 @@ The owner, from a phone: "we can make the timeline section more compact". It was
 - **The 3D tools moved up,** to right after the introduction, which ends "from Figma to a working GitHub repo". They stand on the page itself, without a card or a heading.
 - **Git left out (same day, owner):** six tools now, one row on wide screens and two rows of three on narrow ones. The "New" badge and the hop are on Claude Code and GitHub.
 - **Dates under the role on phones (same day, owner):** name, role, then dates, all on one left edge so the eye runs straight down. Wide screens keep the columns. The underline is for a mouse only; on a phone it stayed on after a tap.
+- **Dash and Lumio named once (same day, chosen by the owner from three layouts):** the board role sits under the founder role without a line between them. Each still has its own link.

@@ -12,7 +12,9 @@ ROLES = [("Appsindo", "Lead UI/UX Designer at a software house", "Jul 2011 to Se
 
 def roles():
     """the roles as plain rows, no bars (asked for by the owner): name, role, dates. The whole row is the link"""
-    li = "".join(f'<li style="--d: {i}"><a href="{h}"><strong>{e(n)}</strong><span class="ro-r">{e(r)}</span><span class="ro-d">{e(d)}</span>{icon("go")}</a></li>' for i, (n, r, d, h) in enumerate(ROLES))
+    # a second role at the same company sits under the first one, and its name is there for screen readers only
+    same = lambda i: ' class="ro-same"' if i and ROLES[i][0] == ROLES[i - 1][0] else ""
+    li = "".join(f'<li{same(i)} style="--d: {i}"><a href="{h}"><strong>{e(n)}</strong><span class="ro-r">{e(r)}</span><span class="ro-d">{e(d)}</span>{icon("go")}</a></li>' for i, (n, r, d, h) in enumerate(ROLES))
     return f'<div style="{K.PAD}"><ol class="ro see">{li}</ol></div>'
 
 
@@ -87,8 +89,8 @@ SPEC = {
            ".ro{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(255,255,255,.14)}.ro li{border-top:1px solid rgba(255,255,255,.14)}"
            ".ro a{display:grid;grid-template-columns:calc((100% + 24px) / 3 - 24px) minmax(0,1fr) auto 20px;column-gap:24px;align-items:baseline;padding:15px 0;color:inherit;text-decoration:none}"
            ".ro strong{font-size:20px;line-height:1.3;font-weight:600;font-stretch:112%}.ro-r{font-size:17px;line-height:1.35}.ro-d{min-width:176px;text-align:right;font-size:16px;line-height:1.35;color:#B9B2A7}.ro .ic{align-self:center;color:#B9B2A7;transition:transform .2s ease}"
-           "@media (hover:hover){.ro a:hover .ic{transform:translateX(4px);color:inherit}.ro a:hover strong{text-decoration:underline;text-underline-offset:4px}}"
-           "@container (max-width: 760px){.ro a{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:12px 0}.ro strong{font-size:18px}.ro-d{min-width:0;text-align:left;font-size:14px}.ro-r{font-size:15.5px;color:#D9D2C7}.ro .ic{display:none}}"
+           ".ro li.ro-same{border-top:0}.ro-same a{position:relative;padding-top:0}.ro-same strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ro-r{grid-column:2}@media (hover:hover){.ro a:hover .ic{transform:translateX(4px);color:inherit}.ro a:hover strong{text-decoration:underline;text-underline-offset:4px}.ro-same a:hover .ro-r{text-decoration:underline;text-underline-offset:4px}}"
+           "@container (max-width: 760px){.ro a{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:12px 0}.ro .ro-same a{padding-top:0}.ro strong{font-size:18px}.ro-d{min-width:0;text-align:left;font-size:14px}.ro-r{grid-column:1;font-size:15.5px;color:#D9D2C7}.ro .ic{display:none}}"
            ".me{display:block;width:96px;height:96px;margin:0 0 28px;border-radius:50%;object-fit:cover}"
            ".ew-wrap{padding-top:clamp(36px,4.4cqw,64px);padding-bottom:clamp(36px,4.4cqw,64px)}"
            ".ew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) 24px;margin:0;padding:0;list-style:none}"
