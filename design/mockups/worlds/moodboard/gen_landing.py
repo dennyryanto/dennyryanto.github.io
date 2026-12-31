@@ -493,6 +493,8 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{{transform:trans
 .closing{{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}}
 }}
 @container (max-width: 980px){{.bar-cv{{display:none}}}}
+/* on the narrowest phones the name and the words do not fit side by side, so the mail button is a circle, as it is on a desktop */
+@container (max-width: 359px){{.bar-home .bar-links a{{padding:0 12px}}.bar-home .bar-right .wb{{gap:0;padding:0 12px}}.bar-home .bar-right .wb > span{{max-width:0;opacity:0;overflow:hidden}}}}
 @container (max-width: 1120px){{
 .bar-project{{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}}
 .bar-project .bar-links{{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 88px);top:calc(min(100dvh, 215cqw) - 88px - env(safe-area-inset-bottom, 0px));max-width:calc(100cqw - 24px)}}

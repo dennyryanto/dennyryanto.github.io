@@ -72,7 +72,7 @@ SPEC = {
     "hero": ("cockpit-hero", K.CARDS["lab"][3], "75%"),
     "line": "Where I experiment with AI. Concepts and R&D that can turn into real products.",
     "hero_w": "42cqw",
-    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2025 to now"), ("Made with", "Claude Code")],
+    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2026"), ("Made with", "Claude Code")],
     "intro": "Six builds so far. Restaurant OS, Space station and Acme Deposit have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
     "index": INDEX,
     "nav": ["Daily brief", "Shoe tracker", "Cockpit"],

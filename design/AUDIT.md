@@ -2475,6 +2475,7 @@ Owner: "Let's ship it". `design/next/tools/golive.py` copies `design/next/site/`
 Called Acme Deposit since 2026-12-31, by request, and the page is `acme-deposit.html`. The repository it comes from is still `acme-deposito`, and "Bilyet Deposito" on the certificate is the real Indonesian name.
 Beside its name, every band of the Lab cascade says in a few words what it is, then the year ("2026 is repeating and bears no additional context"), in the same form as the work bands' role and years.
 The words have to make sense on a closed band and must not repeat the sentence under them.
+The Lab dates from 2026 only (the owner started with Claude Code that year), so its page says 2026. Under 360px the landing's mail button is a circle, because the name and the words did not fit side by side.
 
 Built from the brief in pull request 39 (`design/lab-acme-deposito.md` on its own branch), in the new site's system. Page: `design/next/pages/acme_deposit.py`.
 

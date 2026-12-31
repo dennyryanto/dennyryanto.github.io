@@ -297,7 +297,7 @@ CSS = f'''
 {pose_css()}
 @container (max-width: 980px){{.hd-in{{grid-template-columns:minmax(0,1fr)}}.hd-pick{{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}.hd-l{{justify-content:center;gap:10px;padding:0 8px}}}}
 @container (max-width: 720px){{.hd-in{{padding:20px 16px}}.hd-l{{flex-direction:column;gap:4px;min-height:64px;font-size:16px}}.hd-zone{{font-size:15px;align-items:flex-start;padding-top:14px}}.lg time{{font-size:16px;padding-top:5px}}
-.ops ul{{display:flex;margin:0 calc(0px - clamp(24px,6.7cqw,96px));padding:4px clamp(24px,6.7cqw,96px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}.ops ul::-webkit-scrollbar{{display:none}}.ops li{{flex:none;width:min(76cqw,330px);scroll-snap-align:center}}}}
+.ops ul{{display:flex;margin:0 calc(0px - min(6.7cqw,96px));padding:4px min(6.7cqw,96px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}}.ops ul::-webkit-scrollbar{{display:none}}.ops li{{flex:none;width:min(76cqw,330px);scroll-snap-align:center}}}}
 @media (prefers-reduced-motion: reduce){{.hd *{{transition:none !important}}}}
 '''
 
