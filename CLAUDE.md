@@ -24,6 +24,10 @@ expanded by default), open questions, and how the real site was built.
 
 Mockups live in `design/mockups/`.
 
+## The DR mark
+
+Every picture made for a LinkedIn post carries the DR mark, once, small, in a corner. The files and the rules are in `design/brand/`.
+
 ## Stageshow demos
 
 The looping product demos come from `design/stageshow/`. The built files the site uses are in `design/next/site/stageshow/`; how they load is in
