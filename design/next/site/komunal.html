@@ -824,9 +824,18 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1
 .lab-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.lab-card:hover .lab-pic img,.lab-card:focus-visible .lab-pic img{scale:1.045}
 .lab-card strong{font-family:'Mona Sans',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(20px,1.9cqw,26px);line-height:1.2;letter-spacing:-.006em}
 /* the same measures as the "New" badge on the tools (tools3d.py), so both have the same round ends; the one pixel of outline is taken off the room inside */
-.ai-tag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:3px 8px 3px 6px;border:1px solid rgba(255,255,255,.42);border-radius:99px;vertical-align:middle;position:relative;top:-1px;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:0;white-space:nowrap;color:#F1E9DD}
+.ai-tag{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:3px 8px 3px 6px;border:1px solid rgba(255,255,255,.2);border-radius:99px;isolation:isolate;vertical-align:middle;position:relative;top:-1px;font-family:'Mona Sans',sans-serif;font-stretch:100%;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:0;white-space:nowrap;color:#F1E9DD}
 .ai-tag .ic{width:14px;height:14px;flex:none;fill:currentColor}
-@container (max-width: 640px){.ai-tag{padding:2px 6px 2px 4px;font-size:11px}.ai-tag .ic{width:12px;height:12px}}
+/* a light in the colours people know from AI runs around the tag and leaves a soft glow: a ring cut out of a turning wheel of colour, and a blurred copy behind.
+   The only bright colour on the site, and only here */
+.ai-tag i{position:absolute;overflow:hidden;border-radius:inherit;pointer-events:none}
+.ai-tag .ai-fill{inset:0;z-index:-1;background:rgba(18,17,16,.8)}
+.ai-tag .ai-glow{inset:-5px;z-index:-2;filter:blur(5px);opacity:.62}
+.ai-tag .ai-rim{inset:-1px;padding:1.25px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ai-tag :is(.ai-rim,.ai-glow)::before{content:"";position:absolute;left:50%;top:50%;width:calc(100% + 40px);aspect-ratio:1;translate:-50% -50%;rotate:80deg;background:conic-gradient(transparent 0 34%,#7B8CFF 52%,#FF9A5C 72%,#F07BD8 84%,transparent 88%)}
+@keyframes ai-turn{from{rotate:0turn}to{rotate:1turn}}
+@media (prefers-reduced-motion: no-preference){.ai-tag :is(.ai-rim,.ai-glow)::before{animation:ai-turn 3.6s linear var(--late,0s) infinite}}
+@container (max-width: 640px){.ai-tag .ai-glow{inset:-4px;filter:blur(4px)}.ai-tag{padding:2px 6px 2px 4px;font-size:11px}.ai-tag .ic{width:12px;height:12px}}
 .lab-line{margin-top:6px;font-size:17px;line-height:1.4;color:#CFC7BB;max-width:28em}
 .lab-cards.six{row-gap:clamp(36px,4cqw,56px)}
 .lab-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:clamp(36px,4cqw,56px)}.lab-cards.two .lab-pic{aspect-ratio:16 / 10}
