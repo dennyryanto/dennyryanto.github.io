@@ -2543,3 +2543,12 @@ The owner wanted Git and GitHub to show beside Figma and the Adobe suite. Tried 
 - **No certificate look:** gold stays with the Anthropic certificates.
 - **Not used:** a graph of the merged pull requests, and one large badge.
 - **Logos:** Simple Icons (CC0), one colour. The branching lines of neon.tech (in ui-catalogue) were looked at for the graph.
+
+### The years chart, compact (2026-12-31)
+
+The owner, from a phone: "we can make the timeline section more compact". It was 1,543 px tall at 390 and 1,095 at 1440.
+
+- **One tight row for each role:** name, role and bar. The descriptions went, because each project page says it; "at a software house" and "at an e-wallet" keep the context for a first reader.
+- **Narrow screens:** the years stand beside the name ("2016 to 2024") and the bar is a thin line. Months stay on wide screens and for screen readers.
+- **Names as on the landing:** Appsindo and Komunal. The whole row opens the project.
+- The chart on the Dash and Lumio page has the same rows and keeps its descriptions.

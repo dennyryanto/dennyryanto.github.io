@@ -3,12 +3,12 @@ import tools3d
 from kit import e, icon
 
 YEARS = K.fig("Jul 2011 to now",
-              K.d_years([("2011-07", "2016-09", "Appsindo Technology", "Lead UI/UX Designer", "A software house and agency building apps for retail, F&B and entertainment brands.", "#earlier-work"),
-                         ("2016-11", "2024-10", "Dash and Lumio", "Founder and director, VP of Design", "The B2B product company I founded: Dash for restaurant ordering, Lumio for turning signage screens into revenue.", "dash-lumio.html"),
-                         ("2021-01", None, "Dash and Lumio", "Commissioner (board)", "My board seat: strategy, governance, financial health and risk.", "dash-lumio.html#board"),
-                         ("2021-09", "2023-06", "LinkAja", "Product Design Lead", "An Indonesian digital payments and e-wallet app used by 70M+ people.", "linkaja.html"),
-                         ("2024-06", "2025-11", "Komunal Indonesia", "Senior Manager, Product Design and PM Oversight", "A regulated fintech whose DepositoBPR platform lets people place deposits with rural banks. I led its design and delivery transformation.", "komunal.html"),
-                         ("2025-11", None, "Independent", "Product and AI Design Consultant", "Product and AI design consulting for businesses and design teams.", "ai.html")], 2011, 2027), "")
+              K.d_years([("2011-07", "2016-09", "Appsindo", "Lead UI/UX Designer at a software house", "", "#earlier-work"),
+                         ("2016-11", "2024-10", "Dash and Lumio", "Founder and director, VP of Design", "", "dash-lumio.html"),
+                         ("2021-01", None, "Dash and Lumio", "Commissioner (board)", "", "dash-lumio.html#board"),
+                         ("2021-09", "2023-06", "LinkAja", "Product Design Lead at an e-wallet", "", "linkaja.html"),
+                         ("2024-06", "2025-11", "Komunal", "Senior Manager, Product Design and PM Oversight", "", "komunal.html"),
+                         ("2025-11", None, "Independent", "Product and AI Design Consultant", "", "ai.html")], 2011, 2027), "")
 
 OLD = [("ap-genki", "Genki Sushi", "A four-module queuing system: kiosk, queue display, manager and mobile reservations for peak-hour demand.",
         "A tablet with a yellow screen that asks for the number of customers, beside a thermal printer with a queue ticket coming out"),
