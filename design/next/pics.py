@@ -45,7 +45,7 @@ ADD = {
 }
 I = "../images/lab/"
 ADD.update({
-    # Acme Deposito: its phone screens, option rounds and folding phone screens, from its own repository, and its room
+    # Acme Deposit: its phone screens, option rounds and folding phone screens, from its own repository, and its room
     "acme-hero": W + "room-acmeside.jpg", "band-acme-hero": W + "band-acme.jpg",
     **{f"ad-{k}": f"shots/acme/{k}.webp" for k in ("list january detail due paper dep-due dep-run mat-run mat-due mat-tax tl1 tl2 tl3 "
                                                    "duo-outer-list duo-tent duo-split duo-book duo-portrait duo-laptop").split()},

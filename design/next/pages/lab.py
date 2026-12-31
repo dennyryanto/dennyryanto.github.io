@@ -73,7 +73,7 @@ SPEC = {
     "line": "Where I experiment with AI. Concepts and R&D that can turn into real products.",
     "hero_w": "42cqw",
     "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2025 to now"), ("Made with", "Claude Code")],
-    "intro": "Six builds so far. Restaurant OS, Space station and Acme Deposito have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
+    "intro": "Six builds so far. Restaurant OS, Space station and Acme Deposit have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
     "index": INDEX,
     "nav": ["Daily brief", "Shoe tracker", "Cockpit"],
     "parts": [("daily-brief", "Garmin daily brief", "A 7.5″ e-ink athlete panel. Python, FastAPI, Pillow, Docker and GCP.", BRIEF),

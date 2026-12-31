@@ -32,7 +32,7 @@ def apply(L):
 
 
 # the lab has a part of its own on the landing, between the work and the list: four builds with their pictures
-LAB = [("Acme Deposito", "A banking concept that keeps track of time deposits, on a phone that folds.", "img/acme-hero.jpg", "74% 60%", "acme-deposito.html",
+LAB = [("Acme Deposit", "A banking concept that keeps track of time deposits, on a phone that folds.", "img/acme-hero.jpg", "74% 60%", "acme-deposit.html",
         "The deposit list and one deposit on a half folded phone, standing open like a book on a concrete step in warm lamp light"),
        ("Garmin daily brief", "A 7.5\u2033 e-ink athlete panel on my nightstand, fed by my live Garmin data.", "img/lab-brief.jpg", "46% 50%", "lab.html#daily-brief",
         "The daily brief on a white e-ink panel, standing on a concrete block in morning sun"),
@@ -42,9 +42,9 @@ LAB = [("Acme Deposito", "A banking concept that keeps track of time deposits, o
         "The cockpit concept's home screen on a phone, leaning on a concrete pier")]
 
 
-# the same four as bands of the cascade: name, picture, its focus on a phone, the small word beside the name, how wide the words run, how far the wall under them is darkened
-STACK = [("Acme Deposito", "acme-hero", "74%", "Concept", "38cqw", ".3"), ("Garmin daily brief", "lab-brief", "46%", "E-ink panel", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "E-ink label", "38cqw", ".2"),
-         ("Cockpit", "cockpit", "50%", "Concept", "38cqw", "0")]
+# the same four as bands of the cascade: name, picture, its focus on a phone, the year beside the name, how wide the words run, how far the wall under them is darkened
+STACK = [("Acme Deposit", "acme-hero", "74%", "2026", "38cqw", ".3"), ("Garmin daily brief", "lab-brief", "46%", "2026", "40cqw", ".5"), ("Shoe tracker", "lab-shoe", "56%", "2026", "38cqw", ".2"),
+         ("Cockpit", "cockpit", "50%", "2026", "38cqw", "0")]
 
 
 def lab(K, body):

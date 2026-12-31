@@ -275,7 +275,7 @@ CSS = f'''
 .ops li p{{margin:16px 0 0;font-size:16px;line-height:1.45;color:{K.SOFT}}}.ops li strong{{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:4px;font-size:17px;line-height:1.35;font-weight:600;color:#F4EEE4}}
 .op-ok{{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500}}.op-ok .ic{{width:17px;height:17px}}
 .ops figcaption{{max-width:780px;margin:0 0 clamp(20px,2.2cqw,32px);font-size:18px;line-height:1.45;color:{K.SOFT}}}.ops figcaption:empty{{display:none}}
-.proj-acme-deposito .lg time{{white-space:nowrap}}
+.proj-acme-deposit .lg time{{white-space:nowrap}}
 .hd{{margin:0;--ease:cubic-bezier(.3,.7,.2,1)}}
 .hd-in{{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,25cqw,330px);gap:clamp(24px,3.4cqw,52px);align-items:center;box-sizing:border-box;padding:clamp(20px,3cqw,44px);border:1px solid rgba(255,255,255,.1);border-radius:28px;background:radial-gradient(60% 70% at 36% 45%,rgba(200,140,70,.17),rgba(0,0,0,0) 75%),rgba(255,255,255,.03)}}
 .hd-stage{{container-type:inline-size;min-width:0}}
@@ -302,13 +302,13 @@ CSS = f'''
 '''
 
 SPEC = {
-    "slug": "acme-deposito", "name": "Acme Deposito",
-    "title": "Acme Deposito, a time deposit concept for a folding phone. Denny Ryanto",
+    "slug": "acme-deposit", "name": "Acme Deposit",
+    "title": "Acme Deposit, a time deposit concept for a folding phone. Denny Ryanto",
     "desc": "A banking concept that shows when each time deposit matures and what you get back, on a phone and on one that folds. Designed with Claude Code.",
-    "hero": ("acme-hero", K.CARDS["acme-deposito"][3], "77%"),
+    "hero": ("acme-hero", K.CARDS["acme-deposit"][3], "77%"),
     "line": "A banking concept that shows when each time deposit ends, and what you get back.",
     "hero_w": "33cqw",
-    "facts": [("What", "Clickable concept, fictional bank"), ("When", "October 2026"), ("Made with", "My brief, Claude Code"), ("Data", "Illustrative")],
+    "facts": [("What", "Clickable concept, fictional bank"), ("When", "2026"), ("Made with", "My brief, Claude Code"), ("Data", "Illustrative")],
     "intro": "A time deposit, <i lang=\"id\">deposito</i> in Indonesian, is money you leave with a bank for a set number of months, at a fixed rate. When it matures, you take it out or roll it over into a new one. Keeping track of several shouldn't need a spreadsheet, so this concept puts them all on one screen.",
     "changed_h": "What it tells you",
     "changed": [("When", "The day each deposit matures, with the next one on top."),
