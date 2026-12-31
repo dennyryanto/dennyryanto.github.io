@@ -71,6 +71,18 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .bar a{text-decoration:none}.bar a:hover{text-decoration:none}
 .bar-back{gap:6px;padding:0 20px 0 12px !important;font-size:16px;font-weight:600;text-decoration:none;color:inherit}.bar-back .ic{transition:translate .2s ease}.bar-back:hover .ic{translate:-3px 0}
 .bar-name{justify-self:start;box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 20px;white-space:nowrap}
+.bar-lead{justify-self:start;display:flex;gap:8px}
+.bar-dr{box-sizing:border-box;display:flex;align-items:center;height:44px;padding:0 9px;color:inherit;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:padding var(--t)}
+.bar-dr,.bar-dr *{--t:.55s cubic-bezier(.3,.9,.25,1)}
+.bar-dr svg{flex:none;display:block;width:24px;height:18px;fill:currentColor}
+.dr-w{display:block;width:0;overflow-x:clip;overflow-y:visible;transition:width var(--t)}
+.dr-w i{display:block;width:max-content;padding-left:10px;font-style:normal;opacity:0;translate:-12px 0;transition:opacity .2s ease,translate var(--t)}
+.bar-dr.open{padding:0 19px 0 15px}.bar-dr.open .dr-w{width:var(--w,8.2em)}.bar-dr.open .dr-w i{opacity:1;translate:0 0;transition:opacity .35s ease .12s,translate var(--t)}
+.bar-back > span{display:inline-block;max-width:80px;overflow:hidden;transition:max-width var(--t,.45s),opacity .25s ease}
+@container (max-width: 570px){.bar-lead:has(.open) .bar-back{gap:0;padding:0 12px !important}.bar-lead:has(.open) .bar-back > span{max-width:0;opacity:0}.bar-project:has(.bar-dr.open) .bar-right .wb{gap:0;padding:0 12px}.bar-project:has(.bar-dr.open) .bar-right .wb > span{max-width:0;opacity:0;overflow:hidden}}
+@container (max-width: 389px){.bar-home:has(.bar-dr.open) .bar-right .wb{gap:0;padding:0 12px}.bar-home:has(.bar-dr.open) .bar-right .wb > span{max-width:0;opacity:0;overflow:hidden}}
+@container (min-width: 1121px) and (max-width: 1180px){.bar-lead:has(.open) .bar-back{gap:0;padding:0 12px !important}.bar-lead:has(.open) .bar-back > span{max-width:0;opacity:0}}
+@media (prefers-reduced-motion: reduce){.bar-dr,.bar-dr *,.bar-back > span{transition:none !important}}
 .bar-links{position:relative;box-sizing:border-box;display:flex;gap:2px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 /* the current link, once the script runs: one lens of clear glass that travels between the links (NAV_JS). Without the script the
    links keep the filled mark of the scroll timeline below. bar-gl is the same lens drawn by lens/lens.js when it has loaded */
@@ -84,7 +96,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /* the bar arrives when a page loads: each piece fades in and settles a few pixels down, the name first */
 @media (prefers-reduced-motion: no-preference){
 .bar > *{animation:bar-in .7s cubic-bezier(.2,.7,.2,1) backwards}
-.bar > .bar-name{animation-delay:.15s}.bar > .bar-links{animation-delay:.3s}.bar > .bar-right{animation-delay:.45s}
+.bar > .bar-lead{animation-delay:.15s}.bar > .bar-links{animation-delay:.3s}.bar > .bar-right{animation-delay:.45s}
 .bar-links a{animation:bar-word .5s ease backwards;animation-delay:calc(.5s + var(--k,0) * 60ms)}
 }
 @keyframes bar-in{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
@@ -118,7 +130,7 @@ a.rb.tip-side:hover::after,a.rb.tip-side:focus-visible::after{transform:translat
 .bar-do.bar-quiet{padding:0 18px 0 10px}
 .bar-do .ic{width:18px;height:18px}
 .ic{flex:none;transition:transform .18s ease-out}
-a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:translateX(3px)}a:hover > .ic-back{transform:translateX(-3px)}a:hover > .ic-down{transform:translateY(3px)}a:hover > .ic-out{transform:translate(2px,-2px)}
+@media (hover: hover){a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:translateX(3px)}a:hover > .ic-back{transform:translateX(-3px)}a:hover > .ic-down{transform:translateY(3px)}a:hover > .ic-out{transform:translate(2px,-2px)}}
 .btn,.lnk,.cell{box-sizing:border-box;align-items:center;font:600 17px 'Mona Sans',sans-serif;text-decoration:none}
 .btn:hover,.lnk:hover,.cell:hover,.rest-row:hover{text-decoration:none}
 .btn{display:inline-flex;gap:10px;min-height:48px;padding:0 14px 0 20px;border-radius:12px;background:var(--solid);color:var(--solidInk)}
@@ -151,7 +163,8 @@ a:hover > .ic-go,.band:hover .ic-go,.next-grid:hover .rb .ic-go{transform:transl
 }
 @container (max-width: 980px){.bar-cv{display:none}}
 /* on the narrowest phones the name and the words do not fit side by side, so the mail button is a circle, as it is on a desktop */
-@container (max-width: 359px){.bar-home .bar-links a{padding:0 12px}.bar-home .bar-right .wb{gap:0;padding:0 12px}.bar-home .bar-right .wb > span{max-width:0;opacity:0;overflow:hidden}}
+@container (max-width: 359px){:is(.bar-home,.bar-project) .bar-right .wb{gap:0;padding:0 12px}:is(.bar-home,.bar-project) .bar-right .wb > span{max-width:0;opacity:0;overflow:hidden}}
+@container (max-width: 359px){.bar-home .bar-links a{padding:0 12px}}
 @container (max-width: 1120px){
 .bar-project{left:12px;right:12px;top:12px;grid-template-columns:1fr auto}
 .bar-project .bar-links{position:absolute;left:50%;transform:translateX(-50%);top:calc(min(100vh, 215cqw) - 88px);top:calc(min(100dvh, 215cqw) - 88px - env(safe-area-inset-bottom, 0px));max-width:calc(100cqw - 24px)}
@@ -861,7 +874,28 @@ img.ld-hold{opacity:0}img.ld-in{animation:ld-in .55s ease both}
 @media (prefers-reduced-motion: reduce){img.ld-wait,img.ld-in{animation:none}}
 html.js .see:not(.in) .lg li{opacity:0;transform:translateY(10px)}html.js .see .lg li{transition:opacity .5s ease calc(var(--d) * 160ms + 100ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 160ms + 100ms)}
 html.js .see:not(.in) .rl-lane.ticks i.on{transform:scaleY(.2);opacity:.3}html.js .see .rl-lane.ticks i.on{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 22ms + 150ms),opacity .4s ease calc(var(--d) * 22ms + 150ms)}
-html.js .see:not(.in) .cr-bar{clip-path:inset(0 100% 0 0)}html.js .see .cr-bar{transition:clip-path .9s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 110ms + 100ms),background .2s ease,scale .3s ease}html.js .see.in .cr-bar{clip-path:inset(0)}
+/* the years start up once: a reading head runs down the ruler, the marks swell as it passes, and each job switches on when the head reaches its year (script) */
+@media (prefers-reduced-motion: no-preference){
+html.js .home-years.see{opacity:1;transform:none}
+html.js .cr:not(.up) :is(.cr-row,.cr-list a){border-color:transparent;position:relative}
+html.js .cr:not(.up) :is(.cr-row,.cr-list a)::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#2B2927;transform:scaleX(0);transform-origin:0 50%}
+html.js .cr.go :is(.cr-row,.cr-list a)::before{transition:transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 60ms)}html.js .cr.go :is(.cr-row,.cr-list a)::before{transform:none}
+html.js .cr:not(.up) :is(.cr-name > *,.cr-row time,.cr-row > .ic,.cr-list a > span > *,.cr-list .ic,.cr-yr){opacity:0;transition:opacity .4s ease,translate .6s cubic-bezier(.2,.7,.2,1)}
+html.js .cr:not(.up) :is(.cr-name > *,.cr-row time,.cr-list a > span > *){translate:-10px 0}
+html.js .cr:not(.up) .on :is(.cr-name > *,.cr-row time,.cr-row > .ic,.cr-list a > span > *,.cr-list .ic){opacity:1;translate:0 0}html.js .cr:not(.up) .cr-list li.on a > span > time{opacity:.8}
+html.js .cr:not(.up) .on .cr-yr{opacity:1;transition:none}
+html.js .cr:not(.up) .on :is(.cr-name > :nth-child(2),.cr-list a > span > :nth-child(2)){transition-delay:.08s}html.js .cr:not(.up) .on time{transition-delay:.16s}html.js .cr:not(.up) .on .ic{transition-delay:.24s}
+html.js .cr:not(.up) .cr-bar{clip-path:inset(0 calc(100% - var(--g,0) * 100%) 0 0);transition:none}html.js .cr:not(.up,.go) .cr-track{opacity:0}html.js .cr.go .cr-track{transition:opacity .6s ease}
+html.js .cr:not(.up) .cr-ruler i{opacity:0}html.js .cr:not(.up) .cr-ruler i.lit{opacity:1}html.js .cr:not(.up) .cr-ruler i.near{width:15px;background:#fff}html.js .cr:not(.up) .cr-ruler i.y.near{width:22px}
+html.js .cr:not(.up) .cr-ruler b{opacity:0;transition:opacity .3s ease,color .4s ease}html.js .cr:not(.up) .cr-ruler b.lit:not(.q){opacity:1}html.js .cr:not(.up) .cr-ruler b.near{opacity:1;color:#fff}
+html.js .cr:not(.up) .cr-list li::after{transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}html.js .cr:not(.up) .cr-list li.on::after{transform:none}
+html.js .cr:not(.up) .cr-list li::before{background:repeating-linear-gradient(#fff 0 1px,transparent 1px 9px);
+-webkit-mask:linear-gradient(rgba(0,0,0,.34) calc(var(--y,-99px) - 110px),#000 var(--y,-99px),transparent var(--y,-99px)) 100% 0 / 10px 100% no-repeat,radial-gradient(22px 46px at 100% var(--y,-99px),#000 45%,transparent) no-repeat;
+mask:linear-gradient(rgba(0,0,0,.34) calc(var(--y,-99px) - 110px),#000 var(--y,-99px),transparent var(--y,-99px)) 100% 0 / 10px 100% no-repeat,radial-gradient(22px 46px at 100% var(--y,-99px),#000 45%,transparent) no-repeat}
+}
+.cr{position:relative}.cr-now,.cr-line{position:absolute;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.cr-now{left:0;top:-10px;font-size:15px;line-height:20px;font-weight:500;color:#fff}.cr-now::after{content:"";position:absolute;left:46px;top:10px;width:22px;height:1px;background:#fff}
+.cr-line{top:0;bottom:0;left:0;width:1px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75) 12%,rgba(255,255,255,.75) 88%,rgba(255,255,255,0))}
 html.js .see:not(.in) .cl li svg{clip-path:inset(0 100% 0 0)}html.js .see.in .cl li svg{clip-path:inset(0 0 0 0)}
 html.js .see .cl li svg{transition:clip-path .3s linear calc(var(--d) * 300ms + 150ms)}
 html.js .see:not(.in) :is(.cl-top,.cl-between li,.ck li){opacity:0}
@@ -930,11 +964,11 @@ html.js li.see{transition:opacity .6s ease calc(var(--d) * 80ms),transform .8s c
 <script>try { var n = performance.getEntriesByType('navigation')[0]; if (sessionStorage.getItem('in') && n && n.type !== 'reload') document.documentElement.classList.add('came'); sessionStorage.setItem('in', '1'); } catch (e) {}</script>
 <style>
 @view-transition{navigation:auto}
-.bar-name{view-transition-name:bar-name}.bar-right{view-transition-name:bar-right}
+.bar-name{view-transition-name:bar-name}.bar-dr{view-transition-name:bar-mark}.bar-right{view-transition-name:bar-right}
 ::view-transition-old(root){animation:vt-out .28s ease both}::view-transition-new(root){animation:vt-in .5s ease .08s both}
-::view-transition-group(bar-name),::view-transition-group(bar-right){animation-duration:.4s}
+::view-transition-group(bar-name),::view-transition-group(bar-mark),::view-transition-group(bar-right){animation-duration:.4s}
 @keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
-html.came .bar > .bar-name,html.came .bar > .bar-right{animation:none}
+html.came .bar > .bar-lead,html.came .bar > .bar-right{animation:none}
 html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation-delay:calc(.25s + var(--k,0) * 50ms)}
 @media (prefers-reduced-motion: no-preference){
 .hero .stage .pic{animation:in-pic 1.5s cubic-bezier(.2,.7,.2,1) both}
@@ -958,7 +992,7 @@ html.came .bar > .bar-links{animation-delay:.1s}html.came .bar-links a{animation
 <div class="bar-veil" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bar-veil foot veil-project" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="bar bar-project">
-<a data-glass class="g-night bar-name bar-back" href="index.html#work" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)"><svg class="ic ic-back" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>All work</span></a>
+<div class="bar-lead"><a data-glass class="g-night bar-dr" href="index.html" aria-label="Denny Ryanto, home" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on); font-family: 'Mona Sans', sans-serif; font-stretch: 125%; font-weight: 400; font-weight: 600; font-size: 16px"><svg viewBox="0 4 32 24" aria-hidden="true"><path d="M0 6A2 2 0 0 1 2 4H4A12 12 0 0 1 4 28H2A2 2 0 0 1 0 26Z"/><path d="M18 6A2 2 0 0 1 20 4H24.3A7.7 7.7 0 0 1 28 18.45L32 28H20A2 2 0 0 1 18 26Z"/></svg><span class="dr-w" aria-hidden="true"><i>Denny Ryanto</i></span></a><a data-glass class="g-night bar-name bar-back" href="index.html#work" aria-label="All work" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)"><svg class="ic ic-back" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>All work</span></a></div>
 <nav data-glass class="g-night bar-links" aria-label="Parts of this project" style="background: radial-gradient(260px circle at var(--lx, 24%) var(--ly, 0%), var(--glow), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, calc(.16 * var(--sheen, 1))), rgba(255, 255, 255, calc(.02 * var(--sheen, 1))) 55%, rgba(255, 255, 255, calc(.08 * var(--sheen, 1)))), var(--tint); -webkit-backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); backdrop-filter: blur(22px) saturate(1.3) var(--back, brightness(1)); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--lip), 0 24px 60px var(--shade); border-radius: 22px; color: var(--on)">
 <a class="s0" href="#ask" style="--k: 0">Ask</a>
 <a class="s1" href="#circles" style="--k: 1">Circles</a>
@@ -1257,6 +1291,24 @@ el.style.setProperty('--ly', Math.round((y - r.top) * k) + 'px');
   });
 })();
 
+// the mark in the bar opens into the name: under a pointer, with the keyboard, or with a tap. On a touch screen the first tap opens it
+// and the next one follows the link; on the landing one tap does both. When the site is opened on the landing it shows the name once.
+(() => {
+  const m = document.querySelector('.bar-dr'); if (!m) return;
+  const home = !!m.closest('.bar-home'); let t = 0, was = false;
+  const set = (on, ms) => { clearTimeout(t); m.classList.toggle('open', on); if (ms) t = setTimeout(() => m.classList.remove('open'), ms); };
+  const fit = () => m.querySelectorAll('.dr-w').forEach((w) => w.style.setProperty('--w', w.firstElementChild.offsetWidth + 1 + 'px'));
+  fit(); if (document.fonts) document.fonts.ready.then(fit);
+  m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+  m.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+  m.addEventListener('focus', () => { if (m.matches(':focus-visible')) set(true); });
+  m.addEventListener('blur', () => set(false));
+  m.addEventListener('pointerdown', (e) => { was = e.pointerType === 'mouse' || m.classList.contains('open'); });
+  m.addEventListener('click', (e) => { if (e.detail === 0 || e.pointerType === 'mouse') return; if (!home && !was) e.preventDefault(); if (home || !was) set(true, 3200); });
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !m.contains(e.target)) set(false); });
+  if (home && !document.documentElement.classList.contains('came')) t = setTimeout(() => { if (!m.matches(':hover')) set(true, 2800); }, 1300);
+})();
+
 // the way back: the landing remembers where it was left, and "All work" returns there instead of to the top of the list
 (() => {
   const home = document.querySelector('.bar-home'), back = document.querySelector('.bar-back');
@@ -1287,6 +1339,32 @@ document.querySelectorAll('.cr-wide').forEach((w) => {
     const ends = [Math.floor(a), Math.max(Math.floor(b), Math.floor(a) + 1)]; years.forEach((y, i) => y.classList.toggle('in', ends.includes(first + i))); };
   rows.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') on(e.target.closest('.cr-row')); }); rows.addEventListener('pointerleave', () => on(null));
   rows.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) on(e.target.closest('.cr-row')); }); rows.addEventListener('focusout', () => on(null));
+});
+
+// the years start up once, when a good part of them is on the screen: the head runs from the first year to now and switches on what it passes
+document.querySelectorAll('.cr').forEach((c) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.classList.add('up'); return; }
+  const wide = c.querySelector('.cr-wide'), list = c.querySelector('.cr-list'), first = +wide.dataset.first, now = document.createElement('div'); now.setAttribute('aria-hidden', 'true');
+  let raf = 0; const up = () => { cancelAnimationFrame(raf); watch.disconnect(); c.classList.add('up'); now.style.opacity = 0; setTimeout(() => now.remove(), 400); };
+  const run = (ms, ease, draw) => { let t0; const f = (t) => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); draw(ease(p)); if (p < 1) raf = requestAnimationFrame(f); else { now.style.opacity = 0; setTimeout(up, 900); } }; raf = requestAnimationFrame(f); };
+  const start = () => { c.classList.add('go');
+    if (list.offsetHeight) { // on a narrow window: down the list, with the year counting beside the head
+      const li = [...list.children], y = li.map((l) => l.offsetTop - list.offsetTop), H = list.offsetHeight, yr = li.map((l) => +l.querySelector('.cr-yr').textContent), last = new Date().getFullYear();
+      now.className = 'cr-now'; list.after(now); now.style.opacity = 1; yr.push(last); y.push(H);
+      run(2300, (p) => p < .5 ? 2 * p * p * .6 + p * .4 : 1 - (2 * (1 - p) ** 2 * .6 + (1 - p) * .4), (p) => { const h = p * H; let k = 0;
+        li.forEach((l, i) => { l.style.setProperty('--y', (h - y[i]).toFixed(1) + 'px'); if (h >= y[i]) { l.classList.add('on'); k = i; } });
+        now.style.transform = `translateY(${h.toFixed(1)}px)`; const near = Math.min(h - y[k], p < 1 ? 99 : 0);
+        now.textContent = near < 20 || h > H - 12 ? '' : Math.floor(yr[k] + (yr[k + 1] - yr[k]) * (h - y[k]) / (y[k + 1] - y[k])); });
+      return; }
+    const rows = [...c.querySelectorAll('.cr-row')], bars = rows.map((r) => r.querySelector('.cr-bar')), ticks = [...c.querySelectorAll('.cr-ruler i')], years = [...c.querySelectorAll('.cr-ruler b')];
+    const box = c.querySelector('.cr-rows').getBoundingClientRect(), tr = rows[0].querySelector('.cr-track').getBoundingClientRect(), N = years.length - 1;
+    now.className = 'cr-line'; c.querySelector('.cr-rows').style.position = 'relative'; c.querySelector('.cr-rows').append(now); now.style.opacity = 1;
+    run(2600, (p) => p * .55 + (1 - (1 - p) ** 2) * .45, (p) => { const t = first + p * N; now.style.transform = `translateX(${(tr.left - box.left + p * tr.width).toFixed(1)}px)`;
+      rows.forEach((r, i) => { const a = +r.dataset.a, b = +r.dataset.b; if (t >= a) r.classList.add('on'); bars[i].style.setProperty('--g', Math.max(0, Math.min(1, (t - a) / (b - a))).toFixed(4)); });
+      ticks.forEach((k, i) => { const d = t - first - i / 2; k.classList.toggle('lit', d >= 0); k.classList.toggle('near', d >= 0 && d < 1.2 && p < 1); });
+      years.forEach((k, i) => { const d = t - first - i; k.classList.toggle('lit', d >= 0); k.classList.toggle('near', d >= 0 && d < 1 && p < 1); }); }); };
+  const watch = new IntersectionObserver(([x]) => { if (x.isIntersecting) { watch.disconnect(); start(); } }, { rootMargin: '0px 0px -12% 0px', threshold: .3 });
+  watch.observe(c); c.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !c.classList.contains('up')) up(); });
 });
 
 // the dial on the wrist computer: dragged, rolled with the wheel, pressed or moved with the arrow keys, it turns the pages
