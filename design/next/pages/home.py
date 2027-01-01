@@ -67,7 +67,7 @@ def lab(K, body):
     body = body.replace("--f6\"", ", ".join(["--f6"] + [f"--f{k}" for k in range(7, n + m + 1)] + ["--none"]) + '"', 1)
     sec = f'''<section id="lab" class="c1 home-lab" aria-labelledby="lab-h">
 <div class="lab-head lab-in see"><h2 id="lab-h">Lab</h2>
-<div><p>Where I experiment with AI. Concepts and R&amp;D, built with Claude Code, that can turn into real products.</p>
+<div><p>Where I experiment with AI. Concepts and R&amp;D, built with AI tools, that can turn into real products.</p>
 <p class="home-more"><a href="lab.html"><span>All lab builds</span>{K.icon("go")}</a></p></div></div>
 <div class="cascade">
 {bands}

@@ -2618,3 +2618,9 @@ The scan found it everywhere: every diagram on the project pages started with 1 
 - **A list taller than the window** starts at 40%, and each part below waits (`.wait`) until it is in clear view itself.
 - **The years on a phone** start at 42% of the clear part, because they draw from the top down and leave the space black until then.
 - **Plain cards that only fade in** keep the early start: late, they would leave holes.
+
+## The Lab is made with AI tools, not one of them (2027-01-01)
+
+The owner: "the wording leans heavily to Claude Code, there are works that I've done using other AI platforms". Lines that speak for the whole Lab or for all the AI work now say "AI tools":
+the Lab's line on the landing, the Lab page's title, description and facts, the Lab's door on other pages, and "Concept to software" on the AI page.
+A line about one project still names the tool that project was made with. The owner: "It's a combination with Claude", with images for the bedside e-ink panel and the shoe tracker made in ChatGPT and Gemini, so both say so and the Lab's facts name all three. The Garmin cockpit was made entirely with Claude. The three certificates keep their names.

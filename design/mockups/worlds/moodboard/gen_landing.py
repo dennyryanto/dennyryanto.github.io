@@ -51,7 +51,7 @@ REST = [("Dash and Lumio", "The product company I founded. Dash is a restaurant 
          "Founder and director, VP of Design, 2016 to 2024. From 2021 I switched to advisory roles, as commissioner on its board."),
         ("Chrona", "A social calendar that drafts the plan for you, built with multi-agent Claude Code.", "Co-founder, 2025 to now"),
         ("Decision desk", "A workflow that cleans siloed data and puts one clear call in front of the operator.", "Client work as an independent consultant, 2025 to now"),
-        ("Hardware builds", "Personal builds made with Claude Code: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Lab"),
+        ("Hardware builds", "Personal builds made with AI tools: an e-ink athlete panel, shoe labels and a Garmin cockpit concept.", "Lab"),
         ("Appsindo", "A software house and agency. Apps for Genki Sushi, Foodhall, Summarecon Malls and MATA2.", "Lead UI/UX Designer, 2011 to 2016")]
 SAY = "Product design leader and builder in Jakarta, open to Head or AVP roles. Fifteen years across fintech, enterprise and consumer platforms."
 MAIL, LINKEDIN, RESUME = "denny.ryanto@gmail.com", "https://linkedin.com/in/denny-ryanto", "https://dennyryanto.github.io/denny-ryanto-resume.pdf"

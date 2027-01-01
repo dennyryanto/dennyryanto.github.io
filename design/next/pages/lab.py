@@ -17,7 +17,7 @@ NUMBERS = K.lead_grid("In numbers",
                       ["Garmin Connect API: live biometrics, races, sleep and readiness, fetched on a schedule.",
             "A FastAPI fetcher with a SQLite cache, so a Garmin outage never blanks the display.",
             "A Pillow renderer: an 800×480 canvas converted to 1-bit with Floyd–Steinberg dithering.",
-            "A TRMNL DIY kit (ESP32) on the nightstand. Everything behind it was designed and built with Claude Code."])
+            "A TRMNL DIY kit (ESP32) on the nightstand. Designed and built with Claude Code, with images made in ChatGPT and Gemini."])
 
 BRIEF = [
     K.text("<p>A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand.</p>"),
@@ -48,7 +48,7 @@ SHOE = [
            "A small white e-ink label standing on a concrete ledge, showing Nike Alphafly Next% 2 with 342 km in total and a bar for the shoe's life", "photo", "lead", K.WARM),
     K.fig("The same lean pipeline",
           K.d_flow([("doc", "JSON", "Each pair's runs and mileage.", False), ("layers", "Python render", "Run on a schedule.", False),
-                    ("wifi", "OpenEPaperLink access point", "An ESP32-S3 that drives the labels over BLE.", False), ("tag", "Shelf label", "One per pair.", True)]), ""),
+                    ("wifi", "OpenEPaperLink access point", "An ESP32-S3 that drives the labels over BLE.", False), ("tag", "Shelf label", "One per pair.", True)]), "Built with Claude Code, with images made in ChatGPT and Gemini."),
 ]
 
 COCKPIT = [
@@ -67,12 +67,12 @@ COCKPIT = [
 
 SPEC = {
     "slug": "lab", "name": "Lab",
-    "title": "Lab, concepts and R&D made with Claude Code. Denny Ryanto",
-    "desc": "Concepts and R&D made with Claude Code: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
+    "title": "Lab, concepts and R&D made with AI tools. Denny Ryanto",
+    "desc": "Concepts and R&D made with AI tools: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
     "hero": ("cockpit-hero", K.CARDS["lab"][3], "75%"),
     "line": "Where I experiment with AI. Concepts and R&D that can turn into real products.",
     "hero_w": "42cqw",
-    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2026"), ("Made with", "Claude Code")],
+    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2026"), ("Made with", "Claude Code, ChatGPT, Gemini")],
     "intro": "Six builds so far. Restaurant OS, Space station and Acme Deposit have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
     "index": INDEX,
     "nav": ["Daily brief", "Shoe tracker", "Cockpit"],

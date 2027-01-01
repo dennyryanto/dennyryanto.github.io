@@ -23,7 +23,7 @@ SPEC = {
               ("Built with", "Multi-agent Claude Code")],
     "intro": "A data-to-decision workflow puts live, AI-driven decisions in front of the people running a business. I also advise businesses and coach designers on AI in their daily work.",
     "changed_h": "In short",
-    "changed": [("Concept to software", "Products taken from an idea to working software with Claude Code."),
+    "changed": [("Concept to software", "Products taken from an idea to working software with AI tools."),
                 ("Three certificates", "From Anthropic: AI-Native SDLC Playbook, Claude Code 101, and AI Fluency: Framework and Foundations."),
                 ("Agentic workflows", "Multi-agent builds with specialist sub-agents, connected through MCP.")],
     "did": ["Enterprise AI: a data-to-decision workflow that validates and cleans siloed legacy data, then puts live decisions in front of the people running the business.",
