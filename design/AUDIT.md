@@ -2623,4 +2623,4 @@ The scan found it everywhere: every diagram on the project pages started with 1 
 
 The owner: "the wording leans heavily to Claude Code, there are works that I've done using other AI platforms". Lines that speak for the whole Lab or for all the AI work now say "AI tools":
 the Lab's line on the landing, the Lab page's title, description and facts, the Lab's door on other pages, and "Concept to software" on the AI page.
-A line about one project still names the tool that project was made with. The three certificates keep their names.
+A line about one project still names the tool that project was made with. The owner: "It's a combination with Claude", with assets for the e-ink panel made in ChatGPT and Gemini, so that panel says so and the Lab's facts name all three. The three certificates keep their names.
