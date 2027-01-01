@@ -17,7 +17,7 @@ NUMBERS = K.lead_grid("In numbers",
                       ["Garmin Connect API: live biometrics, races, sleep and readiness, fetched on a schedule.",
             "A FastAPI fetcher with a SQLite cache, so a Garmin outage never blanks the display.",
             "A Pillow renderer: an 800×480 canvas converted to 1-bit with Floyd–Steinberg dithering.",
-            "A TRMNL DIY kit (ESP32) on the nightstand. Designed and built with Claude Code, with assets made in ChatGPT and Gemini."])
+            "A TRMNL DIY kit (ESP32) on the nightstand. Designed and built with Claude Code, with images made in ChatGPT and Gemini."])
 
 BRIEF = [
     K.text("<p>A self-hosted service pulls my live Garmin biometrics every 30 minutes and renders a 1-bit athlete brief for a 7.5″ e-ink panel on my nightstand.</p>"),
@@ -48,7 +48,7 @@ SHOE = [
            "A small white e-ink label standing on a concrete ledge, showing Nike Alphafly Next% 2 with 342 km in total and a bar for the shoe's life", "photo", "lead", K.WARM),
     K.fig("The same lean pipeline",
           K.d_flow([("doc", "JSON", "Each pair's runs and mileage.", False), ("layers", "Python render", "Run on a schedule.", False),
-                    ("wifi", "OpenEPaperLink access point", "An ESP32-S3 that drives the labels over BLE.", False), ("tag", "Shelf label", "One per pair.", True)]), ""),
+                    ("wifi", "OpenEPaperLink access point", "An ESP32-S3 that drives the labels over BLE.", False), ("tag", "Shelf label", "One per pair.", True)]), "Built with Claude Code, with images made in ChatGPT and Gemini."),
 ]
 
 COCKPIT = [
