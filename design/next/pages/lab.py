@@ -67,12 +67,12 @@ COCKPIT = [
 
 SPEC = {
     "slug": "lab", "name": "Lab",
-    "title": "Lab, concepts and R&D made with Claude Code. Denny Ryanto",
-    "desc": "Concepts and R&D made with Claude Code: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
+    "title": "Lab, concepts and R&D made with AI tools. Denny Ryanto",
+    "desc": "Concepts and R&D made with AI tools: a restaurant OS, screens for a space station, a time deposit for a folding phone, a self-hosted e-ink athlete panel, a shelf label for each pair of running shoes, and a cockpit concept for Garmin Connect.",
     "hero": ("cockpit-hero", K.CARDS["lab"][3], "75%"),
     "line": "Where I experiment with AI. Concepts and R&D that can turn into real products.",
     "hero_w": "42cqw",
-    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2026"), ("Made with", "Claude Code")],
+    "facts": [("What", "Concepts and R&D"), ("Builds", "Six"), ("When", "2026"), ("Made with", "AI tools")],
     "intro": "Six builds so far. Restaurant OS, Space station and Acme Deposit have pages of their own. The daily brief, the shoe tracker and the cockpit are on this page.",
     "index": INDEX,
     "nav": ["Daily brief", "Shoe tracker", "Cockpit"],
